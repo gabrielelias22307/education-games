@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western and Eastern Religions — Podcast Studio</title>
+<!--
+  Voice Recorder for school — Western and Eastern Religions — Podcast Studio
+  One self-contained file. No outside links, fonts or pictures, so the school filter cannot block it.
+  Upload it to Canvas Files and open it with a button whose link ends in download?  (keep it under 450 KB).
+  Recordings stay in this browser on this computer until the student downloads or turns them in.
+
+  TEACHER SETTING — words (speech to text):
+  Chrome turns speech into words on the computer itself when it can. Nothing leaves the computer.
+  If a computer cannot do that, students type their words instead.
+  Change false to true below to let Chrome use Google's online service on those computers.
+  That sends the student's voice to Google to be turned into words.
+-->
+<script>window.VR_SETTINGS = { allowCloudWords: false };</script>
+<style>:root{--navy:#1e2a44;--red:#C0392B;--gold:#F2B705;--cream:#FFFBEA;--cream2:#FFF4CC;--panel:#f5f7fa;--grey:#5a6474;--blue:#1155cc;--green:#1E7A5A;--amber:#D98E04;--line:#d9dee7;--accent:var(--red)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Trebuchet MS",Arial,Helvetica,sans-serif;font-size:20px;line-height:1.45;color:var(--navy);background:var(--cream)}
+h1,h2,h3,.cs{font-family:"Comic Sans MS","Comic Sans",Chalkboard,"Trebuchet MS",sans-serif;font-weight:700}
+h1{font-size:30px;margin:0;line-height:1.15}
+h2{font-size:25px;margin:0 0 6px;line-height:1.25}
+h3{font-size:21px;margin:0 0 6px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+img{max-width:100%}
+.hide{display:none!important}
+.sub{color:var(--grey);font-size:17px}
+.small{font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+#top{background:var(--navy);color:#fff;padding:12px 0 10px;border-bottom:6px solid var(--gold)}
+#top .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+#top .ttl{min-width:240px;flex:1}
+#top .ttl .kicker{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+#top .ttl h1{color:#fff}
+#top .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.langs{display:flex;border:2px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden}
+.langs button{background:transparent;color:#fff;border:0;padding:6px 14px;font-size:17px}
+.langs button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:15px;border:2px solid transparent;background:#fff;color:var(--navy)}
+#top .pill{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+#top .pill button{background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:2px 10px;font-size:14px}
+.iconbtn{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:5px 12px;font-size:16px}
+
+/* who bar */
+#who{background:#fff;border-bottom:2px solid var(--line)}
+#who .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:10px;padding-bottom:10px}
+#who label{font-size:16px;color:var(--grey);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#who input,#who select{font:inherit;font-size:18px;padding:5px 10px;border:2px solid var(--line);border-radius:10px;min-width:150px;background:#fff;color:var(--navy)}
+.tally{margin-left:auto;display:flex;flex-direction:column;gap:4px;min-width:230px}
+.tally .nums{font-size:15px;color:var(--grey)}
+.tally .nums b{color:var(--navy)}
+.segbar{display:flex;gap:3px}
+.segbar button{flex:1;height:12px;border:0;border-radius:4px;background:#cfd5df;padding:0}
+.segbar button.done{background:var(--green)}
+.segbar button.skip{background:var(--amber)}
+.segbar button.cur{outline:2px solid var(--navy);outline-offset:1px}
+
+main{padding:20px 0 40px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.panel{background:var(--panel);border-radius:12px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>*{flex:1 1 300px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;font-size:18px;text-decoration:none;min-height:44px}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:#c99400;color:var(--navy)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-block;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.explain{color:var(--grey);font-size:17px;display:block}
+
+/* picture */
+figure.pic{margin:0;position:relative}
+figure.pic img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:12px;border:2px solid var(--line);cursor:zoom-in;background:var(--panel)}
+figure.pic figcaption{font-size:15px;color:var(--grey);margin-top:4px}
+#zoom{position:fixed;inset:0;background:rgba(10,15,30,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+#zoom img{max-width:100%;max-height:100%;border-radius:8px}
+
+/* question */
+.q{font-size:26px;line-height:1.3;margin:2px 0 6px}
+.say{border:0;background:var(--cream2);border-radius:999px;font-size:18px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;line-height:1.4}
+.hint{font-style:italic;color:var(--grey);font-size:18px}
+.frames{margin:8px 0 0;padding:0;list-style:none}
+.frames li{background:var(--cream);border-inline-start:5px solid var(--gold);padding:6px 10px;margin:6px 0;border-radius:6px;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:17px;color:var(--navy)}
+.chip small{color:var(--grey);font-size:14px}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on small{color:#e8fff5}
+.chip.pick img{filter:invert(1)}
+.chip.pick{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.ok{background:#e7f6ee;border-color:var(--green)}
+.chip.no{background:#fdecea;border-color:var(--red)}
+
+/* recorder */
+.rec{border:3px solid var(--navy);border-radius:16px;padding:14px;background:#fff;margin-top:14px}
+.rec-main{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.bigrec{width:118px;height:118px;border-radius:50%;border:6px solid #f3c1bb;background:var(--red);color:#fff;font-size:17px;line-height:1.1;text-align:center;padding:6px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:0 0 auto}
+.bigrec .dot{width:26px;height:26px;border-radius:50%;background:#fff}
+.bigrec.on{background:var(--navy);border-color:#9fb0d0}
+.bigrec.on .dot{border-radius:5px;animation:pulse 1s infinite}
+.bigrec[disabled]{background:#9aa3b2;border-color:#d6dbe3}
+@keyframes pulse{50%{opacity:.4}}
+.recinfo{flex:1 1 220px;min-width:200px}
+.rtime{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.goalbar{height:14px;border-radius:999px;background:#e7ebf1;overflow:hidden;margin:6px 0 2px}
+.goalbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.goalbar.met i{background:var(--green)}
+canvas.meter{width:100%;max-width:340px;height:36px;display:block;margin-top:6px}
+.recmsg{min-height:26px;font-size:17px;margin-top:8px}
+.recmsg.err{color:var(--red);font-weight:700}
+.take{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.take audio{flex:1 1 260px;min-width:220px}
+.words{margin-top:12px}
+.words .wl{font-size:16px;color:var(--grey);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.words textarea{width:100%;min-height:86px;font:inherit;font-size:19px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;resize:vertical;color:var(--navy)}
+.words .interim{color:var(--grey);font-style:italic;min-height:24px;font-size:17px}
+.stars{font-size:26px;letter-spacing:2px;color:#d0d5de}
+.stars b{color:var(--gold)}
+.think{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--cream2);border-radius:10px;padding:8px 12px;margin-top:10px}
+.count{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:160px;font-weight:700;color:var(--navy);background:rgba(255,251,234,.85);z-index:40;font-family:"Comic Sans MS",sans-serif}
+.tele{background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;margin-top:10px}
+.tele ul{margin:4px 0 0;padding-inline-start:22px}
+
+/* nav row */
+.navrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px;align-items:center}
+
+/* footer */
+#foot{border-top:2px solid var(--line);background:#fff;padding:16px 0 30px}
+#foot .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+details.tnotes{margin-top:14px;width:100%;background:var(--panel);border-radius:12px;padding:10px 14px;font-size:17px}
+details.tnotes summary{cursor:pointer;font-weight:700}
+details.tnotes table{border-collapse:collapse;width:100%;margin-top:8px}
+details.tnotes th,details.tnotes td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top;font-size:16px}
+details.tnotes th{background:#fff;width:24%}
+
+/* turn in */
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--panel);border-radius:12px}
+[dir=rtl] .steps>li{padding:10px 56px 10px 12px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:10px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.copybox{width:100%;min-height:140px;font-family:Menlo,Consolas,monospace;font-size:14px;margin-top:8px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:18px}
+.check input{width:22px;height:22px;margin-top:3px}
+
+/* toast + confetti */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:18px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+
+/* layout helpers */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:start;color:var(--navy);display:flex;flex-direction:column;gap:6px}
+.tile img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tile.done{border-color:var(--green)}
+.tile.skip{border-color:var(--amber)}
+.tile .st{font-size:15px;color:var(--grey)}
+.meterbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.bigmeter{height:20px;border-radius:999px;background:#e7ebf1;overflow:hidden}
+.bigmeter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:0;transition:width .4s}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--cream2);border:2px solid var(--gold);border-radius:999px;padding:4px 12px;font-size:16px;margin:3px}
+.photo{border:3px dashed var(--line);border-radius:14px;padding:12px;text-align:center;background:#fff}
+.photo img{max-height:340px;width:auto;border-radius:10px}
+
+/* print */
+#printarea{display:none}
+@media print{
+  body{background:#fff;font-size:13pt}
+  body>*:not(#printarea){display:none!important}
+  #printarea{display:block}
+  #printarea .pq{break-inside:avoid;border-bottom:1px solid #999;padding:8px 0}
+  #printarea h1{font-size:20pt}
+}
+@media (max-width:640px){
+  h1{font-size:24px}.q{font-size:22px}.bigrec{width:96px;height:96px}
+  .tally{margin-left:0;width:100%}
+}
+#wordspill button{background:var(--gold);border:2px solid #c99400;color:var(--navy);border-radius:999px;padding:3px 12px;font:inherit;font-size:15px;font-weight:700;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap"></div></header>
+<div id="who"><div class="wrap"></div></div>
+<main id="main"><div class="wrap"></div></main>
+<footer id="foot"><div class="wrap"></div></footer>
+<div id="printarea"></div>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/*DATA-START*/
+window.VR = {"id":"religions-podcast","layout":"podcast","kicker":{"en":"World History II · Unit 1 · Collaborative Project","es":"Historia Mundial II · Unidad 1 · Proyecto colaborativo","fa":"تاریخ جهان II · بخش ۱ · پروژهٔ گروهی"},"title":{"en":"Western and Eastern Religions — Podcast Studio","es":"Religiones de Occidente y Oriente — Estudio de pódcast","fa":"دین‌های غربی و شرقی — استودیوی پادکست"},"homeLabel":{"en":"Studio","es":"Estudio","fa":"استودیو"},"goal":30,"max":120,"target":240,"turnin":{"style":"episode"},"phrases":["monotheism","polytheism","Torah","Talmud","Quran","Hadith","Vedas","Upanishads","Bhagavad Gita","Tripitaka","Guru Granth Sahib","gurdwara","synagogue","Shabbat","Ramadan","Diwali","karma","reincarnation"],"intro":[{"en":"Your group planned your episode on an infographic. Now you record it, one part at a time.","es":"Tu grupo planeó el episodio en una infografía. Ahora lo grabas, una parte a la vez.","fa":"گروه تو قسمت پادکست را روی یک اینفوگرافیک برنامه‌ریزی کرد. حالا آن را بخش به بخش ثبت می‌کنی."},{"en":"Pick one Western religion and one Eastern religion. Then tap talking points. They show on screen while you talk.","es":"Escoge una religión de Occidente y una de Oriente. Luego toca los puntos para hablar. Se ven en la pantalla mientras hablas.","fa":"یک دین غربی و یک دین شرقی انتخاب کن. بعد نکته‌ها را انتخاب کن. وقتی صحبت می‌کنی، روی صفحه دیده می‌شوند."}],"pickTitle":{"en":"1. Pick your two religions","es":"1. Escoge tus dos religiones","fa":"۱. دو دین خود را انتخاب کن"},"pickHelp":{"en":"Every episode compares a Western religion with an Eastern religion.","es":"Cada episodio compara una religión de Occidente con una de Oriente.","fa":"هر قسمت یک دین غربی را با یک دین شرقی مقایسه می‌کند."},"pickFirst":{"en":"Pick both religions first. Then the record buttons turn on.","es":"Primero escoge las dos religiones. Después se activan los botones.","fa":"اول هر دو دین را انتخاب کن. بعد دکمه‌های ثبت روشن می‌شوند."},"sideNames":{"west":{"en":"Western religions — they began in Southwest Asia","es":"Religiones de Occidente — empezaron en el suroeste de Asia","fa":"دین‌های غربی — در جنوب غرب آسیا شروع شدند"},"east":{"en":"Eastern religions — they began in South Asia","es":"Religiones de Oriente — empezaron en el sur de Asia","fa":"دین‌های شرقی — در جنوب آسیا شروع شدند"}},"photoTitle":{"en":"2. Your infographic","es":"2. Tu infografía","fa":"۲. اینفوگرافیک تو"},"photoHelp":{"en":"Add a photo of your group's infographic. Look at it while you talk. It goes in with your work.","es":"Agrega una foto de la infografía de tu grupo. Mírala mientras hablas.","fa":"از اینفوگرافیک گروهت عکس بگیر. وقتی صحبت می‌کنی به آن نگاه کن."},"photoLabel":{"en":"Your group's infographic","es":"La infografía de tu grupo","fa":"اینفوگرافیک گروه تو"},"rundownTitle":{"en":"3. Record your episode","es":"3. Graba tu episodio","fa":"۳. قسمت پادکست را ثبت کن"},"meterLabel":{"en":"Episode length","es":"Duración del episodio","fa":"طول قسمت"},"listenersLabel":{"en":"Listeners tuned in","es":"Oyentes conectados","fa":"شنونده‌ها"},"pointsTitle":{"en":"Talking points","es":"Puntos para hablar","fa":"نکته‌ها برای صحبت"},"pointsHelp":{"en":"Tap up to 3. They show on the screen while you record.","es":"Toca hasta 3. Se ven en la pantalla mientras grabas.","fa":"تا ۳ نکته را بزن. وقتی ثبت می‌کنی روی صفحه دیده می‌شوند."},"teleTitle":{"en":"Your script","es":"Tu guion","fa":"متن تو"},"teleEmpty":{"en":"Tap talking points above.","es":"Toca puntos para hablar arriba.","fa":"نکته‌ها را در بالا انتخاب کن."},"badges":{"first":{"en":"On the air","es":"Al aire","fa":"روی آنتن"},"full":{"en":"Full episode","es":"Episodio completo","fa":"قسمت کامل"},"long":{"en":"Four-minute show","es":"Programa de cuatro minutos","fa":"برنامهٔ چهار دقیقه‌ای"}},"religions":[{"id":"judaism","side":"west","sym":"sym-judaism","name":{"en":"Judaism","es":"Judaísmo","fa":"یهودیت"},"facts":{"beliefs":[{"en":"one God — monotheism","es":"un solo Dios — monoteísmo","fa":"یک خدا — یکتاپرستی"},{"en":"God made a covenant, a promise, with Abraham","es":"Dios hizo una alianza, una promesa, con Abraham","fa":"خدا با ابراهیم پیمان، یعنی یک وعده، بست"}],"writings":[{"en":"the Torah, the first part of the Hebrew Bible","es":"la Torá, la primera parte de la Biblia hebrea","fa":"تورات، بخش اول کتاب مقدس عبری"},{"en":"the Talmud explains Jewish law","es":"el Talmud explica la ley judía","fa":"تلمود قانون یهودی را توضیح می‌دهد"}],"practices":[{"en":"Shabbat is a day of rest every week","es":"el Shabat es un día de descanso cada semana","fa":"شبات هر هفته روز استراحت است"},{"en":"people pray in a synagogue","es":"la gente reza en una sinagoga","fa":"مردم در کنیسه عبادت می‌کنند"}]}},{"id":"christianity","side":"west","sym":"sym-christianity","name":{"en":"Christianity","es":"Cristianismo","fa":"مسیحیت"},"facts":{"beliefs":[{"en":"one God — monotheism","es":"un solo Dios — monoteísmo","fa":"یک خدا — یکتاپرستی"},{"en":"Jesus is the son of God and the savior","es":"Jesús es el hijo de Dios y el salvador","fa":"عیسی پسر خدا و نجات‌دهنده است"}],"writings":[{"en":"the Bible: Old Testament and New Testament","es":"la Biblia: Antiguo y Nuevo Testamento","fa":"انجیل: عهد عتیق و عهد جدید"},{"en":"the Gospels tell the life of Jesus","es":"los Evangelios cuentan la vida de Jesús","fa":"انجیل‌ها زندگی عیسی را بیان می‌کنند"}],"practices":[{"en":"people pray in a church","es":"la gente reza en una iglesia","fa":"مردم در کلیسا عبادت می‌کنند"},{"en":"Christmas and Easter are holy days","es":"la Navidad y la Pascua son días santos","fa":"کریسمس و عید پاک روزهای مقدس هستند"}]}},{"id":"islam","side":"west","sym":"sym-islam","name":{"en":"Islam","es":"Islam","fa":"اسلام"},"facts":{"beliefs":[{"en":"one God, Allah — monotheism","es":"un solo Dios, Alá — monoteísmo","fa":"یک خدا، الله — یکتاپرستی"},{"en":"Muhammad is the last prophet","es":"Mahoma es el último profeta","fa":"حضرت محمد آخرین پیامبر است"}],"writings":[{"en":"the Quran is the holy book","es":"el Corán es el libro sagrado","fa":"قرآن کتاب مقدس است"},{"en":"the Hadith tell what Muhammad said and did","es":"los hadices cuentan lo que Mahoma dijo e hizo","fa":"حدیث‌ها گفته‌ها و کارهای پیامبر را بیان می‌کنند"}],"practices":[{"en":"the Five Pillars, like prayer five times a day","es":"los Cinco Pilares, como rezar cinco veces al día","fa":"پنج رکن، مثل نماز پنج وقت در روز"},{"en":"fasting in Ramadan and the pilgrimage to Mecca","es":"el ayuno en Ramadán y la peregrinación a La Meca","fa":"روزه در رمضان و حج به مکه"}]}},{"id":"hinduism","side":"east","sym":"sym-hinduism","name":{"en":"Hinduism","es":"Hinduismo","fa":"هندوئیزم"},"facts":{"beliefs":[{"en":"many gods are forms of one spirit, Brahman","es":"muchos dioses son formas de un espíritu, Brahman","fa":"خدایان زیاد شکل‌های یک روح، برهمن، هستند"},{"en":"karma and reincarnation: actions shape the next life","es":"karma y reencarnación: las acciones forman la próxima vida","fa":"کارما و تناسخ: کارها زندگی بعدی را می‌سازند"}],"writings":[{"en":"the Vedas and the Upanishads","es":"los Vedas y los Upanishads","fa":"ویدا‌ها و اوپانیشادها"},{"en":"the Bhagavad Gita","es":"el Bhagavad Gita","fa":"بهگود گیتا"}],"practices":[{"en":"people worship at a temple or a home shrine","es":"la gente adora en un templo o un altar en casa","fa":"مردم در معبد یا جای عبادت خانه عبادت می‌کنند"},{"en":"Diwali is the festival of lights","es":"Diwali es el festival de las luces","fa":"دیوالی جشن چراغ‌ها است"}]}},{"id":"buddhism","side":"east","sym":"sym-buddhism","name":{"en":"Buddhism","es":"Budismo","fa":"بودیزم"},"facts":{"beliefs":[{"en":"the Buddha taught the Four Noble Truths","es":"Buda enseñó las Cuatro Nobles Verdades","fa":"بودا چهار حقیقت شریف را آموزش داد"},{"en":"the Eightfold Path ends suffering","es":"el Óctuple Sendero termina el sufrimiento","fa":"راه هشتگانه رنج را تمام می‌کند"}],"writings":[{"en":"the Tripitaka holds the Buddha's teachings","es":"el Tripitaka tiene las enseñanzas de Buda","fa":"تری‌پیتاکا آموزه‌های بودا را دارد"},{"en":"sutras are teachings of the Buddha","es":"los sutras son enseñanzas de Buda","fa":"سوتراها آموزه‌های بودا هستند"}],"practices":[{"en":"meditation calms and trains the mind","es":"la meditación calma y entrena la mente","fa":"مراقبه ذهن را آرام و تمرین می‌کند"},{"en":"monks and nuns live in monasteries","es":"monjes y monjas viven en monasterios","fa":"راهبان در صومعه‌ها زندگی می‌کنند"}]}},{"id":"sikhism","side":"east","sym":"sym-sikhism","name":{"en":"Sikhism","es":"Sijismo","fa":"سیک‌ها (دین سیک)"},"facts":{"beliefs":[{"en":"one God — monotheism","es":"un solo Dios — monoteísmo","fa":"یک خدا — یکتاپرستی"},{"en":"all people are equal","es":"todas las personas son iguales","fa":"همه انسان‌ها برابر هستند"}],"writings":[{"en":"the Guru Granth Sahib is the holy book","es":"el Gurú Granth Sahib es el libro sagrado","fa":"گرو گرنت صاحب کتاب مقدس است"},{"en":"teachings of ten Gurus, starting with Guru Nanak","es":"las enseñanzas de diez Gurús, desde el Gurú Nanak","fa":"آموزه‌های ده گرو، که با گرو نانک شروع شد"}],"practices":[{"en":"people pray in a gurdwara","es":"la gente reza en un gurdwara","fa":"مردم در گوردواره عبادت می‌کنند"},{"en":"the langar is a free kitchen for everyone","es":"el langar es una cocina gratis para todos","fa":"لنگر آشپزخانهٔ رایگان برای همه است"}]}}],"items":[{"id":"welcome","slug":"welcome","points":"static","title":{"en":"Part 1 · Welcome","es":"Parte 1 · Bienvenida","fa":"بخش ۱ · خوش‌آمدید"},"q":{"en":"Welcome your listeners. Name your show. Say the two religions you will compare.","es":"Da la bienvenida a tus oyentes. Di el nombre del programa. Di las dos religiones que vas a comparar.","fa":"به شنونده‌ها خوش‌آمد بگو. نام برنامه را بگو. دو دینی را که مقایسه می‌کنی بگو."},"tp":[{"en":"Hello, and welcome to our show.","es":"Hola, y bienvenidos a nuestro programa.","fa":"سلام، به برنامهٔ ما خوش آمدید."},{"en":"Today we compare two religions.","es":"Hoy comparamos dos religiones.","fa":"امروز دو دین را مقایسه می‌کنیم."},{"en":"One began in Southwest Asia. One began in South Asia.","es":"Una empezó en el suroeste de Asia. Otra empezó en el sur de Asia.","fa":"یکی در جنوب غرب آسیا شروع شد. یکی در جنوب آسیا."},{"en":"Our infographic shows the big ideas.","es":"Nuestra infografía muestra las ideas grandes.","fa":"اینفوگرافیک ما ایده‌های اصلی را نشان می‌دهد."}],"frames":[{"en":"Welcome to ___.","es":"Bienvenidos a ___.","fa":"به ___ خوش آمدید."},{"en":"Today we compare ___ and ___.","es":"Hoy comparamos ___ y ___.","fa":"امروز ___ و ___ را مقایسه می‌کنیم."}],"words":[{"en":"religion","es":"religión","fa":"دین"},{"en":"compare","es":"comparar","fa":"مقایسه"}]},{"id":"beliefs","slug":"beliefs","points":"beliefs","title":{"en":"Part 2 · Beliefs","es":"Parte 2 · Creencias","fa":"بخش ۲ · باورها"},"q":{"en":"What do people in each religion believe?","es":"¿Qué creen las personas de cada religión?","fa":"پیروان هر دین به چه باور دارند؟"},"hint":{"en":"Monotheism means belief in one God. Polytheism means belief in many gods.","es":"Monoteísmo es creer en un solo Dios. Politeísmo es creer en muchos dioses.","fa":"یکتاپرستی یعنی باور به یک خدا. چندخدایی یعنی باور به خدایان زیاد."},"frames":[{"en":"People who follow ___ believe ___.","es":"Las personas que siguen el ___ creen ___.","fa":"پیروان ___ باور دارند که ___."},{"en":"In ___, the big idea is ___.","es":"En el ___, la idea grande es ___.","fa":"در ___، ایدهٔ اصلی ___ است."}],"words":[{"en":"believe","es":"creer","fa":"باور","alt":["belief"]},{"en":"God","es":"Dios","fa":"خدا","alt":["gods"]},{"en":"monotheism","es":"monoteísmo","fa":"یکتاپرستی"},{"en":"prophet","es":"profeta","fa":"پیامبر"}]},{"id":"writings","slug":"sacred-writings","points":"writings","title":{"en":"Part 3 · Sacred writings","es":"Parte 3 · Escritos sagrados","fa":"بخش ۳ · نوشته‌های مقدس"},"q":{"en":"What are the sacred writings of each religion?","es":"¿Cuáles son los escritos sagrados de cada religión?","fa":"نوشته‌های مقدس هر دین کدام‌ها هستند؟"},"hint":{"en":"A sacred writing is a holy book or holy teaching.","es":"Un escrito sagrado es un libro o una enseñanza santa.","fa":"نوشتهٔ مقدس یک کتاب یا آموزهٔ مقدس است."},"frames":[{"en":"The holy book of ___ is ___.","es":"El libro sagrado del ___ es ___.","fa":"کتاب مقدس ___، ___ است."},{"en":"It teaches ___.","es":"Enseña ___.","fa":"آن ___ را آموزش می‌دهد."}],"words":[{"en":"sacred","es":"sagrado","fa":"مقدس"},{"en":"holy book","es":"libro sagrado","fa":"کتاب مقدس"},{"en":"teachings","es":"enseñanzas","fa":"آموزه‌ها","alt":["teaching"]},{"en":"law","es":"ley","fa":"قانون"}]},{"id":"practices","slug":"practices","points":"practices","title":{"en":"Part 4 · What people do","es":"Parte 4 · Lo que hace la gente","fa":"بخش ۴ · کارهای پیروان"},"q":{"en":"What do people do? Talk about prayer, holy places, or holy days.","es":"¿Qué hace la gente? Habla de la oración, los lugares santos o los días santos.","fa":"پیروان چه می‌کنند؟ دربارهٔ عبادت، جاهای مقدس یا روزهای مقدس صحبت کن."},"frames":[{"en":"People who follow ___ pray in a ___.","es":"Las personas del ___ rezan en un ___.","fa":"پیروان ___ در ___ عبادت می‌کنند."},{"en":"An important holy day is ___.","es":"Un día santo importante es ___.","fa":"یک روز مقدس مهم ___ است."}],"words":[{"en":"pray","es":"rezar","fa":"عبادت","alt":["prayer"]},{"en":"worship","es":"adorar","fa":"پرستش"},{"en":"holy day","es":"día santo","fa":"روز مقدس","alt":["holiday"]},{"en":"pilgrimage","es":"peregrinación","fa":"زیارت"}]},{"id":"compare","slug":"same-and-different","points":"static","title":{"en":"Part 5 · Same and different","es":"Parte 5 · Igual y diferente","fa":"بخش ۵ · شباهت و تفاوت"},"q":{"en":"How are your two religions the same? How are they different?","es":"¿En qué se parecen tus dos religiones? ¿En qué son diferentes?","fa":"دو دین تو چه شباهتی دارند؟ چه تفاوتی دارند؟"},"tp":[{"en":"Both have sacred writings.","es":"Las dos tienen escritos sagrados.","fa":"هر دو نوشته‌های مقدس دارند."},{"en":"Both have places to pray.","es":"Las dos tienen lugares para rezar.","fa":"هر دو جای عبادت دارند."},{"en":"They believe different things about God.","es":"Creen cosas diferentes sobre Dios.","fa":"دربارهٔ خدا باورهای متفاوت دارند."},{"en":"They have different holy days.","es":"Tienen días santos diferentes.","fa":"روزهای مقدس متفاوت دارند."}],"frames":[{"en":"Both religions ___.","es":"Las dos religiones ___.","fa":"هر دو دین ___."},{"en":"In ___, people ___, but in ___, people ___.","es":"En el ___, la gente ___, pero en el ___, la gente ___.","fa":"در ___ مردم ___، اما در ___ مردم ___."}],"words":[{"en":"both","es":"las dos","fa":"هر دو","alt":["ambas"]},{"en":"same","es":"igual","fa":"شبیه"},{"en":"different","es":"diferente","fa":"متفاوت"},{"en":"but","es":"pero","fa":"اما"}]},{"id":"signoff","slug":"sign-off","points":"static","title":{"en":"Part 6 · Sign off","es":"Parte 6 · Despedida","fa":"بخش ۶ · خداحافظی"},"q":{"en":"End the show. What is one thing listeners should remember? Then say goodbye.","es":"Termina el programa. ¿Qué debe recordar la audiencia? Luego despídete.","fa":"برنامه را تمام کن. شنونده‌ها چه چیزی را باید به یاد داشته باشند؟ بعد خداحافظی کن."},"tp":[{"en":"Religions spread along trade routes.","es":"Las religiones se extendieron por las rutas de comercio.","fa":"دین‌ها در راه‌های تجارت پخش شدند."},{"en":"Learning about other beliefs helps us understand people.","es":"Aprender sobre otras creencias nos ayuda a entender a la gente.","fa":"یاد گرفتن باورهای دیگر به ما کمک می‌کند مردم را بفهمیم."},{"en":"Thank you for listening!","es":"¡Gracias por escuchar!","fa":"تشکر که گوش دادید!"}],"frames":[{"en":"The big idea today is ___.","es":"La idea grande de hoy es ___.","fa":"ایدهٔ اصلی امروز ___ است."},{"en":"Thank you for listening to ___.","es":"Gracias por escuchar ___.","fa":"تشکر که به ___ گوش دادید."}],"words":[{"en":"remember","es":"recordar","fa":"به یاد داشتن"},{"en":"religion","es":"religión","fa":"دین"}]}],"teacher":[["Method","Podcast segments. Students record six short parts in order, then the page joins them into one episode with a chime between parts."],["Interaction","Studio screen: pick a Western and an Eastern religion, add a photo of the group infographic, then record from the rundown. ON AIR light, episode-length meter, listener counter."],["Scaffolds","Tap-to-pick talking points built from the two chosen religions; the picked points show as a script while recording. Sentence starters, key-word chips, read-aloud of each question, English / Español / دری."],["Game features","Episode-length meter toward 4 minutes, listener counter, three badges (On the air, Full episode, Four-minute show), stars per part."],["Turn-in style","One audio file (.wav) with every part in order → Canvas Media Recording assignment → Upload Media. Words can be added as a comment."],["Canvas setup","Assignment, submission type Media Recording (add Text Entry too if you want the words)."],["Standards","WHII.1b beliefs, sacred writings, traditions and customs of Buddhism, Christianity, Hinduism, Islam, Judaism and Sikhism."],["Pictures","Religion symbols drawn for this page; the student's own infographic photo."]],"credits":["Religion symbols: drawn for this activity.","Infographic photo: taken by the student; it stays on this computer until the student turns it in."]};
+/*DATA-END*/
+window.VR_IMG = {"sym-judaism":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48cGF0aCBkPSJNNDggMTAgTDg0IDcyIEwxMiA3MiBaIE00OCA4NiBMMTIgMjQgTDg0IDI0IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFlMmE0NCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+","sym-christianity":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48cmVjdCB4PSI0MSIgeT0iOCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjgwIiBmaWxsPSIjMWUyYTQ0Ii8+PHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iNTYiIGhlaWdodD0iMTQiIGZpbGw9IiMxZTJhNDQiLz48L3N2Zz4=","sym-islam":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48bWFzayBpZD0ibSI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTIiIGN5PSI0NCIgcj0iMjciIGZpbGw9IiMwMDAiLz48L21hc2s+PGNpcmNsZSBjeD0iNDAiIGN5PSI0OCIgcj0iMzIiIGZpbGw9IiMxZTJhNDQiIG1hc2s9InVybCgjbSkiLz48cGF0aCBkPSJNNzIgMzQgbDQgMTEgbDExIDAgbC05IDcgbDMgMTEgbC05IC03IGwtOSA3IGwzIC0xMSBsLTkgLTcgbDExIDAgeiIgZmlsbD0iIzFlMmE0NCIvPjwvc3ZnPg==","sym-hinduism":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48dGV4dCB4PSI0OCIgeT0iNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNjgiIGZpbGw9IiMxZTJhNDQiIGZvbnQtZmFtaWx5PSJOb3RvIFNhbnMgRGV2YW5hZ2FyaSwgS29oaW5vb3IgRGV2YW5hZ2FyaSwgTmlybWFsYSBVSSwgTWFuZ2FsLCBzYW5zLXNlcmlmIj7gpZA8L3RleHQ+PC9zdmc+","sym-buddhism":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUyYTQ0IiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iNDgiIHkxPSI0OCIgeDI9Ijc4LjAiIHkyPSI0OC4wIiBzdHJva2U9IiMxZTJhNDQiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9Ijg4LjAiIGN5PSI0OC4wIiByPSI1IiBmaWxsPSIjMWUyYTQ0Ii8+PGxpbmUgeDE9IjQ4IiB5MT0iNDgiIHgyPSI2OS4yIiB5Mj0iNjkuMiIgc3Ryb2tlPSIjMWUyYTQ0IiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSI3Ni4zIiBjeT0iNzYuMyIgcj0iNSIgZmlsbD0iIzFlMmE0NCIvPjxsaW5lIHgxPSI0OCIgeTE9IjQ4IiB4Mj0iNDguMCIgeTI9Ijc4LjAiIHN0cm9rZT0iIzFlMmE0NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDguMCIgY3k9Ijg4LjAiIHI9IjUiIGZpbGw9IiMxZTJhNDQiLz48bGluZSB4MT0iNDgiIHkxPSI0OCIgeDI9IjI2LjgiIHkyPSI2OS4yIiBzdHJva2U9IiMxZTJhNDQiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjE5LjciIGN5PSI3Ni4zIiByPSI1IiBmaWxsPSIjMWUyYTQ0Ii8+PGxpbmUgeDE9IjQ4IiB5MT0iNDgiIHgyPSIxOC4wIiB5Mj0iNDguMCIgc3Ryb2tlPSIjMWUyYTQ0IiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSI4LjAiIGN5PSI0OC4wIiByPSI1IiBmaWxsPSIjMWUyYTQ0Ii8+PGxpbmUgeDE9IjQ4IiB5MT0iNDgiIHgyPSIyNi44IiB5Mj0iMjYuOCIgc3Ryb2tlPSIjMWUyYTQ0IiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSIxOS43IiBjeT0iMTkuNyIgcj0iNSIgZmlsbD0iIzFlMmE0NCIvPjxsaW5lIHgxPSI0OCIgeTE9IjQ4IiB4Mj0iNDguMCIgeTI9IjE4LjAiIHN0cm9rZT0iIzFlMmE0NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDguMCIgY3k9IjguMCIgcj0iNSIgZmlsbD0iIzFlMmE0NCIvPjxsaW5lIHgxPSI0OCIgeTE9IjQ4IiB4Mj0iNjkuMiIgeTI9IjI2LjgiIHN0cm9rZT0iIzFlMmE0NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNzYuMyIgY3k9IjE5LjciIHI9IjUiIGZpbGw9IiMxZTJhNDQiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSI4IiBmaWxsPSIjMWUyYTQ0Ii8+PC9zdmc+","sym-sikhism":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48Y2lyY2xlIGN4PSI0OCIgY3k9IjUwIiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWUyYTQ0IiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNNDggNiBMNTUgMjIgTDUyIDcwIEw0OCA3OCBMNDQgNzAgTDQxIDIyIFoiIGZpbGw9IiMxZTJhNDQiLz48cGF0aCBkPSJNMjIgMzAgUTYgNjAgMzQgODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFlMmE0NCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNzQgMzAgUTkwIDYwIDYyIDg2IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTJhNDQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"};
+</script>
+<script>window.VR_UI = {
+ yourName:{en:"Your first name",es:"Tu primer nombre",fa:"نام اول تو"},
+ speakIn:{en:"I will speak in",es:"Voy a hablar en",fa:"من صحبت می‌کنم به زبان"},
+ record:{en:"Record",es:"Grabar",fa:"ثبت صدا"},
+ stop:{en:"Stop",es:"Parar",fa:"توقف"},
+ again:{en:"Record again",es:"Grabar otra vez",fa:"دوباره ثبت کن"},
+ recording:{en:"Recording… press Stop when you finish.",es:"Grabando… presiona Parar cuando termines.",fa:"در حال ثبت… وقتی تمام شد، توقف را بزن."},
+ skip:{en:"Skip",es:"Saltar",fa:"رد شو"},
+ unskip:{en:"Un-skip",es:"Quitar el salto",fa:"برگرد به این سوال"},
+ alreadyDone:{en:"This one is already recorded.",es:"Esta ya está grabada.",fa:"این یکی قبلاً ثبت شده است."},
+ next:{en:"Next",es:"Siguiente",fa:"بعدی"},
+ back:{en:"Back",es:"Atrás",fa:"قبلی"},
+ start:{en:"Start",es:"Inicio",fa:"شروع"},
+ saved:{en:"Saved on this computer.",es:"Guardado en esta computadora.",fa:"در همین کمپیوتر ذخیره شد."},
+ savedShort:{en:"saved",es:"guardado",fa:"ذخیره شد"},
+ tooShort:{en:"That was too short. Try again.",es:"Fue muy corto. Inténtalo otra vez.",fa:"خیلی کوتاه بود. دوباره کوشش کن."},
+ listen:{en:"Listen",es:"Escuchar",fa:"گوش بده"},
+ noVoice:{en:"This computer has no Dari voice. Ask a classmate or your teacher to read it.",es:"Esta computadora no tiene voz en dari.",fa:"این کمپیوتر صدای دری ندارد. از همصنفی یا معلم بخواه که آن را بخواند."},
+ myWords:{en:"My words",es:"Mis palabras",fa:"کلمه‌های من"},
+ fixWords:{en:"Fix any mistakes.",es:"Corrige los errores.",fa:"اشتباه‌ها را درست کن."},
+ wordsWillAppear:{en:"Your words will show up here while you talk.",es:"Tus palabras aparecerán aquí mientras hablas.",fa:"وقتی صحبت می‌کنی، کلمه‌هایت این‌جا دیده می‌شوند."},
+ typeWords:{en:"Type what you said here.",es:"Escribe aquí lo que dijiste.",fa:"چیزی را که گفتی این‌جا بنویس."},
+ typedNote:{en:"This computer cannot turn speech into words. Type what you said, or your teacher will listen.",es:"Esta computadora no puede convertir la voz en palabras. Escribe lo que dijiste, o tu maestro escuchará.",fa:"این کمپیوتر صدا را به کلمه تبدیل نمی‌کند. چیزی را که گفتی بنویس، یا معلم گوش می‌دهد."},
+ localNote:{en:"Words were made on this computer. Nothing left this computer.",es:"Las palabras se hicieron en esta computadora. Nada salió de esta computadora.",fa:"کلمه‌ها در همین کمپیوتر ساخته شد. هیچ چیزی از این کمپیوتر بیرون نرفت."},
+ wordsLocal:{en:"Words: made on this computer",es:"Palabras: hechas en esta computadora",fa:"کلمه‌ها: در همین کمپیوتر"},
+ wordsCloud:{en:"Words: made by Google",es:"Palabras: hechas por Google",fa:"کلمه‌ها: توسط گوگل"},
+ wordsNone:{en:"Words: type them yourself",es:"Palabras: escríbelas tú",fa:"کلمه‌ها: خودت بنویس"},
+ wordsGet:{en:"Click here to download language pack",es:"Haz clic aquí para descargar el paquete de idioma",fa:"برای دانلود بستهٔ زبان این‌جا کلیک کن"},
+ checkAgain:{en:"Check again",es:"Revisar otra vez",fa:"دوباره بررسی کن"},
+ wordsGetting:{en:"Getting words… this can take a few minutes.",es:"Obteniendo palabras… puede tardar unos minutos.",fa:"در حال گرفتن… چند دقیقه طول می‌کشد."},
+ makeWords:{en:"Make words from my recording",es:"Hacer palabras de mi grabación",fa:"از صدای ثبت‌شده‌ام کلمه بساز"},
+ makingWords:{en:"Your recording is playing. The words are being made…",es:"Tu grabación está sonando. Se están haciendo las palabras…",fa:"صدای تو پخش می‌شود. کلمه‌ها ساخته می‌شوند…"},
+ wordsMade:{en:"Words made. Fix any mistakes.",es:"Palabras hechas. Corrige los errores.",fa:"کلمه‌ها ساخته شد. اشتباه‌ها را درست کن."},
+ wordsNoneHeard:{en:"No words were heard. Type what you said.",es:"No se oyeron palabras. Escribe lo que dijiste.",fa:"کلمه‌ای شنیده نشد. چیزی را که گفتی بنویس."},
+ micBlocked:{en:"The microphone is blocked. Click the icon at the left end of the address bar. Turn the microphone on. Then press Record.",es:"El micrófono está bloqueado. Haz clic en el ícono a la izquierda de la barra de direcciones. Activa el micrófono. Luego presiona Grabar.",fa:"مایکروفون بسته است. روی نشانهٔ سمت چپ نوار آدرس بزن. مایکروفون را روشن کن. بعد ثبت صدا را بزن."},
+ noMic:{en:"No microphone was found. Plug one in, or use another computer.",es:"No se encontró un micrófono. Conecta uno o usa otra computadora.",fa:"مایکروفون پیدا نشد. یکی وصل کن یا از کمپیوتر دیگر استفاده کن."},
+ micBusy:{en:"Another app is using the microphone. Close it and try again.",es:"Otra aplicación usa el micrófono. Ciérrala e inténtalo otra vez.",fa:"برنامهٔ دیگری از مایکروفون استفاده می‌کند. آن را ببند و دوباره کوشش کن."},
+ notChrome:{en:"This page cannot record here. Open it in Chrome from the Canvas button.",es:"Esta página no puede grabar aquí. Ábrela en Chrome desde el botón de Canvas.",fa:"این صفحه این‌جا صدا ثبت نمی‌کند. آن را از دکمهٔ Canvas در Chrome باز کن."},
+ think:{en:"Think time",es:"Tiempo para pensar",fa:"وقت فکر کردن"},
+ ready:{en:"I'm ready",es:"Estoy listo",fa:"آماده هستم"},
+ goal:{en:"Goal",es:"Meta",fa:"هدف"},
+ maxSec:{en:"stops at {s} seconds",es:"para a los {s} segundos",fa:"در {s} ثانیه توقف می‌کند"},
+ maxLen:{en:"up to {m} min",es:"hasta {m} min",fa:"تا {m} دقیقه"},
+ starRule:{en:"1 star: you recorded. 2: you talked {g} seconds. 3: you used 2 key words.",es:"1 estrella: grabaste. 2: hablaste {g} segundos. 3: usaste 2 palabras clave.",fa:"۱ ستاره: ثبت کردی. ۲: {g} ثانیه صحبت کردی. ۳: دو کلمهٔ مهم را گفتی."},
+ tapSaid:{en:"Key words. They light up when you say them. You can also tap a word you said.",es:"Palabras clave. Se encienden cuando las dices. También puedes tocar una palabra que dijiste.",fa:"کلمه‌های مهم. وقتی آن‌ها را بگویی روشن می‌شوند. می‌توانی روی کلمه‌ای که گفتی هم بزنی."},
+ starters:{en:"Sentence starters",es:"Para empezar tus oraciones",fa:"شروع جمله‌ها"},
+ wordBank:{en:"Word bank",es:"Banco de palabras",fa:"بانک کلمه‌ها"},
+ turnIn:{en:"Turn it in",es:"Entregar",fa:"تحویل بده"},
+ turnInTitle:{en:"Turn your work in to Canvas",es:"Entrega tu trabajo en Canvas",fa:"کارت را در Canvas تحویل بده"},
+ youHave:{en:"You recorded {d} of {n}.",es:"Grabaste {d} de {n}.",fa:"تو {d} از {n} را ثبت کردی."},
+ notDoneNote:{en:"You can turn it in now, or finish the rest first.",es:"Puedes entregarlo ahora o terminar lo demás primero.",fa:"می‌توانی حالا تحویل بدهی، یا اول بقیه را تمام کنی."},
+ printQ:{en:"Print all questions",es:"Imprimir todas las preguntas",fa:"چاپ همه سوال‌ها"},
+ startOver:{en:"Start over",es:"Empezar de nuevo",fa:"از نو شروع کن"},
+ startOverSure:{en:"Tap again to erase everything",es:"Toca otra vez para borrar todo",fa:"دوباره بزن تا همه چیز پاک شود"},
+ credits:{en:"Picture credits",es:"Créditos de las imágenes",fa:"منبع عکس‌ها"},
+ recorded:{en:"recorded",es:"grabadas",fa:"ثبت شده"},
+ skipped:{en:"skipped",es:"saltadas",fa:"رد شده"},
+ left:{en:"left",es:"faltan",fa:"باقی‌مانده"},
+ notYet:{en:"not done yet",es:"todavía no",fa:"هنوز نه"},
+ copy:{en:"Copy my words",es:"Copiar mis palabras",fa:"کلمه‌هایم را کاپی کن"},
+ copyPost:{en:"Copy my post",es:"Copiar mi publicación",fa:"پستم را کاپی کن"},
+ copyScore:{en:"Copy my score card",es:"Copiar mi tarjeta de puntos",fa:"کارت امتیازم را کاپی کن"},
+ copyAnswer:{en:"Copy answer {n}",es:"Copiar respuesta {n}",fa:"جواب {n} را کاپی کن"},
+ copied:{en:"Copied! Now paste it in Canvas.",es:"¡Copiado! Ahora pégalo en Canvas.",fa:"کاپی شد! حالا آن را در Canvas بگذار."},
+ copyFail:{en:"Select all the text in the box below and copy it.",es:"Selecciona todo el texto del cuadro y cópialo.",fa:"همه متن داخل جعبهٔ پایین را انتخاب و کاپی کن."},
+ downloadAll:{en:"Download my recordings",es:"Descargar mis grabaciones",fa:"صداهای ثبت‌شده‌ام را دانلود کن"},
+ downloaded:{en:"{n} files are in your Downloads folder.",es:"{n} archivos están en tu carpeta Descargas.",fa:"{n} فایل در پوشهٔ Downloads است."},
+ allowMany:{en:"If Chrome asks about many downloads, choose Allow.",es:"Si Chrome pregunta por varias descargas, elige Permitir.",fa:"اگر Chrome دربارهٔ چند دانلود پرسید، Allow را انتخاب کن."},
+ makeSheet:{en:"Make my answer sheet",es:"Hacer mi hoja de respuestas",fa:"ورق جواب‌هایم را بساز"},
+ sheetMade:{en:"Your answer sheet is in Downloads.",es:"Tu hoja de respuestas está en Descargas.",fa:"ورق جواب‌هایت در Downloads است."},
+ makeEpisode:{en:"Make my audio file",es:"Hacer mi archivo de audio",fa:"فایل صوتی‌ام را بساز"},
+ makeBest:{en:"Make one file of my best 3",es:"Hacer un archivo con mis 3 mejores",fa:"یک فایل از ۳ بهترینم بساز"},
+ building:{en:"Building… wait a moment.",es:"Creando… espera un momento.",fa:"در حال ساختن… کمی صبر کن."},
+ episodeMade:{en:"Your audio file is in Downloads.",es:"Tu archivo de audio está en Descargas.",fa:"فایل صوتی‌ات در Downloads است."},
+ printWords:{en:"Print my words",es:"Imprimir mis palabras",fa:"کلمه‌هایم را چاپ کن"},
+ nameFirst:{en:"Type your first name at the top first.",es:"Primero escribe tu nombre arriba.",fa:"اول نام خود را در بالا بنویس."},
+ nothingYet:{en:"You have not recorded anything yet.",es:"Todavía no has grabado nada.",fa:"هنوز چیزی ثبت نکرده‌ای."},
+ pickFirst:{en:"Pick your best answers first.",es:"Primero elige tus mejores respuestas.",fa:"اول بهترین جواب‌هایت را انتخاب کن."},
+ clearTitle:{en:"After you turn it in",es:"Después de entregar",fa:"بعد از تحویل"},
+ clearAfter:{en:"On a shared computer, press Start over at the bottom. Then the next student cannot hear your recordings.",es:"En una computadora compartida, presiona Empezar de nuevo abajo. Así el próximo estudiante no puede oír tus grabaciones.",fa:"در کمپیوتر مشترک، پایین «از نو شروع کن» را بزن. این طور شاگرد بعدی صداهای تو را نمی‌شنود."},
+ addPhoto:{en:"Add a photo",es:"Agregar una foto",fa:"عکس اضافه کن"},
+ changePhoto:{en:"Change photo",es:"Cambiar la foto",fa:"عکس را عوض کن"},
+ photoTip:{en:"Take a photo of the poster only. No faces.",es:"Toma una foto solo del póster. Sin caras.",fa:"فقط از پوستر عکس بگیر. بدون چهره‌ها."},
+ check:{en:"Check",es:"Revisar",fa:"بررسی کن"},
+ correct:{en:"Correct!",es:"¡Correcto!",fa:"درست است!"},
+ notQuite:{en:"Not quite.",es:"Todavía no.",fa:"نه کاملاً."},
+ points:{en:"points",es:"puntos",fa:"امتیاز"},
+ finished:{en:"You finished!",es:"¡Terminaste!",fa:"تمام کردی!"},
+ open:{en:"Open",es:"Abrir",fa:"باز کن"},
+ tiCopy:{en:"Press Copy. Your words go on the clipboard.",es:"Presiona Copiar. Tus palabras se copian.",fa:"«کاپی» را بزن. کلمه‌هایت کاپی می‌شوند."},
+ tiOpenAssign:{en:"Go back to the Canvas tab. Open the assignment. Press Start Assignment.",es:"Vuelve a la pestaña de Canvas. Abre la tarea. Presiona Start Assignment.",fa:"به صفحهٔ Canvas برگرد. کار خانگی را باز کن. Start Assignment را بزن."},
+ tiTextEntry:{en:"Choose Text Entry. Click in the box. Paste (Ctrl + V).",es:"Elige Text Entry. Haz clic en el cuadro. Pega (Ctrl + V).",fa:"Text Entry را انتخاب کن. داخل جعبه کلیک کن. بگذار (Ctrl + V)."},
+ tiSubmit:{en:"Press Submit Assignment.",es:"Presiona Submit Assignment.",fa:"Submit Assignment را بزن."},
+ tiDownload:{en:"Download your recordings. They go to your Downloads folder.",es:"Descarga tus grabaciones. Van a tu carpeta Descargas.",fa:"صداهایت را دانلود کن. آن‌ها به پوشهٔ Downloads می‌روند."},
+ tiDownloadOne:{en:"Download your recordings.",es:"Descarga tus grabaciones.",fa:"صداهایت را دانلود کن."},
+ tiFileUpload:{en:"Choose File Upload. Pick all your recording files from Downloads.",es:"Elige File Upload. Escoge todos tus archivos de grabación en Descargas.",fa:"File Upload را انتخاب کن. همه فایل‌های صدایت را از Downloads انتخاب کن."},
+ tiFileUploadOne:{en:"Choose File Upload. Pick your answer sheet from Downloads.",es:"Elige File Upload. Escoge tu hoja de respuestas en Descargas.",fa:"File Upload را انتخاب کن. ورق جواب‌هایت را از Downloads انتخاب کن."},
+ tiFileUploadPdf:{en:"Choose File Upload. Pick your PDF from Downloads.",es:"Elige File Upload. Escoge tu PDF en Descargas.",fa:"File Upload را انتخاب کن. فایل PDF خود را از Downloads انتخاب کن."},
+ tiComment:{en:"Copy your words. Paste them in the comment box for your submission.",es:"Copia tus palabras. Pégalas en el cuadro de comentarios de tu entrega.",fa:"کلمه‌هایت را کاپی کن. آن‌ها را در جعبهٔ نظر (comment) کارت بگذار."},
+ tiSheet:{en:"Make your answer sheet. It is one file with your voice and your words inside.",es:"Haz tu hoja de respuestas. Es un archivo con tu voz y tus palabras.",fa:"ورق جواب‌هایت را بساز. یک فایل است که صدا و کلمه‌هایت داخل آن است."},
+ tiEpisode:{en:"Make one audio file. All your parts go in order, with a chime between them.",es:"Haz un archivo de audio. Todas tus partes van en orden, con un sonido entre ellas.",fa:"یک فایل صوتی بساز. همه بخش‌ها به ترتیب می‌آیند، با یک زنگ کوتاه بین آن‌ها."},
+ tiMedia:{en:"Choose Media Recording. Press Upload Media. Pick the file from Downloads.",es:"Elige Media Recording. Presiona Upload Media. Escoge el archivo en Descargas.",fa:"Media Recording را انتخاب کن. Upload Media را بزن. فایل را از Downloads انتخاب کن."},
+ tiAlsoWords:{en:"Your teacher may also want your words. Copy them and add a comment.",es:"Tu maestro quizás quiere tus palabras también. Cópialas y agrega un comentario.",fa:"شاید معلم کلمه‌هایت را هم بخواهد. آن‌ها را کاپی کن و به شکل نظر (comment) بگذار."},
+ tiPrint:{en:"Press Print my words.",es:"Presiona Imprimir mis palabras.",fa:"«کلمه‌هایم را چاپ کن» را بزن."},
+ tiSavePdf:{en:"For Destination, choose Save as PDF. Press Save.",es:"En Destino, elige Guardar como PDF. Presiona Guardar.",fa:"در Destination گزینهٔ Save as PDF را انتخاب کن. Save را بزن."},
+ tiPostCopy:{en:"Copy your post.",es:"Copia tu publicación.",fa:"پستت را کاپی کن."},
+ tiOpenDiscussion:{en:"Go back to Canvas. Open the class discussion. Press Reply.",es:"Vuelve a Canvas. Abre la discusión de la clase. Presiona Reply.",fa:"به Canvas برگرد. بحث صنف را باز کن. Reply را بزن."},
+ tiPasteReply:{en:"Paste your post (Ctrl + V).",es:"Pega tu publicación (Ctrl + V).",fa:"پستت را بگذار (Ctrl + V)."},
+ tiAttachMedia:{en:"Press the Record/Upload Media button in the toolbar. Choose Upload Media. Pick your recording.",es:"Presiona el botón Record/Upload Media. Elige Upload Media. Escoge tu grabación.",fa:"دکمهٔ Record/Upload Media را بزن. Upload Media را انتخاب کن. صدای ثبت‌شده‌ات را انتخاب کن."},
+ tiPostReply:{en:"Press Post Reply.",es:"Presiona Post Reply.",fa:"Post Reply را بزن."},
+ tiReplyTwo:{en:"Then reply to two classmates. Use a starter:",es:"Después responde a dos compañeros. Usa un inicio:",fa:"بعد به دو همصنفی جواب بده. از یک شروع جمله استفاده کن:"},
+ tiSelf:{en:"Check your own work. Tick what is true.",es:"Revisa tu trabajo. Marca lo que es verdad.",fa:"کار خودت را بررسی کن. هر چه درست است را علامت بزن."},
+ tiOpenQuiz:{en:"Open the Canvas quiz for this activity. Keep this page open too.",es:"Abre el quiz de Canvas de esta actividad. Deja esta página abierta también.",fa:"کویز Canvas این فعالیت را باز کن. این صفحه را هم باز نگه دار."},
+ tiPerQ:{en:"Copy one answer. Paste it in the quiz box with the same number. Do the next one.",es:"Copia una respuesta. Pégala en la pregunta del quiz con el mismo número. Sigue con la próxima.",fa:"یک جواب را کاپی کن. آن را در سوال کویز با همان شماره بگذار. بعد سراغ بعدی برو."},
+ tiQuizSubmit:{en:"When every box has an answer, press Submit.",es:"Cuando cada cuadro tenga una respuesta, presiona Submit.",fa:"وقتی همه جعبه‌ها جواب داشتند، Submit را بزن."},
+ tiPick3:{en:"Pick your 3 best answers.",es:"Escoge tus 3 mejores respuestas.",fa:"۳ جواب بهترت را انتخاب کن."},
+ tiScoreCard:{en:"Copy your score card. Paste it as a comment.",es:"Copia tu tarjeta de puntos. Pégala como comentario.",fa:"کارت امتیازت را کاپی کن. آن را به شکل نظر بگذار."}
+};
+</script>
+<script>/* The ten interaction styles. Each one builds its own home screen and
+   question screen from the shared pieces in VRAPI. */
+(function(){
+'use strict';
+var A, D, S, h, add, clear, u, L, LE, num;
+function bind(api){ A = api; D = api.D; S = api.S; h = api.h; add = api.add; clear = api.clear; u = api.u; L = api.L; LE = api.LE; num = api.num; }
+function T(o){ return L(o); }
+function intro(){ return D.intro ? h('div', { class: 'panel', style: 'margin-bottom:14px' }, D.intro.map(function(p){ return h('p', { style: 'margin:4px 0' }, L(p)); })) : null; }
+function turnBtn(){ return h('button', { class: 'btn gold', type: 'button', onclick: function(){ A.go('turnin'); } }, '✓ ' + u('turnIn')); }
+function stLabel(id){ var s = A.status(id); return s === 'done' ? '✓ ' + u('recorded') : s === 'skip' ? '⤼ ' + u('skipped') : u('notYet'); }
+function homeBtn(){ return h('button', { class: 'btn', type: 'button', onclick: function(){ A.go('home'); } }, '← ' + T(D.homeLabel)); }
+function nextUndone(after){ var it = A.ITEMS, i0 = after ? A.idx(after) + 1 : 0; for (var k = 0; k < it.length; k++) { var x = it[(i0 + k) % it.length]; if (!A.status(x.id)) return x; } return null; }
+function navAfter(it){ var nx = nextUndone(it.id); return h('div', { class: 'navrow' }, homeBtn(), nx ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('item', nx.id); } }, u('next') + ' →') : turnBtn()); }
+function meterBox(label, val, max, extra){ var p = Math.max(0, Math.min(100, max ? val / max * 100 : 0)); return h('div', { class: 'meterbox' }, h('div', { style: 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap' }, h('b', {}, label), h('span', {}, extra || '')), h('div', { class: 'bigmeter', style: 'margin-top:6px' }, h('i', { style: 'width:' + p + '%' }))); }
+function allDone(){ return A.counts().left === 0; }
+function celebrateOnce(key){ S.game.cel = S.game.cel || {}; if (S.game.cel[key]) return false; S.game.cel[key] = 1; A.save(); A.confetti(); A.SFX.fan(); return true; }
+function badgeRow(list){ var have = list.filter(function(b){ return b.on; }); if (!have.length) return null; return h('div', { style: 'margin-top:8px' }, have.map(function(b){ return h('span', { class: 'badge' }, b.icon + ' ' + L(b.name)); })); }
+
+var LAYOUTS = {};
+
+/* 1 ─ PODCAST STUDIO ─ segments → one episode file */
+LAYOUTS.podcast = {
+  init: bind,
+  picks: function(){ return S.game.pick || {}; },
+  rel: function(id){ return (D.religions || []).filter(function(r){ return r.id === id; })[0]; },
+  totalSec: function(){ var t = 0; A.ITEMS.forEach(function(it){ var s = S.items[it.id]; if (s && s.status === 'done') t += s.sec || 0; }); return t; },
+  home: function(){ var self = this, p = self.picks(), v = h('div', {});
+    add(v, intro());
+    var pickBox = h('div', { class: 'card' }, h('h2', {}, T(D.pickTitle)), h('p', { class: 'sub' }, T(D.pickHelp)));
+    ['west', 'east'].forEach(function(side){ add(pickBox, h('div', { style: 'margin-top:8px' }, h('b', {}, T(D.sideNames[side])), h('div', { class: 'chips' }, D.religions.filter(function(r){ return r.side === side; }).map(function(r){ var on = p[side] === r.id;
+      return h('button', { type: 'button', class: 'chip' + (on ? ' pick' : ''), style: 'font-size:19px;padding:8px 14px', onclick: function(){ p[side] = r.id; S.game.pick = p; A.save(); A.SFX.tick(); A.rerender(); } }, h('img', { src: A.IM[r.sym], alt: '', style: 'width:28px;height:28px;vertical-align:middle;margin-inline-end:6px' }), T(r.name)); })))); });
+    var tot = self.totalSec(), target = D.target || 240;
+    var air = h('div', { class: 'card', style: 'margin-top:16px' },
+      h('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap' }, h('h2', {}, '🎙 ' + T(D.rundownTitle)), h('span', { class: 'pill', style: 'background:' + (A.counts().done ? 'var(--red)' : '#9aa3b2') + ';color:#fff;font-weight:700;letter-spacing:.08em' }, '● ON AIR')),
+      h('div', { class: 'row', style: 'margin-top:10px' }, meterBox(T(D.meterLabel), tot, target, A.mmss(tot) + ' / ' + A.mmss(target)), h('div', { class: 'meterbox' }, h('b', {}, '👂 ' + T(D.listenersLabel)), h('div', { style: 'font-size:30px;font-weight:700' }, num(Math.round(tot * 7.3))))));
+    var list = h('ol', { class: 'steps' });
+    A.ITEMS.forEach(function(it){ add(list, h('li', {}, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center' }, h('div', {}, h('b', {}, T(it.title)), h('div', { class: 'sub' }, stLabel(it.id) + (S.items[it.id] && S.items[it.id].sec ? ' · ' + A.mmss(S.items[it.id].sec) : ''))), h('button', { class: 'btn ' + (A.status(it.id) === 'done' ? 'ghost' : 'primary'), type: 'button', disabled: !(p.west && p.east) ? true : null, onclick: function(){ A.go('item', it.id); } }, A.status(it.id) === 'done' ? u('again') : '🎙 ' + u('record'))))); });
+    add(air, list, !(p.west && p.east) ? h('p', { class: 'sub' }, T(D.pickFirst)) : null,
+      badgeRow([{ on: A.counts().done > 0, icon: '📻', name: D.badges.first }, { on: allDone(), icon: '🏆', name: D.badges.full }, { on: tot >= target, icon: '⏱', name: D.badges.long }]),
+      h('div', { class: 'btns', style: 'margin-top:12px' }, turnBtn()));
+    var ph = h('div', { class: 'card', style: 'margin-top:16px' }, h('h2', {}, '🖼 ' + T(D.photoTitle)), h('p', { class: 'sub' }, T(D.photoHelp)), A.photoSlot('infographic', D.photoLabel || D.photoTitle));
+    add(v, h('div', { class: 'row' }, pickBox, ph), air);
+    if (allDone()) celebrateOnce('pod');
+    return v; },
+  points: function(it){ var self = this, p = self.picks(), out = [];
+    if (it.points === 'static') (it.tp || []).forEach(function(x){ out.push(x); });
+    else ['west', 'east'].forEach(function(side){ var r = self.rel(p[side]); if (!r) return; (r.facts[it.points] || []).forEach(function(f){ out.push({ en: r.name.en + ': ' + f.en, es: r.name.es + ': ' + f.es, fa: r.name.fa + ': ' + f.fa }); }); });
+    return out; },
+  item: function(it){ var self = this, st = A.IS(it.id), pts = self.points(it); st.tp = st.tp || [];
+    var tpBox = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '🗒 ' + T(D.pointsTitle)), h('div', { class: 'sub small' }, T(D.pointsHelp)));
+    var chips = h('div', { class: 'chips' });
+    function paint(){ clear(chips); pts.forEach(function(pt, i){ var on = st.tp.indexOf(i) >= 0; add(chips, h('button', { type: 'button', class: 'chip' + (on ? ' pick' : ''), style: 'text-align:start', onclick: function(){ var j = st.tp.indexOf(i); if (j >= 0) st.tp.splice(j, 1); else if (st.tp.length < 3) st.tp.push(i); A.save(); paint(); paintTele(); } }, (on ? '✓ ' : '+ ') + T(pt))); }); }
+    var tele = h('div', { class: 'tele' });
+    function paintTele(){ clear(tele); add(tele, h('b', {}, '📜 ' + T(D.teleTitle))); var ul = h('ul'); st.tp.forEach(function(i){ if (pts[i]) add(ul, h('li', {}, T(pts[i]))); }); if (!st.tp.length) add(ul, h('li', { style: 'opacity:.8' }, T(D.teleEmpty))); add(tele, ul); }
+    paint(); paintTele(); add(tpBox, chips);
+    return h('div', {}, A.itemCard(it, { before: tpBox, rec: { tele: function(){ return tele; } } }), navAfter(it)); },
+  extraLine: function(it, st){ var pts = this.points(it); return (st.tp || []).length ? 'Talking points: ' + st.tp.map(function(i){ return pts[i] ? LE(pts[i]) : ''; }).join(' | ') : ''; },
+  turnTop: function(){ var p = this.picks(), a = this.rel(p.west), b = this.rel(p.east); return a && b ? h('p', {}, '🎙 ' + T(a.name) + ' + ' + T(b.name)) : null; }
+};
+
+/* 2 ─ MUSEUM ─ rooms in any order, passport stamps */
+LAYOUTS.museum = {
+  init: bind,
+  home: function(){ var v = h('div', {}); add(v, intro());
+    var rooms = A.ITEMS.filter(function(it){ return !it.final; }), fin = A.ITEMS.filter(function(it){ return it.final; })[0];
+    var stamps = h('div', { class: 'card', style: 'margin-bottom:16px' }, h('h2', {}, '🛂 ' + T(D.passportTitle)), h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;margin-top:6px' },
+      rooms.map(function(it){ var d = A.status(it.id) === 'done'; return h('div', { style: 'width:92px;height:92px;border-radius:50%;border:4px ' + (d ? 'solid var(--red)' : 'dashed var(--line)') + ';display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:6px;color:' + (d ? 'var(--red)' : 'var(--grey)') + ';font-weight:700;transform:rotate(' + (d ? '-8' : '0') + 'deg)' }, d ? '★ ' + T(it.stamp) : T(it.stamp)); })));
+    var grid = h('div', { class: 'grid2' });
+    rooms.forEach(function(it){ var s = A.status(it.id); add(grid, h('button', { type: 'button', class: 'tile ' + s, onclick: function(){ A.go('item', it.id); } }, h('img', { src: A.IM[it.img], alt: '' }), h('h3', {}, '🚪 ' + T(it.title)), h('div', { class: 'st' }, stLabel(it.id)))); });
+    add(v, stamps, grid);
+    if (fin) add(v, h('div', { class: 'card', style: 'margin-top:16px;border-color:var(--gold)' }, h('div', { class: 'row' }, h('div', {}, h('div', { class: 'tag' }, T(D.finalTag)), h('h2', {}, T(fin.title)), h('p', {}, T(fin.blurb)), h('div', { class: 'btns' }, h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('item', fin.id); } }, '🎙 ' + T(D.finalGo)), turnBtn())), h('div', { class: 'sub' }, stLabel(fin.id)))));
+    if (rooms.every(function(it){ return A.status(it.id) === 'done'; })) { add(v, h('p', { style: 'margin-top:12px' }, h('span', { class: 'badge' }, '🛂 ' + T(D.passportDone)))); celebrateOnce('passport'); }
+    return v; },
+  item: function(it){ var o = {};
+    if (it.look) o.before = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '🔍 ' + T(D.lookTitle)), h('ul', { style: 'margin:6px 0 0' }, it.look.map(function(x){ return h('li', {}, T(x)); })));
+    if (it.final) { o.leftExtra = A.photoSlot(it.photoKey, D.photoLabel); o.noPic = true; }
+    return h('div', {}, A.itemCard(it, o), navAfter(it)); }
+};
+
+/* 3 ─ MAP TOUR ─ pins on a map, a ship that moves, a cargo hold that fills */
+LAYOUTS.map = {
+  init: bind,
+  home: function(){ var v = h('div', {}); add(v, intro());
+    var wrap = h('div', { style: 'position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--navy);background:#fff' }, h('img', { src: A.IM[D.mapImg], alt: T(D.mapAlt), style: 'display:block;width:100%' }));
+    var last = null;
+    A.ITEMS.forEach(function(it, i){ var s = A.status(it.id); if (s === 'done') last = it;
+      add(wrap, h('button', { type: 'button', title: T(it.title), 'aria-label': num(i + 1) + '. ' + T(it.title), onclick: function(){ A.go('item', it.id); }, style: 'position:absolute;left:' + it.pin[0] + '%;top:' + it.pin[1] + '%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;font-weight:700;font-size:18px;color:#fff;background:' + (s === 'done' ? 'var(--green)' : s === 'skip' ? 'var(--amber)' : 'var(--red)') + ';box-shadow:0 2px 6px rgba(0,0,0,.35)' }, s === 'done' ? '✓' : num(i + 1))); });
+    var shipAt = last ? last.pin : D.shipStart;
+    add(wrap, h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:' + shipAt[0] + '%;top:' + shipAt[1] + '%;transform:translate(-50%,-120%);font-size:40px;transition:all .6s' }, '⛵'));
+    var hold = h('div', { class: 'card' }, h('h3', {}, '📦 ' + T(D.holdTitle)), h('p', { class: 'sub small' }, T(D.holdHelp)));
+    var got = h('div', { class: 'chips' });
+    A.ITEMS.forEach(function(it){ (it.cargo || []).forEach(function(c){ var have = A.status(it.id) === 'done';
+      add(got, h('button', { type: 'button', class: 'chip' + (have ? ' on' : ''), title: T(c), onclick: function(){ A.speak(L(c)); } }, have ? c.e + ' ' + T(c) : '❔')); }); });
+    add(hold, got);
+    var list = h('div', { class: 'grid3', style: 'margin-top:16px' }, A.ITEMS.map(function(it, i){ return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('b', {}, num(i + 1) + '. ' + T(it.title)), h('span', { class: 'st' }, stLabel(it.id))); }));
+    add(v, h('div', { class: 'row' }, h('div', { style: 'flex:2 1 520px' }, wrap), h('div', { style: 'flex:1 1 260px' }, hold, h('div', { class: 'btns', style: 'margin-top:12px' }, turnBtn()))), list);
+    if (allDone()) celebrateOnce('map');
+    return v; },
+  item: function(it){ var o = {};
+    if (it.cargo) o.before = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '📦 ' + T(D.cargoHere)), h('div', { class: 'sub small' }, T(D.tapToHear)), h('div', { class: 'chips' }, it.cargo.map(function(c){ return h('button', { type: 'button', class: 'chip', onclick: function(){ A.speak(L(c)); } }, c.e + ' ' + T(c) + (S.lang !== 'en' ? ' · ' + c.en : '')); })));
+    return h('div', {}, A.itemCard(it, o), navAfter(it)); }
+};
+
+/* 4 ─ DEBATE ─ pick a side, use evidence cards, answer the other side */
+LAYOUTS.debate = {
+  init: bind,
+  side: function(){ return S.game.side || ''; },
+  other: function(){ return this.side() === 'a' ? 'b' : 'a'; },
+  meter: function(){ var n = 0; A.ITEMS.forEach(function(it){ var s = S.items[it.id]; if (s && s.status === 'done') { n += 12 + A.starsOf(it.id) * 3 + ((s.ev || []).length * 4); } }); return Math.min(100, n); },
+  setSide: function(k){ var old = this.side(); if (old && old !== k) { S.game.switched = (S.game.switched || 0) + 1; A.toast(T(D.switchNote)); } S.game.side = k; A.save(); A.SFX.tick(); A.rerender(); },
+  home: function(){ var self = this, v = h('div', {}); add(v, intro());
+    var arena = h('div', { class: 'row' });
+    ['a', 'b'].forEach(function(k){ var sd = D.sides[k], on = self.side() === k;
+      add(arena, h('div', { class: 'card', style: 'text-align:center;border-width:4px;border-color:' + (on ? 'var(--gold)' : 'var(--line)') },
+        A.pic(sd.img, sd.cap, 'max-height:300px;width:auto;margin:0 auto'), h('h2', { style: 'margin-top:8px' }, T(sd.name)), h('p', {}, T(sd.big)),
+        h('button', { class: 'btn ' + (on ? 'gold' : 'primary'), type: 'button', onclick: function(){ self.setSide(k); } }, on ? '✓ ' + T(D.mySide) : T(D.pickThis)))); });
+    add(v, h('div', { style: 'position:relative' }, arena, h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--red);color:#fff;font-weight:700;border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:24px;border:4px solid #fff' }, 'VS')));
+    add(v, h('div', { style: 'margin-top:16px' }, meterBox('💪 ' + T(D.meterLabel), self.meter(), 100, num(self.meter()) + ' / ' + num(100))));
+    var list = h('ol', { class: 'steps' }, A.ITEMS.map(function(it){ return h('li', {}, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center' }, h('div', {}, h('b', {}, T(it.title)), h('div', { class: 'sub' }, stLabel(it.id))), h('button', { class: 'btn primary', type: 'button', disabled: self.side() ? null : true, onclick: function(){ A.go('item', it.id); } }, '🎙 ' + u('open')))); }));
+    add(v, h('div', { class: 'card', style: 'margin-top:16px' }, h('h2', {}, '🗣 ' + T(D.roundsTitle)), self.side() ? null : h('p', { class: 'sub' }, T(D.pickFirst)), list,
+      badgeRow([{ on: !!S.game.switched && A.status('close') === 'done', icon: '🔄', name: D.badges.open }, { on: allDone(), icon: '🏛', name: D.badges.done }, { on: self.meter() >= 100, icon: '💪', name: D.badges.full }]),
+      h('div', { class: 'btns', style: 'margin-top:10px' }, turnBtn())));
+    if (allDone()) celebrateOnce('debate');
+    return v; },
+  item: function(it){ var self = this, k = self.side() || 'a', sd = D.sides[k], ot = D.sides[self.other()], st = A.IS(it.id), o = {};
+    var top = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, T(D.mySide) + ': '), T(sd.name), ' ', h('button', { class: 'btn ghost', type: 'button', style: 'min-height:34px;padding:3px 12px;font-size:16px', onclick: function(){ self.setSide(self.other()); } }, '🔄 ' + T(D.switchBtn) + ' ' + T(ot.name)));
+    var extra = h('div', {}, top);
+    if (it.round === 'evidence' || it.round === 'judge') { st.ev = st.ev || []; var box = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '🃏 ' + T(D.evTitle)), h('div', { class: 'sub small' }, T(D.evHelp))), chips = h('div', { class: 'chips' });
+      var paint = function(){ clear(chips); sd.cards.forEach(function(c, i){ var on = st.ev.indexOf(i) >= 0; add(chips, h('button', { type: 'button', class: 'chip' + (on ? ' pick' : ''), style: 'text-align:start', onclick: function(){ var j = st.ev.indexOf(i); if (j >= 0) st.ev.splice(j, 1); else if (st.ev.length < 2) st.ev.push(i); A.save(); paint(); } }, (on ? '✓ ' : '+ ') + T(c))); }); };
+      paint(); add(box, chips); add(extra, box); }
+    if (it.round === 'rebut') add(extra, h('div', { class: 'panel', style: 'margin-top:10px;border-inline-start:6px solid var(--red)' }, h('b', {}, '💬 ' + T(ot.name) + ' ' + T(D.saysLabel)), h('p', { style: 'font-size:21px;margin:6px 0' }, '“' + T(it.other[self.other()]) + '”')));
+    if (it.round === 'judge') add(extra, h('div', { class: 'panel', style: 'margin-top:10px;border-inline-start:6px solid var(--blue)' }, h('b', {}, '📰 ' + T(D.caseLabel)), h('p', { style: 'margin:6px 0' }, T(it.scenario))));
+    o.before = extra;
+    return h('div', {}, A.itemCard(it, o), navAfter(it)); },
+  extraLine: function(it, st){ var sd = D.sides[S.game.side || 'a']; var ev = (st.ev || []).map(function(i){ return LE(sd.cards[i]); }); return 'Side: ' + LE(sd.name) + (ev.length ? ' | Evidence: ' + ev.join(' / ') : ''); },
+  postText: function(){ var sd = D.sides[S.game.side || 'a'], lines = [LE(D.title) + ' — ' + (S.name || '') , 'My side: ' + LE(sd.name), ''];
+    A.ITEMS.forEach(function(it){ var s = S.items[it.id]; if (!s || s.status !== 'done') return; lines.push(LE(it.title) + ':'); lines.push((s.words || '(listen to my recording)').trim()); lines.push(''); });
+    if (S.game.switched) lines.push('I changed sides ' + S.game.switched + ' time(s).');
+    return lines.join('\n'); }
+};
+
+/* 5 ─ BOARD GAME ─ spaces in order, pick Bronze/Silver/Gold, earn coins */
+LAYOUTS.board = {
+  init: bind, canJump: false,
+  coins: function(){ var c = 0; A.ITEMS.forEach(function(it){ var s = S.items[it.id]; if (s && s.status === 'done' && it.levels && s.level != null) c += it.levels[s.level].coins; else if (s && s.status === 'done') c += it.coins || 2; }); return c; },
+  cur: function(){ for (var i = 0; i < A.ITEMS.length; i++) if (!A.status(A.ITEMS[i].id)) return A.ITEMS[i]; return null; },
+  trophy: function(c){ var t = D.trophies, r = null; t.forEach(function(x){ if (c >= x.min) r = x; }); return r; },
+  home: function(){ var self = this, v = h('div', {}), cur = self.cur(), c = self.coins(); add(v, intro());
+    var wrap = h('div', { style: 'position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--navy);background:#fff' }, h('img', { src: A.IM[D.boardImg], alt: T(D.boardAlt), style: 'display:block;width:100%' }));
+    var pts = A.ITEMS.map(function(it){ return it.pin; });
+    var svg = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="' + pts.map(function(p){ return p[0] + ',' + p[1]; }).join(' ') + '" fill="none" stroke="#1e2a44" stroke-width=".8" stroke-dasharray="2 1.4" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>';
+    var sv = h('div', { 'aria-hidden': 'true' }); sv.innerHTML = svg; add(wrap, sv.firstChild);
+    A.ITEMS.forEach(function(it, i){ var s = A.status(it.id), isCur = cur && cur.id === it.id;
+      add(wrap, h('button', { type: 'button', disabled: (s || isCur) ? null : true, onclick: function(){ A.go('item', it.id); }, 'aria-label': num(i + 1) + '. ' + T(it.title), style: 'position:absolute;left:' + it.pin[0] + '%;top:' + it.pin[1] + '%;transform:translate(-50%,-50%);min-width:52px;height:52px;border-radius:14px;border:3px solid #fff;font-weight:700;font-size:15px;color:#fff;padding:0 8px;background:' + (s === 'done' ? 'var(--green)' : s === 'skip' ? 'var(--amber)' : isCur ? 'var(--red)' : '#7d8799') + ';box-shadow:0 2px 6px rgba(0,0,0,.35)' }, s === 'done' ? '✓ ' + num(i + 1) : num(i + 1))); });
+    var tok = cur ? cur.pin : A.ITEMS[A.ITEMS.length - 1].pin;
+    add(wrap, h('div', { 'aria-hidden': 'true', style: 'position:absolute;left:' + tok[0] + '%;top:' + tok[1] + '%;transform:translate(-50%,-140%);font-size:42px' }, '♟'));
+    var tr = self.trophy(c);
+    var side = h('div', { class: 'card' }, h('h3', {}, '🪙 ' + T(D.coinsLabel)), h('div', { style: 'font-size:40px;font-weight:700' }, num(c)),
+      h('div', { class: 'sub small' }, D.trophies.map(function(x){ return x.icon + ' ' + T(x.name) + ' ' + num(x.min) + '+'; }).join(' · ')),
+      tr ? h('div', { style: 'margin-top:8px' }, h('span', { class: 'badge' }, tr.icon + ' ' + T(tr.name))) : null,
+      h('div', { class: 'btns', style: 'margin-top:12px' }, cur ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('item', cur.id); } }, '♟ ' + T(D.goSpace) + ' ' + num(A.idx(cur.id) + 1)) : null, turnBtn()));
+    add(v, h('div', { class: 'row' }, h('div', { style: 'flex:2 1 520px' }, wrap), h('div', { style: 'flex:1 1 240px' }, side)));
+    if (!cur) celebrateOnce('board');
+    return v; },
+  item: function(it){ var self = this, st = A.IS(it.id), v = h('div', {});
+    if (it.levels && st.level == null) {
+      add(v, h('div', { class: 'card' }, h('div', { class: 'tag' }, T(it.part)), h('h2', {}, T(it.title)), A.pic(it.img, it.cap, 'max-height:320px;width:auto'), h('p', {}, T(D.pickLevel)),
+        h('div', { class: 'grid3' }, it.levels.map(function(l, i){ return h('button', { type: 'button', class: 'tile', style: 'border-color:' + ['#b08d57', '#9aa3b2', 'var(--gold)'][i], onclick: function(){ st.level = i; A.save(); A.SFX.coin(); A.rerender(); } }, h('b', { style: 'font-size:22px' }, ['🥉', '🥈', '🥇'][i] + ' ' + T(l.name) + ' · ' + num(l.coins) + ' 🪙'), h('span', {}, T(l.q))); }))), h('div', { class: 'navrow' }, homeBtn()));
+      return v; }
+    var o = { rec: { think: D.think || 20, onSaved: function(){ A.SFX.coin(); } } };
+    if (it.photoKey) { o.leftExtra = A.photoSlot(it.photoKey, D.photoLabel); o.noPic = true; }
+    if (it.levels) o.after = h('div', { class: 'sub', style: 'margin-top:8px' }, ['🥉', '🥈', '🥇'][st.level] + ' ' + T(it.levels[st.level].name) + ' · ', A.status(it.id) ? null : h('button', { class: 'btn ghost', type: 'button', style: 'min-height:34px;padding:2px 12px;font-size:16px', onclick: function(){ st.level = null; A.save(); A.rerender(); } }, T(D.changeLevel)));
+    var nx = self.cur();
+    add(v, A.itemCard(it, o), h('div', { class: 'navrow' }, homeBtn(), A.status(it.id) && nx ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('home'); } }, '♟ ' + T(D.moveOn)) : (!nx ? turnBtn() : null)));
+    return v; }
+};
+
+/* 6 ─ HOT SEAT ─ reporters ask, you answer as the ruler */
+LAYOUTS.hotseat = {
+  init: bind,
+  home: function(){ var v = h('div', {}), tot = A.totalStars(), max = A.ITEMS.length * 3; add(v, intro());
+    var prac = h('div', { class: 'card', style: 'margin-top:16px' }, h('div', { class: 'tag' }, T(D.practiceTag)), h('h2', {}, T(D.practice.q), A.sayBtn(function(){ return L(D.practice.q); })), h('p', { class: 'sub' }, T(D.practiceHelp)), A.recorder({ id: '_practice', words: [] }, { key: '_practice', practice: true, goal: 15 }));
+    var reps = h('div', { class: 'grid3' }, A.ITEMS.map(function(it, i){ return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('div', { style: 'font-size:34px' }, '🎤'), h('b', {}, T(D.reporterWord) + ' ' + num(i + 1)), h('span', {}, T(it.reporter)), h('span', { class: 'st' }, stLabel(it.id)), A.starsEl(A.starsOf(it.id))); }));
+    add(v, h('div', { class: 'row' }, h('div', { class: 'card', style: 'text-align:center' }, A.pic(D.portrait, D.portraitCap, 'max-height:420px;width:auto;margin:0 auto')),
+      h('div', {}, h('div', { class: 'card' }, h('h2', {}, '👑 ' + T(D.meterLabel)), h('div', { style: 'font-size:34px;margin:4px 0' }, (function(){ var s = ''; for (var i = 0; i < 5; i++) s += i < Math.round(tot / max * 5) ? '👑' : '▫️'; return s; })()), meterBox(T(D.meterSub), tot, max, num(tot) + ' / ' + num(max) + ' ★'), h('p', { class: 'sub' }, T(D.roleNote)), h('div', { class: 'btns' }, h('button', { class: 'btn primary', type: 'button', onclick: function(){ var nx = nextUndone(); A.go('item', (nx || A.ITEMS[0]).id); } }, '🎤 ' + T(D.startBtn)), turnBtn())))), prac, h('h2', { style: 'margin-top:18px' }, '📰 ' + T(D.reportersTitle)), reps);
+    if (allDone()) { add(v, h('p', {}, h('span', { class: 'badge' }, '🏅 ' + T(D.doneBadge)))); celebrateOnce('hot'); }
+    return v; },
+  item: function(it){ var notes = h('div', { class: 'panel', style: 'margin-top:10px;background:var(--cream2)' }, h('b', {}, '📜 ' + T(D.notesTitle)), h('ul', { style: 'margin:6px 0 0' }, (it.notes || []).map(function(n){ return h('li', {}, T(n)); })));
+    var who = h('div', { class: 'panel', style: 'margin-top:10px' }, '🎤 ', h('b', {}, T(it.reporter)), ' ' + T(D.asksWord));
+    setTimeout(function(){ A.speak(L(A.qText(it))); }, 400);
+    return h('div', {}, A.itemCard(it, { before: who, after: notes, noPic: true, leftExtra: A.pic(it.img || D.portrait, it.img ? it.cap : null) }), navAfter(it)); }
+};
+
+/* 7 ─ MYSTERY ─ open as few tiles as you can, guess, then explain */
+LAYOUTS.mystery = {
+  init: bind,
+  pts: function(id){ var s = S.items[id]; return s && s.pts != null ? s.pts : 0; },
+  total: function(){ var self = this, t = 0; A.ITEMS.forEach(function(it){ t += self.pts(it.id); }); return t; },
+  home: function(){ var self = this, v = h('div', {}); add(v, intro());
+    add(v, h('div', { class: 'row', style: 'margin-bottom:16px' }, meterBox('🕵 ' + T(D.scoreLabel), self.total(), A.ITEMS.length * 12, num(self.total()) + ' ' + u('points')), h('div', { class: 'meterbox' }, h('b', {}, T(D.formsTitle)), h('div', { class: 'chips' }, D.forms.map(function(f){ return h('span', { class: 'chip' }, T(f.name)); })))));
+    add(v, h('div', { class: 'grid3' }, A.ITEMS.map(function(it, i){ var s = A.IS(it.id); return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('div', { style: 'font-size:40px' }, A.status(it.id) === 'done' ? '✅' : '🗂'), h('b', {}, T(D.caseWord) + ' ' + num(i + 1)), h('span', { class: 'st' }, s.solved != null ? T(D.forms[it.answer].name) + ' · ' + num(self.pts(it.id)) + ' ' + u('points') : stLabel(it.id))); })), h('div', { class: 'btns', style: 'margin-top:14px' }, turnBtn()));
+    if (allDone()) celebrateOnce('mys');
+    return v; },
+  item: function(it){ var self = this, st = A.IS(it.id), v = h('div', {}), n = 9; st.open = st.open || (it.free || [4]).slice(); st.tries = st.tries || [];
+    var solved = st.solved != null, reveal = A.status(it.id) === 'done';
+    var board = h('div', { style: 'position:relative;border-radius:12px;overflow:hidden;border:3px solid var(--navy);max-width:640px' }, h('img', { src: A.IM[it.img], alt: reveal ? T(it.cap) : '', style: 'display:block;width:100%' }));
+    var grid = h('div', { style: 'position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)' });
+    for (var i = 0; i < n; i++) (function(i){ var open = reveal || st.open.indexOf(i) >= 0;
+      add(grid, h('button', { type: 'button', 'aria-label': open ? '' : T(D.openTile), disabled: open || solved ? true : null, onclick: function(){ st.open.push(i); A.save(); A.SFX.tick(); A.rerender(); }, style: 'border:1px solid rgba(255,255,255,.5);background:' + (open ? 'transparent' : 'var(--navy)') + ';color:var(--gold);font-size:30px;font-weight:700;cursor:' + (open || solved ? 'default' : 'pointer') }, open ? '' : '?')); })(i);
+    add(board, grid);
+    var left = h('div', {}, board, h('div', { class: 'sub', style: 'margin-top:6px' }, reveal ? T(it.cap) : T(D.tileRule)));
+    var right = h('div', {}, h('div', { class: 'tag' }, T(D.caseWord) + ' ' + num(A.idx(it.id) + 1)), h('h2', {}, T(it.clue)), h('p', { class: 'sub' }, num(n - st.open.length) + ' ' + T(D.closedLeft)));
+    if (!solved) { add(right, h('h3', {}, T(D.guessTitle)), h('div', { class: 'chips' }, D.forms.map(function(f, k){ var tried = st.tries.indexOf(k) >= 0; return h('button', { type: 'button', class: 'chip' + (tried ? ' no' : ''), disabled: tried ? true : null, style: 'font-size:18px;padding:8px 14px', onclick: function(){ st.tries.push(k); if (k === it.answer) { st.solved = st.tries.length === 1 ? 1 : 0; st.pts = (n - st.open.length) + (st.tries.length === 1 ? 3 : 0); A.SFX.coin(); A.toast(u('correct') + ' +' + st.pts); } else { A.SFX.bad(); A.toast(u('notQuite')); if (st.tries.length >= 3) { st.solved = 0; st.pts = 0; } } A.save(); A.rerender(); } }, T(f.name)); }))); }
+    else add(right, h('div', { class: 'panel', style: 'border-inline-start:6px solid ' + (st.solved ? 'var(--green)' : 'var(--amber)') }, h('b', {}, (st.solved ? '✅ ' : '💡 ') + T(D.forms[it.answer].name)), h('p', { style: 'margin:6px 0' }, T(it.why)), h('div', { class: 'sub' }, num(st.pts) + ' ' + u('points'))));
+    add(v, h('div', { class: 'card' }, h('div', { class: 'row' }, left, right)));
+    if (solved) add(v, h('div', { class: 'card', style: 'margin-top:14px' }, h('h2', { class: 'q' }, L(it.q), A.sayBtn(function(){ return L(it.q); })), it.frames ? h('ul', { class: 'frames' }, it.frames.map(function(f){ return h('li', {}, T(f)); })) : null, A.recorder(it, { onSaved: function(){ A.rerender(); } })));
+    add(v, navAfter(it));
+    return v; },
+  extraLine: function(it, st){ return 'Answer: ' + LE(D.forms[it.answer].name) + ' | First try: ' + (st.solved ? 'yes' : 'no') + ' | Points: ' + (st.pts || 0); }
+};
+
+/* 8 ─ COMPARE ─ sort the facts, then talk about same and different */
+LAYOUTS.compare = {
+  init: bind,
+  home: function(){ var v = h('div', {}); add(v, intro());
+    add(v, h('div', { class: 'grid2' }, A.ITEMS.map(function(it, i){ var s = A.IS(it.id); return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('div', { style: 'display:flex;gap:6px' }, h('img', { src: A.IM[it.left.img], alt: '', style: 'width:50%' }), h('img', { src: A.IM[it.right.img], alt: '', style: 'width:50%' })), h('b', {}, num(i + 1) + '. ' + T(it.left.name) + ' ↔ ' + T(it.right.name)), h('span', { class: 'st' }, stLabel(it.id) + (s.score != null ? ' · ' + num(s.score) + '/' + num(it.facts.length) + ' ✓' : ''))); })), h('div', { class: 'btns', style: 'margin-top:14px' }, turnBtn()));
+    if (allDone()) celebrateOnce('cmp');
+    return v; },
+  item: function(it){ var st = A.IS(it.id), v = h('div', {}); st.sort = st.sort || {};
+    var cols = [['L', it.left.name], ['B', D.bothWord], ['R', it.right.name]];
+    var pics = h('div', { class: 'row' }, h('div', {}, A.pic(it.left.img, it.left.cap), h('h3', { style: 'margin-top:6px' }, T(it.left.name))), h('div', {}, A.pic(it.right.img, it.right.cap), h('h3', { style: 'margin-top:6px' }, T(it.right.name))));
+    var table = h('div', { class: 'panel', style: 'margin-top:12px' }, h('h3', {}, '🧩 ' + T(D.sortTitle)), h('div', { class: 'sub small' }, T(D.sortHelp)));
+    it.facts.forEach(function(f, i){ var pick = st.sort[i], checked = st.checked, ok = checked && pick === f.a;
+      add(table, h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)' }, h('span', { style: 'flex:1 1 260px' }, (checked ? (ok ? '✅ ' : '❌ ') : '') + T(f.t)),
+        h('span', { class: 'chips', style: 'margin:0' }, cols.map(function(c){ var on = pick === c[0]; return h('button', { type: 'button', class: 'chip' + (on ? (checked ? (ok ? ' ok' : ' no') : ' pick') : '') + (checked && f.a === c[0] && !ok ? ' ok' : ''), onclick: function(){ st.sort[i] = c[0]; st.checked = false; A.save(); A.rerender(); } }, T(c[1])); })))); });
+    var nSorted = Object.keys(st.sort).length;
+    add(table, h('div', { class: 'btns', style: 'margin-top:10px' }, h('button', { class: 'btn primary', type: 'button', disabled: nSorted < it.facts.length ? true : null, onclick: function(){ st.checked = true; var sc = 0; it.facts.forEach(function(f, i){ if (st.sort[i] === f.a) sc++; }); st.score = sc; A.save(); if (sc === it.facts.length) { A.SFX.fan(); A.toast(u('correct')); } else A.SFX.tick(); A.rerender(); } }, '✓ ' + u('check')), st.checked ? h('b', {}, num(st.score) + ' / ' + num(it.facts.length)) : null));
+    add(v, h('div', { class: 'card' }, pics, table));
+    add(v, h('div', { class: 'card', style: 'margin-top:14px' }, h('h2', { class: 'q' }, L(it.q), A.sayBtn(function(){ return L(it.q); })), it.hint ? h('div', { class: 'hint' }, T(it.hint)) : null, it.frames ? h('ul', { class: 'frames' }, it.frames.map(function(f){ return h('li', {}, T(f)); })) : null, st.checked ? A.recorder(it) : h('p', { class: 'sub' }, '🔒 ' + T(D.sortFirst))));
+    add(v, navAfter(it)); return v; },
+  extraLine: function(it, st){ return st.score != null ? 'Sort score: ' + st.score + '/' + it.facts.length : ''; }
+};
+
+/* 9 ─ STEP BY STEP ─ plan with tap-cards, hear an example, practice, then record */
+LAYOUTS.steps = {
+  init: bind,
+  home: function(){ var v = h('div', {}); add(v, intro());
+    add(v, h('div', { class: 'grid3' }, A.ITEMS.map(function(it, i){ return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('img', { src: A.IM[it.img], alt: '' }), h('b', {}, num(i + 1) + '. ' + T(it.title)), A.starsEl(A.starsOf(it.id))); })));
+    var nx = nextUndone();
+    add(v, h('div', { class: 'card', style: 'margin-top:16px' }, h('h2', {}, '⭐ ' + num(A.totalStars()) + ' / ' + num(A.ITEMS.length * 3)), h('p', { class: 'sub' }, T(D.starsHelp)), h('div', { class: 'btns' }, nx ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('item', nx.id); } }, '▶ ' + T(D.goBtn)) : null, turnBtn())));
+    if (A.totalStars() === A.ITEMS.length * 3) celebrateOnce('allstars');
+    return v; },
+  item: function(it){ var st = A.IS(it.id); st.plan = st.plan || {};
+    var plan = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '🧩 ' + T(D.planTitle)), h('div', { class: 'sub small' }, T(D.planHelp)));
+    var prev = h('div', { style: 'margin-top:8px;background:#fff;border:2px dashed var(--gold);border-radius:10px;padding:8px 10px;min-height:44px;font-size:19px' });
+    function paintPrev(){ clear(prev); var parts = D.planRows.map(function(r){ var i = st.plan[r.k]; return i != null && it.plan[r.k][i] ? L(it.plan[r.k][i]) : ''; }).filter(Boolean); add(prev, parts.length ? parts.join(' ') + '.' : h('span', { class: 'sub' }, T(D.planEmpty))); }
+    D.planRows.forEach(function(r){ if (!it.plan[r.k]) return; var row = h('div', { style: 'margin-top:8px' }, h('span', { class: 'tag', style: 'color:var(--navy)' }, T(r.label)));
+      var chips = h('div', { class: 'chips' }); it.plan[r.k].forEach(function(c, i){ add(chips, h('button', { type: 'button', class: 'chip' + (st.plan[r.k] === i ? ' pick' : ''), onclick: function(){ st.plan[r.k] = i; A.save(); Array.prototype.forEach.call(chips.children, function(b, j){ b.classList.toggle('pick', j === i); }); paintPrev(); } }, T(c))); });
+      add(row, chips); add(plan, row); });
+    paintPrev(); add(plan, prev);
+    var model = h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, '👂 ' + T(D.modelTitle)), ' ', h('button', { class: 'btn ghost', type: 'button', style: 'min-height:36px;padding:3px 12px', onclick: function(){ A.speak(L(it.model)); } }, '🔊 ' + u('listen')), ' ', h('button', { class: 'btn ghost', type: 'button', style: 'min-height:36px;padding:3px 12px', onclick: function(e){ var p = e.target.parentNode.querySelector('.mt'); p.classList.toggle('hide'); } }, T(D.showText)), h('p', { class: 'mt hide', style: 'margin:6px 0 0' }, T(it.model)));
+    var practice = h('details', { class: 'panel', style: 'margin-top:10px' }, h('summary', { style: 'cursor:pointer;font-weight:700' }, '🗣 ' + T(D.practiceTitle)), h('p', { class: 'sub' }, T(D.practiceHelp)), A.recorder(it, { key: it.id + '-p', practice: true, goal: 20 }));
+    var i = A.idx(it.id), pv = A.ITEMS[i - 1], nx = A.ITEMS[i + 1];
+    return h('div', {}, A.itemCard(it, { before: h('div', {}, plan, model, practice) }), h('div', { class: 'navrow' }, h('button', { class: 'btn', type: 'button', onclick: function(){ pv ? A.go('item', pv.id) : A.go('home'); } }, '← ' + (pv ? u('back') : T(D.homeLabel))), nx ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ A.go('item', nx.id); } }, u('next') + ' →') : turnBtn())); }
+};
+
+/* 10 ─ SPEED ROUND ─ countdown, short answers, points and combos */
+LAYOUTS.speed = {
+  init: bind,
+  score: function(id){ var s = S.items[id]; if (!s || s.status !== 'done') return 0; var p = 0; if (s.meant) p += 10; if (s.example) p += 10; p += Math.min(2, (s.chips || []).length) * 5; return p; },
+  total: function(){ var self = this, t = 0, combo = 0, best = 0; A.ITEMS.forEach(function(it){ var sc = self.score(it.id); var s = S.items[it.id] || {}; if (s.meant && s.example) { combo++; best = Math.max(best, combo); } else combo = 0; t += sc; }); return { t: t + best * 5, combo: best }; },
+  home: function(){ var self = this, v = h('div', {}), tt = self.total(); S.game.hi = Math.max(S.game.hi || 0, tt.t); A.save(); add(v, intro());
+    add(v, h('div', { class: 'row', style: 'margin-bottom:16px' }, h('div', { class: 'meterbox' }, h('b', {}, '⚡ ' + T(D.scoreLabel)), h('div', { style: 'font-size:38px;font-weight:700' }, num(tt.t))), h('div', { class: 'meterbox' }, h('b', {}, '🔥 ' + T(D.comboLabel)), h('div', { style: 'font-size:38px;font-weight:700' }, '×' + num(tt.combo))), h('div', { class: 'meterbox' }, h('b', {}, '🏆 ' + T(D.bestLabel)), h('div', { style: 'font-size:38px;font-weight:700' }, num(S.game.hi || 0)))));
+    var nx = nextUndone();
+    add(v, h('div', { class: 'btns', style: 'margin-bottom:14px' }, h('button', { class: 'btn red', type: 'button', style: 'font-size:22px;padding:12px 26px', onclick: function(){ A.go('item', (nx || A.ITEMS[0]).id); } }, '⚡ ' + T(nx ? D.goBtn : D.againBtn)), turnBtn()));
+    add(v, h('div', { class: 'grid3' }, A.ITEMS.map(function(it, i){ return h('button', { type: 'button', class: 'tile ' + A.status(it.id), onclick: function(){ A.go('item', it.id); } }, h('img', { src: A.IM[it.img], alt: '' }), h('b', {}, num(i + 1) + '. ' + T(it.title)), h('span', { class: 'st' }, A.status(it.id) === 'done' ? num(self.score(it.id)) + ' ' + u('points') : stLabel(it.id))); })));
+    if (allDone()) celebrateOnce('speed');
+    return v; },
+  item: function(it){ var self = this, st = A.IS(it.id), v = h('div', {});
+    var big = h('div', { class: 'card', style: 'text-align:center;border-color:var(--red);border-width:4px' }, h('div', { class: 'tag' }, T(D.cardWord) + ' ' + num(A.idx(it.id) + 1) + ' / ' + num(A.ITEMS.length)), h('h2', { style: 'font-size:40px;margin:4px 0' }, T(it.title), A.sayBtn(function(){ return L(it.title); })), A.pic(it.img, it.cap, 'max-height:260px;width:auto;margin:0 auto'), h('p', { class: 'q', style: 'margin-top:8px' }, T(it.q)));
+    var rec = A.recorder(it, { countdown: 3, max: D.secs || 25, goal: D.goalSecs || 12, onSaved: function(){ A.rerender(); } });
+    var self2 = h('div', { class: 'panel', style: 'margin-top:12px' + (A.status(it.id) === 'done' ? '' : ';display:none') }, h('b', {}, T(D.selfTitle)),
+      h('div', { class: 'chips' }, [['meant', D.selfMeant], ['example', D.selfExample]].map(function(x){ var on = !!st[x[0]]; return h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), style: 'font-size:18px;padding:8px 14px', onclick: function(){ st[x[0]] = !st[x[0]]; A.save(); if (st[x[0]]) A.SFX.coin(); A.rerender(); } }, (on ? '✓ ' : '') + T(x[1]) + ' +10'); })),
+      h('div', { style: 'margin-top:6px;font-size:22px' }, '⚡ ' + num(self.score(it.id)) + ' ' + u('points')));
+    var chk = A.status(it.id) === 'done' && it.meaning ? h('div', { class: 'panel', style: 'margin-top:12px;border-inline-start:6px solid var(--green)' }, h('b', {}, '✔ ' + T(D.checkTitle)), h('p', { style: 'margin:6px 0' }, T(it.meaning)), h('p', { class: 'sub', style: 'margin:0' }, T(D.exampleWord || { en: 'Example', es: 'Ejemplo', fa: 'مثال' }) + ': ' + T(it.example))) : null;
+    add(v, big, rec, self2, chk);
+    var i = A.idx(it.id), nx = A.ITEMS[i + 1];
+    add(v, h('div', { class: 'navrow' }, homeBtn(), nx ? h('button', { class: 'btn red', type: 'button', onclick: function(){ A.go('item', nx.id); } }, T(D.nextCard) + ' →') : turnBtn()));
+    return v; },
+  extraLine: function(it, st){ return 'Points: ' + this.score(it.id) + (st.meant ? ' | said the meaning' : '') + (st.example ? ' | gave an example' : ''); },
+  scoreText: function(){ var self = this, tt = self.total(); S.game.hi = Math.max(S.game.hi || 0, tt.t); A.save(); var lines = [LE(D.title) + ' — score card', 'Name: ' + (S.name || ''), 'Total: ' + tt.t + '   Best combo: x' + tt.combo + '   Best ever: ' + (S.game.hi || 0), ''];
+    A.ITEMS.forEach(function(it, i){ var s = S.items[it.id] || {}; lines.push((i + 1) + '. ' + LE(it.title) + ' — ' + (s.status === 'done' ? self.score(it.id) + ' pts' + (s.words ? ' — "' + s.words.trim() + '"' : '') : 'not done')); });
+    return lines.join('\n'); }
+};
+
+window.VR_LAYOUTS = LAYOUTS;
+})();
+</script>
+<script>/* Voice Recorder for school — shared engine. One file per activity; the
+   activity's own content sits in window.VR (see the DATA block above). */
+(function(){
+'use strict';
+var D = window.VR, IM = window.VR_IMG || {}, UI = window.VR_UI;
+D.allowCloudWords = !!(window.VR_SETTINGS && window.VR_SETTINGS.allowCloudWords === true);
+var KEY = 'vr1:' + D.id;
+
+/* ---------- tiny helpers ---------- */
+function $(s, r){ return (r || document).querySelector(s); }
+function h(tag, a){
+  var el = document.createElement(tag), i, k, v;
+  a = a || {};
+  for (k in a){ v = a[k]; if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'style') el.setAttribute('style', v);
+    else if (k.slice(0,2) === 'on') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (i = 2; i < arguments.length; i++) addOne(el, arguments[i]);
+  return el;
+}
+function add(el){ for (var i = 1; i < arguments.length; i++) addOne(el, arguments[i]); return el; }
+function addOne(el, c){ if (c == null || c === false) return; if (Array.isArray(c)) { c.forEach(function(x){ addOne(el, x); }); return; }
+  el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); }
+function clear(el){ while (el.firstChild) el.removeChild(el.firstChild); return el; }
+var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
+function num(n){ var s = String(n); return S.lang === 'fa' ? s.replace(/[0-9]/g, function(d){ return FA_DIG[+d]; }) : s; }
+function mmss(sec){ sec = Math.max(0, Math.round(sec)); return num(Math.floor(sec/60) + ':' + ('0' + sec % 60).slice(-2)); }
+function u(k, vars){ var o = UI[k], s = o ? (o[S.lang] || o.en) : k; if (vars) for (var v in vars) s = s.split('{' + v + '}').join(num(vars[v])); return s; }
+function ue(k){ var o = UI[k]; return o ? o.en : k; }
+function L(o){ if (o == null) return ''; if (typeof o === 'string') return o; return o[S.lang] || o.en || ''; }
+function LE(o){ if (o == null) return ''; if (typeof o === 'string') return o; return o.en || ''; }
+function slugName(){ return (S.name || 'student').trim().replace(/[^A-Za-z0-9À-ɏ]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'student'; }
+function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+
+/* ---------- saved state ---------- */
+var S;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+if (!S || typeof S !== 'object') S = {};
+S.items = S.items || {}; S.game = S.game || {}; S.ui = S.ui || {};
+S.lang = S.lang || 'en'; S.speak = S.speak || 'en-US'; S.name = S.name || '';
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function IS(id){ return S.items[id] || (S.items[id] = {}); }
+
+/* ---------- recordings live in IndexedDB (memory if that fails) ---------- */
+var DB = { db: null, mem: {},
+  open: function(){ var self = this; return new Promise(function(res){
+    try { var r = indexedDB.open('vr-' + D.id, 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore('b'); };
+      r.onsuccess = function(){ self.db = r.result; res(); };
+      r.onerror = function(){ res(); };
+    } catch (e) { res(); } }); },
+  tx: function(mode, fn){ var self = this; return new Promise(function(res){
+    if (!self.db) { res(fn(null)); return; }
+    try { var t = self.db.transaction('b', mode), st = t.objectStore('b'), out = fn(st);
+      t.oncomplete = function(){ res(out && out.result !== undefined ? out.result : out); };
+      t.onerror = t.onabort = function(){ res(undefined); };
+    } catch (e) { res(fn(null)); } }); },
+  put: function(k, v){ this.mem[k] = v; return this.tx('readwrite', function(st){ return st ? st.put(v, k) : null; }); },
+  get: function(k){ var self = this; if (!this.db) return Promise.resolve(this.mem[k]);
+    return this.tx('readonly', function(st){ return st.get(k); }).then(function(v){ return v === undefined ? self.mem[k] : v; }); },
+  del: function(k){ delete this.mem[k]; return this.tx('readwrite', function(st){ return st ? st.delete(k) : null; }); },
+  clear: function(){ this.mem = {}; return this.tx('readwrite', function(st){ return st ? st.clear() : null; }); }
+};
+
+/* ---------- items ---------- */
+var ITEMS = D.items;
+function itemById(id){ for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+function idx(id){ for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return i; return -1; }
+function status(id){ var s = S.items[id]; return s && s.status ? s.status : ''; }
+function counts(){ var c = { done: 0, skip: 0, left: 0 }; ITEMS.forEach(function(it){ var s = status(it.id); if (s === 'done') c.done++; else if (s === 'skip') c.skip++; else c.left++; }); return c; }
+function qText(it){ if (it.levels && IS(it.id).level != null) return it.levels[IS(it.id).level].q; return it.q; }
+
+/* ---------- sound, toast, confetti ---------- */
+var AC = null;
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, d, when, type, vol){ var a = ac(); if (!a || S.mute) return; var t = a.currentTime + (when || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05); }
+var SFX = { ding: function(){ tone(880, .18); tone(1320, .25, .12); },
+  coin: function(){ tone(988, .08, 0, 'square', .08); tone(1319, .25, .08, 'square', .08); },
+  tick: function(){ tone(660, .06, 0, 'triangle', .1); },
+  bad: function(){ tone(220, .25, 0, 'sawtooth', .07); },
+  fan: function(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, .3, i * .12, 'triangle', .14); }); } };
+var toastT;
+function toast(msg){ var t = $('#toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.add('hide'); }, 2600); }
+function confetti(){ var c = $('#fx'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, P = [], cols = ['#C0392B', '#F2B705', '#1e2a44', '#1E7A5A', '#1155cc'];
+  for (var i = 0; i < 140; i++) P.push({ x: W / 2, y: H / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 3, r: Math.random() * 6 + 4, c: cols[i % 5], a: Math.random() * 6 });
+  var n = 0; (function fr(){ x.clearRect(0, 0, W, H); P.forEach(function(p){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6); x.restore(); });
+    if (++n < 130) requestAnimationFrame(fr); else x.clearRect(0, 0, W, H); })(); }
+
+/* ---------- read aloud ---------- */
+var VLANG = { en: 'en-US', es: 'es-US', fa: 'fa-IR' };
+function voiceFor(code){ try { var vs = speechSynthesis.getVoices(), p = code.slice(0, 2);
+  return vs.filter(function(v){ return v.lang === code; })[0] || vs.filter(function(v){ return v.lang && v.lang.slice(0, 2) === p; })[0] || null; } catch (e) { return null; } }
+function speak(text, lang){ try { if (!('speechSynthesis' in window)) return false; speechSynthesis.cancel(); var code = VLANG[lang || S.lang], v = voiceFor(code);
+  if (!v && (lang || S.lang) === 'fa') { toast(u('noVoice')); return false; }
+  var ut = new SpeechSynthesisUtterance(text); ut.lang = code; if (v) ut.voice = v; ut.rate = .92; speechSynthesis.speak(ut); return true; } catch (e) { return false; } }
+function sayBtn(getText, lang){ return h('button', { class: 'say', type: 'button', title: u('listen'), 'aria-label': u('listen'), onclick: function(){ speak(typeof getText === 'function' ? getText() : getText, lang); } }, '🔊'); }
+
+/* ---------- words (speech to text) ---------- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var Words = { mode: {}, // per speak-language: local | download | downloading | cloud | none
+  check: function(lang, force){ var self = this, pk = KEY + ':probe', flag = null; lang = lang || S.speak;
+    function fallback(){ return (SR && D.allowCloudWords) ? 'cloud' : 'none'; }
+    if (!SR) return Promise.resolve(self.mode[lang] = 'none');
+    /* crash guard: if an earlier check never finished, do not try again on its own */
+    try { flag = localStorage.getItem(pk); if (flag === 'pending' && !force) { localStorage.setItem(pk, 'stuck'); flag = 'stuck'; } } catch (e) {}
+    if ((flag === 'stuck' && !force) || window.__VR_NOPROBE) { self.stuck = flag === 'stuck'; return Promise.resolve(self.mode[lang] = fallback()); }
+    self.stuck = false;
+    try { localStorage.setItem(pk, 'pending'); } catch (e) {}
+    function done(){ try { localStorage.setItem(pk, 'ok'); } catch (e) {} }
+    var p;
+    try {
+      if (typeof SR.available === 'function') p = SR.available({ langs: [lang], processLocally: true });
+      else if (typeof SR.availableOnDevice === 'function') p = SR.availableOnDevice(lang);
+    } catch (e) { p = null; }
+    if (!p || !p.then) { done(); return Promise.resolve(self.mode[lang] = fallback()); }
+    return p.then(function(r){ done();
+      if (r === true || r === 'available') r = 'local';
+      else if (r === 'downloadable') r = 'download';
+      else if (r === 'downloading') r = 'downloading';
+      else r = fallback();
+      return (self.mode[lang] = r);
+    }, function(){ done(); return (self.mode[lang] = fallback()); });
+  },
+  install: function(lang){ var self = this; self.mode[lang] = 'downloading'; paintWordsPill();
+    var p; try { p = typeof SR.install === 'function' ? SR.install({ langs: [lang], processLocally: true }) : (typeof SR.installOnDevice === 'function' ? SR.installOnDevice(lang) : null); } catch (e) { p = null; }
+    if (!p || !p.then) { self.mode[lang] = (D.allowCloudWords ? 'cloud' : 'none'); paintWordsPill(); return; }
+    p.then(function(){ return self.check(lang); }, function(){ return self.check(lang); }).then(paintWordsPill);
+  },
+  usable: function(lang){ var m = this.mode[lang || S.speak]; return m === 'local' || m === 'cloud'; },
+  /* listen to a live track; onText(finalSoFar, interim) */
+  live: function(track, lang, onText){ var self = this, active = true, finalText = '', r = null;
+    if (!SR || !self.usable(lang)) return { stop: function(){}, text: function(){ return ''; } };
+    function begin(){ if (!active) return; try { r = new SR(); } catch (e) { return; }
+      r.lang = lang; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+      if (self.mode[lang] === 'local') { try { r.processLocally = true; } catch (e) {} try { r.mode = 'ondevice-only'; } catch (e) {} }
+      if (D.phrases && 'phrases' in r) { try { r.phrases = D.phrases.map(function(p){ return window.SpeechRecognitionPhrase ? new SpeechRecognitionPhrase(p, 5) : p; }); } catch (e) {} }
+      r.onresult = function(e){ var interim = ''; for (var i = e.resultIndex; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += (finalText ? ' ' : '') + t.trim(); else interim += t; } onText(finalText, interim); };
+      r.onerror = function(e){ if (e && (e.error === 'not-allowed' || e.error === 'language-not-supported' || e.error === 'service-not-allowed')) { active = false; } };
+      r.onend = function(){ if (active) setTimeout(begin, 60); };
+      try { track ? r.start(track) : r.start(); } catch (e) { try { r.start(); } catch (e2) {} }
+    }
+    begin();
+    return { stop: function(){ active = false; try { r && r.stop(); } catch (e) {} }, text: function(){ return finalText; } };
+  },
+  /* make words from a saved recording by playing it into the recognizer */
+  fromBlob: function(blob, lang, onText, onDone){ var a = new Audio(URL.createObjectURL(blob)), handle = null, done = false;
+    function fin(){ if (done) return; done = true; setTimeout(function(){ handle && handle.stop(); setTimeout(function(){ onDone(handle ? handle.text() : ''); }, 900); }, 700); }
+    a.onended = fin; a.onerror = fin;
+    a.play().then(function(){ var st = a.captureStream ? a.captureStream() : (a.mozCaptureStream ? a.mozCaptureStream() : null), tr = st && st.getAudioTracks()[0];
+      if (!tr) { st && st.addEventListener && st.addEventListener('addtrack', function(){ tr = st.getAudioTracks()[0]; handle = Words.live(tr, lang, onText); }); return; }
+      handle = Words.live(tr, lang, onText); }, fin);
+  }
+};
+function paintWordsPill(){ var p = $('#wordspill'); if (!p) return; clear(p); var m = Words.mode[S.speak];
+  if (m === 'local') add(p, '✓ ' + u('wordsLocal'));
+  else if (m === 'cloud') add(p, '☁ ' + u('wordsCloud'));
+  else if (m === 'download') add(p, [u('wordsNone') + ' · ', h('button', { type: 'button', onclick: function(){ Words.install(S.speak); } }, u('wordsGet'))]);
+  else if (m === 'downloading') add(p, '⏳ ' + u('wordsGetting'));
+  else add(p, ['✎ ' + u('wordsNone'), Words.stuck ? h('button', { type: 'button', onclick: function(){ Words.check(S.speak, true).then(function(){ paintWordsPill(); rerender(); }); } }, u('checkAgain')) : null]);
+}
+
+/* ---------- microphone ---------- */
+var Mic = { stream: null,
+  get: function(){ var self = this;
+    if (self.stream && self.stream.active) return Promise.resolve(self.stream);
+    if (!window.isSecureContext && location.protocol !== 'file:') return Promise.reject({ name: 'Insecure' });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return Promise.reject({ name: 'NoSupport' });
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function(s){ self.stream = s; return s; });
+  } };
+function micHelp(err){ var n = err && err.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return u('micBlocked');
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return u('noMic');
+  if (n === 'NotReadableError') return u('micBusy');
+  return u('notChrome'); }
+function pickMime(){ var m = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+  for (var i = 0; i < m.length; i++) try { if (MediaRecorder.isTypeSupported(m[i])) return m[i]; } catch (e) {} return ''; }
+function extFor(type){ return /mp4/.test(type) ? 'm4a' : /ogg/.test(type) ? 'ogg' : 'webm'; }
+
+/* ---------- keyword chips + stars ---------- */
+function norm(s){ return (s || '').toLowerCase().replace(/[ً-ٟ]/g, '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' '); }
+function detectChips(it, text){ var st = IS(it.id), t = ' ' + norm(text) + ' '; st.chips = st.chips || [];
+  (it.words || []).forEach(function(w, i){ if (st.chips.indexOf(i) >= 0) return;
+    var forms = [w.en, w.es, w.fa].concat(w.alt || []).filter(Boolean);
+    for (var k = 0; k < forms.length; k++) { var f = norm(forms[k]).trim(); if (f && t.indexOf(' ' + f) >= 0) { st.chips.push(i); break; } } }); }
+function starsOf(id){ var it = itemById(id), st = S.items[id]; if (!st || st.status !== 'done') return 0;
+  var n = 1, goal = it.goal || D.goal || 30; if ((st.sec || 0) >= goal) n++;
+  var need = Math.min(2, (it.words || []).length); if (need === 0 || (st.chips || []).length >= need) n++;
+  return n; }
+function starsEl(n){ var e = h('span', { class: 'stars', 'aria-label': n + ' / 3' }); for (var i = 0; i < 3; i++) add(e, i < n ? h('b', {}, '★') : '★'); return e; }
+function totalStars(){ var t = 0; ITEMS.forEach(function(it){ t += starsOf(it.id); }); return t; }
+
+/* ---------- the recorder panel ---------- */
+var ACTIVE = null; // {stop}
+function recorder(it, opt){
+  opt = opt || {};
+  var key = opt.key || it.id, practice = !!opt.practice, goal = opt.goal || it.goal || D.goal || 30, max = opt.max || it.max || D.max || 180;
+  var st = IS(it.id);
+  var box = h('div', { class: 'rec' + (practice ? ' practice' : '') });
+  var btn = h('button', { class: 'bigrec', type: 'button' }, h('span', { class: 'dot' }), h('span', { class: 'lbl' }, u('record')));
+  var time = h('div', { class: 'rtime', dir: 'ltr' }, mmss(0));
+  var gbar = h('div', { class: 'goalbar' }, h('i'));
+  var glab = h('div', { class: 'sub' }, u('goal') + ' ' + mmss(goal) + (practice ? '' : '  ·  ' + (max < 60 ? u('maxSec', { s: max }) : u('maxLen', { m: Math.round(max / 60) }))));
+  var meter = h('canvas', { class: 'meter', width: 340, height: 36 });
+  var msg = h('div', { class: 'recmsg', role: 'status', 'aria-live': 'polite' });
+  var take = h('div', { class: 'take hide' });
+  var wordsBox = h('div', { class: 'words' + (practice ? ' hide' : '') });
+  var ta = h('textarea', { 'aria-label': u('myWords'), placeholder: '' });
+  var interim = h('div', { class: 'interim' });
+  var wnote = h('div', { class: 'sub small' });
+  var chips = h('div', { class: 'chips' });
+  var starsBox = h('div', {});
+  var thinkBox = null;
+  add(box, h('div', { class: 'rec-main' }, btn, h('div', { class: 'recinfo' }, time, gbar, glab, meter)), opt.tele ? opt.tele() : null, msg, take);
+  if (!practice) {
+    add(wordsBox, h('div', { class: 'wl' }, h('span', {}, u('myWords')), h('span', {}, u('fixWords'))), ta, interim, wnote);
+    add(box, wordsBox);
+    if ((it.words || []).length) add(box, h('div', { class: 'sub small', style: 'margin-top:10px' }, u('tapSaid')), chips);
+    add(box, starsBox);
+  }
+  function paintChips(){ clear(chips); var sel = st.chips || [];
+    (it.words || []).forEach(function(w, i){ var on = sel.indexOf(i) >= 0;
+      add(chips, h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: function(){ st.chips = st.chips || []; var j = st.chips.indexOf(i); if (j >= 0) st.chips.splice(j, 1); else st.chips.push(i); save(); paintChips(); paintStars(); refresh(); } },
+        h('bdi', {}, (on ? '✓ ' : '') + w.en), S.lang !== 'en' && w[S.lang] ? h('small', {}, ' · ' + w[S.lang]) : null)); }); }
+  function paintStars(){ clear(starsBox); if (practice) return; var n = starsOf(it.id); if (st.status === 'done') add(starsBox, h('div', { style: 'margin-top:8px' }, starsEl(n), ' ', h('span', { class: 'sub' }, u('starRule', { g: goal })))); }
+  function paintWordsNote(){ clear(wnote); var m = Words.mode[S.speak];
+    ta.placeholder = Words.usable() ? u('wordsWillAppear') : u('typeWords');
+    if (st.status === 'done' && !ta.value && Words.usable() && opt.allowMake !== false) {
+      add(wnote, h('button', { class: 'btn ghost', type: 'button', onclick: makeWords }, '✎ ' + u('makeWords')));
+    } else if (st.wordsSrc === 'typed' || !Words.usable()) add(wnote, u('typedNote'));
+    else if (m === 'local') add(wnote, u('localNote'));
+  }
+  function makeWords(){ DB.get(key).then(function(rec){ if (!rec) return; msg.textContent = u('makingWords'); msg.className = 'recmsg';
+    Words.fromBlob(rec.blob, S.speak, function(f, i){ interim.textContent = (f + ' ' + i).trim(); }, function(text){ interim.textContent = ''; msg.textContent = text ? u('wordsMade') : u('wordsNoneHeard'); if (text) { ta.value = text; st.words = text; st.wordsSrc = 'auto'; detectChips(it, text); save(); paintChips(); paintStars(); paintWordsNote(); refresh(); } }); }); }
+  ta.addEventListener('input', function(){ st.words = ta.value; if (st.wordsSrc !== 'auto') st.wordsSrc = 'typed'; detectChips(it, ta.value); save(); paintChips(); paintStars(); });
+
+  function showTake(){ return DB.get(key).then(function(rec){ clear(take);
+    if (!rec || !rec.blob) { take.classList.add('hide'); return; }
+    take.classList.remove('hide');
+    var au = h('audio', { controls: true, preload: 'metadata', src: URL.createObjectURL(rec.blob) });
+    add(take, au, h('span', { class: 'sub' }, '⏱ ' + mmss(rec.sec)));
+    if (!practice) add(take, h('span', { class: 'sub' }, '✓ ' + u('savedShort')));
+    time.textContent = mmss(rec.sec); setGoal(rec.sec);
+    btn.querySelector('.lbl').textContent = u('again'); }); }
+  function setGoal(sec){ var p = Math.min(100, sec / goal * 100); gbar.firstChild.style.width = p + '%'; gbar.classList.toggle('met', sec >= goal); }
+
+  // think time
+  if (opt.think && !st.status && !practice) {
+    var left = opt.think; btn.disabled = true;
+    thinkBox = h('div', { class: 'think' }, h('b', {}, '💭 ' + u('think') + ' '), h('span', { class: 'tl' }, mmss(left)), h('button', { class: 'btn ghost', type: 'button', onclick: function(){ endThink(); } }, u('ready')));
+    box.insertBefore(thinkBox, msg);
+    var ti = setInterval(function(){ left--; var tl = thinkBox && thinkBox.querySelector('.tl'); if (tl) tl.textContent = mmss(left); if (left <= 0) endThink(); if (!document.body.contains(box)) clearInterval(ti); }, 1000);
+    function endThink(){ clearInterval(ti); btn.disabled = false; if (thinkBox && thinkBox.parentNode) thinkBox.parentNode.removeChild(thinkBox); thinkBox = null; SFX.tick(); }
+  }
+
+  var rec = null;
+  function start(){
+    if (ACTIVE && ACTIVE.box !== box) { ACTIVE.stop(); }
+    msg.textContent = ''; msg.className = 'recmsg';
+    ac();
+    Mic.get().then(function(stream){
+      var go = function(){ begin(stream); };
+      if (opt.countdown) countdown(opt.countdown, go); else go();
+    }, function(err){ msg.textContent = micHelp(err); msg.className = 'recmsg err'; SFX.bad(); });
+  }
+  function begin(stream){
+    var mime = pickMime(), mr, chunks = [], t0 = Date.now(), timer, analyser, data, wordsH, liveFinal = '';
+    try { mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : {}); } catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { msg.textContent = u('notChrome'); msg.className = 'recmsg err'; return; } }
+    try { var a = ac(); analyser = a.createAnalyser(); analyser.fftSize = 256; a.createMediaStreamSource(stream).connect(analyser); data = new Uint8Array(analyser.frequencyBinCount); } catch (e) { analyser = null; }
+    mr.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = function(){ clearInterval(timer); btn.classList.remove('on'); btn.querySelector('.lbl').textContent = u('record');
+      var sec = (Date.now() - t0) / 1000; if (wordsH) wordsH.stop(); interim.textContent = '';
+      ACTIVE = null; drawMeter(null);
+      if (sec < 1.2) { msg.textContent = u('tooShort'); return; }
+      var type = (mr.mimeType || mime || 'audio/webm').split(';')[0];
+      var blob = new Blob(chunks, { type: type });
+      setTimeout(function(){ // let the last words arrive
+        var text = (wordsH ? wordsH.text() : liveFinal).trim();
+        DB.put(key, { blob: blob, type: type, sec: Math.round(sec), at: Date.now() }).then(function(){
+          if (!practice) {
+            st.status = 'done'; st.sec = Math.round(sec); st.at = Date.now();
+            if (Words.usable()) { st.words = text; st.wordsSrc = text ? 'auto' : ''; ta.value = text; st.chips = []; detectChips(it, text); }
+            save();
+          }
+          msg.textContent = '✓ ' + u('saved'); SFX.ding();
+          showTake(); paintChips(); paintStars(); paintWordsNote(); refresh();
+          if (opt.onSaved) opt.onSaved(st, sec);
+        });
+      }, Words.usable() && !practice ? 700 : 0);
+    };
+    mr.start(1000);
+    btn.classList.add('on'); btn.querySelector('.lbl').textContent = u('stop');
+    if (!practice && Words.usable()) { wordsH = Words.live(stream.getAudioTracks()[0], S.speak, function(f, i){ liveFinal = f; ta.value = f; interim.textContent = i; }); ta.value = ''; }
+    msg.textContent = '🔴 ' + u('recording');
+    timer = setInterval(function(){ var sec = (Date.now() - t0) / 1000; time.textContent = mmss(sec); setGoal(sec);
+      if (analyser) { analyser.getByteTimeDomainData(data); drawMeter(data); }
+      if (sec >= max) stop(); }, 120);
+    function stop(){ try { if (mr.state !== 'inactive') mr.stop(); } catch (e) {} }
+    ACTIVE = { box: box, stop: stop };
+  }
+  function drawMeter(d){ var c = meter.getContext('2d'), W = meter.width, H = meter.height; c.clearRect(0, 0, W, H); if (!d) return; var n = 34, step = Math.floor(d.length / n);
+    for (var i = 0; i < n; i++) { var v = Math.abs(d[i * step] - 128) / 128, bh = Math.max(3, v * H * 2.2); c.fillStyle = v > .25 ? '#1E7A5A' : '#1e2a44'; c.fillRect(i * (W / n) + 1, (H - Math.min(H, bh)) / 2, W / n - 3, Math.min(H, bh)); } }
+  btn.addEventListener('click', function(){ if (btn.classList.contains('on')) { ACTIVE && ACTIVE.stop(); } else start(); });
+
+  ta.value = st.words || '';
+  showTake(); paintChips(); paintStars(); paintWordsNote();
+  box.refreshLang = function(){ paintChips(); paintStars(); paintWordsNote(); };
+  return box;
+}
+function countdown(n, cb){ var el = h('div', { class: 'count' }, num(n)); document.body.appendChild(el); SFX.tick();
+  var i = setInterval(function(){ n--; if (n <= 0) { clearInterval(i); el.remove(); cb(); } else { el.textContent = num(n); SFX.tick(); } }, 800); }
+
+/* ---------- pictures + project photos ---------- */
+function pic(k, cap, extra){ if (!k || !IM[k]) return null; return h('figure', { class: 'pic' }, h('img', { src: IM[k], alt: L(cap) || '', onclick: function(){ zoom(IM[k]); }, style: extra || null }), cap ? h('figcaption', {}, L(cap)) : null); }
+function zoom(src){ var z = h('div', { id: 'zoom', onclick: function(){ z.remove(); } }, h('img', { src: src, alt: '' })); document.body.appendChild(z); }
+function photoSlot(key, label){
+  var box = h('div', { class: 'photo' }), file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'hide' });
+  function paint(){ DB.get('photo:' + key).then(function(p){ clear(box); add(box, file);
+    if (p && p.blob) { var url = URL.createObjectURL(p.blob); add(box, h('img', { src: url, alt: L(label), onclick: function(){ zoom(url); } }), h('div', { class: 'btns', style: 'justify-content:center;margin-top:8px' }, h('button', { class: 'btn ghost', type: 'button', onclick: function(){ file.click(); } }, '📷 ' + u('changePhoto')))); }
+    else add(box, h('div', { style: 'font-size:46px' }, '📷'), h('div', {}, L(label)), h('div', { class: 'sub small' }, u('photoTip')), h('button', { class: 'btn gold', type: 'button', style: 'margin-top:8px', onclick: function(){ file.click(); } }, u('addPhoto'))); }); }
+  file.addEventListener('change', function(){ var f = file.files && file.files[0]; if (!f) return; shrink(f, 1100, .8).then(function(b){ return DB.put('photo:' + key, { blob: b, at: Date.now() }); }).then(function(){ IS('photo:' + key).has = 1; save(); SFX.ding(); paint(); refresh(); }); });
+  paint(); return box;
+}
+function shrink(file, maxW, q){ return new Promise(function(res){ var img = new Image(); img.onload = function(){ var s = Math.min(1, maxW / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(function(b){ res(b || file); }, 'image/jpeg', q); }; img.onerror = function(){ res(file); }; img.src = URL.createObjectURL(file); }); }
+
+/* ---------- generic question card ---------- */
+function itemCard(it, o){
+  o = o || {};
+  var st = IS(it.id), card = h('div', { class: 'card' });
+  var q = qText(it);
+  var head = h('div', {}, (it.part || it.title) ? h('div', { class: 'tag' }, L(it.part || it.title)) : null,
+    h('h2', { class: 'q' }, L(q), sayBtn(function(){ return L(qText(it)); })),
+    it.hint ? h('div', { class: 'hint' }, L(it.hint)) : null);
+  var picEl = o.noPic ? null : pic(it.img, it.cap);
+  var left = h('div', {}, picEl, o.leftExtra || null);
+  var right = h('div', {}, head, o.before || null);
+  if (it.frames && it.frames.length && !o.noFrames) add(right, h('div', { class: 'panel', style: 'margin-top:10px' }, h('b', {}, u('starters')), h('ul', { class: 'frames' }, it.frames.map(function(f){ return h('li', {}, L(f), S.lang !== 'en' ? h('span', { class: 'explain', dir: 'ltr', lang: 'en' }, f.en) : null); }))));
+  add(right, o.after || null);
+  add(card, (picEl || o.leftExtra) ? h('div', { class: 'row' }, left, right) : right);
+  var rec = recorder(it, o.rec);
+  add(card, rec);
+  if (!o.noSkip) add(card, h('div', { class: 'btns', style: 'margin-top:10px' }, h('button', { class: 'btn ghost', type: 'button', onclick: function(){ st.status = st.status === 'skip' ? '' : (st.status === 'done' ? 'done' : 'skip'); if (st.status === 'done') { toast(u('alreadyDone')); return; } save(); refresh(); rerender(); } }, st.status === 'skip' ? '↺ ' + u('unskip') : '⤼ ' + u('skip'))));
+  return card;
+}
+
+/* ---------- tally, header, footer ---------- */
+var CUR = null;
+function paintTally(){ var t = $('#tally'); if (!t) return; var c = counts(); clear(t);
+  add(t, h('div', { class: 'nums' }, h('b', {}, num(c.done)), ' ' + u('recorded') + ' · ', h('b', {}, num(c.skip)), ' ' + u('skipped') + ' · ', h('b', {}, num(c.left)), ' ' + u('left')));
+  var bar = h('div', { class: 'segbar' });
+  ITEMS.forEach(function(it, i){ var s = status(it.id); add(bar, h('button', { type: 'button', class: (s || '') + (CUR === it.id ? ' cur' : ''), title: num(i + 1) + '. ' + L(it.title || it.part || ''), 'aria-label': num(i + 1), onclick: function(){ if (LAY.canJump !== false) go('item', it.id); } })); });
+  add(t, bar); }
+function refresh(){ paintTally(); if (LAY.onRefresh) LAY.onRefresh(); }
+
+var VIEW = 'home', VIEWARG = null;
+function go(view, arg){ if (ACTIVE) ACTIVE.stop(); VIEW = view; VIEWARG = arg; CUR = view === 'item' ? arg : null; S.ui.view = view; S.ui.arg = arg; save(); rerender(); window.scrollTo(0, 0); }
+function rerender(){ var m = clear($('#main .wrap'));
+  if (VIEW === 'turnin') add(m, turnInView());
+  else if (VIEW === 'item' && itemById(VIEWARG)) add(m, LAY.item ? LAY.item(itemById(VIEWARG)) : defaultItem(itemById(VIEWARG)));
+  else add(m, LAY.home());
+  paintTally(); }
+function defaultItem(it){ var i = idx(it.id), prev = ITEMS[i - 1], next = ITEMS[i + 1];
+  return h('div', {}, itemCard(it), h('div', { class: 'navrow' },
+    h('button', { class: 'btn', type: 'button', onclick: function(){ go(prev ? 'item' : 'home', prev && prev.id); } }, '← ' + (prev ? u('back') : L(D.homeLabel) || u('start'))),
+    next ? h('button', { class: 'btn primary', type: 'button', onclick: function(){ go('item', next.id); } }, u('next') + ' →') : h('button', { class: 'btn gold', type: 'button', onclick: function(){ go('turnin'); } }, '✓ ' + u('turnIn')))); }
+
+function setLang(l){ S.lang = l; save(); document.documentElement.lang = l === 'fa' ? 'fa-AF' : l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr'; paintChrome(); rerender(); }
+function paintChrome(){
+  var top = clear($('#top .wrap'));
+  add(top, h('div', { class: 'ttl' }, h('div', { class: 'kicker' }, L(D.kicker)), h('h1', {}, L(D.title))),
+    h('div', { class: 'tools' },
+      h('div', { class: 'langs', role: 'group', 'aria-label': 'Language' }, [['en', 'English'], ['es', 'Español'], ['fa', 'دری']].map(function(x){ return h('button', { type: 'button', 'aria-pressed': S.lang === x[0] ? 'true' : 'false', onclick: function(){ setLang(x[0]); } }, x[1]); })),
+      h('button', { class: 'iconbtn', type: 'button', title: 'Sound', onclick: function(){ S.mute = !S.mute; save(); paintChrome(); } }, S.mute ? '🔇' : '🔊'),
+      h('button', { class: 'iconbtn', type: 'button', onclick: function(){ go('turnin'); } }, '✓ ' + u('turnIn'))));
+  var who = clear($('#who .wrap'));
+  var nm = h('input', { type: 'text', value: S.name, maxlength: 30, autocomplete: 'off', 'aria-label': u('yourName') });
+  nm.addEventListener('input', function(){ S.name = nm.value; save(); });
+  var sp = h('select', { 'aria-label': u('speakIn') }, [['en-US', 'English'], ['es-US', 'Español'], ['fa-IR', 'دری (فارسی)']].map(function(x){ return h('option', { value: x[0], selected: S.speak === x[0] ? 'selected' : null }, x[1]); }));
+  sp.addEventListener('change', function(){ S.speak = sp.value; save(); Words.check(S.speak).then(function(){ paintWordsPill(); rerender(); }); });
+  add(who, h('label', {}, u('yourName'), nm), h('label', {}, '🎙 ' + u('speakIn'), sp), h('span', { class: 'pill', id: 'wordspill' }), h('div', { class: 'tally', id: 'tally' }));
+  paintWordsPill();
+  var f = clear($('#foot .wrap'));
+  var so = h('button', { class: 'btn ghost', type: 'button' }, '⟲ ' + u('startOver')), armed = false, at;
+  so.addEventListener('click', function(){ if (!armed) { armed = true; so.textContent = '⚠ ' + u('startOverSure'); so.classList.add('red'); at = setTimeout(function(){ armed = false; so.textContent = '⟲ ' + u('startOver'); so.classList.remove('red'); }, 4000); return; }
+    clearTimeout(at); DB.clear().then(function(){ try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }); });
+  add(f, h('button', { class: 'btn ghost', type: 'button', onclick: printQuestions }, '🖨 ' + u('printQ')), so,
+    D.credits ? h('details', { class: 'tnotes' }, h('summary', {}, u('credits')), h('ul', {}, D.credits.map(function(c){ return h('li', { class: 'small' }, c); }))) : null,
+    D.teacher ? h('details', { class: 'tnotes' }, h('summary', {}, 'For teachers — how this one is built'), h('table', {}, D.teacher.map(function(r){ return h('tr', {}, h('th', {}, r[0]), h('td', {}, r[1])); }))) : null);
+}
+
+/* ---------- print ---------- */
+function printArea(){ var p = $('#printarea'); return clear(p); }
+function printQuestions(){ var p = printArea();
+  add(p, h('h1', {}, LE(D.title)), h('p', {}, LE(D.kicker)));
+  ITEMS.forEach(function(it, i){ var lv = it.levels;
+    add(p, h('div', { class: 'pq' }, h('b', {}, (i + 1) + '. ' + (it.part ? LE(it.part) + ' — ' : '')),
+      lv ? h('ul', {}, lv.map(function(l){ return h('li', {}, LE(l.name) + ': ' + LE(l.q)); })) : h('div', {}, LE(it.q)),
+      it.hint ? h('div', { style: 'font-style:italic' }, LE(it.hint)) : null,
+      it.frames ? h('ul', {}, it.frames.map(function(f){ return h('li', {}, LE(f)); })) : null)); });
+  setTimeout(function(){ window.print(); }, 50); }
+
+/* ---------- turn in ---------- */
+function answeredItems(){ return ITEMS.filter(function(it){ return status(it.id) === 'done'; }); }
+function wordsText(opts){ opts = opts || {}; var lines = [];
+  lines.push(LE(D.title) + (D.kicker ? ' — ' + LE(D.kicker) : ''));
+  lines.push('Name: ' + (S.name || '(no name)') + '   Date: ' + today());
+  if (opts.extraTop) lines = lines.concat(opts.extraTop);
+  lines.push('');
+  ITEMS.forEach(function(it, i){ var st = S.items[it.id] || {};
+    var q = LE(qText(it)); if (it.levels && st.level != null) q = '[' + LE(it.levels[st.level].name) + '] ' + q;
+    lines.push((i + 1) + '. ' + (it.part ? LE(it.part) + ': ' : '') + q);
+    if (st.status === 'done') { lines.push('   Recorded: ' + Math.floor((st.sec || 0) / 60) + ':' + ('0' + (st.sec || 0) % 60).slice(-2) + (opts.noStars ? '' : '   Stars: ' + starsOf(it.id) + '/3'));
+      if (LAY.extraLine) { var x = LAY.extraLine(it, st); if (x) lines.push('   ' + x); }
+      lines.push('   My words: ' + ((st.words || '').trim() || '(no words — teacher will listen)')); }
+    else if (st.status === 'skip') lines.push('   (skipped)');
+    else lines.push('   (not done yet)');
+    lines.push(''); });
+  if (opts.extraBottom) lines = lines.concat(opts.extraBottom);
+  return lines.join('\n'); }
+function copyText(text, btn){ var box = h('textarea', { class: 'copybox', readonly: true }); box.value = text; btn.parentNode.parentNode.appendChild(box); box.select();
+  var ok = false; var done = function(){ btn.textContent = ok ? '✓ ' + u('copied') : u('copyFail'); if (ok) SFX.ding(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ ok = true; done(); }, function(){ try { ok = document.execCommand('copy'); } catch (e) {} done(); });
+  else { try { ok = document.execCommand('copy'); } catch (e) {} done(); } }
+function needName(el){ if ((S.name || '').trim()) return false; var m = h('div', { class: 'recmsg err' }, u('nameFirst')); el.appendChild(m); var i = $('#who input'); if (i) { i.focus(); i.style.borderColor = 'var(--red)'; } setTimeout(function(){ m.remove(); }, 4000); return true; }
+function dl(blob, name){ var a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 1500); }
+function fileBase(){ return slugName() + '-' + D.id; }
+function takeName(it, rec){ var i = idx(it.id) + 1; return fileBase() + '-' + ('0' + i).slice(-2) + '-' + (it.slug || it.id) + '.' + extFor(rec.type); }
+function downloadAll(btn, list){ list = list || answeredItems(); var chain = Promise.resolve(), n = 0;
+  list.forEach(function(it){ chain = chain.then(function(){ return DB.get(it.id); }).then(function(rec){ if (rec && rec.blob) { dl(rec.blob, takeName(it, rec)); n++; } return new Promise(function(r){ setTimeout(r, 450); }); }); });
+  chain.then(function(){ if (btn) btn.textContent = '✓ ' + u('downloaded', { n: n }); SFX.ding(); }); }
+function blobToDataURL(b){ return new Promise(function(res){ var r = new FileReader(); r.onload = function(){ res(r.result); }; r.onerror = function(){ res(''); }; r.readAsDataURL(b); }); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function answerSheet(){ // one self-contained file, no JavaScript inside
+  var parts = [], chain = Promise.resolve();
+  ITEMS.forEach(function(it, i){ chain = chain.then(function(){ return DB.get(it.id); }).then(function(rec){ var st = S.items[it.id] || {};
+    var get = it.photoKey ? DB.get('photo:' + it.photoKey) : Promise.resolve(null);
+    return get.then(function(ph){ return Promise.all([rec && rec.blob ? blobToDataURL(rec.blob) : '', ph && ph.blob ? blobToDataURL(ph.blob) : '']); }).then(function(r){
+      parts.push('<section style="border:2px solid #d9dee7;border-radius:12px;padding:12px 16px;margin:12px 0"><h2 style="font-size:20px;margin:0 0 6px">' + (i + 1) + '. ' + esc(it.part ? LE(it.part) + ': ' : '') + esc(LE(qText(it))) + '</h2>' +
+        (r[1] ? '<img src="' + r[1] + '" alt="Project photo" style="max-width:100%;max-height:360px;border-radius:8px;display:block;margin:6px 0">' : '') +
+        (r[0] ? '<audio controls src="' + r[0] + '" style="width:100%"></audio><p style="color:#5a6474;margin:4px 0">Length ' + Math.floor((st.sec || 0) / 60) + ':' + ('0' + (st.sec || 0) % 60).slice(-2) + ' · Stars ' + starsOf(it.id) + '/3</p>' : '<p style="color:#5a6474">' + (st.status === 'skip' ? 'Skipped' : 'Not recorded') + '</p>') +
+        (st.words ? '<p style="background:#FFFBEA;border-left:5px solid #F2B705;padding:8px 10px;white-space:pre-wrap">' + esc(st.words) + '</p>' : '') + '</section>'); }); }); });
+  return chain.then(function(){ var html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(S.name) + ' — ' + esc(LE(D.title)) + '</title></head><body style="font-family:Trebuchet MS,Arial,sans-serif;color:#1e2a44;max-width:860px;margin:0 auto;padding:16px;background:#fff">' +
+    '<h1 style="font-size:26px;margin:0">' + esc(LE(D.title)) + '</h1><p style="color:#5a6474;margin:4px 0 0">' + esc(LE(D.kicker)) + '</p><p><b>' + esc(S.name || '(no name)') + '</b> · ' + today() + ' · ' + counts().done + ' of ' + ITEMS.length + ' recorded</p>' + parts.join('') + '</body></html>';
+    return new Blob([html], { type: 'text/html' }); }); }
+function oneAudio(list, gapSec){ // stitch takes into one WAV (16 kHz mono) with a short chime between parts
+  var a = ac(), bufs = [], chain = Promise.resolve();
+  list.forEach(function(it){ chain = chain.then(function(){ return DB.get(it.id); }).then(function(rec){ if (!rec || !rec.blob) return; return rec.blob.arrayBuffer().then(function(ab){ return new Promise(function(res){ a.decodeAudioData(ab, function(b){ bufs.push(b); res(); }, function(){ res(); }); }); }); }); });
+  return chain.then(function(){ if (!bufs.length) return null; var SRATE = 16000, gap = gapSec || 1.2, chime = .6, total = .5;
+    bufs.forEach(function(b){ total += b.duration + gap + chime; });
+    var oc = new OfflineAudioContext(1, Math.ceil(total * SRATE), SRATE), t = .3;
+    function ch(at){ [660, 990].forEach(function(f, k){ var o = oc.createOscillator(), g = oc.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, at + k * .12); g.gain.exponentialRampToValueAtTime(.25, at + k * .12 + .02); g.gain.exponentialRampToValueAtTime(.0001, at + k * .12 + .35); o.connect(g); g.connect(oc.destination); o.start(at + k * .12); o.stop(at + k * .12 + .4); }); }
+    bufs.forEach(function(b, i){ ch(t); t += chime; var s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start(t); t += b.duration + gap; });
+    ch(t);
+    return oc.startRendering().then(function(buf){ return wav(buf); }); }); }
+function wav(buf){ var d = buf.getChannelData(0), n = d.length, ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab), sr = buf.sampleRate;
+  function s(o, str){ for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); }
+  s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+  for (var i = 0, o = 44; i < n; i++, o += 2) { var x = Math.max(-1, Math.min(1, d[i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7FFF, true); }
+  return new Blob([ab], { type: 'audio/wav' }); }
+function printWords(){ var p = printArea(), lines = wordsText().split('\n');
+  add(p, h('h1', {}, LE(D.title)), h('p', {}, LE(D.kicker)), h('p', {}, h('b', {}, S.name || '(no name)'), ' · ' + today()));
+  ITEMS.forEach(function(it, i){ var st = S.items[it.id] || {};
+    add(p, h('div', { class: 'pq' }, h('b', {}, (i + 1) + '. ' + (it.part ? LE(it.part) + ': ' : '') + LE(qText(it))),
+      h('div', {}, st.status === 'done' ? ('Recorded ' + mmssEn(st.sec) + ' · Stars ' + starsOf(it.id) + '/3') : st.status === 'skip' ? 'Skipped' : 'Not done'),
+      LAY.extraLine && st.status === 'done' && LAY.extraLine(it, st) ? h('div', {}, LAY.extraLine(it, st)) : null,
+      h('p', { style: 'white-space:pre-wrap;border-left:4px solid #F2B705;padding-left:8px' }, st.words || ''))); });
+  if (LAY.printExtra) add(p, LAY.printExtra());
+  setTimeout(function(){ window.print(); }, 50); }
+function mmssEn(sec){ sec = Math.round(sec || 0); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+
+function canvasSteps(keys){ return h('ol', { class: 'steps' }, keys.map(function(k){ return h('li', {}, typeof k === 'string' ? u(k) : k); })); }
+function turnInView(){
+  var T = D.turnin || { style: 'paste' }, v = h('div', { class: 'card' }), c = counts();
+  add(v, h('div', { class: 'tag' }, u('turnIn')), h('h2', {}, u('turnInTitle')),
+    h('p', {}, u('youHave', { d: c.done, n: ITEMS.length })), c.left ? h('p', { class: 'sub' }, u('notDoneNote')) : null);
+  if (LAY.turnTop) add(v, LAY.turnTop());
+  var st = T.style, box = h('div', {});
+  function b(label, cls, fn){ var bt = h('button', { class: 'btn ' + (cls || 'primary'), type: 'button' }, label); bt.addEventListener('click', function(){ if (needName(box)) return; fn(bt); }); return bt; }
+  var copyBtn = function(label, getText){ return b('📋 ' + (label || u('copy')), 'primary', function(bt){ copyText(getText ? getText.call(LAY) : wordsText(), bt); }); };
+  if (st === 'paste') add(box, canvasSteps([h('span', {}, u('tiCopy'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn())), 'tiOpenAssign', 'tiTextEntry', 'tiSubmit']));
+  else if (st === 'files') add(box, canvasSteps([h('span', {}, u('tiDownload'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('⬇ ' + u('downloadAll'), 'primary', function(bt){ downloadAll(bt); })), h('div', { class: 'sub small' }, u('allowMany'))), 'tiOpenAssign', 'tiFileUpload', 'tiSubmit']));
+  else if (st === 'sheet') add(box, canvasSteps([h('span', {}, u('tiSheet'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('⬇ ' + u('makeSheet'), 'primary', function(bt){ bt.textContent = '⏳ …'; answerSheet().then(function(bl){ dl(bl, fileBase() + '-answer-sheet.html'); bt.textContent = '✓ ' + u('sheetMade'); SFX.ding(); }); }))), 'tiOpenAssign', 'tiFileUploadOne', 'tiSubmit']));
+  else if (st === 'files+comment') add(box, canvasSteps([h('span', {}, u('tiDownload'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('⬇ ' + u('downloadAll'), 'primary', function(bt){ downloadAll(bt); })), h('div', { class: 'sub small' }, u('allowMany'))), 'tiOpenAssign', 'tiFileUpload', h('span', {}, u('tiComment'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn())), 'tiSubmit']));
+  else if (st === 'episode') add(box, canvasSteps([h('span', {}, u('tiEpisode'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('🎧 ' + u('makeEpisode'), 'primary', function(bt){ bt.textContent = '⏳ ' + u('building'); oneAudio(answeredItems()).then(function(w){ if (!w) { bt.textContent = u('nothingYet'); return; } dl(w, fileBase() + '-episode.wav'); bt.textContent = '✓ ' + u('episodeMade'); SFX.fan(); }); }))), 'tiOpenAssign', 'tiMedia', 'tiSubmit', h('span', {}, u('tiAlsoWords'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn()))]));
+  else if (st === 'pdf') add(box, canvasSteps([h('span', {}, u('tiPrint'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('🖨 ' + u('printWords'), 'primary', function(){ printWords(); }))), 'tiSavePdf', 'tiOpenAssign', 'tiFileUploadPdf', 'tiSubmit']));
+  else if (st === 'discussion') add(box, canvasSteps([h('span', {}, u('tiPostCopy'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn(u('copyPost'), LAY.postText || null))), h('span', {}, u('tiDownloadOne'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('⬇ ' + u('downloadAll'), 'ghost', function(bt){ downloadAll(bt); }))), 'tiOpenDiscussion', 'tiPasteReply', 'tiAttachMedia', 'tiPostReply', h('span', {}, u('tiReplyTwo'), D.replyFrames ? h('ul', { class: 'frames' }, D.replyFrames.map(function(f){ return h('li', {}, L(f)); })) : null)]));
+  else if (st === 'selfcheck') { var cks = (D.selfcheck || []).map(function(sc, i){ var id = 'sc' + i, cb = h('input', { type: 'checkbox', id: id }); cb.checked = !!(S.game.sc && S.game.sc[i]); cb.addEventListener('change', function(){ S.game.sc = S.game.sc || {}; S.game.sc[i] = cb.checked; save(); }); return h('label', { class: 'check', for: id }, cb, h('span', {}, L(sc))); });
+    add(box, canvasSteps([h('span', {}, u('tiSelf'), h('div', { class: 'panel', style: 'margin-top:8px' }, cks)), h('span', {}, u('tiCopy'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn(null, function(){ return wordsText({ extraBottom: ['Self-check:'].concat((D.selfcheck || []).map(function(sc, i){ return (S.game.sc && S.game.sc[i] ? '[x] ' : '[ ] ') + LE(sc); })) }); }))), 'tiOpenAssign', 'tiTextEntry', 'tiSubmit'])); }
+  else if (st === 'perq') { add(box, canvasSteps(['tiOpenQuiz', h('span', {}, u('tiPerQ'), h('div', {}, ITEMS.map(function(it, i){ var s2 = S.items[it.id] || {}; return h('div', { class: 'panel', style: 'margin:8px 0' }, h('b', {}, num(i + 1) + '. ' + L(it.title || it.part)), ' ', s2.status === 'done' ? b('📋 ' + u('copyAnswer', { n: i + 1 }), 'ghost', function(bt){ copyText(s2.words || '(no words)', bt); }) : h('span', { class: 'sub' }, s2.status === 'skip' ? u('skipped') : u('notYet'))); }))), 'tiQuizSubmit'])); }
+  else if (st === 'best3') { var pick = S.game.best || []; var list = h('div', {});
+    function paintPick(){ clear(list); answeredItems().forEach(function(it){ var on = pick.indexOf(it.id) >= 0; add(list, h('button', { type: 'button', class: 'chip' + (on ? ' pick' : ''), onclick: function(){ var j = pick.indexOf(it.id); if (j >= 0) pick.splice(j, 1); else if (pick.length < 3) pick.push(it.id); S.game.best = pick; save(); paintPick(); } }, (on ? '✓ ' : '') + L(it.title || it.part) + ' ', starsEl(starsOf(it.id)))); }); }
+    paintPick();
+    add(box, canvasSteps([h('span', {}, u('tiPick3'), list), h('span', {}, u('tiEpisode'), h('div', { class: 'btns', style: 'margin-top:8px' }, b('🎧 ' + u('makeBest'), 'primary', function(bt){ var l = pick.map(itemById).filter(Boolean); if (!l.length) { toast(u('pickFirst')); return; } bt.textContent = '⏳ ' + u('building'); oneAudio(l, .8).then(function(w){ dl(w, fileBase() + '-best3.wav'); bt.textContent = '✓ ' + u('episodeMade'); SFX.fan(); }); }))), 'tiOpenAssign', 'tiMedia', h('span', {}, u('tiScoreCard'), h('div', { class: 'btns', style: 'margin-top:8px' }, copyBtn(u('copyScore'), LAY.scoreText || null))), 'tiSubmit'])); }
+  add(v, box, h('div', { class: 'panel', style: 'margin-top:14px' }, h('b', {}, '🧹 ' + u('clearTitle')), h('div', {}, u('clearAfter'))),
+    h('div', { class: 'navrow' }, h('button', { class: 'btn', type: 'button', onclick: function(){ go('home'); } }, '← ' + (L(D.homeLabel) || u('start')))));
+  return v; }
+
+/* ---------- boot ---------- */
+var LAY = (window.VR_LAYOUTS || {})[D.layout] || {};
+var API = { D: D, S: S, IM: IM, h: h, add: add, clear: clear, $: $, u: u, L: L, LE: LE, num: num, mmss: mmss, save: save, IS: IS, DB: DB, ITEMS: ITEMS, itemById: itemById, idx: idx, status: status, counts: counts,
+  itemCard: itemCard, recorder: recorder, pic: pic, photoSlot: photoSlot, go: go, rerender: rerender, refresh: refresh, toast: toast, confetti: confetti, SFX: SFX, speak: speak, sayBtn: sayBtn, starsOf: starsOf, starsEl: starsEl, totalStars: totalStars, answeredItems: answeredItems, Words: Words, zoom: zoom, wordsText: wordsText, qText: qText };
+window.VRAPI = API;
+if (LAY.init) LAY.init(API);
+document.documentElement.lang = S.lang === 'fa' ? 'fa-AF' : S.lang; document.documentElement.dir = S.lang === 'fa' ? 'rtl' : 'ltr';
+paintChrome();
+VIEW = S.ui.view || 'home'; VIEWARG = S.ui.arg || null; if (VIEW === 'item') CUR = VIEWARG;
+DB.open().then(function(){ rerender(); });
+setTimeout(function(){ Words.check(S.speak).then(function(){ paintWordsPill(); if (Words.usable()) rerender(); }); }, 700);
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; } catch (e) {}
+})();
+</script>
+</body>
+</html>
