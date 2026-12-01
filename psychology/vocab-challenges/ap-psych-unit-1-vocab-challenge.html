@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biological Bases Vocab Challenge</title>
+  <style>
+    :root{
+      --bg1:#07101f; --bg2:#0f1a33; --panel:#132442; --panel2:#172c50; --line:#304a7a;
+      --text:#edf4ff; --muted:#aab9d7; --accent:#78bcff; --accent2:#9b7dff; --gold:#ffdc76;
+      --green:#34d27d; --red:#ff7373; --yellow:#ffd057; --shadow:0 14px 34px rgba(0,0,0,.28); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text); font-family:Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(155,125,255,.18), transparent 25%),
+        radial-gradient(circle at top left, rgba(120,188,255,.14), transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1280px; margin:0 auto; padding:24px;}
+    .hero{
+      background:linear-gradient(135deg, rgba(120,188,255,.16), rgba(155,125,255,.14));
+      border:1px solid var(--line); border-radius:28px; padding:28px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .hero:after{content:""; position:absolute; right:-60px; top:-80px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.06);}
+    h1{margin:0 0 10px; font-size:2.3rem; line-height:1.08;}
+    .subtitle{color:var(--muted); max-width:980px; font-size:1.02rem;}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .badge{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); font-weight:800; font-size:.9rem;}
+    .layout{display:grid; grid-template-columns:1.55fr .8fr; gap:22px; margin-top:20px;}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);}
+    .topbar{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0;}
+    button{border:none; border-radius:14px; padding:12px 16px; cursor:pointer; font-weight:800; font-size:.95rem; transition:.18s ease;}
+    .btn-primary{background:linear-gradient(135deg, #a7d6ff, #78bcff); color:#07101f;}
+    .btn-secondary{background:#1a3159; color:var(--text); border:1px solid var(--line);}
+    .btn-primary:hover,.btn-secondary:hover{transform:translateY(-1px)}
+    .hud{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px;}
+    .stat{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center;}
+    .label{color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em;}
+    .value{font-size:1.45rem; font-weight:900; margin-top:6px;}
+    .progress-shell{background:#0a1530; border:1px solid var(--line); border-radius:999px; overflow:hidden; height:18px; margin:12px 0 18px;}
+    .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease;}
+    .section-title{display:inline-block; padding:7px 12px; border-radius:999px; background:rgba(120,188,255,.12); color:#d2e8ff; border:1px solid rgba(120,188,255,.2); font-weight:800; font-size:.88rem; margin-bottom:10px;}
+    .question-card{background:linear-gradient(180deg, #11213f, #10203a); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:10px;}
+    .question-meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.92rem; margin-bottom:12px;}
+    .prompt{font-size:1.16rem; line-height:1.5; margin-bottom:16px;}
+    .choices{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+    .choice-btn{background:#182d52; color:var(--text); border:1px solid var(--line); padding:16px; border-radius:16px; text-align:left; font-size:1rem; font-weight:800;}
+    .choice-btn:hover{background:#21406f; transform:translateY(-1px)}
+    .choice-btn.locked{opacity:.88; cursor:default}
+    .choice-btn.correct{background:rgba(52,210,125,.18); border-color:rgba(52,210,125,.7); color:#e4ffef;}
+    .choice-btn.incorrect{background:rgba(255,115,115,.18); border-color:rgba(255,115,115,.7); color:#ffe8e8;}
+    .feedback{display:none; margin-top:16px; border-radius:16px; padding:16px; border:1px solid var(--line); background:#0f1d36;}
+    .feedback.show{display:block}
+    .feedback.good{border-color:rgba(52,210,125,.55); background:rgba(52,210,125,.10);}
+    .feedback.bad{border-color:rgba(255,115,115,.45); background:rgba(255,115,115,.09);}
+    .feedback h3{margin:0 0 8px; font-size:1rem;}
+    .small{color:var(--muted); font-size:.92rem}
+    .next-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    .list{display:grid; gap:10px;}
+    .mini-card{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px;}
+    .mini-card h3{margin:0 0 8px; color:#dbebff; font-size:1rem;}
+    .mini-card p,.mini-card li{color:var(--muted);}
+    .mini-card ul{margin:8px 0 0 18px; padding:0;}
+    a{color:#b7dcff; text-decoration:none; font-weight:800;}
+    a:hover{text-decoration:underline}
+    .final-screen{display:none; margin-top:18px; border:1px solid var(--line); border-radius:20px; padding:20px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+    .final-screen.show{display:block}
+    .rank{font-size:1.35rem; font-weight:900; color:var(--gold); margin:8px 0;}
+    .review-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+    .pill{display:inline-block; padding:4px 9px; border-radius:999px; font-size:.8rem; font-weight:800; margin-left:6px;}
+    .pill-easy{background:rgba(52,210,125,.15); color:#a7f1c5;}
+    .pill-med{background:rgba(255,208,87,.14); color:#ffe4a7;}
+    .pill-hard{background:rgba(255,115,115,.12); color:#ffc1c1;}
+    .pill-boss{background:rgba(155,125,255,.18); color:#e1d1ff;}
+    .tip-box{background:linear-gradient(180deg, rgba(255,220,118,.12), rgba(255,220,118,.06)); border:1px solid rgba(255,220,118,.35);}
+    .boss-banner{margin-top:10px; display:none; padding:10px 12px; border-radius:14px; background:rgba(155,125,255,.14); border:1px solid rgba(155,125,255,.35); font-weight:900; color:#e6ddff;}
+    .show-boss{display:block}
+    @media (max-width: 980px){ .layout{grid-template-columns:1fr;} .hud{grid-template-columns:1fr 1fr;} .choices{grid-template-columns:1fr;} .review-grid{grid-template-columns:1fr;} }
+    @media print{ .topbar{display:none} body{background:white;color:black} .panel,.hero,.question-card,.mini-card,.stat,.feedback,.final-screen{box-shadow:none;background:white;color:black;border:1px solid #ccc} a{color:black} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>🔬 Psychology's Story and Its Methods — Unit 1 Vocab Challenge</h1>
+      <div class="subtitle">
+        A game run through <strong>118 questions</strong> on the key terms of AP Psychology Unit 1
+        &mdash; multiple-choice rounds, boss rounds, streaks, accuracy and targeted review of
+        whatever you miss. Covers <strong>psychology's history, the schools and perspectives,
+        careers, the scientific attitude, research methods, correlation, experiments,
+        statistics</strong> and <strong>ethics</strong>.
+      </div>
+      <div class="badges">
+        <span class="badge">AP Psychology</span>
+        <span class="badge">Unit 1 · History and Methods</span>
+        <span class="badge">118 Questions</span>
+        <span class="badge">10 Boss Rounds</span>
+      </div>
+    </section>
+
+    <div class="topbar">
+      <button class="btn-primary" onclick="startGame()">Start / Restart Challenge</button>
+      <button class="btn-secondary" onclick="toggleLinks()">Show / Hide Review Links</button>
+      <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="hud">
+            <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+            <div class="stat"><div class="label">Streak</div><div class="value" id="streak">0</div></div>
+            <div class="stat"><div class="label">Question</div><div class="value" id="qCount">1 / 118</div></div>
+            <div class="stat"><div class="label">Accuracy</div><div class="value" id="accuracy">0%</div></div>
+            <div class="stat"><div class="label">Boss Wins</div><div class="value" id="bossWins">0</div></div>
+          </div>
+
+          <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="section-title" id="sectionTitle">Mission Section</div>
+          <div class="boss-banner" id="bossBanner">⚔️ Boss Round</div>
+
+          <div class="question-card" id="questionCard">
+            <div class="question-meta">
+              <div id="difficultyLabel">Difficulty</div>
+              <div id="topicLabel">Topic</div>
+            </div>
+
+            <div class="prompt" id="promptText">Press <strong>Start / Restart Challenge</strong> to begin.</div>
+            <div class="choices" id="choicesBox"></div>
+
+            <div class="feedback" id="feedbackBox">
+              <h3 id="feedbackTitle">Feedback</h3>
+              <div class="explanation" id="feedbackText"></div>
+              <div class="small" id="feedbackLink"></div>
+              <div class="next-row">
+                <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="final-screen" id="finalScreen">
+            <h2>🏁 Challenge Complete</h2>
+            <div class="rank" id="rankText">Rank</div>
+            <p id="summaryText"></p>
+            <div class="review-grid" id="reviewGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel tip-box">
+          <div class="section-title">What to Lock In</div>
+          <div class="list">
+            <div class="mini-card">
+              <h3>Who did what</h3>
+              <ul>
+                <li><strong>Wundt</strong> first lab, 1879 &middot; <strong>Titchener</strong> structuralism</li>
+                <li><strong>James</strong> functionalism &middot; <strong>Calkins</strong>, <strong>Washburn</strong> firsts for women</li>
+                <li><strong>Watson</strong>, <strong>Skinner</strong> behaviorism &middot; <strong>Freud</strong> the unconscious</li>
+                <li><strong>Maslow</strong>, <strong>Rogers</strong> humanistic &middot; 1960s cognitive revolution</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>The experiment in one breath</h3>
+              <ul>
+                <li><strong>IV</strong> = what you change &middot; <strong>DV</strong> = what you measure</li>
+                <li><strong>Random assignment</strong> &rarr; cause &middot; <strong>random sampling</strong> &rarr; generalize</li>
+                <li><strong>Double-blind</strong> stops the placebo effect and experimenter bias</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Numbers to know</h3>
+              <ul>
+                <li>r runs from &minus;1.00 to +1.00; the sign is direction, the number is strength</li>
+                <li>Normal curve: 68% within 1 SD, 95% within 2, 99.7% within 3</li>
+                <li>Skewed? Use the <strong>median</strong></li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Traps that cost the most marks</h3>
+              <ul>
+                <li>Saying a correlation proves cause</li>
+                <li>Mixing up random sampling and random assignment</li>
+                <li>Thinking &minus;0.80 is weaker than +0.40</li>
+                <li>Mixing up the IV and the DV</li>
+                <li>Calling a psychiatrist a psychologist (only psychiatrists are medical doctors)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="linksPanel" style="display:none;">
+          <div class="section-title">Review Links</div>
+          <div class="list">
+            <div class="mini-card"><h3><a href="https://openstax.org/books/psychology-2e/pages/1-introduction" target="_blank">OpenStax Psychology: Introduction</a></h3><p>A free textbook chapter on psychology's history and fields.</p></div>
+            <div class="mini-card"><h3><a href="https://openstax.org/books/psychology-2e/pages/2-introduction" target="_blank">OpenStax Psychology: Research Methods</a></h3><p>Methods, correlation, experiments and ethics.</p></div>
+            <div class="mini-card"><h3><a href="https://www.khanacademy.org/science/ap-psychology" target="_blank">Khan Academy: AP Psychology</a></h3><p>Free videos and practice.</p></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questions = [{"section": "1 How psychology began", "difficulty": "Easy", "q": "Psychology is the science of…", "choices": ["the brain only", "behavior and mental processes", "society and politics", "mental illness only"], "a": 1, "exp": "Behavior is what we do; mental processes are thoughts, feelings and memories.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Easy", "q": "The first psychology lab was opened in 1879 by…", "choices": ["B. F. Skinner", "William James", "Wilhelm Wundt", "Sigmund Freud"], "a": 2, "exp": "Wundt's lab at the University of Leipzig, Germany, is often called the birth of scientific psychology.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Medium", "q": "Wundt's lab was in…", "choices": ["the United States", "England", "Austria", "Germany"], "a": 3, "exp": "University of Leipzig, 1879.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Medium", "q": "The school that looked for the basic elements of the mind was…", "choices": ["behaviorism", "structuralism", "humanism", "functionalism"], "a": 1, "exp": "Edward Titchener led it, using introspection.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Medium", "q": "Structuralism was led by Wundt's student…", "choices": ["William James", "John Watson", "Edward Titchener", "Carl Rogers"], "a": 2, "exp": "Titchener brought structuralism to Cornell.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Medium", "q": "Looking inward and reporting your own experience is…", "choices": ["introspection", "replication", "reflection bias", "observation"], "a": 0, "exp": "It was unreliable because each person's report differed.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Medium", "q": "The school that asked how the mind helps us adapt was…", "choices": ["psychoanalysis", "functionalism", "structuralism", "behaviorism"], "a": 1, "exp": "William James, influenced by Darwin.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Easy", "q": "Functionalism was founded by…", "choices": ["Wilhelm Wundt", "Edward Titchener", "William James", "Abraham Maslow"], "a": 2, "exp": "He wrote The Principles of Psychology in 1890.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Hard", "q": "The student of William James who was denied a Harvard PhD, then became the first woman APA president, was…", "choices": ["Karen Horney", "Mary Ainsworth", "Margaret Floy Washburn", "Mary Whiton Calkins"], "a": 3, "exp": "She was elected APA president in 1905.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Hard", "q": "The first woman to officially earn a psychology PhD was…", "choices": ["Anna Freud", "Mary Whiton Calkins", "Martha Graham", "Margaret Floy Washburn"], "a": 3, "exp": "She earned it in 1894 and later became the second woman APA president.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "1 How psychology began", "difficulty": "Boss", "q": "A researcher in 1900 asks trained volunteers to describe the exact sensations they feel while looking at an apple. Which school, and what was its big problem?", "choices": ["Structuralism — people's reports did not agree", "Behaviorism — it ignored the mind", "Psychoanalysis — it could not be tested at all", "Functionalism — it ignored survival"], "a": 0, "exp": "Introspection into the elements of experience is structuralism. Reports varied from person to person, so results could not be checked.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": true}, {"section": "2 The big schools", "difficulty": "Easy", "q": "The school that studied only observable behavior was…", "choices": ["behaviorism", "humanism", "functionalism", "structuralism"], "a": 0, "exp": "You can see behavior; you can't see a feeling.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Easy", "q": "Behaviorism was launched in 1913 by…", "choices": ["William James", "Sigmund Freud", "John B. Watson", "B. F. Skinner"], "a": 2, "exp": "Skinner became its most famous later voice.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "The behaviorist known for studying rewards and punishments was…", "choices": ["Edward Titchener", "Carl Rogers", "Wilhelm Wundt", "B. F. Skinner"], "a": 3, "exp": "Skinner showed how consequences shape behavior.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Easy", "q": "The doctor who said much of behavior is driven by the unconscious was…", "choices": ["Abraham Maslow", "Sigmund Freud", "John Watson", "William James"], "a": 1, "exp": "Freud's theory and treatment are called psychoanalysis.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "Freud's theory and treatment are called…", "choices": ["structuralism", "cognitive therapy", "behaviorism", "psychoanalysis"], "a": 3, "exp": "It looks for hidden conflicts, often from childhood.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "Humanistic psychology was led by…", "choices": ["Carl Rogers and Abraham Maslow", "Wundt and Titchener", "Freud and Jung", "John Watson and B. F. Skinner"], "a": 0, "exp": "They focused on growth, free will and reaching potential.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "Humanistic psychologists emphasized…", "choices": ["growth and reaching your potential", "unconscious conflict", "rewards and punishments", "the atoms of the mind"], "a": 0, "exp": "They pushed back on both Freud and the behaviorists.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "The 1960s return to studying the mind with experiments is called the…", "choices": ["Freudian era", "humanistic movement", "behaviorist revolution", "cognitive revolution"], "a": 3, "exp": "It brought back thinking, memory and language as topics.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "The study of how we perceive, think, remember and solve problems is…", "choices": ["structuralism", "cognitive psychology", "psychoanalysis", "behaviorism"], "a": 1, "exp": "It grew out of the cognitive revolution.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Hard", "q": "The field that links brain activity with thinking and memory is…", "choices": ["behavior genetics", "cognitive neuroscience", "psychiatry", "social psychology"], "a": 1, "exp": "It joins cognitive psychology with brain science.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Medium", "q": "The debate over how much genes versus experience shape us is…", "choices": ["mind versus body", "theory versus hypothesis", "nature versus nurture", "conscious versus unconscious"], "a": 2, "exp": "Today's answer is both, working together.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": false}, {"section": "2 The big schools", "difficulty": "Boss", "q": "Which pair best shows how behaviorists and humanistic psychologists disagreed?", "choices": ["Behaviorists: use introspection; humanists: use experiments only", "Behaviorists: study feelings; humanists: study only actions", "Behaviorists: look for the unconscious; humanists: look at the brain", "Behaviorists: behavior is shaped by rewards; humanists: people choose and grow"], "a": 3, "exp": "Behaviorists saw behavior as shaped by the environment. Humanists stressed free will and personal growth.", "link": ["OpenStax Psychology: History of Psychology", "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"], "boss": true}, {"section": "3 Perspectives", "difficulty": "Easy", "q": "A psychologist who studies brain activity and hormones takes the ___ perspective.", "choices": ["biological", "behavioral", "social-cultural", "humanistic"], "a": 0, "exp": "The biological perspective looks at the body.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"Fear of snakes helped our ancestors survive.\" This is the ___ perspective.", "choices": ["evolutionary", "behavioral", "cognitive", "psychodynamic"], "a": 0, "exp": "Evolutionary psychologists ask how a trait helped survival and reproduction.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"Her anger comes from unresolved childhood conflicts.\" This is the ___ perspective.", "choices": ["humanistic", "psychodynamic", "biological", "cognitive"], "a": 1, "exp": "It grew out of Freud's ideas.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"He learned to fear dogs after being bitten.\" This is the ___ perspective.", "choices": ["humanistic", "psychodynamic", "behavioral", "evolutionary"], "a": 2, "exp": "Learning from experience is the behavioral view.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"She expects to fail, so she gets anxious.\" This is the ___ perspective.", "choices": ["biological", "evolutionary", "cognitive", "behavioral"], "a": 2, "exp": "Thoughts and interpretations are the cognitive view.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"He needs to feel accepted before he can grow.\" This is the ___ perspective.", "choices": ["biological", "psychodynamic", "cognitive", "humanistic"], "a": 3, "exp": "Self-worth and growth are the humanistic view.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Medium", "q": "\"Teens in this country feel more pressure about grades.\" This is the ___ perspective.", "choices": ["social-cultural", "biological", "psychodynamic", "evolutionary"], "a": 0, "exp": "Culture and the people around us.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Hard", "q": "Studying behavior at the biological, psychological and social-cultural levels together is the…", "choices": ["psychodynamic perspective", "biopsychosocial approach", "evolutionary perspective", "nature-nurture debate"], "a": 1, "exp": "It gives the fullest picture.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Hard", "q": "The biological, psychological and social-cultural views are three…", "choices": ["schools of structuralism", "levels of analysis", "research methods", "types of samples"], "a": 1, "exp": "Each level adds part of the explanation.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": false}, {"section": "3 Perspectives", "difficulty": "Boss", "q": "Maya's depression is studied three ways: her serotonin levels, her negative thoughts, and her family's recent move. What approach combines all three?", "choices": ["the behavioral perspective", "the psychodynamic perspective", "structuralism", "the biopsychosocial approach"], "a": 3, "exp": "Biology (serotonin), psychology (thoughts) and social-cultural factors (the move) together make the biopsychosocial approach.", "link": ["OpenStax Psychology: Contemporary Psychology", "https://openstax.org/books/psychology-2e/pages/1-3-contemporary-psychology"], "boss": true}, {"section": "4 Subfields and studying", "difficulty": "Easy", "q": "Research done to build knowledge for its own sake is…", "choices": ["clinical work", "field work", "basic research", "applied research"], "a": 2, "exp": "Applied research tackles practical problems.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Easy", "q": "Research aimed at solving a practical problem is…", "choices": ["basic research", "a case study", "applied research", "introspection"], "a": 2, "exp": "For example, finding a better way to train pilots.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who studies change from infancy to old age is a ___ psychologist.", "choices": ["personality", "cognitive", "social", "developmental"], "a": 3, "exp": "Development across the whole lifespan.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who studies how people influence and relate to each other is a ___ psychologist.", "choices": ["social", "biological", "developmental", "educational"], "a": 0, "exp": "Conformity, obedience, attraction and prejudice are social psychology topics.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who studies lasting traits like shyness is a ___ psychologist.", "choices": ["industrial-organizational", "educational", "developmental", "personality"], "a": 3, "exp": "Personality psychologists study our characteristic patterns.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "Psychology used to improve hiring and teamwork at work is ___ psychology.", "choices": ["industrial-organizational", "personality", "clinical", "developmental"], "a": 0, "exp": "I/O psychologists work with companies and organizations.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who studies how people learn and teach is a(n) ___ psychologist.", "choices": ["clinical", "educational", "social", "biological"], "a": 1, "exp": "They look at teaching methods and learning.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who assesses and treats psychological disorders is a ___ psychologist.", "choices": ["clinical", "developmental", "counseling", "industrial-organizational"], "a": 0, "exp": "Clinical psychologists often work in hospitals and clinics.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "A psychologist who helps with everyday problems at school, work or in relationships is a ___ psychologist.", "choices": ["personality", "counseling", "clinical", "biological"], "a": 1, "exp": "Counseling psychologists focus on problems in daily living.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Easy", "q": "A medical doctor who treats disorders and can prescribe medicine is a…", "choices": ["counseling psychologist", "clinical psychologist", "psychiatrist", "social psychologist"], "a": 2, "exp": "Psychiatrists go to medical school.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Medium", "q": "The study of happiness, strengths and thriving is…", "choices": ["psychoanalysis", "positive psychology", "behaviorism", "psychiatry"], "a": 1, "exp": "Martin Seligman led the positive psychology movement.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Easy", "q": "Remembering more after self-testing than after rereading is the…", "choices": ["testing effect", "wording effect", "placebo effect", "hindsight bias"], "a": 0, "exp": "Also called the retrieval practice effect.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Hard", "q": "SQ3R stands for Survey, Question, Read, ___, Review.", "choices": ["Relax", "Rewrite", "Repeat", "Retrieve"], "a": 3, "exp": "The retrieve step is where the testing effect does its work.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": false}, {"section": "4 Subfields and studying", "difficulty": "Boss", "q": "A company hires a psychologist to find out why employees are unhappy and how to fix it. Which kind, and what kind of research?", "choices": ["Psychiatrist doing applied research", "Developmental psychologist doing basic research", "Industrial-organizational psychologist doing applied research", "Clinical psychologist doing basic research"], "a": 2, "exp": "Work settings are I/O psychology, and solving a practical problem is applied research.", "link": ["OpenStax Psychology: Careers in Psychology", "https://openstax.org/books/psychology-2e/pages/1-4-careers-in-psychology"], "boss": true}, {"section": "5 Why we need science", "difficulty": "Easy", "q": "Believing, after the fact, that you knew it all along is…", "choices": ["overconfidence", "illusory correlation", "the placebo effect", "hindsight bias"], "a": 3, "exp": "It makes research findings seem obvious after we hear them.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Easy", "q": "Thinking we know more than we actually do is…", "choices": ["humility", "overconfidence", "skepticism", "hindsight bias"], "a": 1, "exp": "People are often more sure than they are right.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "Seeing a meaningful streak in random coin flips shows our tendency to…", "choices": ["perceive order in random events", "take random samples", "regress toward the mean", "use operational definitions"], "a": 0, "exp": "Random sequences often look patterned.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "The three parts of the scientific attitude are curiosity, skepticism and…", "choices": ["popularity", "confidence", "humility", "speed"], "a": 2, "exp": "Humility means accepting results that prove you wrong.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "Thinking that examines evidence and weighs other explanations is…", "choices": ["critical thinking", "hindsight bias", "overconfidence", "introspection"], "a": 0, "exp": "Critical thinkers ask \"How do you know?\"", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Easy", "q": "An explanation that organizes observations and predicts behavior is a…", "choices": ["sample", "variable", "hypothesis", "theory"], "a": 3, "exp": "Theories produce hypotheses.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Easy", "q": "A testable prediction is a…", "choices": ["theory", "conclusion", "hypothesis", "norm"], "a": 2, "exp": "It is often an if-then statement.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "A hypothesis that some result could prove wrong is…", "choices": ["skewed", "falsifiable", "replicated", "confounded"], "a": 1, "exp": "If nothing could ever disprove it, it isn't science.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "A precise statement of how a variable will be measured is an…", "choices": ["operational definition", "abstract", "hypothesis", "theory"], "a": 0, "exp": "It lets others repeat the study exactly.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "Repeating a study to see whether the results hold is…", "choices": ["regression", "replication", "introspection", "peer review"], "a": 1, "exp": "A finding that replicates earns more trust.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Medium", "q": "Experts reviewing a study before it is published is…", "choices": ["a meta-analysis", "informed consent", "peer review", "replication"], "a": 2, "exp": "Reviewers check the methods and conclusions.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": false}, {"section": "5 Why we need science", "difficulty": "Boss", "q": "A study defines \"aggression\" as \"the number of times a child hits a punching doll in 10 minutes.\" Why is this useful?", "choices": ["It guarantees a random sample", "It makes the study double-blind", "Another researcher can repeat the study exactly", "It proves aggression is caused by dolls"], "a": 2, "exp": "That is an operational definition. Precise measures make replication possible.", "link": ["OpenStax Psychology: Why Is Research Important?", "https://openstax.org/books/psychology-2e/pages/2-1-why-is-research-important"], "boss": true}, {"section": "6 Describing behavior", "difficulty": "Easy", "q": "An in-depth study of one person or group is a…", "choices": ["survey", "meta-analysis", "experiment", "case study"], "a": 3, "exp": "Rich detail, but it may not generalize.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Easy", "q": "Watching behavior in its natural setting without interfering is…", "choices": ["an experiment", "a survey", "a case study", "naturalistic observation"], "a": 3, "exp": "It describes behavior but cannot explain it.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Easy", "q": "Asking many people about their attitudes or behavior is a…", "choices": ["survey", "experiment", "naturalistic observation", "case study"], "a": 0, "exp": "Fast and cheap, but people may not answer honestly.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Medium", "q": "Answering questions in a way that makes you look good is…", "choices": ["sampling bias", "social desirability bias", "hindsight bias", "experimenter bias"], "a": 1, "exp": "A major weakness of surveys.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Medium", "q": "Different answers caused by small changes in how a question is asked are…", "choices": ["wording effects", "order effects of samples", "testing effects", "placebo effects"], "a": 0, "exp": "\"Aid to the needy\" versus \"welfare\" is the classic example.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Easy", "q": "The whole group a researcher wants to learn about is the…", "choices": ["control", "experimental group", "population", "sample"], "a": 2, "exp": "The sample is drawn from it.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Medium", "q": "A sample where everyone has an equal chance of being picked is a…", "choices": ["case study", "random sample", "convenience sample", "biased sample"], "a": 1, "exp": "It represents the population fairly.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Medium", "q": "A sample made of whoever is easiest to reach is a…", "choices": ["random sample", "representative sample", "convenience sample", "control group"], "a": 2, "exp": "It often creates sampling bias.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Medium", "q": "A flawed sample that does not match the population causes…", "choices": ["sampling bias", "the placebo effect", "experimenter bias", "regression toward the mean"], "a": 0, "exp": "The results won't generalize.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Hard", "q": "Results that apply beyond the sample to the whole population are…", "choices": ["confounded", "generalizable", "falsifiable", "skewed"], "a": 1, "exp": "Random sampling makes results generalizable.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": false}, {"section": "6 Describing behavior", "difficulty": "Boss", "q": "A student surveys 400 followers of a fitness account and concludes that most teens exercise daily. What is the biggest problem?", "choices": ["the sample is too small to use", "wording effects — the question was too short", "hindsight bias — the result seems obvious", "sampling bias — the followers do not represent all teens"], "a": 3, "exp": "Fitness-account followers are not a random sample of teens, so the result cannot generalize.", "link": ["OpenStax Psychology: Approaches to Research", "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"], "boss": true}, {"section": "7 Correlation", "difficulty": "Easy", "q": "A measure of how closely two things vary together is a…", "choices": ["correlation", "hypothesis", "placebo", "theory"], "a": 0, "exp": "It is written as r.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Medium", "q": "The correlation coefficient runs from…", "choices": ["0 to 100", "−100 to +100", "0 to +1.00", "−1.00 to +1.00"], "a": 3, "exp": "The sign shows direction; the number shows strength.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Easy", "q": "Two things that rise and fall together have a ___ correlation.", "choices": ["zero", "negative", "illusory", "positive"], "a": 3, "exp": "Study time and grades, for example.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Easy", "q": "As one thing rises and the other falls, the correlation is…", "choices": ["positive", "negative", "zero", "causal"], "a": 1, "exp": "Screen time at night and sleep, for example.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Medium", "q": "Which correlation is strongest?", "choices": ["r = −0.30", "r = +0.60", "r = −0.85", "r = +0.15"], "a": 2, "exp": "Strength is how close the number is to 1, ignoring the sign.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Medium", "q": "A graph of dots showing the relationship between two variables is a…", "choices": ["histogram", "pie chart", "scatterplot", "normal curve"], "a": 2, "exp": "Tighter dots along a line mean a stronger correlation.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Medium", "q": "A third factor that explains why two things are correlated is a…", "choices": ["third variable", "placebo", "control group", "dependent variable"], "a": 0, "exp": "Hot weather explains both ice cream sales and drownings.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Medium", "q": "Believing two things are related when they are not is an…", "choices": ["effect size", "operational definition", "inference", "illusory correlation"], "a": 3, "exp": "Full moons and births is a classic example.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Hard", "q": "Extreme scores tending to move back toward the average is…", "choices": ["hindsight bias", "the placebo effect", "skew", "regression toward the mean"], "a": 3, "exp": "An unusually bad day is usually followed by a more ordinary one.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "7 Correlation", "difficulty": "Boss", "q": "A study finds that teens who eat breakfast earn higher grades (r = +0.45). What can you conclude?", "choices": ["Better grades cause teens to eat breakfast", "Breakfast and grades are related, but the study cannot show that breakfast causes better grades", "There is no relationship, because r is less than 0.50", "Eating breakfast causes better grades"], "a": 1, "exp": "Correlation allows prediction, not cause. A third variable, like family routines, could explain both.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": true}, {"section": "8 Experiments", "difficulty": "Easy", "q": "The research method that can show cause and effect is the…", "choices": ["experiment", "case study", "correlation", "survey"], "a": 0, "exp": "Only an experiment manipulates a variable with random assignment.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Easy", "q": "The variable the researcher changes is the…", "choices": ["third variable", "independent variable", "confounding variable", "dependent variable"], "a": 1, "exp": "It is what differs between the groups.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Easy", "q": "The variable the researcher measures is the…", "choices": ["independent variable", "control variable", "dependent variable", "population"], "a": 2, "exp": "It depends on the independent variable.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Easy", "q": "The group that gets the treatment is the…", "choices": ["population", "sample", "control group", "experimental group"], "a": 3, "exp": "The control group is the comparison.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Easy", "q": "The group that does not get the treatment is the…", "choices": ["experimental group", "control group", "population", "random sample"], "a": 1, "exp": "It may get a placebo instead.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "Using chance to place participants into groups is…", "choices": ["random assignment", "a meta-analysis", "random sampling", "replication"], "a": 0, "exp": "It makes the groups similar at the start.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Hard", "q": "Random ASSIGNMENT lets a study show ___; random SAMPLING lets it ___.", "choices": ["cause; skip ethics", "generalize; show cause", "cause; generalize", "prediction; show cause"], "a": 2, "exp": "Two different jobs. Don't mix them up.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "Anything other than the independent variable that could explain the results is a…", "choices": ["operational definition", "dependent variable", "control group", "confounding variable"], "a": 3, "exp": "Random assignment helps prevent confounds.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "Improving just because you believe you got a treatment is the…", "choices": ["testing effect", "placebo effect", "hindsight bias", "wording effect"], "a": 1, "exp": "A placebo is a fake treatment, like a sugar pill.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "A study in which neither participants nor researchers know who got the real treatment is…", "choices": ["double-blind", "single-blind", "a quasi-experiment", "a case study"], "a": 0, "exp": "Both groups can feel a placebo effect, so the real treatment's effect can be seen. It also stops experimenter bias.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "A researcher's expectations influencing the results is…", "choices": ["social desirability bias", "hindsight bias", "experimenter bias", "sampling bias"], "a": 2, "exp": "Double-blind studies protect against it.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Hard", "q": "Comparing groups that already exist, like smokers and non-smokers, is a…", "choices": ["quasi-experiment", "double-blind study", "case study", "true experiment"], "a": 0, "exp": "Without random assignment, it cannot prove cause.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Medium", "q": "Combining the results of many studies on one question is a…", "choices": ["replication", "meta-analysis", "case study", "survey"], "a": 1, "exp": "It shows the overall pattern.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": false}, {"section": "8 Experiments", "difficulty": "Boss", "q": "A researcher tests whether music helps memory. Group A studies with music, Group B in silence; then both take a memory test. Group A also studied in the morning and Group B at night. What is the problem?", "choices": ["The memory test is the independent variable", "There is no control group", "Time of day is a confounding variable", "Music is the dependent variable"], "a": 2, "exp": "Because the groups differ in time of day as well as music, the time of day could explain the result.", "link": ["OpenStax Psychology: Analyzing Findings", "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"], "boss": true}, {"section": "9 Statistics", "difficulty": "Easy", "q": "The average of a set of scores is the…", "choices": ["mean", "median", "mode", "range"], "a": 0, "exp": "Add them up and divide by how many.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Easy", "q": "The middle score in an ordered list is the…", "choices": ["mean", "range", "mode", "median"], "a": 3, "exp": "Half the scores are above it, half below.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Easy", "q": "The most frequent score is the…", "choices": ["standard deviation", "mode", "mean", "median"], "a": 1, "exp": "There can be more than one mode.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "For the scores 1, 2, 2, 3, 12, the mean is…", "choices": ["2", "3", "4", "12"], "a": 2, "exp": "(1 + 2 + 2 + 3 + 12) ÷ 5 = 20 ÷ 5 = 4.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "For the scores 1, 2, 2, 3, 12, the median is…", "choices": ["4", "3", "2", "6"], "a": 2, "exp": "The middle of five ordered scores is the third one.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "A distribution with a few extreme scores on one side is…", "choices": ["bimodal", "skewed", "random", "normal"], "a": 1, "exp": "The mean gets pulled toward the tail.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Hard", "q": "In a skewed distribution, the best measure of the middle is usually the…", "choices": ["mean", "range", "median", "standard deviation"], "a": 2, "exp": "The median is not pulled by extreme scores.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "The gap between the highest and lowest score is the…", "choices": ["range", "median", "standard deviation", "mode"], "a": 0, "exp": "One extreme score can distort it.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "How much scores typically vary from the mean is the…", "choices": ["range", "median", "correlation coefficient", "standard deviation"], "a": 3, "exp": "Small SD = scores bunched; large SD = spread out.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "On a normal curve, about what percent of scores fall within 1 SD of the mean?", "choices": ["99.7%", "95%", "50%", "68%"], "a": 3, "exp": "About 95% fall within 2 SD and 99.7% within 3.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Hard", "q": "On a normal curve, about what percent of scores fall within 2 SD of the mean?", "choices": ["68%", "95%", "99.7%", "34%"], "a": 1, "exp": "The 68–95–99.7 rule.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Medium", "q": "A result unlikely to be due to chance is…", "choices": ["skewed", "an illusory correlation", "a placebo", "statistically significant"], "a": 3, "exp": "Psychologists usually want less than a 5% chance.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Hard", "q": "How large a difference is between groups is the…", "choices": ["range", "effect size", "sample size", "mode"], "a": 1, "exp": "A result can be significant but tiny.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": false}, {"section": "9 Statistics", "difficulty": "Boss", "q": "Test scores have a mean of 80 and a standard deviation of 5, in a normal curve. About what percent of students scored between 75 and 85?", "choices": ["99.7%", "95%", "50%", "68%"], "a": 3, "exp": "75 and 85 are each 1 SD from the mean, and about 68% of scores fall within 1 SD.", "link": ["Khan Academy: AP Psychology", "https://www.khanacademy.org/science/ap-psychology"], "boss": true}, {"section": "10 Ethics", "difficulty": "Easy", "q": "The group that approves research before it starts is the…", "choices": ["institutional review board (IRB)", "APA", "peer reviewers", "control group"], "a": 0, "exp": "It checks that the study is safe and fair.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Easy", "q": "An adult agreeing to take part after learning what will happen is…", "choices": ["random assignment", "confidentiality", "informed consent", "deception"], "a": 2, "exp": "Participants must know enough to decide.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Medium", "q": "When a minor agrees to take part, it is called…", "choices": ["assent", "confidentiality", "replication", "consent"], "a": 0, "exp": "A parent or guardian also gives consent.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Medium", "q": "Keeping participants' information private is…", "choices": ["deception", "informed consent", "random assignment", "confidentiality"], "a": 3, "exp": "Names and data are protected.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Medium", "q": "Misleading participants about a study's purpose is…", "choices": ["replication", "confidentiality", "deception", "assent"], "a": 2, "exp": "It is allowed only when truly needed and not harmful.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Medium", "q": "After a study that used deception, researchers must…", "choices": ["explain the real purpose to participants", "repeat the study", "keep the purpose secret", "pay participants more"], "a": 0, "exp": "Every participant learns the truth afterward.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Easy", "q": "The organization whose ethics code guides psychologists is the…", "choices": ["American Psychological Association", "National Science Foundation", "American Medical Association", "United Nations"], "a": 0, "exp": "The APA.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Medium", "q": "Participants have the right to…", "choices": ["skip informed consent", "see other people's data", "leave a study at any time", "choose their own group"], "a": 2, "exp": "No one can be forced to continue.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Hard", "q": "Animal research in psychology must provide…", "choices": ["no review at all", "wild animals only", "humane care and as little pain as possible", "informed consent from the animal"], "a": 2, "exp": "A committee reviews each animal study.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": false}, {"section": "10 Ethics", "difficulty": "Boss", "q": "A study will secretly record students in a cafeteria, then publish their names with how much junk food they ate. Which ethical rule is most clearly broken?", "choices": ["replication", "random assignment", "operational definition", "confidentiality"], "a": 3, "exp": "Publishing names with personal data breaks confidentiality.", "link": ["OpenStax Psychology: Ethics", "https://openstax.org/books/psychology-2e/pages/2-4-ethics"], "boss": true}];
+    let index = 0, score = 0, streak = 0, correct = 0, answered = 0, locked = false, review = [], bossWins = 0;
+
+    function startGame(){
+      index = 0; score = 0; streak = 0; correct = 0; answered = 0; locked = false; review = []; bossWins = 0;
+      document.getElementById('finalScreen').classList.remove('show');
+      document.getElementById('questionCard').style.display = 'block';
+      document.getElementById('feedbackBox').classList.remove('show');
+      updateHUD();
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = questions[index];
+      document.getElementById('sectionTitle').textContent = q.section;
+      document.getElementById('promptText').textContent = q.q;
+      const diffClass = q.boss ? 'pill-boss' : (q.difficulty === 'Easy' ? 'pill-easy' : q.difficulty === 'Medium' ? 'pill-med' : 'pill-hard');
+      const diffLabel = q.boss ? 'Boss' : q.difficulty;
+      document.getElementById('difficultyLabel').innerHTML = `Difficulty <span class="pill ${diffClass}">${diffLabel}</span>`;
+      document.getElementById('topicLabel').textContent = `Topic: ${q.section}`;
+      document.getElementById('feedbackBox').classList.remove('show');
+      document.getElementById('bossBanner').className = q.boss ? 'boss-banner show-boss' : 'boss-banner';
+
+      const box = document.getElementById('choicesBox');
+      box.innerHTML = '';
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<strong>${String.fromCharCode(65+i)}.</strong> ${choice}`;
+        btn.onclick = () => submitAnswer(i);
+        box.appendChild(btn);
+      });
+      locked = false;
+      updateHUD();
+    }
+
+    function submitAnswer(choiceIndex){
+      if(locked) return;
+      locked = true;
+      const q = questions[index];
+      answered++;
+      const feedback = document.getElementById('feedbackBox');
+      const title = document.getElementById('feedbackTitle');
+      const text = document.getElementById('feedbackText');
+      const link = document.getElementById('feedbackLink');
+      const buttons = Array.from(document.querySelectorAll('.choice-btn'));
+
+      let points = 0;
+      if(choiceIndex === q.a){
+        correct++;
+        streak++;
+        if(q.boss) bossWins++;
+        points = q.boss ? 35 : (q.difficulty === 'Easy' ? 10 : q.difficulty === 'Medium' ? 16 : 24);
+        points += Math.min(streak - 1, 6) * 2;
+        score += points;
+        title.textContent = `Correct ✅  +${points} points`;
+        feedback.className = 'feedback show good';
+      } else {
+        streak = 0;
+        title.textContent = 'Not quite ❌';
+        feedback.className = 'feedback show bad';
+        review.push(q);
+      }
+
+      buttons.forEach((btn, i) => {
+        if(i === q.a) btn.classList.add('correct');
+        else if(i === choiceIndex) btn.classList.add('incorrect');
+        btn.classList.add('locked');
+        btn.onclick = null;
+      });
+
+      text.textContent = q.exp;
+      link.innerHTML = `Review: <a href="${q.link[1]}" target="_blank">${q.link[0]}</a>`;
+      updateHUD();
+    }
+
+    function nextQuestion(){
+      index++;
+      if(index >= questions.length) showFinal();
+      else renderQuestion();
+    }
+
+    function showFinal(){
+      document.getElementById('questionCard').style.display = 'none';
+      const final = document.getElementById('finalScreen');
+      final.classList.add('show');
+      const pct = Math.round((correct / questions.length) * 100);
+      let rank = '', summary = '';
+      if(pct >= 92) {
+        rank = '🏆 Rank: Peer Reviewed';
+        summary = 'Excellent command of Unit 1. Now work on applying terms to new scenarios, the way the AP exam asks.';
+      } else if(pct >= 84) {
+        rank = '🌟 Rank: Test Ready';
+        summary = 'Very solid. The big ideas are in place. Review the misses, then try to explain each one out loud.';
+      } else if(pct >= 72) {
+        rank = '⚡ Rank: Almost There';
+        summary = 'Good base, and several ideas still need another pass. Start with whatever is listed below.';
+      } else {
+        rank = '🔬 Rank: Needs Another Pass';
+        summary = 'There is a foundation here. Go back through the Read and Respond by section, then play this again.';
+      }
+      document.getElementById('rankText').textContent = rank;
+      document.getElementById('summaryText').textContent =
+        `${summary} Final score: ${score}. Accuracy: ${pct}% (${correct}/${questions.length}). Boss wins: ${bossWins}.`;
+
+      const weakList = review.slice(0, 10);
+      const reviewGrid = document.getElementById('reviewGrid');
+      reviewGrid.innerHTML = '';
+      if(!weakList.length){
+        reviewGrid.innerHTML = `<div class="mini-card"><h3>No weak spots flagged 🎉</h3><p>That means Amelia answered every question correctly in this run.</p></div>`;
+      } else {
+        weakList.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'mini-card';
+          div.innerHTML = `
+            <h3>${item.section}</h3>
+            <p><strong>Missed concept:</strong> ${item.q}</p>
+            <p>${item.exp}</p>
+            <p><a href="${item.link[1]}" target="_blank">Open explanation</a></p>
+          `;
+          reviewGrid.appendChild(div);
+        });
+      }
+      document.getElementById('progressBar').style.width = '100%';
+      updateHUD();
+    }
+
+    function updateHUD(){
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak;
+      document.getElementById('qCount').textContent = `${Math.min(index + 1, questions.length)} / ${questions.length}`;
+      document.getElementById('bossWins').textContent = bossWins;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById('accuracy').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${(index / questions.length) * 100}%`;
+    }
+
+    function toggleLinks(){
+      const panel = document.getElementById('linksPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

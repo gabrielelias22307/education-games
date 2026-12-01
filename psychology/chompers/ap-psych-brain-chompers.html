@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Brain Chompers</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="theme-color" content="#05070d">
+<style>
+:root{--bg:#05070d;--panel:#0d1424;--grid:#2d5bff;--cell:#0a1022;--text:#e8f0ff;--dim:#8fa0c0;--lime:#7dff6b;--gold:#ffd447;--red:#ff4d5e;--teal:#3fe0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit}
+.top{width:100%;max-width:980px;padding:10px 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top a{color:var(--dim);text-decoration:none;font-size:.85rem}
+.hud{display:flex;gap:16px;font-size:.95rem;flex-wrap:wrap}
+.hud b{color:var(--gold)}
+#lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--lime);margin-left:3px;vertical-align:-2px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+.rule{width:100%;max-width:980px;margin:4px 12px 8px;padding:10px 14px;border:3px solid var(--grid);border-radius:6px;background:var(--panel);text-align:center;font-size:1.15rem}
+.rule small{display:block;color:var(--dim);font-size:.75rem;letter-spacing:.15em}
+.rule b{color:var(--lime)}
+#board{position:relative;width:min(980px,calc(100vw - 16px));aspect-ratio:6/5;max-height:calc(100vh - 230px);border:4px solid var(--grid);border-radius:6px;background:var(--grid);
+  display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:4px}
+@supports not (aspect-ratio:1){#board{height:70vh}}
+.cell{background:var(--cell);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 4px 4px;font-size:clamp(.62rem,1.75vw,1.02rem);line-height:1.2;
+  color:#dfe8ff;word-break:break-word;-webkit-hyphens:auto;hyphens:auto;cursor:pointer;position:relative}
+.cell.eaten{color:transparent}
+.cell.flash{animation:fl .35s}
+@keyframes fl{0%{background:#7dff6b}100%{background:var(--cell)}}
+.sprite{position:absolute;pointer-events:none;transition:left .12s linear,top .12s linear;display:flex;align-items:center;justify-content:center;z-index:5}
+.sprite{align-items:flex-start;justify-content:flex-start;padding:3px}.sprite.enemy{justify-content:flex-end}
+.sprite svg{width:30%;max-width:46px;min-width:18px;height:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.cell.here{outline:3px solid var(--lime);outline-offset:-3px;color:#fff;background:#10213f}
+#player.chomp svg .mouth{animation:ch .25s 2}
+@keyframes ch{50%{transform:scaleY(.15)}}
+.pad{display:none;margin:8px 0 14px;gap:8px;align-items:center}
+.pad .arrows{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}
+.pad button{background:var(--panel);border:2px solid var(--grid);color:var(--text);border-radius:10px;font-size:1.3rem}
+.pad .chompbtn{width:110px;height:114px;font-size:1.05rem;font-weight:800;background:#123b14;border-color:var(--lime);color:var(--lime)}
+@media (hover:none),(max-width:820px){.pad{display:flex}}
+.help{color:var(--dim);font-size:.78rem;margin:6px 0 12px;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(3,5,10,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.show{display:flex}
+.box{background:var(--panel);border:4px solid var(--grid);border-radius:10px;max-width:640px;width:100%;padding:22px;text-align:center;max-height:92vh;overflow:auto}
+.box h1{font-size:clamp(1.8rem,7vw,3rem);color:var(--lime);letter-spacing:.06em;text-shadow:3px 3px 0 #1b3a8f}
+.box h2{color:var(--gold);margin-bottom:8px}
+.box p{margin:8px 0;line-height:1.5}
+.box .big{font-size:1.3rem}
+.btn{display:inline-block;margin:6px;padding:12px 20px;border-radius:8px;border:3px solid var(--lime);background:#123b14;color:var(--lime);font-weight:800;font-size:1rem;cursor:pointer;min-height:46px}
+.btn.alt{border-color:var(--grid);background:transparent;color:var(--text)}
+.choice{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.choice button{padding:10px 14px;border-radius:8px;border:2px solid var(--grid);background:transparent;color:var(--text);cursor:pointer;min-height:44px;font-weight:700}
+.choice button.on{background:var(--grid);color:#fff}
+.oops{border-color:var(--red)}
+.oops h2{color:var(--red)}
+.item{display:inline-block;padding:4px 10px;border:2px solid var(--gold);border-radius:6px;color:var(--gold);font-weight:800;margin:4px 0}
+.misses{text-align:left;margin:10px 0;font-size:.9rem}
+.misses li{margin:6px 0 6px 18px}
+.keys{color:var(--dim);font-size:.85rem}
+#mute{position:fixed;right:10px;bottom:10px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid var(--grid);background:var(--panel);color:#fff;font-size:1.1rem;cursor:pointer}
+#dump{display:none;width:100%;min-height:140px;margin-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../">← Study Desk</a>
+  <div class="hud"><span>SCORE <b id="score">0</b></span><span>LEVEL <b id="level">1</b></span><span>LEFT <b id="left">0</b></span><span id="lives">LIVES</span></div>
+  <button id="pauseBtn" class="btn alt" style="min-height:36px;padding:6px 12px;margin:0">II Pause</button>
+</div>
+<div class="rule" id="rule"><small>CHOMP EVERY…</small><b id="ruleText">—</b></div>
+<div id="board"></div>
+<div class="pad" id="pad">
+  <div class="arrows">
+    <span></span><button data-d="up" aria-label="Up">▲</button><span></span>
+    <button data-d="left" aria-label="Left">◀</button><button data-d="down" aria-label="Down">▼</button><button data-d="right" aria-label="Right">▶</button>
+  </div>
+  <button class="chompbtn" id="chompBtn">CHOMP</button>
+</div>
+<p class="help">Arrow keys or WASD to move · SPACE to chomp · P to pause · or tap a square next to you to move, tap your own square to chomp</p>
+
+<div class="overlay show" id="ov"><div class="box" id="ovBox"></div></div>
+<button id="mute" title="Sound on/off">🔊</button>
+
+<script>
+/* ===== Game settings and rule deck (the only parts that change per topic) ===== */
+const CONFIG = {"title": "Brain Chompers", "subtitle": "AP Psychology · Units 1–3 vocabulary", "key": "psychchomp", "enemyPlural": "Earworms", "enemyCaught": "An Earworm got you!", "enemyBlurb": "An earworm is a song stuck in your head. Once one crawls in, it's hard to think about anything else.", "modes": [{"key": "all", "label": "All three units"}, {"key": "1", "label": "Unit 1: history and research methods"}, {"key": "2", "label": "Unit 2: biological bases"}, {"key": "3", "label": "Unit 3: sensation and perception"}]};
+const RULES = [
+// ---------------- Unit 1: Psychology's story and its methods
+{ id: "persp", part: 1, title: "PERSPECTIVES psychologists use today",
+  yes: [["biological","looks at brain, hormones, genes"],["neuroscience","another name for the biological view"],["evolutionary","how a behavior helped ancestors survive"],["psychodynamic","unconscious drives, from Freud"],["behavioral","learning from rewards and punishments"],["cognitive","thoughts, memory, interpreting"],["humanistic","growth and self-worth"],["social-cultural","people and culture around us"]],
+  no: [["structuralism","an early school from about 1900, not a perspective used today"],["functionalism","an early school led by William James, not a perspective used today"],["introspection","an old method of looking inward, not a perspective"],["hypothesis","a testable prediction, not a perspective"],["placebo","a fake treatment used in experiments"],["case study","a research method, not a perspective"],["hindsight bias","a thinking error: \"I knew it all along\""],["correlation","a link between two things, not a perspective"]] },
+{ id: "methods", part: 1, title: "RESEARCH METHODS (ways to collect data)",
+  yes: [["experiment","manipulates a variable to find cause"],["case study","studies one person or group in depth"],["survey","asks many people questions"],["naturalistic observation","watches behavior in real settings"],["correlational study","measures how two things are linked"],["longitudinal study","follows the same people over years"],["cross-sectional study","compares different ages at one time"],["interview","asks people questions face to face"]],
+  no: [["hypothesis","a prediction to test, not a way to collect data"],["theory","an explanation that organizes ideas"],["placebo","a fake treatment, not a method"],["median","a statistic: the middle score"],["dependent variable","the thing that is measured, not a method"],["informed consent","an ethics rule"],["hindsight bias","a thinking error"],["standard deviation","a statistic for spread"]] },
+{ id: "stats", part: 1, title: "STATISTICS words",
+  yes: [["mean","the average"],["median","the middle score"],["mode","the most common score"],["range","highest minus lowest"],["standard deviation","how spread out scores are"],["normal curve","the bell-shaped distribution"],["skewed distribution","a lopsided distribution"],["statistical significance","results unlikely to be chance"],["correlation coefficient","r, from −1 to +1"],["effect size","how big a difference is"]],
+  no: [["hypothesis","a prediction, not a statistic"],["placebo","a fake treatment"],["case study","a research method"],["informed consent","an ethics rule"],["theory","an explanation"],["survey","a research method"],["double-blind","a way to run an experiment"],["hindsight bias","a thinking error"]] },
+{ id: "r70", part: 1, title: "correlations STRONGER than ±0.70",
+  yes: [["r = +0.92","0.92 is closer to 1 than 0.70"],["r = −0.85","the minus sign shows direction, not strength"],["r = −0.91","strong negative"],["r = +0.78","above 0.70"],["r = −0.74","above 0.70; minus is direction only"],["r = +0.99","almost perfect"],["r = −1.00","a perfect negative correlation"],["r = +0.81","above 0.70"]],
+  no: [["r = +0.30","weak: 0.30 is less than 0.70"],["r = −0.20","weak: 0.20 is less than 0.70"],["r = 0.00","no link at all"],["r = +0.65","0.65 is less than 0.70"],["r = −0.45","moderate: 0.45 is less than 0.70"],["r = +0.12","very weak"],["r = −0.69","just under 0.70"],["r = +1.40","impossible: r can't go past ±1"]] },
+{ id: "bias", part: 1, title: "BIASES and thinking errors",
+  yes: [["hindsight bias","\"I knew it all along\""],["overconfidence","thinking we know more than we do"],["confirmation bias","looking only for proof we're right"],["sampling bias","a sample that doesn't match the population"],["experimenter bias","the researcher's hopes affect results"],["social desirability bias","answering to look good"],["illusory correlation","seeing a link that isn't there"],["belief perseverance","holding a belief after it's disproved"]],
+  no: [["random assignment","a way to make groups fair; it fights bias"],["double-blind","hides who gets what; it fights bias"],["replication","repeating a study to check it"],["peer review","experts checking a study"],["random sample","everyone has an equal chance to be picked; it fights bias"],["informed consent","an ethics rule"],["operational definition","a clear, measurable definition"],["control group","the comparison group"]] },
+{ id: "ethics", part: 1, title: "ETHICS RULES for studies with people",
+  yes: [["informed consent","people agree knowing what's involved"],["keep data private","confidentiality"],["protect from harm","no lasting physical or mental harm"],["right to quit anytime","people can leave the study"],["explain study after","tell everyone the real purpose afterward"],["ethics board approval","an IRB reviews the study first"],["deception only if needed","only when no other way, and explained afterward"],["parent OK for kids","parents agree for children under 18"]],
+  no: [["random assignment","a research method, not an ethics rule"],["double-blind","a research method, not an ethics rule"],["use a placebo","a research tool, not an ethics rule"],["always pay people","payment is allowed but not required"],["random sample","a way to pick people, not an ethics rule"],["large sample","good science, not an ethics rule"],["replication","good science, not an ethics rule"],["operational definition","good science, not an ethics rule"]] },
+// ---------------- Unit 2: Biological bases of behavior
+{ id: "neuron", part: 2, title: "PARTS OF A NEURON",
+  yes: [["dendrites","branches that receive messages"],["axon","carries the message away"],["cell body","the soma, the cell's life center"],["soma","another name for the cell body"],["myelin sheath","fatty cover that speeds the message"],["axon terminals","ends of the axon that release chemicals"],["nodes of Ranvier","gaps in the myelin"],["terminal branches","the axon's end branches"]],
+  no: [["hippocampus","a brain structure for memory"],["cerebellum","a brain structure for balance"],["thalamus","the brain's sensory switchboard"],["amygdala","a brain structure for fear"],["retina","part of the eye"],["cochlea","part of the ear"],["pituitary gland","an endocrine gland"],["adrenal gland","an endocrine gland"]] },
+{ id: "nt", part: 2, title: "NEUROTRANSMITTERS",
+  yes: [["dopamine","movement, learning, reward"],["serotonin","mood, hunger, sleep"],["acetylcholine","muscles, learning, memory"],["GABA","the main 'slow down' messenger"],["glutamate","the main 'go' messenger, memory"],["norepinephrine","alertness and arousal"],["endorphins","the body's natural painkillers"],["substance P","sends pain signals"]],
+  no: [["insulin","a hormone from the pancreas"],["melatonin","a hormone from the pineal gland"],["cortisol","a stress hormone from the adrenal glands"],["testosterone","a sex hormone"],["estrogen","a sex hormone"],["thyroxine","a hormone from the thyroid"],["leptin","a hormone from fat cells"],["ghrelin","a hunger hormone from the stomach"]] },
+{ id: "endo", part: 2, title: "ENDOCRINE GLANDS",
+  yes: [["pituitary gland","the master gland"],["thyroid","controls metabolism"],["adrenal glands","fight-or-flight hormones"],["pancreas","insulin and blood sugar"],["pineal gland","melatonin and sleep"],["ovaries","female sex hormones"],["testes","male sex hormones"],["parathyroid","controls calcium"]],
+  no: [["hippocampus","a brain structure, not a gland"],["cerebellum","a brain structure, not a gland"],["pons","a brainstem part, not a gland"],["amygdala","a brain structure, not a gland"],["thalamus","a brain structure, not a gland"],["occipital lobe","the brain's vision area"],["corpus callosum","the band joining the brain's halves"],["Broca's area","a brain area for speaking"]] },
+{ id: "older", part: 2, title: "parts of the OLDER BRAIN (below the cortex)",
+  yes: [["medulla","brainstem: heartbeat and breathing"],["pons","brainstem: helps coordinate movement and sleep"],["reticular formation","brainstem: alertness"],["thalamus","sensory switchboard"],["cerebellum","the 'little brain': balance and timing"],["amygdala","limbic: fear and anger"],["hippocampus","limbic: new memories"],["hypothalamus","limbic: hunger, thirst, body temperature"]],
+  no: [["frontal lobe","part of the cortex"],["occipital lobe","part of the cortex"],["parietal lobe","part of the cortex"],["temporal lobe","part of the cortex"],["motor cortex","part of the cortex"],["Broca's area","part of the cortex"],["Wernicke's area","part of the cortex"],["prefrontal cortex","part of the cortex"]] },
+{ id: "symp", part: 2, title: "things the SYMPATHETIC system does",
+  yes: [["speeds up heartbeat","fight or flight"],["dilates pupils","lets in more light"],["slows digestion","energy goes to muscles instead"],["speeds up breathing","more oxygen"],["triggers sweating","cools the body for action"],["raises blood sugar","energy for action"],["relaxes the bladder","holds urine during an emergency"],["triggers adrenaline","tells the adrenal glands to release it"]],
+  no: [["slows heartbeat","the parasympathetic system calms"],["constricts pupils","the parasympathetic system does this"],["speeds digestion","the parasympathetic 'rest and digest'"],["slows breathing","the parasympathetic system calms"],["contracts the bladder","the parasympathetic system does this"],["rest and digest","the parasympathetic system's job"],["calms after stress","the parasympathetic system's job"],["stores energy","the parasympathetic system's job"]] },
+{ id: "scan", part: 2, title: "brain SCANS and recording tools",
+  yes: [["EEG","records electrical waves from the scalp"],["MEG","measures magnetic fields from brain activity"],["PET scan","tracks radioactive glucose"],["MRI","shows brain structure"],["fMRI","shows blood flow, so activity"],["CT scan","X-ray pictures of the brain"],["CAT scan","another name for a CT scan"],["single-cell recording","an electrode records one neuron"]],
+  no: [["myelin sheath","part of a neuron"],["corpus callosum","a brain structure"],["Broca's area","a brain area"],["plasticity","the brain's ability to change"],["hippocampus","a brain structure"],["glial cells","support cells in the nervous system"],["synapse","the gap between neurons"],["lateralization","each half of the brain has different jobs"]] },
+// ---------------- Unit 3: Sensation and perception
+{ id: "eye", part: 3, title: "PARTS OF THE EYE",
+  yes: [["cornea","the clear front cover"],["pupil","the opening that lets light in"],["iris","the colored ring of muscle"],["lens","focuses light"],["retina","the light-sensing back layer"],["fovea","the sharpest spot on the retina"],["optic nerve","carries signals to the brain"],["rods","see in dim light"],["cones","see color and detail"],["blind spot","where the optic nerve leaves"]],
+  no: [["cochlea","part of the inner ear"],["eardrum","part of the ear"],["hammer","a tiny ear bone"],["semicircular canals","balance, in the inner ear"],["auditory nerve","carries sound signals"],["taste buds","on the tongue"],["olfactory bulb","for smell"],["basilar membrane","inside the cochlea"],["oval window","part of the ear"]] },
+{ id: "ear", part: 3, title: "PARTS OF THE EAR",
+  yes: [["eardrum","shakes with sound waves"],["cochlea","snail-shaped tube in the inner ear"],["hammer","a middle-ear bone"],["anvil","a middle-ear bone"],["stirrup","a middle-ear bone"],["oval window","where the stirrup meets the cochlea"],["basilar membrane","holds the hair cells"],["hair cells","the hearing receptors"],["auditory nerve","carries sound to the brain"],["semicircular canals","balance, in the inner ear"]],
+  no: [["retina","part of the eye"],["cornea","part of the eye"],["iris","part of the eye"],["fovea","part of the eye"],["optic nerve","carries signals from the eye"],["rods","eye receptors"],["lens","part of the eye"],["pupil","part of the eye"],["olfactory bulb","for smell"]] },
+{ id: "gestalt", part: 3, title: "GESTALT principles (how we organize what we see)",
+  yes: [["proximity","near things group together"],["similarity","alike things group together"],["closure","we fill in gaps"],["continuity","we see smooth lines, not jagged ones"],["connectedness","linked things group together"],["figure-ground","separating an object from its background"],["common fate","things moving together group together"],["symmetry","we pair up mirror-image shapes"]],
+  no: [["retinal disparity","a depth cue"],["convergence","a depth cue"],["linear perspective","a depth cue"],["interposition","a depth cue"],["sensory adaptation","senses tuning out sameness"],["Weber's law","about noticing differences"],["transduction","changing energy into nerve signals"],["relative size","a depth cue"]] },
+{ id: "mono", part: 3, title: "MONOCULAR depth cues (work with one eye)",
+  yes: [["relative size","smaller looks farther"],["interposition","the blocked thing is farther"],["linear perspective","lines meet in the distance"],["texture gradient","detail fades with distance"],["relative height","higher in view looks farther"],["light and shadow","shading shows depth"],["relative motion","near things pass faster"],["motion parallax","another name for relative motion"]],
+  no: [["retinal disparity","binocular: needs both eyes"],["convergence","binocular: eyes turn inward"],["closure","a Gestalt grouping rule"],["proximity","a Gestalt grouping rule"],["color constancy","colors look the same in new light"],["phi phenomenon","an illusion of motion"],["figure-ground","a Gestalt rule"],["visual cliff","an experiment, not a cue"]] },
+{ id: "theory", part: 3, title: "THEORIES of how we sense",
+  yes: [["Young-Helmholtz","three kinds of cones (color)"],["trichromatic theory","three kinds of cones (color)"],["opponent-process","color pairs like red–green"],["place theory","pitch from where the cochlea vibrates"],["frequency theory","pitch from how fast neurons fire"],["volley principle","neurons take turns firing for high pitch"],["gate-control theory","the spinal cord 'gate' for pain"],["signal detection theory","noticing a signal depends on more than strength"]],
+  no: [["absolute threshold","a measure, not a theory"],["sensory adaptation","senses tuning out sameness"],["perceptual set","expectations shaping what we see"],["transduction","changing energy into nerve signals"],["accommodation","the lens changing shape to focus"],["blind spot","a part of the eye"],["interposition","a depth cue"],["McGurk effect","seeing lips changes what we hear"]] },
+{ id: "chem", part: 3, title: "words about TASTE and SMELL",
+  yes: [["taste buds","taste receptors on the tongue"],["umami","savory taste"],["gustation","the sense of taste"],["olfaction","the sense of smell"],["olfactory bulb","where smell signals go first"],["olfactory nerve","carries smell signals"],["sweet","a basic taste"],["sour","a basic taste"],["bitter","a basic taste"],["salty","a basic taste"]],
+  no: [["kinesthesia","sense of body position and movement"],["vestibular sense","sense of balance"],["cochlea","for hearing"],["rods","for vision"],["nociceptors","pain receptors"],["semicircular canals","for balance"],["retina","for vision"],["pitch","how high or low a sound is"]] },
+{ id: "body", part: 3, title: "words about BODY SENSES (touch, pain, balance)",
+  yes: [["kinesthesia","sense of body position and movement"],["vestibular sense","sense of balance"],["semicircular canals","balance organs in the inner ear"],["nociceptors","pain receptors"],["gate-control theory","explains pain"],["phantom limb","feeling in a missing limb"],["pressure","a basic skin sense"],["warmth","a basic skin sense"],["cold","a basic skin sense"]],
+  no: [["umami","a taste"],["gustation","the sense of taste"],["olfaction","the sense of smell"],["cones","for color vision"],["cochlea","for hearing"],["retina","for vision"],["pitch","about sound"],["fovea","for vision"],["taste buds","for taste"]] }
+];
+
+/* ===== Sound (Web Audio) ===== */
+let ac = null, muted = false;
+try { muted = localStorage.getItem(CONFIG.key + "-muted") === "1"; } catch (e) {}
+function A(){ if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === "suspended") ac.resume(); return ac; }
+function beep(type, f1, f2, dur, vol, delay){
+  if (muted) return; const a = A(); if (!a) return;
+  const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const S = {
+  step(){ beep("square", 220, 0, .04, .03); },
+  chomp(){ beep("square", 520, 260, .09, .06); beep("square", 700, 350, .09, .05, .1); },
+  wrong(){ beep("sawtooth", 300, 90, .5, .07); },
+  hit(){ for (let i = 0; i < 4; i++) beep("square", 600 - i * 120, 0, .08, .06, i * .09); },
+  level(){ [523, 659, 784, 1047].forEach((f, i) => beep("square", f, 0, .12, .05, i * .12)); },
+  spawn(){ beep("triangle", 120, 400, .3, .05); },
+  over(){ [392, 330, 262, 196].forEach((f, i) => beep("triangle", f, 0, .25, .07, i * .25)); }
+};
+const muteBtn = document.getElementById("mute");
+muteBtn.textContent = muted ? "🔇" : "🔊";
+muteBtn.onclick = () => { muted = !muted; muteBtn.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem(CONFIG.key + "-muted", muted ? "1" : "0"); } catch (e) {} };
+
+/* ===== Sprites (original drawings) ===== */
+const CHOMPER = '<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#7dff6b" stroke="#1d5c17" stroke-width="5"/>' +
+  '<ellipse cx="50" cy="52" rx="46" ry="16" fill="none" stroke="#3fe0d0" stroke-width="3" transform="rotate(30 50 52)" opacity=".8"/>' +
+  '<circle cx="36" cy="40" r="8" fill="#fff"/><circle cx="64" cy="40" r="8" fill="#fff"/><circle cx="38" cy="41" r="4" fill="#111"/><circle cx="66" cy="41" r="4" fill="#111"/>' +
+  '<g class="mouth" style="transform-origin:50px 66px"><path d="M30,62 Q50,86 70,62 Z" fill="#7a1020"/><rect x="40" y="62" width="7" height="6" fill="#fff"/><rect x="53" y="62" width="7" height="6" fill="#fff"/></g></svg>';
+const RADICAL = '<svg viewBox="0 0 100 100"><path d="M14,72 Q26,52 40,70 T66,66 T84,46" fill="none" stroke="#b06bff" stroke-width="20" stroke-linecap="round"/>' +
+  '<path d="M14,72 Q26,52 40,70 T66,66 T84,46" fill="none" stroke="#5a2a99" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>' +
+  '<circle cx="80" cy="40" r="5" fill="#fff"/><circle cx="81" cy="41" r="2.5" fill="#111"/><path d="M70,30 Q82,14 94,30" fill="none" stroke="#ff4d5e" stroke-width="4"/>' +
+  '<rect x="66" y="28" width="7" height="10" rx="3" fill="#ff4d5e"/><rect x="91" y="28" width="7" height="10" rx="3" fill="#ff4d5e"/>' +
+  '<path d="M30,8 L30,28" stroke="#ffd447" stroke-width="4"/><path d="M30,8 L42,12 L42,18 L30,14" fill="#ffd447"/><ellipse cx="26" cy="29" rx="6" ry="4.5" fill="#ffd447"/></svg>';
+
+/* ===== Game state ===== */
+const COLS = 6, ROWS = 5;
+const board = document.getElementById("board");
+let cells = [], grid = [], player = { c: 0, r: 0 }, enemies = [], deck = [], rule = null;
+let level = 1, score = 0, lives = 3, left = 0, state = "menu", mode = "all", practice = false;
+let misses = [], enemyTimer = null, spawnTimer = null, best = 0, correctTotal = 0, wrongTotal = 0;
+try { best = +localStorage.getItem(CONFIG.key + "-best") || 0; } catch (e) {}
+
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  const d = document.createElement("div"); d.className = "cell"; d.dataset.c = c; d.dataset.r = r;
+  d.addEventListener("pointerdown", e => { e.preventDefault(); tapCell(c, r); });
+  board.appendChild(d); cells.push(d);
+}
+const pEl = document.createElement("div"); pEl.className = "sprite"; pEl.id = "player"; pEl.innerHTML = CHOMPER; board.appendChild(pEl);
+
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function cellAt(c, r){ return cells[r * COLS + c]; }
+function place(el, c, r){
+  const b = board.getBoundingClientRect(), w = (b.width - 8 - 5 * 4) / COLS, h = (b.height - 8 - 4 * 4) / ROWS;
+  el.style.width = w + "px"; el.style.height = h + "px"; el.style.left = (c * (w + 4)) + "px"; el.style.top = (r * (h + 4)) + "px";
+}
+window.addEventListener("resize", () => { place(pEl, player.c, player.r); enemies.forEach(e => place(e.el, e.c, e.r)); });
+
+function mark(){ cells.forEach((d, i) => d.classList.toggle("here", i === player.r * COLS + player.c)); }
+function hud(){
+  document.getElementById("score").textContent = score; document.getElementById("level").textContent = level;
+  document.getElementById("left").textContent = left;
+  document.getElementById("lives").innerHTML = "LIVES " + "<span></span>".repeat(Math.max(0, lives));
+}
+function modeName(k){ const m = CONFIG.modes.find(x => x.key === k); return m ? m.label : k; }
+function buildDeck(){
+  deck = shuffle(RULES.filter(r => mode === "all" || String(r.part) === mode).slice());
+}
+function newLevel(){
+  if (!deck.length) buildDeck();
+  rule = deck.shift();
+  document.getElementById("ruleText").textContent = rule.title;
+  const nYes = Math.min(14, 9 + Math.floor(level / 3)), total = COLS * ROWS;
+  const yes = [], no = [];
+  while (yes.length < nYes) yes.push(...shuffle(rule.yes.slice()));
+  while (no.length < total - nYes) no.push(...shuffle(rule.no.slice()));
+  grid = shuffle(yes.slice(0, nYes).map(x => ({ t: x[0], note: x[1], ok: true })).concat(no.slice(0, total - nYes).map(x => ({ t: x[0], note: x[1], ok: false }))));
+  grid.forEach((g, i) => { g.eaten = false; cells[i].textContent = g.t; cells[i].className = "cell"; });
+  left = nYes; player = { c: 0, r: 0 }; place(pEl, 0, 0); mark();
+  clearEnemies(); hud();
+}
+function clearEnemies(){ enemies.forEach(e => e.el.remove()); enemies = []; clearInterval(enemyTimer); clearTimeout(spawnTimer); }
+function startEnemies(){
+  clearInterval(enemyTimer); clearTimeout(spawnTimer);
+  if (practice) return;
+  const maxE = 1 + Math.floor((level - 1) / 3);
+  const spawnNext = () => { if (state !== "play") return; if (enemies.length < maxE) spawn(); spawnTimer = setTimeout(spawnNext, Math.max(3500, 9000 - level * 400)); };
+  spawnTimer = setTimeout(spawnNext, Math.max(3000, 7000 - level * 300));
+  enemyTimer = setInterval(moveEnemies, Math.max(450, 1150 - level * 55));
+}
+function spawn(){
+  const side = Math.floor(Math.random() * 4);
+  let c, r;
+  if (side === 0) { c = 0; r = Math.floor(Math.random() * ROWS); } else if (side === 1) { c = COLS - 1; r = Math.floor(Math.random() * ROWS); }
+  else if (side === 2) { r = 0; c = Math.floor(Math.random() * COLS); } else { r = ROWS - 1; c = Math.floor(Math.random() * COLS); }
+  if (Math.abs(c - player.c) + Math.abs(r - player.r) < 3) { c = COLS - 1 - player.c; r = ROWS - 1 - player.r; }
+  const el = document.createElement("div"); el.className = "sprite enemy"; el.innerHTML = RADICAL; board.appendChild(el);
+  enemies.push({ c, r, el }); place(el, c, r); S.spawn();
+}
+function moveEnemies(){
+  if (state !== "play") return;
+  enemies.forEach(e => {
+    let dc = 0, dr = 0;
+    if (Math.random() < .6) { const ddc = player.c - e.c, ddr = player.r - e.r; if (Math.abs(ddc) > Math.abs(ddr)) dc = Math.sign(ddc); else dr = Math.sign(ddr); }
+    else { [[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random() * 4)].forEach((v, i) => { if (i === 0) dc = v; else dr = v; }); }
+    e.c = Math.max(0, Math.min(COLS - 1, e.c + dc)); e.r = Math.max(0, Math.min(ROWS - 1, e.r + dr)); place(e.el, e.c, e.r);
+  });
+  checkHit();
+}
+function checkHit(){
+  if (state !== "play") return;
+  if (enemies.some(e => e.c === player.c && e.r === player.r)) {
+    S.hit(); lives--; hud(); clearEnemies();
+    if (lives <= 0) return gameOver();
+    showBox('<div class="box oops"><h2>' + CONFIG.enemyCaught + "</h2><p>" + CONFIG.enemyBlurb + '</p><p class="big">Lives left: ' + lives + "</p>" +
+      '<button class="btn" id="okBtn">Keep going</button></div>', () => { state = "play"; startEnemies(); });
+  }
+}
+function move(dir){
+  if (state !== "play") return;
+  const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+  const c = player.c + d[0], r = player.r + d[1];
+  if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return;
+  player.c = c; player.r = r; place(pEl, c, r); mark(); S.step(); checkHit();
+}
+function chomp(){
+  if (state !== "play") return;
+  const i = player.r * COLS + player.c, g = grid[i];
+  if (g.eaten) return;
+  pEl.classList.remove("chomp"); void pEl.offsetWidth; pEl.classList.add("chomp");
+  if (g.ok) {
+    g.eaten = true; cells[i].classList.add("eaten", "flash"); score += 5 * level; correctTotal++; left--; S.chomp(); hud();
+    if (left === 0) levelDone();
+  } else {
+    S.wrong(); lives--; wrongTotal++; hud(); clearEnemies();
+    misses.push({ rule: rule.title, item: g.t, why: g.note });
+    if (lives <= 0) {
+      state = "pause";
+      return showBox('<div class="box oops"><h2>Not a match</h2><p><span class="item">' + g.t + '</span></p><p class="big">' + g.note + '</p><p>Rule: chomp every ' + rule.title + '</p><button class="btn" id="okBtn">See my results</button></div>', gameOver);
+    }
+    showBox('<div class="box oops"><h2>Not a match</h2><p><span class="item">' + g.t + '</span></p><p class="big">' + g.note + "</p><p>Rule: chomp every " + rule.title + "</p><p>Lives left: " + lives + "</p>" +
+      '<button class="btn" id="okBtn">Got it</button></div>', () => { state = "play"; startEnemies(); });
+  }
+}
+function tapCell(c, r){
+  A();
+  if (state !== "play") return;
+  if (c === player.c && r === player.r) return chomp();
+  const dc = c - player.c, dr = r - player.r;
+  if (Math.abs(dc) + Math.abs(dr) === 1) move(dc === 1 ? "right" : dc === -1 ? "left" : dr === 1 ? "down" : "up");
+  else if (Math.abs(dc) >= Math.abs(dr)) move(dc > 0 ? "right" : "left"); else move(dr > 0 ? "down" : "up");
+}
+function levelDone(){
+  state = "pause"; clearEnemies(); S.level();
+  const bonus = 10 * level; score += bonus; hud();
+  showBox('<div class="box"><h2>Level ' + level + ' cleared!</h2><p>You found every ' + rule.title + ".</p><p class=\"big\">Bonus +" + bonus + "</p>" +
+    '<button class="btn" id="okBtn">Next level →</button></div>', () => { level++; if (level % 4 === 0 && lives < 5) { lives++; } newLevel(); preview(); });
+}
+function preview(){
+  state = "pause";
+  showBox('<div class="box"><h2>Level ' + level + "</h2><p>Chomp every</p><p class=\"big\" style=\"color:var(--lime)\">" + rule.title + "</p>" +
+    (practice ? "<p class=\"keys\">Practice mode: no " + CONFIG.enemyPlural + ".</p>" : "<p class=\"keys\">Watch out for " + CONFIG.enemyPlural + ". A wrong chomp costs a life.</p>") +
+    '<button class="btn" id="okBtn">Go!</button></div>', () => { state = "play"; startEnemies(); });
+}
+function gameOver(){
+  state = "over"; clearEnemies(); S.over();
+  if (score > best) { best = score; try { localStorage.setItem(CONFIG.key + "-best", best); } catch (e) {} }
+  const list = misses.length ? "<ul class=\"misses\">" + misses.map(m => "<li><b>" + m.item + "</b> — " + m.why + " <span class=\"keys\">(" + m.rule + ")</span></li>").join("") + "</ul>"
+    : "<p>No wrong chomps at all.</p>";
+  showBox('<div class="box"><h2>Game over</h2><p class="big">Score ' + score + " · reached level " + level + "</p><p>Best on this device: " + best + "</p>" +
+    "<p>Right chomps: " + correctTotal + " · wrong chomps: " + wrongTotal + "</p><h2 style=\"margin-top:12px\">Review your misses</h2>" + list +
+    '<button class="btn" id="againBtn">Play again</button><button class="btn alt" id="copyBtn">Copy my results</button><button class="btn alt" id="menuBtn">Menu</button><textarea id="dump" readonly></textarea></div>');
+  document.getElementById("againBtn").onclick = () => startGame();
+  document.getElementById("menuBtn").onclick = menu;
+  document.getElementById("copyBtn").onclick = function(){
+    const t = [CONFIG.title + " — " + new Date().toLocaleString(), "Mode: " + modeName(mode) + (practice ? " (practice)" : ""),
+      "Score " + score + ", reached level " + level, "Right chomps " + correctTotal + ", wrong chomps " + wrongTotal, "", "Misses:"].concat(misses.map(m => "- " + m.item + " (" + m.rule + "): " + m.why)).join("\n");
+    const b = this, box = document.getElementById("dump");
+    const manual = () => { box.style.display = "block"; box.value = t; box.select(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied ✓"; }, manual); else manual();
+  };
+}
+function showBox(html, onOk){
+  const ov = document.getElementById("ov"); document.getElementById("ovBox").outerHTML = '<div id="ovBox">' + html + "</div>";
+  ov.classList.add("show");
+  const ok = document.getElementById("okBtn");
+  if (ok) { ok.focus(); ok.onclick = () => { ov.classList.remove("show"); if (onOk) onOk(); }; }
+}
+function startGame(){
+  A(); level = 1; score = 0; lives = 3; misses = []; correctTotal = 0; wrongTotal = 0; buildDeck(); newLevel(); preview();
+}
+function menu(){
+  state = "menu"; clearEnemies();
+  showBox('<div class="box"><h1>' + CONFIG.title.toUpperCase() + "</h1><p>" + CONFIG.subtitle + "</p>" +
+    '<p>Move your Chomper around the board and chomp every square that fits the rule. A wrong chomp costs a life. ' +
+    CONFIG.enemyPlural + " roam the board — don't let one land on you.</p>" +
+    '<p class="keys">Arrow keys or WASD to move · SPACE to chomp · P to pause<br>On a tablet or phone: use the buttons, or tap a square next to you.</p>' +
+    '<p style="margin-top:10px"><b>Which part of the unit?</b></p><div class="choice" id="modes">' +
+    CONFIG.modes.map(m => '<button data-m="' + m.key + '">' + m.label + "</button>").join("") + "</div>" +
+    '<div class="choice" id="pr"><button data-p="0">' + CONFIG.enemyPlural + ' on</button><button data-p="1">Practice (no ' + CONFIG.enemyPlural.toLowerCase() + ")</button></div>" +
+    "<p class=\"keys\">Best score on this device: " + best + "</p>" +
+    '<button class="btn" id="okBtn">Start</button></div>', startGame);
+  const setM = () => { document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+    document.querySelectorAll("#pr button").forEach(b => b.classList.toggle("on", (b.dataset.p === "1") === practice)); };
+  document.querySelectorAll("#modes button").forEach(b => b.onclick = () => { mode = b.dataset.m; setM(); });
+  document.querySelectorAll("#pr button").forEach(b => b.onclick = () => { practice = b.dataset.p === "1"; setM(); });
+  setM();
+}
+function togglePause(){
+  if (state === "play") { state = "pause"; clearInterval(enemyTimer); clearTimeout(spawnTimer);
+    showBox('<div class="box"><h2>Paused</h2><p>Chomp every <b style="color:var(--lime)">' + rule.title + "</b></p>" + '<button class="btn" id="okBtn">Resume</button></div>', () => {
+      state = "play"; if (!practice) { enemyTimer = setInterval(moveEnemies, Math.max(450, 1150 - level * 55)); const maxE = 1 + Math.floor((level - 1) / 3);
+        const spawnNext = () => { if (state !== "play") return; if (enemies.length < maxE) spawn(); spawnTimer = setTimeout(spawnNext, Math.max(3500, 9000 - level * 400)); };
+        spawnTimer = setTimeout(spawnNext, 4000); } });
+  }
+}
+document.getElementById("pauseBtn").onclick = togglePause;
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (document.getElementById("ov").classList.contains("show")) {
+    if ((k === "enter" || k === " ") && document.getElementById("okBtn")) { e.preventDefault(); document.getElementById("okBtn").click(); }
+    return;
+  }
+  const map = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right" };
+  if (map[k]) { e.preventDefault(); move(map[k]); }
+  else if (k === " " || k === "enter") { e.preventDefault(); chomp(); }
+  else if (k === "p" || k === "escape") togglePause();
+});
+document.querySelectorAll(".pad [data-d]").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); A(); move(b.dataset.d); }));
+document.getElementById("chompBtn").addEventListener("pointerdown", e => { e.preventDefault(); A(); chomp(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) togglePause(); });
+
+hud(); menu();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {}); }); }
+</script>
+</body>
+</html>

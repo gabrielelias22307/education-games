@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biological Bases Vocab Challenge</title>
+  <style>
+    :root{
+      --bg1:#07101f; --bg2:#0f1a33; --panel:#132442; --panel2:#172c50; --line:#304a7a;
+      --text:#edf4ff; --muted:#aab9d7; --accent:#78bcff; --accent2:#9b7dff; --gold:#ffdc76;
+      --green:#34d27d; --red:#ff7373; --yellow:#ffd057; --shadow:0 14px 34px rgba(0,0,0,.28); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text); font-family:Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(155,125,255,.18), transparent 25%),
+        radial-gradient(circle at top left, rgba(120,188,255,.14), transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1280px; margin:0 auto; padding:24px;}
+    .hero{
+      background:linear-gradient(135deg, rgba(120,188,255,.16), rgba(155,125,255,.14));
+      border:1px solid var(--line); border-radius:28px; padding:28px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .hero:after{content:""; position:absolute; right:-60px; top:-80px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.06);}
+    h1{margin:0 0 10px; font-size:2.3rem; line-height:1.08;}
+    .subtitle{color:var(--muted); max-width:980px; font-size:1.02rem;}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .badge{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); font-weight:800; font-size:.9rem;}
+    .layout{display:grid; grid-template-columns:1.55fr .8fr; gap:22px; margin-top:20px;}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);}
+    .topbar{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0;}
+    button{border:none; border-radius:14px; padding:12px 16px; cursor:pointer; font-weight:800; font-size:.95rem; transition:.18s ease;}
+    .btn-primary{background:linear-gradient(135deg, #a7d6ff, #78bcff); color:#07101f;}
+    .btn-secondary{background:#1a3159; color:var(--text); border:1px solid var(--line);}
+    .btn-primary:hover,.btn-secondary:hover{transform:translateY(-1px)}
+    .hud{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px;}
+    .stat{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center;}
+    .label{color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em;}
+    .value{font-size:1.45rem; font-weight:900; margin-top:6px;}
+    .progress-shell{background:#0a1530; border:1px solid var(--line); border-radius:999px; overflow:hidden; height:18px; margin:12px 0 18px;}
+    .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease;}
+    .section-title{display:inline-block; padding:7px 12px; border-radius:999px; background:rgba(120,188,255,.12); color:#d2e8ff; border:1px solid rgba(120,188,255,.2); font-weight:800; font-size:.88rem; margin-bottom:10px;}
+    .question-card{background:linear-gradient(180deg, #11213f, #10203a); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:10px;}
+    .question-meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.92rem; margin-bottom:12px;}
+    .prompt{font-size:1.16rem; line-height:1.5; margin-bottom:16px;}
+    .choices{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+    .choice-btn{background:#182d52; color:var(--text); border:1px solid var(--line); padding:16px; border-radius:16px; text-align:left; font-size:1rem; font-weight:800;}
+    .choice-btn:hover{background:#21406f; transform:translateY(-1px)}
+    .choice-btn.locked{opacity:.88; cursor:default}
+    .choice-btn.correct{background:rgba(52,210,125,.18); border-color:rgba(52,210,125,.7); color:#e4ffef;}
+    .choice-btn.incorrect{background:rgba(255,115,115,.18); border-color:rgba(255,115,115,.7); color:#ffe8e8;}
+    .feedback{display:none; margin-top:16px; border-radius:16px; padding:16px; border:1px solid var(--line); background:#0f1d36;}
+    .feedback.show{display:block}
+    .feedback.good{border-color:rgba(52,210,125,.55); background:rgba(52,210,125,.10);}
+    .feedback.bad{border-color:rgba(255,115,115,.45); background:rgba(255,115,115,.09);}
+    .feedback h3{margin:0 0 8px; font-size:1rem;}
+    .small{color:var(--muted); font-size:.92rem}
+    .next-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    .list{display:grid; gap:10px;}
+    .mini-card{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px;}
+    .mini-card h3{margin:0 0 8px; color:#dbebff; font-size:1rem;}
+    .mini-card p,.mini-card li{color:var(--muted);}
+    .mini-card ul{margin:8px 0 0 18px; padding:0;}
+    a{color:#b7dcff; text-decoration:none; font-weight:800;}
+    a:hover{text-decoration:underline}
+    .final-screen{display:none; margin-top:18px; border:1px solid var(--line); border-radius:20px; padding:20px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+    .final-screen.show{display:block}
+    .rank{font-size:1.35rem; font-weight:900; color:var(--gold); margin:8px 0;}
+    .review-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+    .pill{display:inline-block; padding:4px 9px; border-radius:999px; font-size:.8rem; font-weight:800; margin-left:6px;}
+    .pill-easy{background:rgba(52,210,125,.15); color:#a7f1c5;}
+    .pill-med{background:rgba(255,208,87,.14); color:#ffe4a7;}
+    .pill-hard{background:rgba(255,115,115,.12); color:#ffc1c1;}
+    .pill-boss{background:rgba(155,125,255,.18); color:#e1d1ff;}
+    .tip-box{background:linear-gradient(180deg, rgba(255,220,118,.12), rgba(255,220,118,.06)); border:1px solid rgba(255,220,118,.35);}
+    .boss-banner{margin-top:10px; display:none; padding:10px 12px; border-radius:14px; background:rgba(155,125,255,.14); border:1px solid rgba(155,125,255,.35); font-weight:900; color:#e6ddff;}
+    .show-boss{display:block}
+    @media (max-width: 980px){ .layout{grid-template-columns:1fr;} .hud{grid-template-columns:1fr 1fr;} .choices{grid-template-columns:1fr;} .review-grid{grid-template-columns:1fr;} }
+    @media print{ .topbar{display:none} body{background:white;color:black} .panel,.hero,.question-card,.mini-card,.stat,.feedback,.final-screen{box-shadow:none;background:white;color:black;border:1px solid #ccc} a{color:black} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>👁️ Sensation and Perception — Unit 3 Vocab Challenge</h1>
+      <div class="subtitle">
+        A game run through <strong>90 questions</strong> on the key terms of AP Psychology Unit 3
+        &mdash; multiple-choice rounds, boss rounds, streaks, accuracy and targeted review of
+        whatever you miss. Covers <strong>sensation and perception, thresholds, attention,
+        the eye and color vision, Gestalt and depth, hearing, touch and pain, balance,
+        taste and smell</strong>.
+      </div>
+      <div class="badges">
+        <span class="badge">AP Psychology</span>
+        <span class="badge">Unit 3 · Sensation and Perception</span>
+        <span class="badge">90 Questions</span>
+        <span class="badge">9 Boss Rounds</span>
+      </div>
+    </section>
+
+    <div class="topbar">
+      <button class="btn-primary" onclick="startGame()">Start / Restart Challenge</button>
+      <button class="btn-secondary" onclick="toggleLinks()">Show / Hide Review Links</button>
+      <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="hud">
+            <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+            <div class="stat"><div class="label">Streak</div><div class="value" id="streak">0</div></div>
+            <div class="stat"><div class="label">Question</div><div class="value" id="qCount">1 / 90</div></div>
+            <div class="stat"><div class="label">Accuracy</div><div class="value" id="accuracy">0%</div></div>
+            <div class="stat"><div class="label">Boss Wins</div><div class="value" id="bossWins">0</div></div>
+          </div>
+
+          <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="section-title" id="sectionTitle">Mission Section</div>
+          <div class="boss-banner" id="bossBanner">⚔️ Boss Round</div>
+
+          <div class="question-card" id="questionCard">
+            <div class="question-meta">
+              <div id="difficultyLabel">Difficulty</div>
+              <div id="topicLabel">Topic</div>
+            </div>
+
+            <div class="prompt" id="promptText">Press <strong>Start / Restart Challenge</strong> to begin.</div>
+            <div class="choices" id="choicesBox"></div>
+
+            <div class="feedback" id="feedbackBox">
+              <h3 id="feedbackTitle">Feedback</h3>
+              <div class="explanation" id="feedbackText"></div>
+              <div class="small" id="feedbackLink"></div>
+              <div class="next-row">
+                <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="final-screen" id="finalScreen">
+            <h2>🏁 Challenge Complete</h2>
+            <div class="rank" id="rankText">Rank</div>
+            <p id="summaryText"></p>
+            <div class="review-grid" id="reviewGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel tip-box">
+          <div class="section-title">What to Lock In</div>
+          <div class="list">
+            <div class="mini-card">
+              <h3>Thresholds in one breath</h3>
+              <ul>
+                <li><strong>Absolute threshold</strong>: faintest you detect 50% of the time</li>
+                <li><strong>Difference threshold</strong>: smallest change; <strong>Weber's law</strong> = a constant percentage</li>
+                <li><strong>Signal detection</strong>: hits, misses, false alarms, correct rejections</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Paired theories</h3>
+              <ul>
+                <li>Color: <strong>trichromatic</strong> (cones) + <strong>opponent-process</strong> (pairs, afterimages)</li>
+                <li>Pitch: <strong>place</strong> (high) + <strong>frequency</strong> (low)</li>
+                <li>Pain: <strong>gate-control</strong> (Melzack and Wall)</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Traps that cost the most marks</h3>
+              <ul>
+                <li>Mixing up <strong>sensory adaptation</strong> (receptors) and <strong>perceptual adaptation</strong> (goggles)</li>
+                <li>Mixing up <strong>accommodation</strong> (lens) and <strong>convergence</strong> (eyes turn in)</li>
+                <li>Rods = dim light; cones = color and detail</li>
+                <li>Conduction (eardrum, bones) vs. sensorineural (hair cells, nerve) hearing loss</li>
+                <li>Smell is the one sense that skips the thalamus</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="linksPanel" style="display:none;">
+          <div class="section-title">Review Links</div>
+          <div class="list">
+            <div class="mini-card"><h3><a href="https://openstax.org/books/psychology-2e/pages/5-introduction" target="_blank">OpenStax Psychology: Sensation and Perception</a></h3><p>A free textbook chapter on every sense.</p></div>
+            <div class="mini-card"><h3><a href="https://www.khanacademy.org/science/ap-psychology" target="_blank">Khan Academy: AP Psychology</a></h3><p>Free videos and practice.</p></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questions = [{"section": "1 Sensing and perceiving", "difficulty": "Easy", "q": "Taking in energy from the world through the sense organs is…", "choices": ["attention", "adaptation", "sensation", "perception"], "a": 2, "exp": "Perception is what the brain does with it next.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Easy", "q": "Organizing and interpreting sensory information is…", "choices": ["sensation", "accommodation", "perception", "transduction"], "a": 2, "exp": "Recognizing a face is perception.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Medium", "q": "Converting light or sound into neural signals is…", "choices": ["adaptation", "perception", "convergence", "transduction"], "a": 3, "exp": "Every sense does it, with its own receptors.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Medium", "q": "Building a perception up from raw sensory details is…", "choices": ["selective attention", "parallel processing", "top-down processing", "bottom-up processing"], "a": 3, "exp": "It starts at the sensory receptors.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Medium", "q": "Using knowledge and expectations to interpret what you sense is…", "choices": ["transduction", "top-down processing", "sensory adaptation", "bottom-up processing"], "a": 1, "exp": "Reading messy handwriting uses it.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Easy", "q": "Focusing awareness on one stimulus is…", "choices": ["perceptual set", "selective attention", "convergence", "sensory adaptation"], "a": 1, "exp": "You can't attend to everything at once.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Medium", "q": "Hearing your name across a noisy party is the…", "choices": ["cocktail party effect", "McGurk effect", "phi phenomenon", "placebo effect"], "a": 0, "exp": "An example of selective attention.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Medium", "q": "Missing a gorilla in a video because you were counting passes is…", "choices": ["prosopagnosia", "blindsight", "change blindness", "inattentional blindness"], "a": 3, "exp": "About half the viewers in the original study missed it.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Hard", "q": "Failing to notice that a different person replaced the one you were talking to is…", "choices": ["sensory adaptation", "change blindness", "perceptual adaptation", "inattentional blindness"], "a": 1, "exp": "A close cousin of inattentional blindness.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "1 Sensing and perceiving", "difficulty": "Boss", "q": "You can read \"Th3 qu1ck br0wn f0x\" easily. Which kind of processing helps most?", "choices": ["top-down processing", "bottom-up processing", "transduction", "sensory adaptation"], "a": 0, "exp": "Your knowledge of words fills in what the odd symbols leave out.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": true}, {"section": "2 Thresholds", "difficulty": "Easy", "q": "The faintest stimulus a person can detect half the time is the…", "choices": ["subliminal level", "absolute threshold", "difference threshold", "just noticeable difference"], "a": 1, "exp": "On a clear dark night, a candle flame about 30 miles away.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Medium", "q": "The smallest change a person can notice half the time is the…", "choices": ["absolute threshold", "pain threshold", "signal threshold", "difference threshold"], "a": 3, "exp": "Also called the just noticeable difference.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Medium", "q": "Weber's law says noticeable differences depend on a constant…", "choices": ["amount", "number of receptors", "percentage", "time"], "a": 2, "exp": "About 2 percent for weight.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Medium", "q": "The theory that detection depends on expectations, motivation and alertness is…", "choices": ["signal detection theory", "gate-control theory", "Weber's law", "place theory"], "a": 0, "exp": "It explains why a tired lifeguard misses more.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Medium", "q": "Saying \"yes, it's there\" when nothing is there is a…", "choices": ["miss", "hit", "correct rejection", "false alarm"], "a": 3, "exp": "A detector who is quick to say \"yes\" makes more of these.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Easy", "q": "Stimuli below the threshold of awareness are…", "choices": ["salient", "primed", "subliminal", "adapted"], "a": 2, "exp": "\"Sub-limen\" means below the threshold.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Medium", "q": "Quietly activating related ideas without awareness is…", "choices": ["priming", "accommodation", "convergence", "transduction"], "a": 0, "exp": "Subliminal priming can have brief effects.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Easy", "q": "No longer noticing a constant smell is…", "choices": ["perceptual set", "sensory adaptation", "selective attention", "accommodation"], "a": 1, "exp": "Receptors fire less when nothing changes.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Hard", "q": "Subliminal ads secretly changing what people buy for weeks…", "choices": ["is not supported by research", "is the basis of Weber's law", "works only on children", "is proven by many studies"], "a": 0, "exp": "Priming effects are small and short.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "2 Thresholds", "difficulty": "Boss", "q": "You notice a 1-pound difference with 50 pounds but not with 100 pounds. What explains this?", "choices": ["Weber's law", "signal detection theory", "sensory adaptation", "the absolute threshold"], "a": 0, "exp": "The change must be a constant percentage: 1 pound is 2% of 50 but only 1% of 100.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": true}, {"section": "3 Expectations", "difficulty": "Easy", "q": "A mental readiness to perceive one thing and not another is a…", "choices": ["schema", "receptor field", "threshold", "perceptual set"], "a": 3, "exp": "Expectations shape what we see.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "3 Expectations", "difficulty": "Medium", "q": "Seeing the same mark as B among letters and 13 among numbers shows the power of…", "choices": ["accommodation", "context", "transduction", "retinal disparity"], "a": 1, "exp": "Same marks, different surroundings.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "3 Expectations", "difficulty": "Medium", "q": "Mental frameworks built from experience are…", "choices": ["thresholds", "feature detectors", "schemas", "cones"], "a": 2, "exp": "They guide what we expect to see.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "3 Expectations", "difficulty": "Hard", "q": "Thirsty people judge a water bottle as closer. This shows perception is shaped by…", "choices": ["retinal disparity", "the blind spot", "motivation", "Weber's law"], "a": 2, "exp": "Our needs and goals color perception.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": false}, {"section": "3 Expectations", "difficulty": "Boss", "q": "After hearing a song's lyrics, you suddenly \"hear\" words in a scrambled recording that you couldn't hear before. Which idea explains this best?", "choices": ["the opponent-process theory", "the phi phenomenon", "sensory adaptation", "a perceptual set created by expectation"], "a": 3, "exp": "Knowing what to expect sets you up to perceive it.", "link": ["OpenStax Psychology: Sensation versus Perception", "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"], "boss": true}, {"section": "4 The eye", "difficulty": "Easy", "q": "The color we see depends on light's…", "choices": ["temperature", "wavelength", "amplitude", "speed"], "a": 1, "exp": "Short waves look blue-violet; long waves look red.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "A light's brightness depends on its…", "choices": ["amplitude", "angle", "wavelength", "hue"], "a": 0, "exp": "Taller waves look brighter.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Easy", "q": "The clear outer layer that protects the eye and bends light is the…", "choices": ["iris", "retina", "lens", "cornea"], "a": 3, "exp": "Light passes through it first.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Easy", "q": "The opening that lets light into the eye is the…", "choices": ["iris", "lens", "pupil", "fovea"], "a": 2, "exp": "The iris widens or narrows it.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "The colored muscle ring that controls the pupil is the…", "choices": ["iris", "retina", "sclera", "cornea"], "a": 0, "exp": "It adjusts to bright and dim light.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "The lens changing shape to focus is…", "choices": ["accommodation", "convergence", "transduction", "adaptation"], "a": 0, "exp": "Close objects make the lens thicker.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Easy", "q": "The light-sensitive layer at the back of the eye is the…", "choices": ["pupil", "cornea", "lens", "retina"], "a": 3, "exp": "It holds the rods and cones.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "Receptors that work in dim light and see black, white and gray are…", "choices": ["bipolar cells", "ganglion cells", "rods", "cones"], "a": 2, "exp": "They also handle peripheral vision.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "Receptors for color and fine detail are…", "choices": ["hair cells", "nociceptors", "cones", "rods"], "a": 2, "exp": "They cluster in the fovea.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Medium", "q": "The spot of sharpest central vision is the…", "choices": ["blind spot", "fovea", "iris", "optic disc"], "a": 1, "exp": "Packed with cones.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Hard", "q": "The nerve that carries visual signals to the brain is the…", "choices": ["auditory nerve", "optic nerve", "olfactory nerve", "vagus nerve"], "a": 1, "exp": "Where it leaves the eye is the blind spot.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "4 The eye", "difficulty": "Boss", "q": "Why can you see a dim star better by looking slightly to the side of it?", "choices": ["Rods, which work in dim light, are mostly outside the fovea", "The blind spot is in the fovea", "The lens can't focus straight ahead at night", "Cones work best in the dark"], "a": 0, "exp": "Looking off-center lands the faint light on rod-rich parts of the retina.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": true}, {"section": "5 Color and form", "difficulty": "Medium", "q": "Neurons that respond to edges, angles and movement are…", "choices": ["nociceptors", "feature detectors", "rods", "hair cells"], "a": 1, "exp": "Discovered by Hubel and Wiesel.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Medium", "q": "Feature detectors were discovered by…", "choices": ["Gibson and Walk", "Melzack and Wall", "Hubel and Wiesel", "Young and Helmholtz"], "a": 2, "exp": "Nobel Prize, 1981.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Medium", "q": "Processing color, motion, form and depth at the same time is…", "choices": ["transduction", "parallel processing", "serial processing", "top-down processing"], "a": 1, "exp": "Different brain areas work on each at once.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Hard", "q": "Being unable to recognize faces is…", "choices": ["synesthesia", "blindsight", "prosopagnosia", "color deficiency"], "a": 2, "exp": "Vision is otherwise normal.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Medium", "q": "The theory that the retina has red, green and blue cones is the…", "choices": ["trichromatic theory", "opponent-process theory", "place theory", "frequency theory"], "a": 0, "exp": "Also called the Young-Helmholtz theory.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Medium", "q": "The theory that color works in opposing pairs is the…", "choices": ["gate-control theory", "trichromatic theory", "signal detection theory", "opponent-process theory"], "a": 3, "exp": "Red-green, yellow-blue, white-black.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Medium", "q": "Seeing a color's opposite after staring at it is an…", "choices": ["illusion of motion", "phi phenomenon", "afterimage", "hallucination"], "a": 2, "exp": "Explained by opponent-process theory.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Hard", "q": "Red-green color deficiency usually happens because…", "choices": ["rods are missing", "one type of cone is missing or works differently", "the lens is cloudy", "the optic nerve is damaged"], "a": 1, "exp": "It is far more common in males.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": false}, {"section": "5 Color and form", "difficulty": "Boss", "q": "Which pair of theories together explains color vision best?", "choices": ["gate-control, then signal detection", "Weber's law, then Gestalt", "place theory, then frequency theory", "trichromatic at the retina, then opponent-process later"], "a": 3, "exp": "Three cone types feed opponent pairs further along the visual system.", "link": ["OpenStax Psychology: Vision", "https://openstax.org/books/psychology-2e/pages/5-3-vision"], "boss": true}, {"section": "6 Organizing what we see", "difficulty": "Easy", "q": "The idea that we see organized wholes comes from…", "choices": ["behaviorism", "Gestalt psychology", "structuralism", "psychoanalysis"], "a": 1, "exp": "\"Gestalt\" means form or whole.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Seeing an object stand out from its background is…", "choices": ["figure-ground", "proximity", "continuity", "closure"], "a": 0, "exp": "The vase-and-faces picture flips between the two.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Grouping things that are close together is…", "choices": ["closure", "similarity", "proximity", "continuity"], "a": 2, "exp": "A Gestalt grouping rule.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Grouping things that look alike is…", "choices": ["similarity", "proximity", "continuity", "interposition"], "a": 0, "exp": "Same color or shape.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Filling in gaps to see a complete shape is…", "choices": ["continuity", "proximity", "convergence", "closure"], "a": 3, "exp": "A broken circle still looks like a circle.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Easy", "q": "Depth cues that need both eyes are…", "choices": ["binocular cues", "monocular cues", "vestibular cues", "Gestalt cues"], "a": 0, "exp": "Retinal disparity and convergence.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Each eye seeing a slightly different image is…", "choices": ["relative motion", "retinal disparity", "interposition", "convergence"], "a": 1, "exp": "Bigger difference means closer.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Eyes turning inward to look at something close is…", "choices": ["retinal disparity", "accommodation", "convergence", "linear perspective"], "a": 2, "exp": "A binocular cue.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Parallel lines appearing to meet in the distance is…", "choices": ["relative height", "texture gradient", "interposition", "linear perspective"], "a": 3, "exp": "A monocular cue.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "An object blocking another looks closer. This cue is…", "choices": ["closure", "convergence", "relative size", "interposition"], "a": 3, "exp": "Also called overlap.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "The study where infants wouldn't crawl over an apparent drop was the…", "choices": ["Ames room", "gorilla study", "visual cliff", "Bobo doll study"], "a": 2, "exp": "Gibson and Walk, 1960.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Two blinking lights seen as one moving light is the…", "choices": ["McGurk effect", "phi phenomenon", "Ponzo illusion", "afterimage"], "a": 1, "exp": "An illusion of motion.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Medium", "q": "Seeing a door as rectangular as it swings open is…", "choices": ["color constancy", "closure", "shape constancy", "size constancy"], "a": 2, "exp": "A kind of perceptual constancy.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Hard", "q": "Adjusting to goggles that flip the visual world is…", "choices": ["perceptual adaptation", "sensory adaptation", "habituation", "accommodation"], "a": 0, "exp": "People adapt within days.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": false}, {"section": "6 Organizing what we see", "difficulty": "Boss", "q": "In a photo, a distant person looks tiny standing next to a near friend, yet you know they're both normal size. What lets you know?", "choices": ["size constancy, using distance cues", "shape constancy", "retinal disparity alone", "the phi phenomenon"], "a": 0, "exp": "Your brain uses depth cues to keep perceived size constant.", "link": ["OpenStax Psychology: Gestalt Principles of Perception", "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"], "boss": true}, {"section": "7 Hearing", "difficulty": "Easy", "q": "The sense of hearing is…", "choices": ["olfaction", "kinesthesia", "gustation", "audition"], "a": 3, "exp": "From the Latin for \"hear.\"", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "A sound's pitch depends on its…", "choices": ["amplitude", "duration", "decibels", "frequency"], "a": 3, "exp": "More waves per second, higher pitch.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "A sound's loudness depends on its…", "choices": ["wavelength color", "amplitude", "frequency", "pitch"], "a": 1, "exp": "Measured in decibels.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Easy", "q": "The membrane that vibrates when sound hits it is the…", "choices": ["stirrup", "retina", "cochlea", "eardrum"], "a": 3, "exp": "It sits at the end of the auditory canal.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "The hammer, anvil and stirrup are in the…", "choices": ["outer ear", "inner ear", "cochlea", "middle ear"], "a": 3, "exp": "They amplify the vibrations.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "The snail-shaped, fluid-filled part of the inner ear is the…", "choices": ["auditory canal", "eardrum", "cochlea", "semicircular canal"], "a": 2, "exp": "Hair cells inside it do the transduction.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "The theory that pitch depends on where the cochlea vibrates is…", "choices": ["gate-control theory", "place theory", "trichromatic theory", "frequency theory"], "a": 1, "exp": "Best for high pitches.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "The theory that nerve firing rate matches sound frequency is…", "choices": ["frequency theory", "place theory", "opponent-process theory", "gate-control theory"], "a": 0, "exp": "Best for low pitches.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Hard", "q": "Hearing loss from damaged hair cells or auditory nerve is…", "choices": ["sensorineural hearing loss", "conduction hearing loss", "tinnitus", "presbyopia"], "a": 0, "exp": "The most common kind.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Hard", "q": "Hearing loss from damage to the eardrum or middle-ear bones is…", "choices": ["sensorineural hearing loss", "conduction hearing loss", "prosopagnosia", "nerve deafness"], "a": 1, "exp": "The parts that carry sound are damaged.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Medium", "q": "A device that stimulates the auditory nerve directly is a…", "choices": ["cochlear implant", "pacemaker", "retinal implant", "hearing aid"], "a": 0, "exp": "It turns sound into electrical signals.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": false}, {"section": "7 Hearing", "difficulty": "Boss", "q": "A sound reaches your left ear slightly sooner and louder than your right. What does your brain conclude?", "choices": ["Your cochlea is damaged", "The sound came from your left", "The sound is subliminal", "The sound is high-pitched"], "a": 1, "exp": "Timing and loudness differences between the ears let you locate sounds.", "link": ["OpenStax Psychology: Hearing", "https://openstax.org/books/psychology-2e/pages/5-4-hearing"], "boss": true}, {"section": "8 Touch, pain and body senses", "difficulty": "Easy", "q": "Receptors that detect harmful stimuli are…", "choices": ["hair cells", "rods", "nociceptors", "cones"], "a": 2, "exp": "They trigger pain.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Medium", "q": "The theory that a spinal \"gate\" blocks or passes pain is…", "choices": ["opponent-process theory", "signal detection theory", "gate-control theory", "place theory"], "a": 2, "exp": "Proposed by Melzack and Wall.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Medium", "q": "Feeling pain in an amputated limb is a…", "choices": ["afterimage", "placebo effect", "false alarm", "phantom limb sensation"], "a": 3, "exp": "The brain still generates the expected feelings.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Medium", "q": "Your sense of where your body parts are is…", "choices": ["vestibular sense", "kinesthesia", "olfaction", "gustation"], "a": 1, "exp": "Receptors in muscles, tendons and joints.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Medium", "q": "Your sense of balance is the…", "choices": ["auditory sense", "kinesthetic sense", "vestibular sense", "gustatory sense"], "a": 2, "exp": "Based in the inner ear.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Hard", "q": "Balance depends on fluid in the inner ear's…", "choices": ["eardrum", "semicircular canals", "auditory canal", "cochlea"], "a": 1, "exp": "Spin and stop, and the fluid keeps moving.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Medium", "q": "The four basic skin senses are pressure, warmth, cold and…", "choices": ["tickle", "wetness", "itch", "pain"], "a": 3, "exp": "Other feelings are mixtures, like wetness from cold plus pressure.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "8 Touch, pain and body senses", "difficulty": "Boss", "q": "A runner keeps racing on an injured ankle and only feels the pain after the finish line. Which idea explains this best?", "choices": ["gate-control theory — the brain partly closed the pain gate", "Weber's law", "place theory", "sensory interaction"], "a": 0, "exp": "Attention and excitement send signals that close the spinal gate.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": true}, {"section": "9 Taste, smell, senses together", "difficulty": "Easy", "q": "The sense of taste is…", "choices": ["olfaction", "kinesthesia", "gustation", "audition"], "a": 2, "exp": "A chemical sense.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Easy", "q": "The sense of smell is…", "choices": ["olfaction", "vestibular sense", "audition", "gustation"], "a": 0, "exp": "Also a chemical sense.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Medium", "q": "The fifth basic taste, savory and meaty, is…", "choices": ["spicy", "metallic", "umami", "astringent"], "a": 2, "exp": "Alongside sweet, sour, salty and bitter.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Medium", "q": "Smell signals skip the…", "choices": ["hippocampus", "thalamus", "olfactory bulb", "amygdala"], "a": 1, "exp": "They go straight to areas tied to memory and emotion.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Medium", "q": "One sense influencing another is…", "choices": ["sensory interaction", "transduction", "perceptual set", "sensory adaptation"], "a": 0, "exp": "Flavor is mostly smell.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Medium", "q": "Seeing lips say \"ga,\" hearing \"ba,\" and perceiving \"da\" is the…", "choices": ["phi phenomenon", "Stroop effect", "cocktail party effect", "McGurk effect"], "a": 3, "exp": "Vision changes what we hear.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Hard", "q": "Hearing a sound and experiencing a color is…", "choices": ["prosopagnosia", "blindsight", "phantom sensation", "synesthesia"], "a": 3, "exp": "One sense triggers another.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Medium", "q": "Claims of extrasensory perception (ESP) have…", "choices": ["been located in the thalamus", "been proven many times", "not been replicated in research", "been explained by Weber's law"], "a": 2, "exp": "No ESP result holds up when repeated.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": false}, {"section": "9 Taste, smell, senses together", "difficulty": "Boss", "q": "With a bad cold, your favorite pizza tastes bland. Why?", "choices": ["Sensory adaptation to pizza", "Taste buds stop working during colds", "Flavor depends heavily on smell, and smell is blocked", "The thalamus shuts off taste"], "a": 2, "exp": "Sensory interaction: much of flavor is smell.", "link": ["OpenStax Psychology: The Other Senses", "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"], "boss": true}];
+    let index = 0, score = 0, streak = 0, correct = 0, answered = 0, locked = false, review = [], bossWins = 0;
+
+    function startGame(){
+      index = 0; score = 0; streak = 0; correct = 0; answered = 0; locked = false; review = []; bossWins = 0;
+      document.getElementById('finalScreen').classList.remove('show');
+      document.getElementById('questionCard').style.display = 'block';
+      document.getElementById('feedbackBox').classList.remove('show');
+      updateHUD();
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = questions[index];
+      document.getElementById('sectionTitle').textContent = q.section;
+      document.getElementById('promptText').textContent = q.q;
+      const diffClass = q.boss ? 'pill-boss' : (q.difficulty === 'Easy' ? 'pill-easy' : q.difficulty === 'Medium' ? 'pill-med' : 'pill-hard');
+      const diffLabel = q.boss ? 'Boss' : q.difficulty;
+      document.getElementById('difficultyLabel').innerHTML = `Difficulty <span class="pill ${diffClass}">${diffLabel}</span>`;
+      document.getElementById('topicLabel').textContent = `Topic: ${q.section}`;
+      document.getElementById('feedbackBox').classList.remove('show');
+      document.getElementById('bossBanner').className = q.boss ? 'boss-banner show-boss' : 'boss-banner';
+
+      const box = document.getElementById('choicesBox');
+      box.innerHTML = '';
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<strong>${String.fromCharCode(65+i)}.</strong> ${choice}`;
+        btn.onclick = () => submitAnswer(i);
+        box.appendChild(btn);
+      });
+      locked = false;
+      updateHUD();
+    }
+
+    function submitAnswer(choiceIndex){
+      if(locked) return;
+      locked = true;
+      const q = questions[index];
+      answered++;
+      const feedback = document.getElementById('feedbackBox');
+      const title = document.getElementById('feedbackTitle');
+      const text = document.getElementById('feedbackText');
+      const link = document.getElementById('feedbackLink');
+      const buttons = Array.from(document.querySelectorAll('.choice-btn'));
+
+      let points = 0;
+      if(choiceIndex === q.a){
+        correct++;
+        streak++;
+        if(q.boss) bossWins++;
+        points = q.boss ? 35 : (q.difficulty === 'Easy' ? 10 : q.difficulty === 'Medium' ? 16 : 24);
+        points += Math.min(streak - 1, 6) * 2;
+        score += points;
+        title.textContent = `Correct ✅  +${points} points`;
+        feedback.className = 'feedback show good';
+      } else {
+        streak = 0;
+        title.textContent = 'Not quite ❌';
+        feedback.className = 'feedback show bad';
+        review.push(q);
+      }
+
+      buttons.forEach((btn, i) => {
+        if(i === q.a) btn.classList.add('correct');
+        else if(i === choiceIndex) btn.classList.add('incorrect');
+        btn.classList.add('locked');
+        btn.onclick = null;
+      });
+
+      text.textContent = q.exp;
+      link.innerHTML = `Review: <a href="${q.link[1]}" target="_blank">${q.link[0]}</a>`;
+      updateHUD();
+    }
+
+    function nextQuestion(){
+      index++;
+      if(index >= questions.length) showFinal();
+      else renderQuestion();
+    }
+
+    function showFinal(){
+      document.getElementById('questionCard').style.display = 'none';
+      const final = document.getElementById('finalScreen');
+      final.classList.add('show');
+      const pct = Math.round((correct / questions.length) * 100);
+      let rank = '', summary = '';
+      if(pct >= 92) {
+        rank = '🏆 Rank: Perfect Perception';
+        summary = 'Excellent command of Unit 3. Now work on applying terms to new scenarios, the way the AP exam asks.';
+      } else if(pct >= 84) {
+        rank = '🌟 Rank: Test Ready';
+        summary = 'Very solid. The big ideas are in place. Review the misses, then try to explain each one out loud.';
+      } else if(pct >= 72) {
+        rank = '⚡ Rank: Almost There';
+        summary = 'Good base, and several ideas still need another pass. Start with whatever is listed below.';
+      } else {
+        rank = '👁️ Rank: Needs Another Pass';
+        summary = 'There is a foundation here. Go back through the Read and Respond by section, then play this again.';
+      }
+      document.getElementById('rankText').textContent = rank;
+      document.getElementById('summaryText').textContent =
+        `${summary} Final score: ${score}. Accuracy: ${pct}% (${correct}/${questions.length}). Boss wins: ${bossWins}.`;
+
+      const weakList = review.slice(0, 10);
+      const reviewGrid = document.getElementById('reviewGrid');
+      reviewGrid.innerHTML = '';
+      if(!weakList.length){
+        reviewGrid.innerHTML = `<div class="mini-card"><h3>No weak spots flagged 🎉</h3><p>That means Amelia answered every question correctly in this run.</p></div>`;
+      } else {
+        weakList.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'mini-card';
+          div.innerHTML = `
+            <h3>${item.section}</h3>
+            <p><strong>Missed concept:</strong> ${item.q}</p>
+            <p>${item.exp}</p>
+            <p><a href="${item.link[1]}" target="_blank">Open explanation</a></p>
+          `;
+          reviewGrid.appendChild(div);
+        });
+      }
+      document.getElementById('progressBar').style.width = '100%';
+      updateHUD();
+    }
+
+    function updateHUD(){
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak;
+      document.getElementById('qCount').textContent = `${Math.min(index + 1, questions.length)} / ${questions.length}`;
+      document.getElementById('bossWins').textContent = bossWins;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById('accuracy').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${(index / questions.length) * 100}%`;
+    }
+
+    function toggleLinks(){
+      const panel = document.getElementById('linksPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

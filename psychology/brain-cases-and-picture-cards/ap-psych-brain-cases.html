@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Cases</title>
+<meta name="description" content="AP Psych Unit 2 rapid-fire scenario practice, built from the class notes.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{
+  --ground:#0e2228; --panel:#143038; --panel-2:#1a3d46; --edge:#27565f;
+  --ink:#eef4f4; --mut:#9db6bb;
+  --teal:#5fc2c9; --copper:#e0915c; --violet:#a58ad6; --rose:#e98bb0;
+  --good:#6fd29a; --goodbg:rgba(111,210,154,.14); --bad:#ff8f8f; --badbg:rgba(255,143,143,.13);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ground:#f3f0e8; --panel:#fffdf8; --panel-2:#f2efe4; --edge:#d9d3c3;
+    --ink:#16242b; --mut:#5b6b70;
+    --teal:#13707c; --copper:#9d5320; --violet:#5b4a8a; --rose:#a8386a;
+    --good:#1b7a46; --goodbg:rgba(27,122,70,.10); --bad:#b3261e; --badbg:rgba(179,38,30,.08);
+    --shadow:0 8px 22px rgba(22,36,43,.10);
+  }
+}
+*{box-sizing:border-box}
+html,body{background:var(--ground)}
+body{margin:0;color:var(--ink);font:400 17px/1.55 Georgia,"Times New Roman",serif;padding:0 16px 60px}
+.wrap{max-width:720px;margin:0 auto}
+.sans,button,.chip,.eyebrow,.bar,.meta{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal)}
+header{padding:28px 0 18px;border-bottom:1px solid var(--edge);margin-bottom:22px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;flex-wrap:wrap}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin:18px 0 6px}
+h1{font-family:system-ui,sans-serif;font-weight:650;font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0 0 8px}
+.lede{color:var(--mut);margin:0;max-width:58ch}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:18px 18px;box-shadow:var(--shadow);margin:0 0 16px}
+h2{font-family:system-ui,sans-serif;font-size:1.15rem;margin:0 0 10px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mode{text-align:left;background:var(--panel-2);color:var(--ink);border:1px solid var(--edge);border-left:5px solid var(--a,var(--teal));border-radius:6px;padding:14px;cursor:pointer;font-size:1rem;min-height:92px}
+.mode b{display:block;font-size:1.05rem;margin-bottom:3px}
+.mode span{color:var(--mut);font-size:.88rem;line-height:1.35;display:block}
+.mode:hover,.mode:focus-visible{outline:2px solid var(--a,var(--teal));outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{border:1px solid var(--edge);background:var(--panel-2);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--ground)}
+.btn{background:var(--teal);color:var(--ground);border:0;border-radius:6px;padding:12px 18px;font-weight:650;font-size:1rem;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--edge)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+.pill{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:2px 10px;font-size:.78rem}
+.prog{height:6px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;background:var(--violet);width:0;transition:width .25s}
+.q{font-size:1.18rem;line-height:1.5;margin:4px 0 16px}
+.tag{font-family:system-ui,sans-serif;font-size:.75rem;color:var(--copper);letter-spacing:.06em;text-transform:uppercase}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--panel-2);color:var(--ink);border:1.5px solid var(--edge);border-radius:8px;padding:13px 14px;font:inherit;font-size:1.02rem;cursor:pointer;line-height:1.35}
+.opt .k{font-family:system-ui,sans-serif;font-weight:700;color:var(--mut);min-width:1.2em}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.opt .w{display:block;font-size:.9rem;color:var(--mut);margin-top:4px}
+.fb{margin-top:14px;border-radius:8px;padding:12px 14px;font-size:1rem}
+.fb.ok{background:var(--goodbg);border:1px solid var(--good)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{font-family:system-ui,sans-serif}
+.next{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--mut)}
+.secrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 52px;gap:10px;align-items:center;font-size:.9rem;margin:6px 0}
+.secrow .track{height:10px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+.secrow .track i{display:block;height:100%}
+.miss{border-top:1px solid var(--edge);padding:12px 0}
+.miss p{margin:4px 0}
+.big{font-family:system-ui,sans-serif;font-size:3rem;font-weight:700;line-height:1;margin:4px 0}
+label.sw{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--mut);cursor:pointer}
+.hide{display:none!important}
+footer{margin-top:26px;font-size:.82rem;color:var(--mut)}
+@media (max-width:480px){ .q{font-size:1.08rem} .opt{font-size:.98rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top sans"><a href="/psych/">← AP Psych Unit 2</a><a href="/">Study desk</a></div>
+  <p class="eyebrow">AP Psych · Unit 2 · Biological Bases</p>
+  <h1>Brain Cases</h1>
+  <p class="lede">Rapid-fire scenarios built from your class notes. Read the case, tap the answer, see why. A new case every time — the choices are always the ones that look alike.</p>
+</header>
+
+<main>
+<section id="home">
+  <div class="card">
+    <h2>Pick a way to play</h2>
+    <div class="modes">
+      <button class="mode" data-mode="quick" style="--a:var(--teal)"><b>⚡ Quick 10</b><span>Ten mixed cases. Leans toward what you've missed before.</span></button>
+      <button class="mode" data-mode="sprint" style="--a:var(--copper)"><b>⏱ 3-minute sprint</b><span>As many as you can before time runs out.</span></button>
+      <button class="mode" data-mode="teacher" style="--a:var(--rose)"><b>📄 Teacher's sheets</b><span>The split-brain and brain cases from your class handouts.</span></button>
+      <button class="mode" data-mode="weak" style="--a:var(--violet)" id="weakBtn"><b>🎯 My weak spots</b><span>Only the kinds of cases you've gotten wrong.</span></button>
+      <button class="mode" data-mode="endless" style="--a:var(--teal)"><b>∞ Keep going</b><span>No end. Stop whenever you want and see your score.</span></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Choose topics <span class="hint">(all are on until you pick)</span></h2>
+    <div class="chips" id="secChips"></div>
+    <label class="sw"><input type="checkbox" id="autoNext" checked> Jump to the next case after a right answer</label>
+  </div>
+  <div class="card" id="statsCard">
+    <h2>How you're doing so far</h2>
+    <div id="lifetime" class="sans"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="resetBtn">Start my record over</button></div>
+  </div>
+</section>
+
+<section id="play" class="hide">
+  <div class="card">
+    <div class="bar"><span id="where"></span><span><span id="timer" class="pill hide"></span> <span id="streak" class="pill">streak 0</span> <span id="score" class="pill">0 / 0</span></span></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div class="tag" id="tag"></div>
+    <p class="q" id="q"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <div class="next"><span class="hint">Keys: 1–4 to answer, Enter for next</span>
+      <span class="row"><button class="btn ghost" id="stopBtn">Stop</button><button class="btn" id="nextBtn" disabled>Next →</button></span></div>
+  </div>
+</section>
+
+<section id="done" class="hide">
+  <div class="card">
+    <p class="eyebrow" style="margin-top:0">Round finished</p>
+    <div class="big" id="finalScore"></div>
+    <p id="finalNote" class="sans"></p>
+    <div id="bySec"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="againBtn">Play again</button>
+      <button class="btn ghost" id="missBtn">Redo the ones I missed</button>
+      <button class="btn ghost" id="homeBtn">Menu</button>
+      <button class="btn ghost" id="copyBtn">Copy my results</button>
+    </div>
+  </div>
+  <div class="card" id="missCard"><h2>Cases you missed</h2><div id="misses"></div></div>
+</section>
+</main>
+<footer>Built from your teacher's Unit 2 slides, notes and Brain Practice Problems. Nothing you do here is sent anywhere — your record stays in this browser.</footer>
+</div>
+<script>
+// Brain Cases — content. Every definition is in the teacher's own wording
+// (Neurons slides, Endocrine & Nervous Systems slides, Older Brain slides,
+// Lobes & Cortices slides, Right vs Left Brain slides, Genetics slides,
+// Environmental Influences slides, Major Neurotransmitters chart).
+
+const SECTIONS = [
+  ["neuron", "Neurons and firing"],
+  ["nt", "Neurotransmitters and drugs"],
+  ["ns", "The nervous system"],
+  ["endo", "The endocrine system"],
+  ["tools", "Brain tools"],
+  ["old", "The older brain"],
+  ["cortex", "Lobes and cortex"],
+  ["split", "Split brain and the two halves"],
+  ["genes", "Genes, twins and heritability"],
+  ["evo", "Evolution and culture"]
+];
+
+// id: [label, what it is (teacher wording)]
+const C = {
+  // neurons
+  dendrite: ["Dendrites", "bushy, branching parts of a neuron that RECEIVE messages from other neurons"],
+  axon: ["Axon", "the long part that passes the ELECTRIC message from the cell body to the axon terminals"],
+  soma: ["Cell body (soma)", "the part of the neuron with the nucleus — the cell's life-support center"],
+  myelin: ["Myelin sheath", "the fatty layer around some axons; it speeds up messages and insulates them. It isn't finished until about age 25, and when it breaks down you get problems like multiple sclerosis"],
+  terminal: ["Terminal branches", "the ends of the axon, holding the sacs that store neurotransmitters"],
+  synapse: ["Synapse", "the tiny gap where the sending neuron meets the receiving neuron"],
+  receptor: ["Receptor sites", "the spots on the receiving neuron where neurotransmitters fit like a key in a lock"],
+  threshold: ["Threshold", "the level of stimulation needed to make a neuron fire"],
+  allnone: ["All-or-none response", "a neuron fires at full strength or not at all — more stimulation does not make a stronger firing (squeezing a trigger harder won't make the bullet go faster)"],
+  resting: ["Resting potential", "the neuron before it fires: gates closed, negative inside, positive outside"],
+  action: ["Action potential", "the brief electrical charge that travels down the axon when positive ions rush in (also called depolarization or neural firing)"],
+  refractory: ["Refractory period", "the short rest after firing when the neuron cannot fire again until it gets back to resting"],
+  reuptake: ["Reuptake", "the sending neuron soaking back up the extra neurotransmitter left in the synapse"],
+  excit: ["Excitatory signal", "the gas pedal — it pushes the next neuron toward firing"],
+  inhib: ["Inhibitory signal", "the brake pedal — it pushes the next neuron away from firing"],
+  // neurotransmitters
+  endorphins: ["Endorphins", "the body's natural pain relievers (natural opiates)"],
+  serotonin: ["Serotonin", "helps control mood, emotion and anxiety (and digestion); drugs like Prozac raise it"],
+  norepi: ["Norepinephrine", "helps control emotion, attention and alertness"],
+  dopamine: ["Dopamine", "controls movement and is tied to psychosis; too little is linked to Parkinson's disease"],
+  ach: ["Acetylcholine (ACh)", "works in memory, learning and muscle movement"],
+  gaba: ["GABA", "the brain's main INHIBITORY neurotransmitter — it calms firing down"],
+  glutamate: ["Glutamate", "the brain's main EXCITATORY neurotransmitter — involved in learning and memory"],
+  substanceP: ["Substance P", "carries pain signals"],
+  agonist: ["Agonist", "a drug that INCREASES a neurotransmitter's action — it can copy it or help it work"],
+  antagonist: ["Antagonist", "a drug that BLOCKS or weakens a neurotransmitter's action"],
+  hormone: ["Hormone", "a chemical messenger made by a gland that travels through the BLOOD — slower than a neurotransmitter but lasts longer"],
+  // nervous system
+  sensory: ["Sensory neuron", "carries information from the body and sense organs IN to the brain and spinal cord"],
+  motor: ["Motor neuron", "carries orders OUT from the brain and spinal cord to the muscles"],
+  inter: ["Interneuron", "connects neurons inside the brain and spinal cord"],
+  cns: ["Central nervous system", "the brain and spinal cord"],
+  pns: ["Peripheral nervous system", "all the nerves outside the brain and spinal cord"],
+  somatic: ["Somatic nervous system", "controls the skeletal muscles you move on purpose"],
+  autonomic: ["Autonomic nervous system", "controls glands and internal organs on its own; it has two parts, sympathetic and parasympathetic"],
+  symp: ["Sympathetic nervous system", "SPEEDS YOU UP — fight or flight"],
+  para: ["Parasympathetic nervous system", "SLOWS YOU DOWN — rest and digest, calming you after danger"],
+  reflex: ["Reflex arc", "a fast loop through the spinal cord: sensory neuron → interneuron → motor neuron, before the brain gets the message"],
+  network: ["Neural network", "a team of neurons that link up; the more you use the pathway, the stronger it gets (like a path through the woods)"],
+  // endocrine
+  pineal: ["Pineal gland", "makes melatonin, which runs your daily sleep rhythm"],
+  pituitary: ["Pituitary gland", "the master gland; it controls the other glands, releases growth hormone and oxytocin (bonding)"],
+  adrenal: ["Adrenal glands", "on top of the kidneys; release adrenaline (and noradrenaline) for fight or flight, plus cortisol"],
+  pancreas: ["Pancreas", "makes insulin, which controls blood sugar"],
+  gonads: ["Testes and ovaries", "make the sex hormones (testosterone, estrogen)"],
+  thyroid: ["Thyroid", "a gland in the neck whose hormones set how fast the body burns energy"],
+  // tools
+  lesion: ["Lesion", "surgically cutting or removing part of the brain on purpose to see how behavior changes afterward"],
+  clinical: ["Clinical observation", "studying patients who already have brain damage and noting what they can and can't do"],
+  eeg: ["EEG", "measures the brain's ELECTRICAL activity and draws a graph of the waves"],
+  pet: ["PET scan", "tracks GLUCOSE (sugar) used by active neurons — shows which part is active during a task"],
+  ct: ["CT scan", "many X-ray pictures from different angles put together into a 3-D picture of the brain"],
+  mri: ["MRI", "uses magnets to make a detailed picture of the brain's STRUCTURE; it can find damage"],
+  fmri: ["fMRI", "an MRI that also shows ACTIVITY (blood flow) as it happens — structure and function together"],
+  // older brain
+  medulla: ["Medulla", "in the brainstem; controls heartbeat and breathing"],
+  pons: ["Pons", "in the brainstem; helps coordinate movement"],
+  reticular: ["Reticular formation", "in the brainstem; controls alertness and being awake"],
+  thalamus: ["Thalamus", "the switchboard; routes messages from every sense EXCEPT smell"],
+  cerebellum: ["Cerebellum", "the \"little brain\"; coordinates and remembers voluntary movement and balance"],
+  hippocampus: ["Hippocampus", "in the limbic system; forms NEW memories"],
+  amygdala: ["Amygdala", "in the limbic system; aggression and fear"],
+  hypothalamus: ["Hypothalamus", "in the limbic system; keeps the body in balance (temperature, hunger, thirst, sleep), steers the pituitary, holds reward centers"],
+  brainstem: ["Brainstem", "the oldest, most basic part — no animal survives without it"],
+  // cortex
+  frontal: ["Frontal lobe", "personality, decision making and movement"],
+  parietal: ["Parietal lobe", "body senses — touch, pain, temperature"],
+  occipital: ["Occipital lobe", "vision"],
+  temporal: ["Temporal lobe", "hearing"],
+  motorcx: ["Motor cortex", "back of the frontal lobe; controls voluntary movement on the OPPOSITE side of the body"],
+  somato: ["Somatosensory cortex", "front of the parietal lobe; feels touch, temperature and pain from the OPPOSITE side of the body"],
+  visual: ["Visual cortex", "in the occipital lobe; where seeing happens"],
+  auditory: ["Auditory cortex", "in the temporal lobe; where hearing happens"],
+  prefrontal: ["Prefrontal cortex", "very front of the frontal lobe; planning, focus, self-control and personality — not finished until about 25"],
+  broca: ["Broca's area", "left frontal lobe; SPEAKING — damage makes speech slow, short and effortful, but understanding stays"],
+  wernicke: ["Wernicke's area", "left temporal lobe; UNDERSTANDING language — damage makes speech flow but not make sense"],
+  association: ["Association areas", "the parts not used for basic sensing or moving; they handle higher thinking like learning, memory and speech"],
+  plasticity: ["Plasticity", "the brain's ability to change and rewire, especially in childhood, after damage or with experience"],
+  angular: ["Angular gyrus", "helps turn written words into spoken words, as when you read out loud"],
+  neuronC: ["Neurons", "nerve cells that send the messages"],
+  endocrine: ["Endocrine system", "the glands that send hormones through the blood"],
+  limbic: ["Limbic system", "the hippocampus, amygdala and hypothalamus — memory, emotion and drives"],
+  aphasia: ["Aphasia", "trouble with language caused by brain damage"],
+  glial: ["Glial cells", "helper cells that feed, protect and insulate neurons"],
+  neurogenesis: ["Neurogenesis", "making new neurons"],
+  lateralization: ["Lateralization", "each half of the brain specializing in different jobs"],
+  dualproc: ["Dual processing", "the mind working on two tracks at once — one we're aware of and one we're not"],
+  consciousness: ["Consciousness", "being aware of yourself and the world around you"],
+  behaviorgen: ["Behavior genetics", "studies how much genes and environment explain differences in behavior"],
+  moleculargen: ["Molecular genetics", "studies the structure and job of genes themselves"],
+  corpus: ["Corpus callosum", "the band of fibers connecting the two halves so they can talk to each other"],
+  cortexC: ["Cerebral cortex", "the thin outer layer of the cerebrum where most processing happens"],
+  // genes
+  chromosome: ["Chromosomes", "threadlike structures that contain the genes"],
+  gene: ["Genes", "units of heredity located on the chromosomes"],
+  dna: ["DNA", "the chemical that carries heredity; it makes up the genes"],
+  genome: ["Genome", "all of a person's genes added together"],
+  mutation: ["Mutation", "a change in the structure of a gene"],
+  heritability: ["Heritability", "how much of the DIFFERENCE between people in a GROUP is due to genes — it describes the population, never one person"],
+  identical: ["Identical twins", "come from one egg that splits — the same genes"],
+  fraternal: ["Fraternal twins", "come from two eggs — no more alike in genes than ordinary brothers and sisters"],
+  family: ["Family study", "comparing blood relatives to see how much they are alike on a trait"],
+  twin: ["Twin study", "comparing identical and fraternal twins to see how much genes matter"],
+  adoption: ["Adoption study", "comparing adopted children with their birth and adoptive families"],
+  nature: ["Nature", "the influence of genes"],
+  nurture: ["Nurture", "the influence of environment and experience"],
+  interaction: ["Gene–environment interaction", "genes shape how people respond to us, and the environment shapes how genes act — nature AND nurture"],
+  epigenetics: ["Epigenetics", "the environment changing how genes are turned on or off, WITHOUT changing the DNA"],
+  eugenics: ["Eugenics", "the discredited, racist idea of \"improving\" people through controlled breeding"],
+  // evo / culture
+  evopsych: ["Evolutionary psychology", "studies how natural selection shaped behaviors that helped our ancestors survive"],
+  selection: ["Natural selection", "traits that help survival and having children get passed on more often"],
+  culture: ["Culture", "the behaviors, ideas, attitudes and traditions shared by a group and passed down"],
+  norm: ["Norm", "an unwritten rule for what is expected and accepted in a group"],
+  genderrole: ["Gender role", "what a culture expects of men and women"],
+  genderid: ["Gender identity", "a person's own sense of being male, female, or another gender"],
+  gendertyping: ["Gender typing", "a child learning and taking on a traditional gender role"]
+};
+
+const NAMES = [["Maya","she"],["Diego","he"],["Farida","she"],["Omar","he"],["Lucía","she"],["Sam","he"],["Priya","she"],["Mateo","he"],["Zainab","she"],["Ethan","he"],["Nadia","she"],["Kofi","he"],["Grace","she"],["Ali","he"],["Rosa","she"],["Ben","he"],["Hana","she"],["Luis","he"],["Aisha","she"],["Jamal","he"]];
+const CAUSES = ["a stroke","a car accident","a bad fall","a small tumor","a brain infection","a skateboarding crash","a sports injury"];
+
+// Fixed-answer case banks. Each item: section, answer id, look-alike ids, stems, clue.
+// {n} = name, {p} = he/she, {P} = He/She, {his} = his/her, {c} = cause
+const BANK = [
+  // ---------- neurons
+  {s:"neuron", a:"dendrite", alts:["axon","terminal","myelin","synapse"], clue:"Receiving a message = dendrites.",
+    st:["In a candy model of a neuron, bushy licorice strings at the start of the neuron pick up messages from the neuron before it. What part do the strings stand for?",
+        "A neuron's job is to catch messages coming in from other neurons. Which bushy, branching part does the catching?"]},
+  {s:"neuron", a:"axon", alts:["dendrite","myelin","synapse","terminal"], clue:"Carrying the electric message away from the cell body = axon.",
+    st:["The electric message has just left the cell body and is racing down a long cable toward the end of the neuron. What part is it traveling along?"]},
+  {s:"neuron", a:"myelin", alts:["axon","soma","synapse","refractory"], clue:"Slow, weak messages + MS = the myelin sheath is breaking down.",
+    st:["{n} has multiple sclerosis. Messages from {his} brain to {his} legs travel slowly and weakly, so walking is hard. What part of {his} neurons is breaking down?",
+        "A baby can't control {his} arms well yet. One reason: the fatty coating that speeds messages along {his} axons isn't finished. What is that coating?",
+        "Two neurons are the same length, but one sends its message much faster. The fast one is probably wrapped in more of what?"]},
+  {s:"neuron", a:"terminal", alts:["dendrite","synapse","receptor","soma"], clue:"Where neurotransmitters are stored, at the end of the axon = terminal branches.",
+    st:["At the very end of the axon, tiny sacs hold neurotransmitters, ready to be released. Where are those sacs?"]},
+  {s:"neuron", a:"synapse", alts:["receptor","terminal","axon","myelin"], clue:"The gap between two neurons = synapse.",
+    st:["Neurotransmitters are released and float across a tiny gap to reach the next neuron. What is that gap called?"]},
+  {s:"neuron", a:"receptor", alts:["synapse","dendrite","terminal","reuptake"], clue:"Key in a lock = a neurotransmitter fitting a receptor site.",
+    st:["Your teacher says neurotransmitters fit \"like chemical keys in chemical locks.\" What are the locks?"]},
+  {s:"neuron", a:"threshold", alts:["allnone","resting","refractory","action"], clue:"Enough stimulation to fire = threshold.",
+    st:["A neuron gets a few weak signals and nothing happens. Then one more signal comes in and it fires. The neuron just reached its…",
+        "In the domino activity, a light breath on the first domino does nothing, but a real push knocks it over. The push that's \"just enough\" stands for the…"]},
+  {s:"neuron", a:"allnone", alts:["threshold","action","excit","refractory"], clue:"Fires full strength or not at all = all-or-none.",
+    st:["{n} pokes a neuron with a stronger and stronger signal. Once it fires, the firing is exactly the same strength each time, no matter how hard {p} pokes. This shows the…",
+        "Squeezing a trigger harder doesn't make the bullet go faster. Which idea about neurons is your teacher explaining?",
+        "Why does a stubbed toe hurt more than a light bump, if each neuron fires at the same strength? Because more neurons fire and fire more often — each one still follows the…"]},
+  {s:"neuron", a:"resting", alts:["action","refractory","threshold","reuptake"], clue:"Gates closed, negative inside = resting potential.",
+    st:["A neuron's gates are closed. Negative ions are inside and positive ions are outside. Nothing is happening yet. The neuron is at its…"]},
+  {s:"neuron", a:"action", alts:["resting","threshold","refractory","reuptake"], clue:"Positive ions rushing in and a charge running down the axon = action potential.",
+    st:["Gates on the axon open and positive ions rush in. A charge zips down the axon. What is happening?",
+        "The inside of the neuron moves from negative toward zero (depolarization) as a charge travels down the axon. This is the…"]},
+  {s:"neuron", a:"refractory", alts:["resting","reuptake","threshold","allnone"], clue:"Can't fire again yet = refractory period.",
+    st:["Right after a neuron fires, a new signal arrives — but the neuron can't fire again until it resets. This short break is the…"]},
+  {s:"neuron", a:"reuptake", alts:["refractory","receptor","synapse","antagonist"], clue:"The sending neuron soaking up its leftover neurotransmitter = reuptake.",
+    st:["After the message is passed, the sending neuron sucks the leftover neurotransmitter back up from the gap. This is called…"]},
+  {s:"neuron", a:"inhib", alts:["excit","threshold","allnone","refractory"], clue:"Brake pedal = inhibitory.",
+    st:["A neurotransmitter makes the next neuron LESS likely to fire — like pressing the brake pedal. It is sending an…"]},
+  {s:"neuron", a:"excit", alts:["inhib","threshold","refractory","allnone"], clue:"Gas pedal = excitatory.",
+    st:["A neurotransmitter pushes the next neuron closer to firing — like pressing the gas pedal. It is sending an…",
+        "A neuron fires when the \"gas pedal\" signals outnumber the \"brake pedal\" signals. The gas-pedal signals are…"]},
+
+  // ---------- neurotransmitters (symptom → chemical)
+  {s:"nt", a:"endorphins", alts:["substanceP","serotonin","gaba","dopamine"], clue:"Pain relief from inside the body = endorphins.",
+    st:["{n} twists {his} ankle in the middle of a soccer final but barely feels it until the game ends. Which chemical was dulling the pain?",
+        "After a long run, {n} feels a calm, happy \"runner's high\" and {his} sore legs hurt less. Which chemical is most responsible?",
+        "In your teacher's key, Jeff pulls his sister from a crashed car despite serious injuries. Which neurotransmitter on your class chart lets him keep going through the pain?"]},
+  {s:"nt", a:"substanceP", alts:["endorphins","dopamine","ach","gaba"], clue:"Carrying the pain message = substance P.",
+    st:["{n} touches a hot pan. Which neurotransmitter carries the \"ouch, that hurts\" signal?",
+        "A scientist wants to block the chemical that carries PAIN messages (not the one that relieves pain). Which one should the drug target?"]},
+  {s:"nt", a:"serotonin", alts:["dopamine","ach","endorphins","glutamate"], clue:"Mood, depression, Prozac = serotonin.",
+    st:["Dana is taking Prozac to help control her depression. Prozac works by increasing the availability of what neurotransmitter?",
+        "{n} has felt sad for months. {His} doctor prescribes Prozac, which keeps more of one mood chemical in {his} synapses. Which chemical?"]},
+  {s:"nt", a:"dopamine", alts:["ach","serotonin","glutamate","gaba"], clue:"Shaking and stiff movement (Parkinson's) = too little dopamine.",
+    st:["{n}'s grandfather has Parkinson's disease. His hands shake and his steps are slow and stiff. Which neurotransmitter is too low?",
+        "A patient's movements become slow and shaky, and a drug that raises one chemical helps. On your class chart, which chemical controls movement and is linked to psychosis?"]},
+  {s:"nt", a:"ach", alts:["dopamine","glutamate","serotonin","norepi"], clue:"Memory, learning AND muscle movement = acetylcholine.",
+    st:["A poison stops a chemical from reaching {n}'s muscles, and {his} muscles go limp. Which chemical is used at the junction between nerves and skeletal muscles?",
+        "{n}'s great-aunt has Alzheimer's disease and is losing her memory. Which neurotransmitter, used in memory, learning and movement, is most linked to it?"]},
+  {s:"nt", a:"gaba", alts:["glutamate","serotonin","endorphins","norepi"], clue:"Main brake chemical = GABA.",
+    st:["A sleeping pill works by boosting the brain's main INHIBITORY chemical, calming firing down everywhere. Which one?",
+        "During a seizure, neurons fire out of control. Which chemical — the brain's main \"brake\" — is not doing enough?"]},
+  {s:"nt", a:"glutamate", alts:["gaba","ach","dopamine","serotonin"], clue:"Main gas-pedal chemical, involved in memory = glutamate.",
+    st:["Which chemical is the brain's main EXCITATORY neurotransmitter, and so is busy whenever {n} learns and remembers something new?",
+        "Too much of the brain's main excitatory chemical can over-excite neurons and damage them. Which chemical?"]},
+  {s:"nt", a:"norepi", alts:["serotonin","dopamine","endorphins","gaba"], clue:"Alertness and attention = norepinephrine.",
+    st:["{n} hears a loud crash downstairs at night and is suddenly wide awake and focused. Which neurotransmitter on your class chart helps control attention and alertness?"]},
+  {s:"nt", a:"hormone", alts:["dopamine","serotonin","glutamate","receptor"], clue:"Through the blood, slower, lasts longer = hormone.",
+    st:["After a near-miss on the highway, {n}'s heart keeps pounding for twenty minutes, even though the danger is gone. The chemical still in {his} blood is a…"]},
+
+  // ---------- nervous system
+  {s:"ns", a:"sensory", alts:["motor","inter","reflex","somatic"], clue:"Carrying the message IN from the body = sensory neuron.",
+    st:["{n} steps on a tack. Which kind of neuron carries the message from {his} foot to {his} spinal cord?"]},
+  {s:"ns", a:"motor", alts:["sensory","inter","network","autonomic"], clue:"Carrying the order OUT to the muscles = motor neuron.",
+    st:["{n} steps on a tack and {his} leg jerks up. Which kind of neuron told the leg muscles to move?"]},
+  {s:"ns", a:"inter", alts:["sensory","motor","reflex","network"], clue:"Connecting neurons inside the spinal cord = interneuron.",
+    st:["Inside {n}'s spinal cord, one neuron passes the \"hot!\" message from the incoming neuron to the outgoing one. Which kind is it?"]},
+  {s:"ns", a:"reflex", alts:["network","somatic","para","motor"], clue:"Pulling away before the brain knows = reflex arc.",
+    st:["{n} pulls {his} hand off a hot stove before {p} even feels the burn. What explains how fast that happened?",
+        "A doctor taps {n}'s knee and {his} leg kicks without {him} deciding to. This loop through the spinal cord is a…"]},
+  {s:"ns", a:"network", alts:["reflex","somatic","inter","motor"], clue:"Practice makes the pathway stronger = neural network.",
+    st:["{n} practices the same piano song every day. Each week it feels easier, like a path through the woods getting clearer. Which idea from your notes explains this?"]},
+  {s:"ns", a:"somatic", alts:["autonomic","symp","para","cns"], clue:"Moving skeletal muscles on purpose = somatic.",
+    st:["{n} decides to kick the ball toward the goal. Which part of the peripheral nervous system moves {his} leg muscles?",
+        "{n} raises {his} hand to answer a question. Which part of the peripheral nervous system controls this?"]},
+  {s:"ns", a:"autonomic", alts:["somatic","cns","reflex","motor"], clue:"Organs and glands working on their own = autonomic.",
+    st:["{n}'s stomach digests lunch and {his} heart beats all day without {him} thinking about it. Which part of the peripheral nervous system is in charge?"]},
+  {s:"ns", a:"cns", alts:["pns","autonomic","somatic","reflex"], clue:"Brain + spinal cord = central nervous system.",
+    st:["A spinal cord injury cuts off messages between {n}'s brain and legs. Which major division was injured?"]},
+  {s:"ns", a:"pns", alts:["cns","autonomic","reflex","cortexC"], clue:"Nerves outside the brain and spinal cord = peripheral.",
+    st:["{n} cuts a nerve in {his} fingertip and it goes numb. The brain and spinal cord are fine. Which division was injured?"]},
+
+  // ---------- endocrine
+  {s:"endo", a:"pineal", alts:["pituitary","adrenal","thyroid","hypothalamus"], clue:"Melatonin and sleep rhythm = pineal gland.",
+    st:["{n} flies to Japan and can't sleep at night for a week. {P} takes melatonin. Which gland normally makes melatonin?"]},
+  {s:"endo", a:"pituitary", alts:["hypothalamus","pineal","adrenal","thyroid"], clue:"Master gland, growth hormone, oxytocin = pituitary.",
+    st:["{n} stopped growing much taller than {his} classmates. Doctors find {his} body isn't making enough growth hormone. Which gland releases it?",
+        "Which gland is called the \"master gland\" because its hormones control most of the other glands?",
+        "A new mother and her baby release oxytocin, the \"bonding\" hormone. Which gland releases it?"]},
+  {s:"endo", a:"adrenal", alts:["pituitary","pancreas","thyroid","pineal"], clue:"Adrenaline for fight or flight = adrenal glands.",
+    st:["A dog lunges at {n}. {P} feels a rush of adrenaline. Which glands, on top of the kidneys, released it?",
+        "Right before {his} big speech, {n}'s heart races and {his} hands shake. Which glands are pumping out the hormone behind this?"]},
+  {s:"endo", a:"pancreas", alts:["adrenal","thyroid","pituitary","gonads"], clue:"Insulin and blood sugar = pancreas.",
+    st:["{n} has diabetes and must give {him}self insulin because {his} body doesn't make enough. Which gland normally makes insulin?"]},
+  {s:"endo", a:"gonads", alts:["pituitary","pancreas","thyroid","pineal"], clue:"Sex hormones at puberty = testes and ovaries.",
+    st:["At puberty, {n}'s body starts making much more testosterone or estrogen. Which glands make these sex hormones?"]},
+  {s:"endo", a:"thyroid", alts:["pancreas","adrenal","pituitary","pineal"], clue:"Neck gland that sets how fast you burn energy = thyroid.",
+    st:["{n} feels tired and cold all the time, and a blood test shows a gland in {his} neck is underactive. Which gland?"]},
+
+  // ---------- brain tools
+  {s:"tools", a:"eeg", alts:["pet","fmri","mri","ct"], clue:"Electrical waves on a graph = EEG.",
+    st:["A sleep lab puts wires on {n}'s scalp and records wavy lines all night to see how {his} brain waves change. Which tool?",
+        "A doctor wants to catch the electrical storm of a seizure as it happens and see it as a graph of waves. Which tool?"]},
+  {s:"tools", a:"pet", alts:["fmri","eeg","mri","ct"], clue:"Tracking glucose (sugar) used by active neurons = PET.",
+    st:["{n} drinks a harmless, slightly radioactive sugar. A scan shows which brain areas burn the most sugar while {p} does math. Which tool?"]},
+  {s:"tools", a:"mri", alts:["fmri","pet","ct","eeg"], clue:"Detailed picture of structure only, with magnets = MRI.",
+    st:["After {c}, doctors want a detailed picture of the shape of {n}'s brain to look for damage. They use magnets, not X-rays. Which tool?",
+        "A researcher wants to measure the SIZE of the hippocampus in taxi drivers — just the structure, in sharp detail, using magnets instead of X-rays. Which tool fits best?"]},
+  {s:"tools", a:"fmri", alts:["mri","pet","eeg","ct"], clue:"Structure AND activity (blood flow) as it happens = fMRI.",
+    st:["A researcher wants to see which part of {n}'s brain gets more blood flow while {p} looks at faces, shown on a detailed picture of the brain. Which tool?",
+        "Which scan shows both the brain's structure and which areas are getting more blood flow as a person does a task?"]},
+  {s:"tools", a:"ct", alts:["mri","pet","eeg","fmri"], clue:"Many X-rays from different angles = CT.",
+    st:["In the emergency room, doctors take many X-ray pictures of {n}'s head from different angles to make a 3-D picture and check for bleeding. Which tool?"]},
+  {s:"tools", a:"lesion", alts:["clinical","mri","eeg","pet"], clue:"Removing part of the brain on purpose to see what changes = lesion.",
+    st:["Scientists remove a tiny part of a rat's brain and watch what the rat can no longer do. This method is a…"]},
+  {s:"tools", a:"clinical", alts:["lesion","pet","fmri","eeg"], clue:"Studying patients who already have damage = clinical observation.",
+    st:["A doctor studies Phineas Gage after an iron rod went through his head, noting how his behavior changed. This method is…",
+        "A neurologist notes what stroke patients can and cannot do and links it to where their damage is. This method is…"]},
+
+  // ---------- older brain
+  {s:"old", a:"medulla", alts:["pons","reticular","cerebellum","thalamus"], clue:"Heartbeat and breathing = medulla.",
+    st:["After {c}, {n}'s breathing and heartbeat stop. Which part of the brainstem was hit?",
+        "A doctor checks whether {n} can breathe and keep a heartbeat without machines. Which brainstem part handles these?"]},
+  {s:"old", a:"reticular", alts:["medulla","thalamus","hypothalamus","pons"], clue:"Alertness and being awake = reticular formation.",
+    st:["After {c}, {n}'s pulse and breathing are fine, but {p} doesn't wake up for days. Which part controls alertness?",
+        "A cat with damage to one brainstem network falls into a coma-like sleep and can't be woken. Which network?"]},
+  {s:"old", a:"thalamus", alts:["hypothalamus","reticular","cerebellum","amygdala"], clue:"Sight, hearing, taste and touch all failing at once (not smell) = thalamus, the switchboard.",
+    st:["Amy loses her vision, then her hearing, then taste, then touch. A scan shows one tumor causing all of it. Which part routes all these senses?",
+        "{n}'s senses of sight, hearing and touch all get scrambled, but smell works fine. Which structure is the likely problem?"]},
+  {s:"old", a:"cerebellum", alts:["reticular","medulla","motorcx","thalamus"], clue:"Balance and coordinated movement = cerebellum.",
+    st:["Justin's speech is slurred and he can't walk a straight line or balance on one foot after drinking. Which part is impaired?",
+        "After {c}, {n} can still decide to move, but {his} movements are jerky and {p} keeps losing {his} balance. Which part was damaged?",
+        "{n} learned to ride a bike years ago and still can, without thinking. Which part helps store memory for voluntary movements like this?"]},
+  {s:"old", a:"hippocampus", alts:["amygdala","hypothalamus","thalamus","prefrontal"], clue:"Can't make NEW memories = hippocampus.",
+    st:["After {c}, {n} remembers {his} childhood, but can't remember anything that happened since — {p} meets {his} nurse every morning as if for the first time. Which structure was damaged?",
+        "Paul had encephalitis in college. Now he can't store new long-term memories. What part was damaged?"]},
+  {s:"old", a:"amygdala", alts:["hippocampus","hypothalamus","thalamus","reticular"], clue:"Fear and aggression = amygdala.",
+    st:["Jeanette's seizures start in one spot and cause sudden extreme fear, then rage. Which part is affected?",
+        "After {c}, {n} no longer feels afraid of anything — {p} walks right up to a growling dog. Which structure was damaged?",
+        "Scientists stimulate one almond-shaped structure in a calm monkey and it suddenly attacks. Which structure?"]},
+  {s:"old", a:"hypothalamus", alts:["pituitary","thalamus","amygdala","medulla"], clue:"Hunger, thirst, temperature, sex drive (keeping balance) = hypothalamus.",
+    st:["After her concussion, Jan has no appetite, no thirst until her lips crack, and a much lower sex drive. What part was affected?",
+        "After {c}, {n}'s body can't keep a normal temperature — {p} shivers in a warm room. Which part keeps the body in balance?",
+        "Which structure tells the pituitary gland what to do?"]},
+  {s:"old", a:"pons", alts:["medulla","cerebellum","reticular","thalamus"], clue:"Brainstem part that helps coordinate movement = pons.",
+    st:["Your teacher's notes list three parts of the brainstem: one for heartbeat and breathing, one for alertness, and one that helps coordinate movement. Which one coordinates movement?"]},
+
+  // ---------- cortex (fixed ones; side-of-body ones are generated)
+  {s:"cortex", a:"broca", alts:["wernicke","motorcx","auditory","association"], clue:"Understands but can't get the words out = Broca's area (speaking).",
+    st:["Grandma Mary had a stroke. She can move all her mouth muscles, but she can't speak fluently. Where is her damage?",
+        "After {c}, {n} understands everything you say but talks in slow, broken bits: \"Want… go… store.\" Where is the damage?"]},
+  {s:"cortex", a:"wernicke", alts:["broca","auditory","angular","association"], clue:"Speech flows but makes no sense; can't understand others = Wernicke's area.",
+    st:["After his stroke, Martin has trouble understanding what people say. He can speak, but what he says makes little sense. Where is the damage?",
+        "After {c}, {n} talks fast and smoothly — \"The blue dinner is running my phone\" — and looks puzzled when you ask {him} a question. Where is the damage?"]},
+  {s:"cortex", a:"prefrontal", alts:["motorcx","broca","amygdala","hippocampus"], clue:"Planning, self-control, personality = prefrontal cortex.",
+    st:["Brett was a top student, but after a head injury he can't plan or follow through on schoolwork, and he's become rude and careless of others. Where was the injury?",
+        "Phineas Gage survived an iron rod through the very front of his head, but he became impulsive and rude. Which area was damaged?",
+        "Teens take more risks partly because which brain area for planning and self-control isn't finished until about 25?"]},
+  {s:"cortex", a:"occipital", alts:["temporal","parietal","frontal","thalamus"], clue:"Back of the head + vision = occipital lobe.",
+    st:["Pete was struck by lightning on the back of his head, damaging his occipital lobes. What ability is most likely impaired?|Vision|Hearing|Touch|Speech",
+        "After a hard fall onto the back of {his} head, {n} can't see, even though {his} eyes are healthy. Which lobe was hurt?"]},
+  {s:"cortex", a:"temporal", alts:["occipital","parietal","frontal","cerebellum"], clue:"Side of the head + hearing = temporal lobe.",
+    st:["Leon's head hit the driver's side window and damaged his temporal lobe. What ability may be affected?|Hearing|Vision|Balance|Breathing",
+        "After {c}, {n}'s ears work fine, but {p} has trouble making sense of sounds. Which lobe holds the auditory cortex?"]},
+  {s:"cortex", a:"plasticity", alts:["corpus","association","myelin","reflex"], clue:"Brain rewiring after damage, especially in kids = plasticity.",
+    st:["A 6-year-old has half of her brain removed to stop seizures. A few years later she walks, talks and does well in school. Which idea explains this?",
+        "After being shot in the head, Congresswoman Gabrielle Giffords slowly relearned how to speak. Which idea from your notes explains her recovery?"]},
+  {s:"cortex", a:"association", alts:["motorcx","somato","visual","plasticity"], clue:"Not sensing, not moving — higher thinking = association areas.",
+    st:["When scientists stimulate most of the cortex, nothing visible happens — no twitch, no feeling — because those parts handle learning, memory and thinking. What are they called?"]},
+  {s:"cortex", a:"somato", alts:["motorcx","occipital","auditory","cerebellum"], clue:"Can't feel heat or pain = somatosensory cortex.",
+    st:["A reporter rests a sizzling pan on his lap for minutes and never notices it burning his legs. What area isn't working?"]},
+  {s:"cortex", a:"cortexC", alts:["corpus","cerebellum","thalamus","brainstem"], clue:"Thin, wrinkly outer layer of gray matter = cerebral cortex.",
+    st:["Which part of the brain is the thin, wrinkled outer layer of \"gray matter\" where most thinking happens?"]},
+  // ---------- split brain (fixed)
+  {s:"split", a:"corpus", alts:["cortexC","thalamus","cerebellum","pons"], clue:"The bridge between the two halves = corpus callosum.",
+    st:["Gwen was born without the main connection between the right and left halves of her brain. What was she born without?",
+        "To stop severe seizures from spreading from one side to the other, surgeons cut what?"]},
+
+  // ---------- genes
+  {s:"genes", a:"heritability", alts:["interaction","epigenetics","mutation","nature"], clue:"Differences in a GROUP due to genes = heritability (never about one person).",
+    st:["Scientists say the heritability of height is about 90%. {n} says, \"So 90% of MY height comes from genes.\" {P} is mixing up an individual with a group. Which idea is {p} misusing?"]},
+  {s:"genes", a:"nature", alts:["nurture","epigenetics","interaction","eugenics"], clue:"Separated identical twins still alike = nature (genes).",
+    st:["Identical twins raised in different countries turn out more alike in personality than adopted siblings raised in the same house. This points mostly to…",
+        "Twins separated at birth meet at 39 and find they have the same fears, the same hobbies and even similar brain waves. This suggests those traits come mostly from…"]},
+  {s:"genes", a:"nurture", alts:["nature","heritability","mutation","eugenics"], clue:"Adopted kids share values and beliefs with the family that raised them = nurture.",
+    st:["Adopted children grow up sharing the religion, politics and manners of the parents who raised them, not the birth parents. This shows the power of…"]},
+  {s:"genes", a:"identical", alts:["fraternal","adoption","family","genome"], clue:"One egg that splits = identical twins (same genes).",
+    st:["{n} and {his} twin came from a single fertilized egg that split in two. What kind of twins are they?"]},
+  {s:"genes", a:"fraternal", alts:["identical","adoption","family","genome"], clue:"Two eggs = fraternal twins.",
+    st:["{n} and {his} twin came from two separate eggs and are about as alike as ordinary siblings. What kind of twins are they?"]},
+  {s:"genes", a:"adoption", alts:["twin","family","clinical","epigenetics"], clue:"Comparing the birth family vs. the family that raised you = adoption study.",
+    st:["Researchers compare adopted kids with their birth parents and their adoptive parents to see who they resemble more. What kind of study?"]},
+  {s:"genes", a:"twin", alts:["adoption","family","lesion","clinical"], clue:"Comparing identical vs. fraternal twins = twin study.",
+    st:["To see if anxiety runs in genes, researchers check whether identical twins match on anxiety more often than fraternal twins do. What kind of study?"]},
+  {s:"genes", a:"family", alts:["twin","adoption","clinical","heritability"], clue:"Comparing blood relatives = family study.",
+    st:["A researcher checks how often a trait shows up in parents, grandparents, cousins and siblings of the same family. What kind of study?"]},
+  {s:"genes", a:"epigenetics", alts:["mutation","heritability","nature","eugenics"], clue:"Environment switches genes on or off, DNA unchanged = epigenetics.",
+    st:["Identical twins have the same DNA, yet only one develops a disorder after years of stress. Stress changed how some genes were turned on — without changing the DNA. This is…",
+        "Studies suggest a grandmother's hunger during a famine may affect her grandchildren's health, even though their DNA code is the same. Which field studies this?"]},
+  {s:"genes", a:"interaction", alts:["epigenetics","nature","nurture","heritability"], clue:"Child's genes shape how others treat him = gene–environment interaction.",
+    st:["A child born restless and very active makes his parents frustrated and strict, and that strictness shapes him further. Your teacher calls this…"]},
+  {s:"genes", a:"mutation", alts:["epigenetics","heritability","eugenics","chromosome"], clue:"A change in the gene itself = mutation.",
+    st:["A random error when DNA is copied changes the structure of one gene. What is this called?"]},
+  {s:"genes", a:"chromosome", alts:["gene","dna","genome","mutation"], clue:"Threadlike structures holding the genes = chromosomes.",
+    st:["Humans have 46 threadlike structures in almost every cell, each holding many genes. What are they?"]},
+  {s:"genes", a:"genome", alts:["chromosome","gene","dna","heritability"], clue:"ALL of your genes together = genome.",
+    st:["The Human ___ Project mapped all of the genetic information in a human being. What goes in the blank?"]},
+  {s:"genes", a:"eugenics", alts:["heritability","selection","evopsych","epigenetics"], clue:"Controlled breeding to \"improve\" people — discredited and racist = eugenics.",
+    st:["In 1924 Virginia passed a law forcing sterilization on people the state called \"unfit,\" claiming it would improve the population. This was based on…"]},
+
+  // ---------- added coverage (terms from the teacher's vocab lists)
+  {s:"neuron", a:"soma", alts:["dendrite","axon","terminal","myelin"], clue:"The neuron's body, with the nucleus = cell body (soma).",
+    st:["Which part of a neuron holds the nucleus and keeps the cell alive?"]},
+  {s:"endo", a:"endocrine", alts:["autonomic","cns","limbic","network"], clue:"Glands sending hormones through the blood = endocrine system.",
+    st:["Which system sends slow, long-lasting chemical messages through the blood using glands?"]},
+  {s:"old", a:"limbic", alts:["brainstem","cortexC","association","corpus"], clue:"Hippocampus + amygdala + hypothalamus = the limbic system (memory, emotion, drives).",
+    st:["The hippocampus, amygdala and hypothalamus all belong to which group of brain parts, tied to memory, emotion and basic drives?"]},
+  {s:"cortex", a:"aphasia", alts:["plasticity","lateralization","neurogenesis","association"], clue:"Language trouble from brain damage = aphasia.",
+    st:["After {c}, {n} has trouble using language — finding, saying or understanding words. The general name for this problem is…"]},
+  {s:"cortex", a:"glial", alts:["neuronC","myelin","receptor","terminal"], clue:"Helper cells that support and insulate neurons = glial cells.",
+    st:["Some brain cells don't send messages at all. They feed, protect and insulate the neurons. What are they?"]},
+  {s:"cortex", a:"neurogenesis", alts:["plasticity","mutation","network","myelin"], clue:"Making brand-new neurons = neurogenesis.",
+    st:["Scientists find that exercise helps the adult hippocampus grow brand-new neurons. This is called…"]},
+  {s:"split", a:"lateralization", alts:["plasticity","corpus","association","dualproc"], clue:"Each half specializing = lateralization.",
+    st:["Language is mostly handled by the left hemisphere and face recognition mostly by the right. This side-by-side specializing is called…"]},
+  {s:"split", a:"dualproc", alts:["lateralization","consciousness","reflex","association"], clue:"Two tracks at once — aware and unaware = dual processing.",
+    st:["{n} chats with a friend while {his} brain, without {him} noticing, also steers {his} feet around a puddle. The mind working on two tracks at once is…"]},
+  {s:"genes", a:"behaviorgen", alts:["moleculargen","eugenics","evopsych","epigenetics"], clue:"How much genes AND environment explain our differences = behavior genetics.",
+    st:["A field compares twins, adopted kids and families to see how much genes and environment explain differences in behavior. Which field?"]},
+
+  // ---------- evo / culture
+  {s:"evo", a:"selection", alts:["mutation","evopsych","culture","eugenics"], clue:"Helpful traits get passed on more = natural selection.",
+    st:["Long ago, people who were afraid of snakes lived longer and had more children, so that fear became common. This process is…"]},
+  {s:"evo", a:"evopsych", alts:["selection","culture","nurture","epigenetics"], clue:"Explaining a behavior by how it helped ancestors survive = evolutionary psychology.",
+    st:["A researcher argues morning sickness helps protect a baby by making pregnant women avoid foods with toxins. Which approach is this?",
+        "Which approach asks, \"How did this behavior help our ancestors survive and have children?\""]},
+  {s:"evo", a:"norm", alts:["culture","genderrole","genderid","gendertyping"], clue:"Unwritten rule of a group = norm.",
+    st:["In {n}'s new school, nobody talks during morning announcements, though no rule says so. This unwritten rule is a…",
+        "In some countries people bow to say hello; in others they shake hands. Each is an expected way to act — a…"]},
+  {s:"evo", a:"culture", alts:["norm","genderrole","nature","selection"], clue:"Shared ways of life passed down = culture.",
+    st:["{n}'s family passes down its language, food, holidays and beliefs to every new generation. All of that together is…"]},
+  {s:"evo", a:"genderrole", alts:["genderid","gendertyping","nature","selection"], clue:"What a culture EXPECTS of men and women = gender role.",
+    st:["In {n}'s grandparents' town, people expected women to cook and men to work outside the home. These expectations are…"]},
+  {s:"evo", a:"genderid", alts:["genderrole","gendertyping","norm","culture"], clue:"Your OWN sense of your gender = gender identity.",
+    st:["{n}'s own inner sense of being a boy, a girl, or another gender is called…"]},
+  {s:"evo", a:"gendertyping", alts:["genderrole","genderid","norm","selection"], clue:"A child taking on a traditional gender role = gender typing.",
+    st:["A 4-year-old learns that \"boys play trucks and girls play dolls\" and starts picking toys to match. This is…"]}
+];
+
+// The teacher's own sheets, word for word in meaning (Brain Practice Problems Key,
+// Tools of Discovery and Older Brain Notes). Options are written to match her key.
+const TEACHER = [
+  {s:"split", q:"A split-brain patient is blindfolded and a fork is placed in her LEFT hand. What can she do?",
+    o:["She can't say \"fork,\" but she can pick out the fork with her left hand","She can say \"fork\" right away","She can say \"fork\" and draw it with her right hand","She can't do anything with it at all"],
+    why:"Left hand → right hemisphere. Speech lives in the left hemisphere, so she can't name it. But the right hemisphere controls the left hand, so that hand can find the fork again by touch."},
+  {s:"split", q:"The fork is placed in the RIGHT hand instead. What happens?",
+    o:["She can say what she's holding","She can't name it but can point to it with her left hand","She says \"I don't know\"","She can only draw it with her left hand"],
+    why:"Right hand → left hemisphere, where language is. So she can name it."},
+  {s:"split", q:"The experimenter whispers into a split-brain patient's LEFT ear: \"Recite the Pledge of Allegiance.\" What will the person be able to say?",
+    o:["Nothing","The whole pledge","Only the first line","\"Left ear\""],
+    why:"On your teacher's key: the left ear goes to the right hemisphere, which can't produce speech. (Each ear actually sends most of its signal to the opposite side.)"},
+  {s:"split", q:"The experimenter whispers into the RIGHT ear: \"Draw a PEN with your right hand only.\" What will the person draw?",
+    o:["A pen","Nothing","A random shape","A pencil, because he guesses"],
+    why:"Right ear and right hand are both run by the left hemisphere, so the message and the hand are on the same side."},
+  {s:"split", q:"A split-brain patient looks at a block pattern and must build it using only the RIGHT hand. Can he?",
+    o:["No — building patterns is spatial, a right-hemisphere job, but the right hand is run by the left hemisphere","Yes — the right hand is the stronger hand","Yes — the left hemisphere handles spatial tasks","No — the right hand is controlled by the right hemisphere"],
+    why:"Spatial processing is a right-hemisphere strength on your teacher's chart. The right hand takes orders from the left hemisphere, which is weak at this — and in a split brain, the right side can't help."},
+  {s:"split", q:"\"KEY\" is flashed to the LEFT visual field and \"RING\" to the RIGHT visual field. Asked to pick the object with the LEFT hand, what does the patient pick?",
+    o:["A key","A ring","A key ring","Nothing"],
+    why:"Left visual field → right hemisphere, which also controls the left hand. Both are on the same side, so the left hand picks the key."},
+  {s:"split", q:"Same patient (KEY left visual field, RING right visual field). Asked to SAY what she saw, she says…",
+    o:["\"Ring\"","\"Key\"","\"Key ring\"","Nothing"],
+    why:"\"Ring\" went to the left hemisphere, where language is. The right hemisphere saw \"key\" but can't speak."},
+  {s:"split", q:"She's asked why she's holding a key. She says \"I don't know\" or makes up a reason. Why can't she give the real reason?",
+    o:["The key was seen by the right hemisphere, and the talking left hemisphere never got the message","Her left hand is weaker","The key was seen by the left hemisphere","She forgot because of her hippocampus"],
+    why:"Only the right hemisphere knows about the key. The left hemisphere does the talking, so it explains what it can — or guesses."},
+  {s:"cortex", q:"Uncle Ed had a stroke. He has weakness and partial paralysis in his RIGHT leg. Which area was affected?",
+    o:["Motor cortex in the left frontal lobe","Motor cortex in the right frontal lobe","Somatosensory cortex in the left parietal lobe","Cerebellum"],
+    why:"Movement problem → motor cortex (frontal lobe). Right side of the body → left hemisphere."},
+  {s:"cortex", q:"Margie was hit by a golf club and lost some feeling in her LEFT leg. Where is the damage?",
+    o:["Right parietal lobe (somatosensory cortex)","Left parietal lobe (somatosensory cortex)","Right frontal lobe (motor cortex)","Left occipital lobe"],
+    why:"Feeling → somatosensory cortex in the parietal lobe. Left side of the body → right hemisphere."},
+  {s:"ns", q:"It's 2 AM and a man in a hockey mask with a knife jumps out at you. Which system of nerves arouses your body to action? (Be specific.)",
+    o:["Sympathetic nervous system","Parasympathetic nervous system","Somatic nervous system","Central nervous system"],
+    why:"Fight or flight — the part of the autonomic system that speeds you up — is the sympathetic nervous system."}
+];
+
+// Generator helpers ---------------------------------------------------------
+
+const SIDE = {L:"left", R:"right"};
+const OPP = {L:"R", R:"L"};
+
+// Body side → cortex. Movement → motor cortex (frontal). Feeling → somatosensory (parietal).
+const MOVE_SYM = ["can't move {his} {side} arm","drags {his} {side} foot when {p} walks","can't lift the fingers of {his} {side} hand","has a weak, drooping {side} side of {his} face and arm"];
+const FEEL_SYM = ["can't feel touch on {his} {side} hand","doesn't notice when {his} {side} foot is pricked with a pin","can't tell hot from cold on {his} {side} arm","has lost feeling along the {side} side of {his} body"];
+
+// Split-brain stimuli
+const OBJ = ["apple","key","spoon","ball","cup","pencil","shoe","comb","coin","ring","fork","book","hat","clock"];
+const ROUTE = {
+  lvf: ["the LEFT visual field","R"], rvf: ["the RIGHT visual field","L"],
+  lh: ["the LEFT hand (blindfolded)","R"], rh: ["the RIGHT hand (blindfolded)","L"]
+};
+
+// Sympathetic vs parasympathetic
+const SYMP_SIT = ["a dog suddenly lunges at {n}","{n} hears {his} name called to give a speech","a car swerves toward {n}","{n} steps up to take the game-winning penalty kick","{n} sees a spider drop onto {his} desk","the lights go out during a storm and {n} hears a crash"];
+const SYMP_RESP = ["{his} heart pounds","{his} pupils widen","{his} breathing speeds up","{his} digestion slows down","{his} palms start sweating"];
+const PARA_SIT = ["{n} relaxes on the couch after a big dinner","{n} lies in a hammock after the race is over","{n} finally gets home and the scare is over","{n} is falling asleep after a calm evening"];
+const PARA_RESP = ["{his} heart rate slows","{his} stomach starts digesting","{his} breathing gets slow and deep","{his} pupils get smaller"];
+
+// Agonist / antagonist
+const DRUG_NT = [
+  ["dopamine","movement"],["serotonin","mood"],["gaba","calming"],["glutamate","learning"],["ach","muscle movement"],["endorphins","pain relief"]
+];
+const AGON = ["fits into the receptor sites for {nt} and acts just like it","makes the sending neuron release extra {nt}"];
+const ANTAG = ["sits in the receptor sites for {nt} without activating them, so {nt} can't get in","stops neurons from releasing {nt}"];
+
+// Brain tools — research goals generated
+const TOOL_GOAL = [
+  ["eeg","record the brain's electrical waves while {n} sleeps"],
+  ["eeg","see how fast {n}'s brain responds electrically to a sound, measured with wires on the scalp"],
+  ["pet","see which areas use the most glucose while {n} reads"],
+  ["fmri","see which areas get more blood flow while {n} solves a puzzle, on a detailed brain picture"],
+  ["mri","use magnets to get a sharp picture of the size and shape of {n}'s brain structures"],
+  ["ct","quickly take X-rays from many angles to check {n} for bleeding after a fall"]
+];
+
+// Brain Cases — engine
+const R = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, k) => shuffle(a).slice(0, k);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function person() {
+  const [n, g] = R(NAMES);
+  const f = g === "she";
+  return { n, p: g, P: cap(g), his: f ? "her" : "his", His: f ? "Her" : "His", him: f ? "her" : "him", c: R(CAUSES) };
+}
+function fill(t, x) {
+  return t.replace(/\{(n|p|P|his|His|him|c|side|nt)\}/g, (m, k) => x[k] !== undefined ? x[k] : m);
+}
+function lab(id) { return C[id][0]; }
+function def(id) { return C[id][1]; }
+
+// Each generator returns {key, sec, q, opts:[{t, ok, why}], clue}
+function fromBank(item) {
+  const x = person();
+  let stem = fill(R(item.st), x);
+  if (stem.includes("|")) {
+    const parts = stem.split("|");
+    const opts = parts.slice(1).map((t, i) => ({ t, ok: i === 0, why: i === 0 ? item.clue : "" }));
+    return { key: "b:" + item.a, sec: item.s, q: parts[0], opts: shuffle(opts), clue: item.clue };
+  }
+  const wrong = sample(item.alts, 3);
+  const opts = [{ t: lab(item.a), ok: true, why: def(item.a) }].concat(wrong.map(w => ({ t: lab(w), ok: false, why: def(w) })));
+  return { key: "b:" + item.a, sec: item.s, q: stem, opts: shuffle(opts), clue: item.clue };
+}
+
+function genSide() {
+  const x = person();
+  const side = R(["L", "R"]);
+  const move = Math.random() < 0.5;
+  x.side = SIDE[side];
+  const sym = fill(R(move ? MOVE_SYM : FEEL_SYM), x);
+  const hemi = SIDE[OPP[side]];
+  const q = `After ${x.c}, ${x.n} ${sym}. Which hemisphere, lobe and cortex were most likely damaged?`;
+  const combos = [];
+  for (const h of ["left", "right"]) {
+    combos.push({ t: `${cap(h)} hemisphere — motor cortex (frontal lobe)`, ok: move && h === hemi, m: true, h });
+    combos.push({ t: `${cap(h)} hemisphere — somatosensory cortex (parietal lobe)`, ok: !move && h === hemi, m: false, h });
+  }
+  combos.forEach(o => {
+    const kind = o.m ? "The motor cortex controls MOVEMENT" : "The somatosensory cortex handles FEELING (touch, pain, temperature)";
+    o.why = `${kind}. The ${o.h} hemisphere runs the ${o.h === "left" ? "right" : "left"} side of the body.`;
+  });
+  const clue = `${move ? "Can't MOVE → motor cortex, frontal lobe" : "Can't FEEL → somatosensory cortex, parietal lobe"}. Problem on the ${x.side} side → the ${hemi} hemisphere (each side of the brain runs the opposite side of the body).`;
+  return { key: "g:side-" + (move ? "move" : "feel"), sec: "cortex", q, opts: shuffle(combos), clue };
+}
+
+function genSplitPair() {
+  const [a, b] = sample(OBJ, 2);
+  const task = R(["say", "lh", "rh", "draw"]);
+  const q0 = `A split-brain patient stares at a dot. The word ${a.toUpperCase()} flashes in the LEFT visual field and ${b.toUpperCase()} in the RIGHT visual field. `;
+  const ask = {
+    say: "What does the patient SAY they saw?",
+    lh: "Reaching behind a screen with the LEFT hand, which object does the patient pick?",
+    rh: "Reaching behind a screen with the RIGHT hand, which object does the patient pick?",
+    draw: "Asked to draw what they saw with the LEFT hand, what does the patient draw?"
+  }[task];
+  const ans = (task === "say" || task === "rh") ? b : a;
+  const opts = [
+    { t: task === "say" ? `"${cap(a)}"` : `The ${a}`, ok: ans === a },
+    { t: task === "say" ? `"${cap(b)}"` : `The ${b}`, ok: ans === b },
+    { t: task === "say" ? `"${cap(a)} and ${b}"` : `Both`, ok: false },
+    { t: task === "say" ? `Nothing at all` : `Neither`, ok: false }
+  ];
+  const rule = `LEFT visual field → RIGHT hemisphere (saw "${a}"). RIGHT visual field → LEFT hemisphere (saw "${b}"). The cut corpus callosum means the halves can't share.`;
+  const how = {
+    say: `Speech lives in the LEFT hemisphere, which only saw "${b}".`,
+    lh: `The LEFT hand is run by the RIGHT hemisphere, which saw "${a}".`,
+    rh: `The RIGHT hand is run by the LEFT hemisphere, which saw "${b}".`,
+    draw: `The LEFT hand is run by the RIGHT hemisphere, which saw "${a}".`
+  }[task];
+  opts.forEach(o => o.why = o.ok ? how : "Each half only knows what it saw itself.");
+  return { key: "g:split-" + task, sec: "split", q: q0 + ask, opts: shuffle(opts), clue: rule + " " + how };
+}
+
+function genSplitHand() {
+  const o = R(OBJ);
+  const hand = R(["L", "R"]);
+  const q = `A blindfolded split-brain patient is handed a ${o} in the ${SIDE[hand].toUpperCase()} hand. What can the patient do?`;
+  const left = hand === "L";
+  const opts = [
+    { t: `Say "${o}" out loud`, ok: !left },
+    { t: `Can't name it, but can pick it out again with the LEFT hand`, ok: left },
+    { t: `Can't name it, but can pick it out again with the RIGHT hand`, ok: false },
+    { t: `Name a different object`, ok: false }
+  ];
+  const clue = left
+    ? "LEFT hand → RIGHT hemisphere. The right half can't talk, but it runs the left hand, so the left hand can find the object by touch."
+    : "RIGHT hand → LEFT hemisphere, where speech is. So the patient can name it.";
+  opts.forEach(x => x.why = x.ok ? clue : "Remember: each hand reports to the OPPOSITE hemisphere, and only the left hemisphere talks.");
+  return { key: "g:split-hand", sec: "split", q, opts: shuffle(opts), clue };
+}
+
+function genHemiJob() {
+  const jobs = [
+    ["recognizing a friend's face", "R"], ["copying a block pattern (spatial task)", "R"], ["reading someone's tone of voice and facial expression (nonverbal)", "R"],
+    ["understanding a spoken sentence", "L"], ["producing speech", "L"], ["working through a step-by-step logic problem", "L"]
+  ];
+  const [job, h] = R(jobs);
+  const q = `According to your class chart, which hemisphere is usually better at ${job}?`;
+  const opts = [
+    { t: "Left hemisphere", ok: h === "L" }, { t: "Right hemisphere", ok: h === "R" },
+    { t: "Both equally", ok: false }, { t: "The corpus callosum", ok: false }
+  ];
+  const clue = "Your teacher's chart — LEFT: language, speech, logic. RIGHT: faces, spatial, nonverbal.";
+  opts.forEach(x => x.why = x.t === "The corpus callosum" ? def("corpus") + " — it isn't a hemisphere." : clue);
+  return { key: "g:hemi-" + h, sec: "split", q, opts: shuffle(opts), clue };
+}
+
+function genAutonomic() {
+  const x = person();
+  const symp = Math.random() < 0.6;
+  const sit = fill(R(symp ? SYMP_SIT : PARA_SIT), x);
+  const resp = fill(R(symp ? SYMP_RESP : PARA_RESP), x);
+  const q = `${cap(sit)}, and ${resp}. Which part of the nervous system is in charge right now?`;
+  const opts = [
+    { t: lab("symp"), ok: symp, why: def("symp") }, { t: lab("para"), ok: !symp, why: def("para") },
+    { t: lab("somatic"), ok: false, why: def("somatic") + " — heartbeat and digestion are not on purpose." },
+    { t: lab("cns"), ok: false, why: def("cns") + " — the question is about the automatic division." }
+  ];
+  const clue = symp ? "Danger or stress, body speeding up = sympathetic (fight or flight)." : "Calm after the fact, body slowing down = parasympathetic (rest and digest).";
+  return { key: "g:auto-" + (symp ? "s" : "p"), sec: "ns", q, opts: shuffle(opts), clue };
+}
+
+const NT_FN = { dopamine: "controls movement", serotonin: "controls mood", gaba: "is the brain's main brake", glutamate: "is the brain's main gas pedal", ach: "moves the skeletal muscles", endorphins: "relieves pain" };
+function genDrug() {
+  const x = person();
+  const pair = sample(Object.keys(NT_FN), 2);
+  const nt = pair[0], other = pair[1];
+  const ag = Math.random() < 0.55;
+  const act = fill(R(ag ? AGON : ANTAG), { nt: "the chemical that " + NT_FN[nt] });
+  const q = `${x.n} takes a drug that ${act}. What is the drug?`;
+  const mk = (n, isAg) => ({ t: `${isAg ? "An agonist" : "An antagonist"} for ${lab(n).replace(" (ACh)", "")}`, ok: n === nt && isAg === ag });
+  const opts = [mk(nt, true), mk(nt, false), mk(other, true), mk(other, false)];
+  const clue = `The chemical that ${NT_FN[nt]} = ${lab(nt)}. ${ag ? "Copying it, releasing more, or blocking its reuptake all INCREASE its action → agonist." : "Blocking its receptors or stopping its release WEAKENS its action → antagonist."}`;
+  opts.forEach(o => o.why = o.ok ? clue : (o.t.includes(lab(other).replace(" (ACh)", "")) ? `${lab(other)} ${NT_FN[other]} — wrong chemical.` : (ag ? def("antagonist") : def("agonist"))));
+  return { key: "g:drug-" + (ag ? "ag" : "an"), sec: "nt", q, opts: shuffle(opts), clue };
+}
+
+function genTool() {
+  const x = person();
+  const [id, goal] = R(TOOL_GOAL);
+  const q = `A researcher wants to ${fill(goal, x)}. Which tool fits best?`;
+  const wrong = sample(["eeg", "pet", "mri", "fmri", "ct", "lesion"].filter(t => t !== id), 3);
+  const opts = [{ t: lab(id), ok: true, why: def(id) }].concat(wrong.map(w => ({ t: lab(w), ok: false, why: def(w) })));
+  return { key: "g:tool-" + id, sec: "tools", q, opts: shuffle(opts), clue: `${lab(id)}: ${def(id)}.` };
+}
+
+function fromTeacher(i) {
+  const t = TEACHER[i];
+  const opts = t.o.map((o, k) => ({ t: o, ok: k === 0, why: k === 0 ? t.why : "" }));
+  return { key: "t:" + i, sec: t.s, q: t.q, opts: shuffle(opts), clue: t.why, teacher: true };
+}
+
+// Every source of cases, with its section, so the mixer can weight and filter.
+const SOURCES = BANK.map(b => ({ key: "b:" + b.a, sec: b.s, make: () => fromBank(b) }))
+  .concat([
+    { key: "g:side", sec: "cortex", make: genSide }, { key: "g:side2", sec: "cortex", make: genSide },
+    { key: "g:split-pair", sec: "split", make: genSplitPair }, { key: "g:split-pair2", sec: "split", make: genSplitPair },
+    { key: "g:split-hand", sec: "split", make: genSplitHand },
+    { key: "g:hemi", sec: "split", make: genHemiJob },
+    { key: "g:auto", sec: "ns", make: genAutonomic }, { key: "g:auto2", sec: "ns", make: genAutonomic },
+    { key: "g:drug", sec: "nt", make: genDrug }, { key: "g:drug2", sec: "nt", make: genDrug },
+    { key: "g:tool", sec: "tools", make: genTool }
+  ]);
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const SECNAME = Object.fromEntries(SECTIONS);
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem("brain-cases-v1")) || {}; } catch(e){ return {}; } },
+    set(v){ try { localStorage.setItem("brain-cases-v1", JSON.stringify(v)); } catch(e){} }
+  };
+  let rec = store.get(); rec.skills = rec.skills || {}; rec.secs = rec.secs || {};
+  let chosen = new Set();
+  let mode, queue, cur, n, right, streak, best, log, timerId, endAt, answered;
+
+  // topic chips
+  SECTIONS.forEach(([id, name]) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = name; b.setAttribute("aria-pressed", "false");
+    b.onclick = () => { chosen.has(id) ? chosen.delete(id) : chosen.add(id); b.setAttribute("aria-pressed", chosen.has(id)); };
+    $("secChips").appendChild(b);
+  });
+  try { $("autoNext").checked = localStorage.getItem("brain-cases-auto") !== "0"; } catch(e){}
+  $("autoNext").onchange = e => { try { localStorage.setItem("brain-cases-auto", e.target.checked ? "1" : "0"); } catch(err){} };
+
+  function activeSources(weakOnly){
+    let s = SOURCES.slice();
+    if (chosen.size) s = s.filter(x => chosen.has(x.sec));
+    if (weakOnly) s = s.filter(x => { const k = rec.skills[x.key.replace(/2$/,"")]; return k && k.w > 0 && (k.w / (k.r + k.w)) >= 0.25; });
+    return s;
+  }
+  function weight(src){
+    const k = rec.skills[src.key.replace(/2$/,"")];
+    if (!k) return 2;                       // never seen: a bit more likely
+    const t = k.r + k.w, miss = k.w / t;
+    return 0.6 + 4 * miss + (t < 3 ? 0.6 : 0);
+  }
+  let lastKeys = [];
+  function pick(srcs){
+    let pool = srcs.filter(s => !lastKeys.includes(s.key.replace(/2$/,"")));
+    if (!pool.length) pool = srcs;
+    const ws = pool.map(weight), tot = ws.reduce((a,b)=>a+b,0);
+    let r = Math.random() * tot;
+    for (let i = 0; i < pool.length; i++){ r -= ws[i]; if (r <= 0) return pool[i]; }
+    return pool[pool.length - 1];
+  }
+  function nextCase(){
+    if (mode === "teacher" || mode === "redo") return queue.shift();
+    const srcs = activeSources(mode === "weak");
+    const src = pick(srcs);
+    const c = src.make(); c.skill = src.key.replace(/2$/,"");
+    lastKeys.push(c.skill); if (lastKeys.length > 4) lastKeys.shift();
+    return c;
+  }
+  function roundLength(){ return mode === "quick" || mode === "weak" ? 10 : mode === "teacher" || mode === "redo" ? queue.length : Infinity; }
+
+  function start(m, redoList){
+    mode = m; n = 0; right = 0; streak = 0; best = 0; log = []; lastKeys = [];
+    if (m === "teacher") queue = TEACHER.map((_, i) => { const c = fromTeacher(i); c.skill = "t:" + i; return c; });
+    if (m === "redo") queue = redoList.map(c => { const o = JSON.parse(JSON.stringify(c)); o.opts = shuffle(o.opts); return o; });
+    if (m === "weak" && !activeSources(true).length){ alertNote("No weak spots yet — play a Quick 10 first."); return; }
+    total = roundLength();
+    $("home").classList.add("hide"); $("done").classList.add("hide"); $("play").classList.remove("hide");
+    clearInterval(timerId); $("timer").classList.add("hide");
+    if (m === "sprint"){ endAt = Date.now() + 180000; $("timer").classList.remove("hide"); tick(); timerId = setInterval(tick, 250); }
+    show();
+  }
+  let total = 10;
+  function alertNote(t){ const el = $("weakBtn").querySelector("span"); const old = el.textContent; el.textContent = t; setTimeout(() => el.textContent = old, 3000); }
+  function tick(){
+    const left = Math.max(0, endAt - Date.now());
+    $("timer").textContent = `${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,"0")}`;
+    if (left <= 0){ clearInterval(timerId); finish(); }
+  }
+  function show(){
+    if (n >= total) return finish();
+    cur = nextCase(); if (!cur) return finish();
+    answered = false;
+    $("where").textContent = total === Infinity ? `Case ${n + 1}` : `Case ${n + 1} of ${total}`;
+    $("progbar").style.width = total === Infinity ? "100%" : (n / total * 100) + "%";
+    $("tag").textContent = (cur.teacher ? "From your class sheet · " : "") + SECNAME[cur.sec];
+    $("q").textContent = cur.q;
+    const box = $("opts"); box.innerHTML = "";
+    cur.opts.forEach((o, i) => {
+      const b = document.createElement("button"); b.className = "opt";
+      b.innerHTML = `<span class="k">${i + 1}</span><span class="t"></span>`;
+      b.querySelector(".t").textContent = o.t;
+      b.onclick = () => answer(i);
+      box.appendChild(b);
+    });
+    $("fb").innerHTML = ""; $("nextBtn").disabled = true;
+  }
+  function answer(i){
+    if (answered) return; answered = true;
+    const ok = cur.opts[i].ok; n++;
+    const btns = [...$("opts").children];
+    btns.forEach((b, k) => {
+      b.disabled = true;
+      const o = cur.opts[k];
+      if (o.ok) b.classList.add("right");
+      if (k === i && !o.ok) b.classList.add("wrong");
+      if (!ok && o.why && (o.ok || k === i)) { const w = document.createElement("span"); w.className = "w"; w.textContent = (o.ok ? "✓ " : "✗ You picked this: ") + o.why; b.querySelector(".t").appendChild(w); }
+    });
+    const fb = $("fb");
+    fb.innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? "Right." : "Not this time."}</b> <span></span></div>`;
+    fb.querySelector("span").textContent = cur.clue;
+    if (ok){ right++; streak++; best = Math.max(best, streak); } else streak = 0;
+    const sk = rec.skills[cur.skill] = rec.skills[cur.skill] || { r: 0, w: 0 };
+    ok ? sk.r++ : sk.w++;
+    const sc = rec.secs[cur.sec] = rec.secs[cur.sec] || { r: 0, w: 0 };
+    ok ? sc.r++ : sc.w++;
+    store.set(rec);
+    log.push({ c: cur, ok, picked: cur.opts[i].t });
+    $("score").textContent = `${right} / ${n}`; $("streak").textContent = `streak ${streak}`;
+    $("nextBtn").disabled = false; $("nextBtn").focus({ preventScroll: true });
+    if (ok && $("autoNext").checked) { const me = cur; setTimeout(() => { if (cur === me && answered && !$("play").classList.contains("hide")) show(); }, 1300); }
+  }
+  function finish(){
+    clearInterval(timerId);
+    $("play").classList.add("hide"); $("done").classList.remove("hide");
+    const pct = n ? Math.round(right / n * 100) : 0;
+    $("finalScore").textContent = `${right} / ${n}`;
+    $("finalNote").textContent = n ? `${pct}% right · best streak ${best}` + (mode === "sprint" ? ` · ${n} cases in 3 minutes` : "") : "No cases answered.";
+    const by = {};
+    log.forEach(l => { const s = by[l.c.sec] = by[l.c.sec] || { r: 0, t: 0 }; s.t++; if (l.ok) s.r++; });
+    $("bySec").innerHTML = Object.keys(by).map(k => {
+      const s = by[k], p = Math.round(s.r / s.t * 100);
+      return `<div class="secrow sans"><span>${SECNAME[k]}</span><span class="track"><i style="width:${p}%;background:${p >= 80 ? "var(--good)" : p >= 50 ? "var(--copper)" : "var(--bad)"}"></i></span><span>${s.r}/${s.t}</span></div>`;
+    }).join("");
+    const miss = log.filter(l => !l.ok);
+    $("missCard").classList.toggle("hide", !miss.length);
+    $("missBtn").classList.toggle("hide", !miss.length);
+    const box = $("misses"); box.innerHTML = "";
+    miss.forEach(l => {
+      const d = document.createElement("div"); d.className = "miss";
+      const rightT = l.c.opts.find(o => o.ok).t;
+      d.innerHTML = `<p class="tag"></p><p></p><p class="sans"><b>Answer:</b> <span></span></p><p class="sans hint"></p><p class="sans"></p>`;
+      const ps = d.querySelectorAll("p");
+      ps[0].textContent = SECNAME[l.c.sec]; ps[1].textContent = l.c.q;
+      ps[2].querySelector("span").textContent = rightT;
+      ps[3].textContent = "You picked: " + l.picked; ps[4].textContent = l.c.clue;
+      box.appendChild(d);
+    });
+    renderLifetime();
+  }
+  function renderLifetime(){
+    const rows = SECTIONS.filter(([id]) => rec.secs[id]).map(([id, name]) => {
+      const s = rec.secs[id], t = s.r + s.w, p = Math.round(s.r / t * 100);
+      return `<div class="secrow"><span>${name}</span><span class="track"><i style="width:${p}%;background:${p >= 80 ? "var(--good)" : p >= 50 ? "var(--copper)" : "var(--bad)"}"></i></span><span>${p}%</span></div>`;
+    });
+    const tot = Object.values(rec.secs).reduce((a, s) => a + s.r + s.w, 0);
+    $("lifetime").innerHTML = rows.length ? `<p class="hint">${tot} cases answered on this device</p>` + rows.join("") : `<p class="hint">Nothing yet. Your results by topic will show up here.</p>`;
+  }
+  $("copyBtn").onclick = () => {
+    const lines = [`Brain Cases (AP Psych Unit 2) — ${new Date().toLocaleDateString()}`, `Mode: ${mode}`, `Score: ${right}/${n}`, ""];
+    const by = {}; log.forEach(l => { const s = by[l.c.sec] = by[l.c.sec] || { r: 0, t: 0 }; s.t++; if (l.ok) s.r++; });
+    Object.keys(by).forEach(k => lines.push(`${SECNAME[k]}: ${by[k].r}/${by[k].t}`));
+    const miss = log.filter(l => !l.ok);
+    if (miss.length){ lines.push("", "Missed:"); miss.forEach(l => lines.push(`- ${l.c.q}\n  picked: ${l.picked} | answer: ${l.c.opts.find(o => o.ok).t}`)); }
+    const t = lines.join("\n");
+    const done = () => { $("copyBtn").textContent = "Copied ✓"; setTimeout(() => $("copyBtn").textContent = "Copy my results", 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => fallback(t, done)); else fallback(t, done);
+  };
+  function fallback(t, done){ const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch(e){} a.remove(); done(); }
+  document.querySelectorAll(".mode").forEach(b => b.onclick = () => start(b.dataset.mode));
+  $("nextBtn").onclick = () => show();
+  $("stopBtn").onclick = () => finish();
+  $("againBtn").onclick = () => start(mode === "redo" ? "quick" : mode);
+  $("missBtn").onclick = () => start("redo", log.filter(l => !l.ok).map(l => l.c));
+  $("homeBtn").onclick = () => { $("done").classList.add("hide"); $("home").classList.remove("hide"); renderLifetime(); };
+  $("resetBtn").onclick = () => { rec = { skills: {}, secs: {} }; store.set(rec); renderLifetime(); };
+  document.addEventListener("keydown", e => {
+    if ($("play").classList.contains("hide")) return;
+    if (!answered && /^[1-4]$/.test(e.key)) { const i = +e.key - 1; if (cur && i < cur.opts.length) answer(i); }
+    else if (answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(); }
+  });
+  renderLifetime();
+  window.__bc = { SOURCES, BANK, TEACHER, C };
+})();
+</script>
+</body>
+</html>

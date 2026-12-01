@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How We Sense the World - AP Psychology read and play activity.">
+<title>How We Sense the World</title>
+<style>:root{--c:#8b4b08}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef2f5;color:#17202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+     font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.page{max-width:640px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 30px #0001}
+
+/* ---------- sticky top ---------- */
+.hud{position:sticky;top:0;z-index:30;background:var(--c);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.hud .lab{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.hud .bar{flex:1;height:8px;background:#ffffff38;border-radius:99px;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:#ffd75e;border-radius:99px;transition:width .35s}
+.hud .pts{font-weight:800;font-size:1rem;white-space:nowrap;min-width:52px;text-align:right}
+.hud .streak{font-size:.8rem;font-weight:800;background:#ffd75e;color:#4a3600;border-radius:99px;padding:1px 8px;opacity:0;transition:opacity .2s}
+.hud .streak.on{opacity:1}
+
+/* ---------- generic card ---------- */
+.card{padding:16px 16px 20px}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+h1{font-size:1.5rem;line-height:1.2;margin:.1rem 0 .5rem}
+h2{font-size:1.15rem;margin:0 0 .4rem}
+.lead{font-size:1.05rem;margin:.2rem 0 .8rem}
+.hero{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dde5ea}
+.imgwrap{position:relative}
+.imgcap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000b);
+        color:#fff;font-size:.82rem;padding:22px 12px 8px}
+
+/* ---------- buttons ---------- */
+.btn{display:block;width:100%;font:inherit;font-size:1.02rem;font-weight:600;text-align:left;
+     background:#f4f7fa;border:2px solid #d3dde4;border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer;
+     color:inherit;transition:transform .08s,background .12s,border-color .12s}
+.btn:active:not([disabled]){transform:scale(.985)}
+.btn:hover:not([disabled]){background:#e9f0f6;border-color:#a9bdc9}
+.btn[disabled]{cursor:default}
+.btn.right{background:#e4f7ea;border-color:#1f8a44}
+.btn.wrong{background:#fdeaea;border-color:#cc3b3b}
+.btn.right::after{content:"\2713";float:right;font-weight:900;color:#14622c}
+.btn.wrong::after{content:"\2715";float:right;font-weight:900;color:#992222}
+.go{background:var(--c);color:#fff;border-color:var(--c);text-align:center;font-weight:800;font-size:1.05rem}
+.go:hover:not([disabled]){background:var(--c);filter:brightness(1.08)}
+.ghost{background:#fff;border-color:#c9d6de;text-align:center;font-weight:700}
+
+/* ---------- match ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.tile{font:inherit;font-size:.94rem;font-weight:600;background:#f4f7fa;border:2px solid #d3dde4;border-radius:11px;
+      padding:11px 10px;cursor:pointer;min-height:60px;display:flex;align-items:center;color:inherit;text-align:left}
+.tile:active:not([disabled]){transform:scale(.97)}
+.tile.sel{border-color:var(--c);background:#e6eff6;box-shadow:0 0 0 3px #0d6efd22}
+.tile.right{background:#e4f7ea;border-color:#1f8a44;opacity:.55}
+.tile.wrong{background:#fdeaea;border-color:#cc3b3b;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ---------- sort ---------- */
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.bucket{border:2px dashed #b9cbd8;border-radius:12px;padding:9px;min-height:70px;background:#f7fafc}
+.bucket b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--c);margin-bottom:5px}
+.bucket .chip{display:block;margin:4px 0;font-size:.86rem;background:#fff;border:1px solid #cfd9e0;border-radius:8px;padding:5px 8px}
+.sortitem{font-size:1.05rem;font-weight:700;text-align:center;padding:16px 12px;background:#fff;
+          border:2px solid #d3dde4;border-radius:12px;margin:10px 0}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* ---------- sequence ---------- */
+.seq{counter-reset:s}
+.seqitem{display:flex;gap:9px;align-items:center;background:#f4f7fa;border:2px solid #d3dde4;border-radius:11px;
+         padding:11px 12px;margin:7px 0;font-size:.96rem;cursor:pointer;font-weight:600}
+.seqitem .n{flex:0 0 26px;height:26px;border-radius:99px;background:#fff;border:2px solid #c9d6de;
+            display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#7b8b96}
+.seqitem.picked .n{background:var(--c);color:#fff;border-color:var(--c)}
+.seqitem.right{background:#e4f7ea;border-color:#1f8a44}
+.seqitem.wrong{background:#fdeaea;border-color:#cc3b3b}
+
+/* ---------- reading help ---------- */
+.rh{margin:9px 0 2px}
+.rhb{width:100%;font:inherit;font-size:.9rem;font-weight:700;background:#eef4f8;border:2px solid #c3d4e0;
+     color:#12414f;border-radius:10px;padding:9px;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center}
+.rhb::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+             border-radius:99px;background:#ffd75e;color:#4a3600;font-size:.72rem;font-weight:900}
+.rhb[aria-expanded=true]{background:#ffd75e;border-color:#e0b62c;color:#4a3600}
+.rhbody{border:2px solid #c3d4e0;border-top:0;border-radius:0 0 10px 10px;background:#f7fbfd;padding:11px 13px;font-size:.94rem}
+.rhbody[hidden]{display:none}
+.rhbody h5{margin:0 0 5px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#12414f}
+.rhbody ol{margin:0 0 9px;padding-left:1.1rem}
+.rhbody li{margin:.15rem 0}
+.hard{font-family:Georgia,serif;background:#fff;border-left:4px solid #12414f;padding:7px 10px;margin:0 0 7px}
+.bd{display:flex;border:1px solid #cfd8df;border-radius:7px;overflow:hidden;margin:.25rem 0;background:#fff}
+.bd .lab{flex:0 0 104px;background:var(--bc);color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.04em;
+         text-transform:uppercase;padding:6px 7px;display:flex;align-items:center;line-height:1.15}
+.bd .txt{flex:1;padding:6px 9px;font-family:Georgia,serif;font-size:.92rem}
+@media(max-width:430px){.bd{display:block}.bd .lab{flex:none;width:100%}}
+
+/* ---------- read chunk ---------- */
+.chunk p{font-size:1.06rem;margin:.5rem 0}
+.chunklab{display:inline-block;background:var(--c);color:#fff;font-size:.68rem;font-weight:800;
+          letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:5px}
+.dw{border-bottom:2px dotted #1976a5;background:#f2f9ff;cursor:pointer}
+.dw::after{content:"\2022";font-size:.6em;vertical-align:super;color:#1976a5;font-weight:900}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:10px;padding:10px 13px;border-radius:10px;font-size:.94rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e4f7ea;border-left:4px solid #1f8a44}
+.fb.no{background:#fdeaea;border-left:4px solid #cc3b3b}
+.fb b{display:block}
+.pop{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%) scale(.6);z-index:60;
+     background:#1f8a44;color:#fff;font-weight:900;font-size:1.5rem;padding:12px 26px;border-radius:99px;
+     opacity:0;pointer-events:none;transition:all .22s}
+.pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pop.bad{background:#cc3b3b}
+
+/* ---------- myth ---------- */
+.flip{border:3px solid #8a2f2f;border-radius:14px;overflow:hidden;margin-top:6px;cursor:pointer}
+.flip .m{background:#fbeaea;padding:13px 15px}
+.flip .m b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#8a2f2f;margin-bottom:3px}
+.flip .m p{margin:0;font-family:Georgia,serif;font-style:italic;font-size:1.02rem}
+.flip .a{background:#e4f7ea;padding:13px 15px;display:none}
+.flip.open .a{display:block}
+.flip .a b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#1c6b34;margin-bottom:3px}
+.flip .a p{margin:0}
+.tapme{text-align:center;font-size:.82rem;font-weight:700;color:#8a2f2f;padding:6px}
+
+/* ---------- end ---------- */
+.end{text-align:center;padding:26px 16px}
+.end .big{font-size:3rem;font-weight:900;color:var(--c);line-height:1}
+.end .of{color:#6b7b86;font-weight:700;margin-bottom:8px}
+.medal{font-size:3.2rem;line-height:1;margin-bottom:4px}
+.again{margin-top:14px}
+.review{text-align:left;background:#f4f8fb;border-radius:12px;padding:11px 14px;margin-top:14px;font-size:.92rem}
+.review b{display:block;margin-bottom:4px}
+.review li{margin:.18rem 0}
+/* ---------- test ---------- */
+.qnum{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.qnum i{width:22px;height:22px;border-radius:6px;background:#e3eaef;font-style:normal;font-size:.74rem;
+        font-weight:800;color:#7b8b96;display:flex;align-items:center;justify-content:center}
+.qnum i.done{background:var(--c);color:#fff}
+.qnum i.now{outline:3px solid #ffd75e;outline-offset:1px}
+.tq{font-size:1.1rem;font-weight:700;margin:0 0 10px}
+.rev{border:2px solid #d3dde4;border-radius:11px;padding:11px 13px;margin:9px 0;background:#fff}
+.rev.ok{border-color:#1f8a44;background:#f2fbf5}
+.rev.no{border-color:#cc3b3b;background:#fdf3f3}
+.rev .q{font-weight:700;margin:0 0 5px}
+.rev .a{font-size:.92rem;margin:2px 0}
+.rev .a.mine{color:#992222}
+.rev .a.good{color:#14622c;font-weight:700}
+.rev .w{font-size:.88rem;color:#4c5c66;margin-top:5px}
+.scorebig{text-align:center;padding:14px 0 4px}
+.scorebig .n{font-size:3.2rem;font-weight:900;line-height:1;color:var(--c)}
+.scorebig .p{font-weight:700;color:#4c5c66}
+.expbox{background:#0f1c24;color:#dbe8ef;font-family:Menlo,Consolas,monospace;font-size:.74rem;
+        padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;margin-top:9px;
+        max-height:210px;overflow:auto;display:none}
+.expbox.show{display:block}
+.namerow{display:flex;gap:8px;align-items:center;margin:10px 0}
+.namerow input{flex:1;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid #d3dde4;border-radius:10px}
+.defcard{position:absolute;z-index:70;max-width:290px;background:#15242d;color:#fff;border-radius:12px;
+  padding:11px 14px;box-shadow:0 10px 28px #0005;display:none;font-size:.95rem;line-height:1.4}
+.defcard.open{display:block}
+.defcard b{display:block;color:#ffd75e;margin-bottom:2px}
+button:focus-visible{outline:3px solid #1f7fd0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hud">
+    <span class="lab" id="hudlab">Look</span>
+    <span class="bar"><i id="bar"></i></span>
+    <span class="streak" id="streak"></span>
+    <span class="pts" id="pts">0</span>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="pop" id="pop" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var D={"title": "How We Sense the World", "subtitle": "AP Psychology · Unit 3 · Sensation and Perception", "hook": {"intro": "Your eyes, ears, nose, tongue and skin collect information every second. But you don't see with your eyes. You see with your brain. Let's find out how.", "notice": ["The senses take in the world", "The brain has to make sense of it", "Sometimes the brain gets fooled"]}, "match": [["sensation", "taking in energy through the senses"], ["perception", "the brain making sense of what you sense"], ["retina", "the layer at the back of the eye that catches light"], ["cones", "eye cells that see color"], ["cochlea", "the snail-shaped part of the inner ear"], ["illusion", "when the brain sees something that isn't really so"]], "chunks": [{"label": "Sense and Make Sense", "html": "Your senses collect energy, like light and sound. That is <span class=\"dw\" data-t=\"sensation\">sensation</span>. Then your brain organizes it and decides what it means. That is <span class=\"dw\" data-t=\"perception\">perception</span>. Your eyes take in a pattern of light, and your brain says, \"That's my friend!\" Sensation collects. Perception explains.", "check": {"q": "Your brain recognizing your friend's face is…", "options": ["perception", "sensation", "a reflex"], "answer": 0, "why": "Sensation takes in the light. Perception figures out that it's your friend."}}, {"label": "Inside the Eye", "html": "Light enters the front of your eye and passes through the lens. The lens focuses the light onto the <span class=\"dw\" data-t=\"retina\">retina</span> at the back of the eye. The retina has two kinds of cells. Rods help you see in dim light. <span class=\"dw\" data-t=\"cones\">Cones</span> help you see color and small details.", "check": {"q": "Which cells help you see color?", "options": ["cones", "rods", "the lens"], "answer": 0, "why": "Cones see color and detail. Rods work in dim light."}}, {"label": "Seeing Color", "html": "Your eye has three kinds of cones. One kind is best at red light, one at green and one at blue. Every color you see is a mix of how strongly each kind fires. Stare at a green square, then look at a white wall. You see a red square! Your brain works in opposite pairs, like red and green.", "check": {"q": "After staring at green and looking at a white wall, you see…", "options": ["red", "green", "blue"], "answer": 0, "why": "Color works in opposite pairs. Tired green cells let red show up."}}, {"label": "Hearing", "html": "Sound is waves in the air. The waves make your eardrum shake. Three tiny bones pass the shaking to the <span class=\"dw\" data-t=\"cochlea\">cochlea</span>, a snail-shaped tube full of fluid. Tiny hair cells inside bend and send signals to the brain. Very loud sounds can damage those hair cells forever.", "check": {"q": "What can very loud sounds damage forever?", "options": ["the hair cells in the cochlea", "the lens", "the taste buds"], "answer": 0, "why": "Hair cells don't grow back. That's why loud headphones can hurt your hearing."}}, {"label": "The Brain Guesses", "html": "Your brain fills in gaps and makes guesses. Usually it guesses right: when train tracks seem to meet far away, your brain reads that as distance. Sometimes it is fooled. That is an <span class=\"dw\" data-t=\"illusion\">illusion</span>. What you expect also changes what you see. If you expect a letter, you see a B. If you expect a number, the same mark looks like 13.", "check": {"q": "Why can the same mark look like a B or a 13?", "options": ["What you expect changes what you see", "Your eyes are broken", "The light changes color"], "answer": 0, "why": "Expectations shape perception. That's called a perceptual set."}}], "panels": [{"plain": ["Your senses take in the world.", "Your brain figures out what it means.", "Both happen every second."], "hard": "Then your brain organizes it and decides what it means.", "chunks": [{"label": "WHEN", "text": "Then"}, {"label": "WHO", "text": "your brain"}, {"label": "DID WHAT", "text": "organizes it"}, {"label": "CONNECTING WORD", "text": "and"}, {"label": "DID WHAT", "text": "decides what it means."}]}, {"plain": ["Light comes into the eye.", "It lands on the back of the eye.", "Rods see in the dark. Cones see color."], "hard": "The lens focuses the light onto the retina at the back of the eye.", "chunks": [{"label": "WHO", "text": "The lens"}, {"label": "DID WHAT", "text": "focuses"}, {"label": "TO WHAT", "text": "the light"}, {"label": "WHERE", "text": "onto the retina at the back of the eye."}]}, {"plain": ["You have three kinds of color cells.", "They mix to make every color.", "Colors also work in opposite pairs."], "hard": "Every color you see is a mix of how strongly each kind fires.", "chunks": [{"label": "WHO", "text": "Every color you see"}, {"label": "DID WHAT", "text": "is"}, {"label": "TO WHAT", "text": "a mix of how strongly each kind fires."}]}, {"plain": ["Sound is shaking air.", "The ear passes the shaking inward.", "Tiny hairs send the signal to the brain."], "hard": "Three tiny bones pass the shaking to the cochlea, a snail-shaped tube full of fluid.", "chunks": [{"label": "WHO", "text": "Three tiny bones"}, {"label": "DID WHAT", "text": "pass"}, {"label": "TO WHAT", "text": "the shaking"}, {"label": "WHERE", "text": "to the cochlea,"}, {"label": "EXTRA INFO", "text": "a snail-shaped tube full of fluid."}]}, {"plain": ["The brain makes guesses.", "Sometimes it is fooled.", "What you expect changes what you see."], "hard": "Usually it guesses right: when train tracks seem to meet far away, your brain reads that as distance.", "chunks": [{"label": "EXTRA INFO", "text": "Usually it guesses right:"}, {"label": "WHEN", "text": "when train tracks seem to meet far away,"}, {"label": "WHO", "text": "your brain"}, {"label": "DID WHAT", "text": "reads that"}, {"label": "TO WHAT", "text": "as distance."}]}], "sort": {"prompt": "Sensation or perception?", "catA": "Sensation (taking in)", "catB": "Perception (making sense)", "items": [{"text": "Light hits the retina", "cat": "A", "why": "That's the eye collecting energy."}, {"text": "Sound waves shake the eardrum", "cat": "A", "why": "The ear is taking in energy."}, {"text": "Your nose picks up smell molecules", "cat": "A", "why": "Receptors are collecting chemicals."}, {"text": "Your skin feels pressure from a hug", "cat": "A", "why": "Touch receptors are taking in pressure."}, {"text": "You recognize your mom's voice", "cat": "B", "why": "The brain is interpreting the sound."}, {"text": "You see a cloud that looks like a dog", "cat": "B", "why": "The brain is organizing shapes into something meaningful."}, {"text": "You read a messy note correctly", "cat": "B", "why": "Your brain uses what it knows to fill in gaps."}, {"text": "You know a car far away isn't tiny", "cat": "B", "why": "The brain corrects for distance."}]}, "myth": {"myth": "I thought my eyes work like a camera and show me exactly what is there.", "actually": "Your brain fills in gaps, guesses and uses what you expect. That's why illusions fool us."}, "sequence": {"prompt": "How does a sound get to your brain?", "steps": ["Sound waves travel through the air into your ear", "The eardrum shakes", "Three tiny bones pass the shaking to the cochlea", "Hair cells in the cochlea send signals to the brain"], "why": "Air → eardrum → tiny bones → cochlea → brain."}, "closehome": {"q": "You walk into your kitchen and smell dinner. Ten minutes later, you don't notice the smell anymore. Why?", "options": ["Your senses stop reacting to smells that don't change", "The food stopped smelling", "Your nose is broken"], "answer": 0, "why": "That's sensory adaptation. Your senses tune out things that stay the same, so you can notice what changes."}, "images": [null, null, null, null, null], "defs": {"sensation": "taking in energy through the senses", "perception": "the brain making sense of what you sense", "retina": "the layer at the back of the eye that catches light", "cones": "eye cells that see color", "cochlea": "the snail-shaped part of the inner ear", "illusion": "when the brain sees something that isn't really so"}, "test": [{"q": "What is sensation?", "options": ["taking in energy through the senses", "the brain making sense of things", "a kind of illusion", "a part of the ear"], "answer": 0, "why": "Sensation collects. Perception explains."}, {"q": "What is perception?", "options": ["the brain making sense of what you sense", "light hitting the eye", "sound waves in the air", "a cell in the retina"], "answer": 0, "why": "Perception is the brain's job."}, {"q": "What part of the eye focuses light?", "options": ["the lens", "the retina", "the cochlea", "the eardrum"], "answer": 0, "why": "The lens focuses light onto the retina."}, {"q": "Where does light land at the back of the eye?", "options": ["the retina", "the lens", "the pupil", "the eardrum"], "answer": 0, "why": "The retina catches the light."}, {"q": "Which cells help you see in dim light?", "options": ["rods", "cones", "hair cells", "taste buds"], "answer": 0, "why": "Rods work in dim light."}, {"q": "Which cells help you see color?", "options": ["cones", "rods", "hair cells", "the lens"], "answer": 0, "why": "Cones see color and detail."}, {"q": "How many kinds of cones do most people have?", "options": ["three", "one", "two", "ten"], "answer": 0, "why": "Red, green and blue."}, {"q": "After staring at a green square, you see a red one on a white wall. This shows that colors work…", "options": ["in opposite pairs", "only in daylight", "only in the ear", "in random order"], "answer": 0, "why": "Red-green is one opposite pair."}, {"q": "What makes the eardrum shake?", "options": ["sound waves", "light", "smells", "the lens"], "answer": 0, "why": "Sound waves move the eardrum."}, {"q": "What is the cochlea?", "options": ["a snail-shaped tube in the inner ear", "a part of the eye", "a taste bud", "a kind of illusion"], "answer": 0, "why": "Its hair cells send sound signals to the brain."}, {"q": "Why can loud music damage hearing forever?", "options": ["It can destroy hair cells that don't grow back", "It makes the lens cloudy", "It changes your cones", "It shrinks the eardrum"], "answer": 0, "why": "Lost hair cells don't come back."}, {"q": "What is an illusion?", "options": ["when the brain sees something that isn't really so", "when light hits the retina", "a part of the inner ear", "a kind of cone"], "answer": 0, "why": "Illusions show the brain guessing wrong."}, {"q": "The same mark looks like a B among letters and a 13 among numbers. This shows that…", "options": ["expectations change what we see", "the eyes are broken", "letters and numbers are the same", "the cochlea controls vision"], "answer": 0, "why": "That's a perceptual set."}, {"q": "You stop noticing a smell after a few minutes. This is…", "options": ["sensory adaptation", "an illusion", "a perceptual set", "hearing loss"], "answer": 0, "why": "Your senses tune out things that don't change."}]};
+var BC={"WHO":"#2563eb","DID WHAT":"#c62828","TO WHAT":"#1b7a3d","WHEN":"#a06a00",
+        "WHERE":"#a06a00","CONNECTING WORD":"#4b5563","EXTRA INFO":"#7c3aed"};
+var app=document.getElementById("app"), bar=document.getElementById("bar"),
+    ptsEl=document.getElementById("pts"), stEl=document.getElementById("streak"),
+    labEl=document.getElementById("hudlab"), pop=document.getElementById("pop");
+var pts=0, streak=0, best=0, missed=[], step=0;
+var TOTAL = D.match.length + D.chunks.length + D.sort.items.length + D.sequence.steps.length + 1;
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var inTest=false;
+function testBar(done,of){
+  bar.style.width=Math.min(100,(done/of*100))+"%";
+  ptsEl.textContent=done+"/"+of;
+}
+function paint(){
+  ptsEl.textContent=pts;
+  bar.style.width=Math.min(100,(pts/TOTAL*100))+"%";
+  if(streak>=3){stEl.textContent="🔥 "+streak;stEl.classList.add("on");}
+  else stEl.classList.remove("on");
+}
+function score(ok,word){
+  if(ok){pts++;streak++;if(streak>best)best=streak;}
+  else{streak=0;if(word)missed.push(word);}
+  paint(); flash(ok);
+}
+function flash(ok){
+  pop.textContent = ok ? (streak>=3? "🔥 "+streak+" in a row!" : "Nice!") : "Try again";
+  pop.className="pop show"+(ok?"":" bad");
+  setTimeout(function(){pop.className="pop"+(ok?"":" bad");},620);
+}
+function setLab(t){labEl.textContent=t;}
+function card(){app.innerHTML="";var c=el("div","card");app.appendChild(c);
+  try{window.scrollTo(0,0);}catch(e){}
+  return c;}
+function nextBtn(host,label,fn){
+  var b=el("button","btn go",label||"Next"); b.type="button";
+  b.addEventListener("click",fn); host.appendChild(b); return b;
+}
+function fb(host,ok,msg){
+  var f=el("div","fb show "+(ok?"ok":"no"));
+  f.appendChild(el("b",null,ok?"Yes.":"Not quite."));
+  if(msg)f.appendChild(document.createTextNode(msg));
+  host.appendChild(f); return f;
+}
+function img(src,cap){
+  var w=el("div","imgwrap");
+  var i=document.createElement("img"); i.className="hero"; i.src=src; i.alt=cap||""; i.loading="lazy";
+  w.appendChild(i);
+  if(cap){var c=el("div","imgcap",cap);w.appendChild(c);}
+  return w;
+}
+
+/* tap a dotted word to see what it means */
+var dcard=el("div","defcard"); document.body.appendChild(dcard);
+function hideDef(){dcard.classList.remove("open");}
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t && t.classList && t.classList.contains("dw")){
+    var w=t.getAttribute("data-t"), d=D.defs&&D.defs[w];
+    if(!d)return;
+    dcard.innerHTML="";
+    dcard.appendChild(el("b",null,w));
+    dcard.appendChild(document.createTextNode(d));
+    var r=t.getBoundingClientRect();
+    dcard.classList.add("open");
+    var top=window.scrollY+r.bottom+8;
+    var left=Math.max(8,Math.min(window.scrollX+r.left, window.innerWidth-dcard.offsetWidth-8));
+    dcard.style.top=top+"px"; dcard.style.left=left+"px";
+    ev.stopPropagation();
+  } else hideDef();
+});
+window.addEventListener("scroll",hideDef,{passive:true});
+
+/* ---------------- 1. HOOK ---------------- */
+function hook(){
+  setLab("Look");
+  var c=card();
+  if(D.images && D.images[0]) c.appendChild(img(D.images[0].src, D.images[0].cap));
+  c.appendChild(el("div","eyebrow",D.subtitle||""));
+  c.appendChild(el("h1",null,D.title));
+  c.appendChild(el("p","lead",D.hook.intro));
+  c.appendChild(el("h2",null,"What do you notice first?"));
+  shuffle(D.hook.notice).forEach(function(o){
+    var b=el("button","btn",o); b.type="button";
+    b.addEventListener("click",function(){
+      [].forEach.call(c.querySelectorAll(".btn"),function(x){x.disabled=true;});
+      b.classList.add("right");
+      fb(c,true,"Good eye. Now let's learn the words you will need.");
+      nextBtn(c,"Start",match);
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 2. WORD MATCH ---------------- */
+function match(){
+  setLab("Match");
+  var c=card();
+  c.appendChild(el("h2",null,"Match the word to what it means"));
+  c.appendChild(el("p","lead","Tap a word. Then tap its meaning."));
+  var pairs=D.match, done=0, pick=null;
+  var g=el("div","mgrid");
+  var left=el("div"), right=el("div");
+  left.style.display=right.style.display="grid";
+  left.style.gap=right.style.gap="7px";
+  shuffle(pairs.map(function(p,i){return {t:p[0],i:i};})).forEach(function(o){
+    var b=el("button","tile",o.t); b.type="button"; b.dataset.i=o.i; b.dataset.s="t";
+    b.addEventListener("click",function(){tap(b,o.i,"t");}); left.appendChild(b);
+  });
+  shuffle(pairs.map(function(p,i){return {m:p[1],i:i};})).forEach(function(o){
+    var b=el("button","tile",o.m); b.type="button"; b.dataset.i=o.i; b.dataset.s="m";
+    b.addEventListener("click",function(){tap(b,o.i,"m");}); right.appendChild(b);
+  });
+  g.appendChild(left); g.appendChild(right); c.appendChild(g);
+  function tap(b,i,s){
+    if(b.disabled)return;
+    if(!pick){pick={b:b,i:i,s:s};b.classList.add("sel");return;}
+    if(pick.b===b){b.classList.remove("sel");pick=null;return;}
+    if(pick.s===s){pick.b.classList.remove("sel");pick={b:b,i:i,s:s};b.classList.add("sel");return;}
+    var ok=(pick.i===i), a=pick.b;
+    a.classList.remove("sel");
+    if(ok){a.classList.add("right");b.classList.add("right");a.disabled=b.disabled=true;done++;}
+    else{a.classList.add("wrong");b.classList.add("wrong");
+         setTimeout(function(){a.classList.remove("wrong");b.classList.remove("wrong");},380);}
+    score(ok, ok?null:pairs[i][0]);
+    pick=null;
+    if(done===pairs.length) setTimeout(function(){ readChunk(0); },420);
+  }
+}
+
+/* ---------------- 3. READ + CHECK ---------------- */
+function readChunk(n){
+  if(n>=D.chunks.length) return sortGame();
+  setLab("Read "+(n+1)+" of "+D.chunks.length);
+  var ch=D.chunks[n], c=card();
+  var im=D.images && D.images[n+1];
+  if(im) c.appendChild(img(im.src, im.cap));
+  c.appendChild(el("span","chunklab",ch.label));
+  var p=el("p"); p.innerHTML=ch.html||ch.text; c.appendChild(p);
+
+  // reading help
+  var pan=D.panels[n];
+  if(pan){
+    var w=el("div","rh");
+    var b=el("button","rhb"); b.type="button"; b.setAttribute("aria-expanded","false");
+    b.appendChild(document.createTextNode("Make this easier"));
+    var body=el("div","rhbody"); body.hidden=true;
+    var h=el("h5",null,"In easy words"); body.appendChild(h);
+    var ol=el("ol"); pan.plain.forEach(function(l){ol.appendChild(el("li",null,l));}); body.appendChild(ol);
+    body.appendChild(el("h5",null,"The hard sentence, split up"));
+    body.appendChild(el("p","hard",pan.hard));
+    pan.chunks.forEach(function(k){
+      var r=el("div","bd"); r.style.setProperty("--bc",BC[k.label]||"#4b5563");
+      r.appendChild(el("span","lab",k.label)); r.appendChild(el("span","txt",k.text)); body.appendChild(r);
+    });
+    b.addEventListener("click",function(){
+      var open=body.hidden; body.hidden=!open;
+      b.setAttribute("aria-expanded",String(open));
+      b.lastChild.nodeValue = open ? "Hide" : "Make this easier";
+    });
+    w.appendChild(b); w.appendChild(body); c.appendChild(w);
+  }
+  // one tap check
+  c.appendChild(el("h2",null,ch.check.q));
+  var opts=shuffle(ch.check.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      var all=[].slice.call(c.querySelectorAll(".btn"));
+      all.forEach(function(x,j){x.disabled=true;
+        if(opts[j].i===ch.check.answer)x.classList.add("right");
+        else if(opts[j].i===o.i)x.classList.add("wrong");});
+      var ok=(o.i===ch.check.answer);
+      score(ok, ok?null:ch.label);
+      fb(c,ok,ch.check.why);
+      nextBtn(c, n===D.chunks.length-1?"Next game":"Keep reading", function(){readChunk(n+1);});
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 4. SORT ---------------- */
+function sortGame(){
+  setLab("Sort");
+  var S=D.sort, items=shuffle(S.items), i=0;
+  var placed={A:[],B:[]};
+  function step(){
+    if(i>=items.length) return setTimeout(mythGame,350);
+    var c=card();
+    c.appendChild(el("h2",null,S.prompt));
+    var bk=el("div","buckets");
+    ["A","B"].forEach(function(k){
+      var d=el("div","bucket"); d.appendChild(el("b",null,k==="A"?S.catA:S.catB));
+      placed[k].forEach(function(t){d.appendChild(el("span","chip",t));});
+      bk.appendChild(d);
+    });
+    c.appendChild(bk);
+    var it=items[i];
+    c.appendChild(el("div","sortitem",it.text));
+    var row=el("div","pick2");
+    ["A","B"].forEach(function(k){
+      var b=el("button","btn",k==="A"?S.catA:S.catB); b.type="button"; b.style.margin="0";
+      b.addEventListener("click",function(){
+        [].forEach.call(row.querySelectorAll("button"),function(x){x.disabled=true;});
+        var ok=(k===it.cat);
+        b.classList.add(ok?"right":"wrong");
+        if(!ok){var other=row.querySelector("button:not(.wrong)");if(other)other.classList.add("right");}
+        placed[it.cat].push(it.text);
+        score(ok, ok?null:it.text);
+        fb(c,ok,it.why||"");
+        nextBtn(c,"Next",function(){i++;step();});
+      });
+      row.appendChild(b);
+    });
+    c.appendChild(row);
+  }
+  step();
+}
+
+/* ---------------- 5. MYTH FLIP ---------------- */
+function mythGame(){
+  setLab("Surprise");
+  var c=card();
+  c.appendChild(el("h2",null,"A lot of people think this"));
+  var f=el("div","flip");
+  var m=el("div","m"); m.appendChild(el("b",null,"Many people think"));
+  m.appendChild(el("p",null,"“"+D.myth.myth+"”")); f.appendChild(m);
+  var tap=el("div","tapme","Tap to see what is really true"); f.appendChild(tap);
+  var a=el("div","a"); a.appendChild(el("b",null,"Actually"));
+  a.appendChild(el("p",null,D.myth.actually)); f.appendChild(a);
+  f.addEventListener("click",function(){
+    if(f.classList.contains("open"))return;
+    f.classList.add("open"); tap.remove();
+    nextBtn(c,"Last game",seqGame);
+  });
+  c.appendChild(f);
+}
+
+/* ---------------- 6. SEQUENCE ---------------- */
+function seqGame(){
+  setLab("Order");
+  var Q=D.sequence, c=card();
+  c.appendChild(el("h2",null,Q.prompt));
+  c.appendChild(el("p","lead","Tap them in the right order, first to last."));
+  var want=0, box=el("div","seq");
+  shuffle(Q.steps.map(function(s,i){return {s:s,i:i};})).forEach(function(o){
+    var d=el("div","seqitem");
+    var n=el("span","n","?"); d.appendChild(n);
+    d.appendChild(el("span",null,o.s));
+    d.addEventListener("click",function(){
+      if(d.classList.contains("right")||d.classList.contains("picked"))return;
+      var ok=(o.i===want);
+      if(ok){ d.classList.add("right"); n.textContent=String(want+1); want++; }
+      else { d.classList.add("wrong"); setTimeout(function(){d.classList.remove("wrong");},380); }
+      score(ok, ok?null:o.s);
+      if(want===Q.steps.length){
+        fb(c,true,Q.why||"");
+        nextBtn(c,"Last question",homeQ);
+      }
+    });
+    box.appendChild(d);
+  });
+  c.appendChild(box);
+}
+
+/* ---------------- 7. CLOSE TO HOME ---------------- */
+function homeQ(){
+  setLab("Close to home");
+  var H=D.closehome, c=card();
+  c.appendChild(el("div","eyebrow","Close to home"));
+  c.appendChild(el("h2",null,H.q));
+  var opts=shuffle(H.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      var all=[].slice.call(c.querySelectorAll(".btn"));
+      all.forEach(function(x,j){x.disabled=true;
+        if(opts[j].i===H.answer)x.classList.add("right");
+        else if(opts[j].i===o.i)x.classList.add("wrong");});
+      var ok=(o.i===H.answer);
+      score(ok,null); fb(c,ok,H.why);
+      nextBtn(c,"See my score",finish);
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 8. THE TEST ---------------- */
+var testQ=[], testA=[], testI=0, studentName="";
+function testIntro(){
+  setLab("Test");
+  var c=card();
+  c.appendChild(el("div","eyebrow","Last part"));
+  c.appendChild(el("h2",null,"Ten questions"));
+  c.appendChild(el("p","lead","No hints this time. You will see how you did at the end, and you can take it again."));
+  var row=el("div","namerow");
+  var inp=document.createElement("input");
+  inp.type="text"; inp.id="sName"; inp.placeholder="Your name (for your score sheet)";
+  inp.setAttribute("autocomplete","name");
+  inp.value=studentName;
+  row.appendChild(inp); c.appendChild(row);
+  nextBtn(c,"Start the test",function(){
+    studentName=inp.value||"";
+    testQ=shuffle(D.test).slice(0,10);
+    testA=[]; testI=0;
+    askTest();
+  });
+}
+function askTest(){
+  if(testI>=testQ.length) return results();
+  setLab("Test "+(testI+1)+" of "+testQ.length);
+  var q=testQ[testI], c=card();
+  inTest=true; testBar(testI,testQ.length);
+  var nums=el("div","qnum");
+  for(var i=0;i<testQ.length;i++){
+    var b=el("i",null,String(i+1));
+    if(i<testI)b.className="done";
+    if(i===testI)b.className="now";
+    nums.appendChild(b);
+  }
+  c.appendChild(nums);
+  c.appendChild(el("p","tq",q.q));
+  var opts=shuffle(q.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      testA.push({q:q, picked:o.i, ok:(o.i===q.answer)});
+      testI++; askTest();
+    });
+    c.appendChild(b);
+  });
+}
+function sheet(){
+  var right=testA.filter(function(a){return a.ok;}).length;
+  var L=["AP Psychology - "+D.title,
+         D.subtitle,
+         "Name: "+(studentName||"(not given)"),
+         "",
+         "TEST SCORE: "+right+" out of "+testA.length,
+         "Activity points: "+pts+" out of "+TOTAL,
+         ""];
+  testA.forEach(function(a,i){
+    L.push((i+1)+". "+a.q.q);
+    L.push("   Your answer:    "+a.q.options[a.picked]);
+    L.push("   Correct answer: "+a.q.options[a.q.answer]);
+    L.push("   "+(a.ok?"CORRECT":"incorrect"));
+    L.push("");
+  });
+  return L.join("\n");
+}
+function results(){
+  setLab("Score");
+  inTest=false; paint();
+  var right=testA.filter(function(a){return a.ok;}).length;
+  var pct=Math.round(right/testA.length*100);
+  var c=card();
+  c.appendChild(el("div","medal", pct>=90?"🏆":pct>=70?"⭐":"💪"));
+  var sb=el("div","scorebig");
+  sb.appendChild(el("div","n",right+" / "+testA.length));
+  sb.appendChild(el("div","p",pct+"% on the test"));
+  c.appendChild(sb);
+  c.appendChild(el("p",null, pct>=90?"Excellent." : pct>=70?"Good work." :
+    "Look at the ones you missed, then take it again."));
+  c.appendChild(el("p","lead","You also earned "+pts+" of "+TOTAL+" points playing."+(best>=3?"  Best streak: "+best+".":"")));
+
+  c.appendChild(el("h2",null,"Your answers"));
+  testA.forEach(function(a,i){
+    var r=el("div","rev "+(a.ok?"ok":"no"));
+    r.appendChild(el("p","q",(i+1)+". "+a.q.q));
+    if(!a.ok) r.appendChild(el("p","a mine","You picked: "+a.q.options[a.picked]));
+    r.appendChild(el("p","a good","Correct: "+a.q.options[a.q.answer]));
+    if(a.q.why) r.appendChild(el("p","w",a.q.why));
+    c.appendChild(r);
+  });
+
+  var box=el("div","expbox"); box.id="expbox"; c.appendChild(box);
+
+  var dl=el("button","btn go","Download my score"); dl.type="button";
+  dl.addEventListener("click",function(){
+    var txt=sheet();
+    try{
+      var blob=new Blob([txt],{type:"text/plain"});
+      var url=URL.createObjectURL(blob);
+      var a2=document.createElement("a");
+      var who=(studentName||"student").replace(/[^a-z0-9]+/gi,"-")
+                 .replace(/^-+|-+$/g,"").toLowerCase() || "student";
+      a2.href=url; a2.download=(who+"-psych-u3-how-we-sense-the-world").replace(/-+/g,"-")+".txt";
+      document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    }catch(e){
+      box.textContent=txt; box.classList.add("show");
+      dl.textContent="Download blocked - copy the text below";
+    }
+  });
+  c.appendChild(dl);
+
+  var cp=el("button","btn ghost","Show my score to copy"); cp.type="button";
+  cp.addEventListener("click",function(){
+    var txt=sheet();
+    box.textContent=txt; box.classList.add("show");
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copied";},function(){});
+    }}catch(e){}
+    box.scrollIntoView&&box.scrollIntoView({block:"nearest"});
+  });
+  c.appendChild(cp);
+
+  var rt=el("button","btn ghost","Take the test again"); rt.type="button";
+  rt.addEventListener("click",function(){
+    testQ=shuffle(D.test).slice(0,10); testA=[]; testI=0; askTest();
+  });
+  c.appendChild(rt);
+
+  var pa=el("button","btn ghost","Start the whole activity over"); pa.type="button";
+  pa.addEventListener("click",function(){
+    pts=0;streak=0;best=0;missed=[];testA=[];testI=0;inTest=false;paint();hook();
+  });
+  c.appendChild(pa);
+}
+
+/* ---------------- 9. FINISH (after the games, before the test) ---------------- */
+function finish(){
+  setLab("Done");
+  var c=card(); c.className="card end";
+  var pct=Math.round(pts/TOTAL*100);
+  c.appendChild(el("div","medal", pct>=90?"🏆":pct>=70?"⭐":"💪"));
+  c.appendChild(el("div","big",pts));
+  c.appendChild(el("div","of","points out of "+TOTAL));
+  c.appendChild(el("p",null, pct>=90?"You crushed it."
+    : pct>=70?"Solid work." : "You finished it. That is the hard part."));
+  if(best>=3) c.appendChild(el("p",null,"Best streak: "+best+" in a row 🔥"));
+  var seen={}, uniq=missed.filter(function(m){if(seen[m])return false;seen[m]=1;return true;});
+  if(uniq.length){
+    var r=el("div","review"); r.appendChild(el("b",null,"Worth another look:"));
+    var ul=el("ul"); uniq.slice(0,6).forEach(function(m){ul.appendChild(el("li",null,m));});
+    r.appendChild(ul); c.appendChild(r);
+  }
+  var go=el("button","btn go again","Take the test"); go.type="button";
+  go.addEventListener("click",testIntro);
+  c.appendChild(go);
+  var again=el("button","btn ghost","Play the games again"); again.type="button";
+  again.addEventListener("click",function(){pts=0;streak=0;best=0;missed=[];paint();hook();});
+  c.appendChild(again);
+}
+
+paint(); hook();
+})();
+</script>
+</body>
+</html>

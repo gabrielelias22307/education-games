@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2228">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Picture Cards</title>
+<meta name="description" content="AP Psych Unit 2 picture flashcards with spaced practice.">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<style>
+:root{
+  --ground:#0e2228; --panel:#143038; --panel-2:#1a3d46; --edge:#27565f;
+  --ink:#eef4f4; --mut:#9db6bb;
+  --teal:#5fc2c9; --copper:#e0915c; --violet:#a58ad6; --rose:#e98bb0; --gold:#f0c95c;
+  --good:#5fd394; --mid:#f0b45c; --bad:#ff8a8a;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --d1:#a58ad6; --d2:#5fc2c9; --d3:#e0915c; --d4:#e98bb0; --d5:#7fb4ff; --d6:#6fd29a; --d7:#f0c95c;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ground:#f3f0e8; --panel:#fffdf8; --panel-2:#f2efe4; --edge:#ddd6c6;
+    --ink:#16242b; --mut:#5b6b70;
+    --teal:#13707c; --copper:#9d5320; --violet:#5b4a8a; --rose:#a8386a; --gold:#8a6400;
+    --good:#1b7a46; --mid:#a5620a; --bad:#b3261e;
+    --shadow:0 14px 30px rgba(22,36,43,.16);
+    --d1:#6a52a8; --d2:#13707c; --d3:#a8541c; --d4:#a8386a; --d5:#2f62b0; --d6:#1b7a46; --d7:#8a6400;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ground);height:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.hide{display:none!important}
+a{color:var(--teal)}
+/* ---------- home */
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:4px 0 10px}
+.title{margin:6px 0 2px;font-size:2.1rem;font-weight:750;letter-spacing:-.02em;line-height:1.05}
+.sub{color:var(--mut);margin:0 0 16px;font-size:.95rem}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 16px}
+.bx{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:8px 4px 7px;text-align:center}
+.bx b{display:block;font-size:1.25rem;line-height:1.1}
+.bx span{font-size:.66rem;color:var(--mut);letter-spacing:.04em}
+.bx.b5{border-color:var(--good)} .bx.b5 b{color:var(--good)}
+.go{width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,var(--violet),var(--teal));color:#0b1a1f;padding:18px 18px;font-weight:750;font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);text-align:left;display:flex;justify-content:space-between;align-items:center}
+.go small{display:block;font-weight:500;font-size:.85rem;opacity:.85}
+.go .arrow{font-size:1.6rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.mode{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:12px;text-align:left;cursor:pointer;min-height:84px}
+.mode b{display:block;font-size:.98rem}
+.mode span{font-size:.8rem;color:var(--mut);line-height:1.3;display:block;margin-top:2px}
+.mode[aria-pressed="true"]{border-color:var(--violet);background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--violet)}
+h3{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px;font-weight:650}
+.days{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.day{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
+.day i{width:10px;height:34px;border-radius:5px;background:var(--c)}
+.day b{display:block;font-size:.95rem}
+.day small{color:var(--mut);font-size:.78rem}
+.day .ct{font-size:.8rem;color:var(--mut);text-align:right}
+.day[aria-pressed="false"]{opacity:.45}
+.why{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;font-size:.88rem;color:var(--mut)}
+.why summary{cursor:pointer;color:var(--ink);font-weight:600}
+.why li{margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:transparent;border:1px solid var(--edge);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.85rem;color:var(--mut)}
+/* ---------- study */
+.bar{display:flex;align-items:center;gap:10px;padding:2px 0 10px}
+.x{background:var(--panel);border:1px solid var(--edge);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem;flex:none}
+.prog{flex:1;height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--teal));transition:width .3s}
+.cnt{font-size:.82rem;color:var(--mut);min-width:54px;text-align:right}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:relative;width:100%;aspect-ratio:3/4.15;max-height:calc(100dvh - 210px);margin:0 auto;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.75,.25,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--edge);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.pic{position:relative;flex:1;min-height:0;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 12%,var(--panel)) 70%);display:grid;place-items:center;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .emo{font-size:clamp(5rem,30vw,8rem);filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.chip{position:absolute;top:12px;left:12px;background:rgba(10,20,24,.62);color:#fff;font-size:.72rem;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}
+.star{position:absolute;top:12px;right:12px;background:rgba(10,20,24,.62);color:#f6d36b;font-size:.72rem;padding:5px 10px;border-radius:99px;z-index:2;backdrop-filter:blur(6px)}
+.termbox{padding:16px 18px 18px;border-top:3px solid var(--c)}
+.term{font-size:clamp(1.55rem,7vw,2rem);font-weight:750;line-height:1.1;letter-spacing:-.01em}
+.prompt{font-size:.82rem;color:var(--mut);margin-top:6px}
+.backin{padding:22px 20px;display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,var(--panel)),var(--panel) 45%)}
+.btop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.btop .e{font-size:2.4rem;line-height:1}
+.btop .t{font-size:1.15rem;font-weight:700;line-height:1.15}
+.def{font-size:clamp(1.2rem,5.4vw,1.42rem);line-height:1.38;font-weight:550;margin:4px 0 16px}
+.hook{margin-top:auto;background:var(--panel-2);border:1px dashed var(--c);border-radius:14px;padding:12px 14px;font-size:1rem}
+.hook b{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+.rate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.rate button{border:0;border-radius:16px;padding:14px 4px;font-weight:700;font-size:.98rem;cursor:pointer;color:#0b1a1f;line-height:1.15}
+.rate button small{display:block;font-weight:500;font-size:.72rem;opacity:.8;margin-top:2px}
+.rate .no{background:var(--bad)} .rate .mid{background:var(--mid)} .rate .yes{background:var(--good)}
+.rate:not(.on) button{opacity:.28;pointer-events:none}
+.tip{text-align:center;color:var(--mut);font-size:.8rem;margin-top:8px;min-height:1.2em}
+.card.sl{transform:translateX(-120%) rotate(-12deg);opacity:0;transition:transform .28s,opacity .28s}
+.card.sr{transform:translateX(120%) rotate(12deg);opacity:0;transition:transform .28s,opacity .28s}
+.card.flip.sl{transform:translateX(-120%) rotate(-12deg) rotateY(180deg)}
+.card.flip.sr{transform:translateX(120%) rotate(12deg) rotateY(180deg)}
+.card.in{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+/* ---------- done */
+.done{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px}
+.done .big{font-size:4rem}
+.done h2{margin:0;font-size:1.6rem}
+.done p{color:var(--mut);margin:0}
+.tough{text-align:left;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;margin:8px 0}
+.tough div{padding:6px 0;border-bottom:1px solid var(--edge);font-size:.92rem}
+.tough div:last-child{border:0}
+.go.alt{background:var(--panel);color:var(--ink);border:1px solid var(--edge);box-shadow:none;justify-content:center}
+@media (prefers-reduced-motion: reduce){ .card{transition:none} .card.in{animation:none} }
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home">
+  <div class="top"><a href="/psych/">← AP Psych Unit 2</a><a href="/">Study desk</a></div>
+  <h1 class="title">Picture Cards</h1>
+  <p class="sub">AP Psych Unit 2 · <span id="nCards"></span> words from your class vocab lists</p>
+
+  <div class="boxes" id="boxes"></div>
+
+  <button class="go" id="goBtn"><span><span id="goT">Study now</span><small id="goS"></small></span><span class="arrow">→</span></button>
+
+  <div class="modes" id="modes">
+    <button class="mode" data-m="smart" aria-pressed="true"><b>🧠 Smart mix</b><span>Cards that are due, hardest first.</span></button>
+    <button class="mode" data-m="star" aria-pressed="false"><b>⭐ Most-tested</b><span>Only the starred words.</span></button>
+    <button class="mode" data-m="pic" aria-pressed="false"><b>🖼️ Picture quiz</b><span>See only the picture. Name the word.</span></button>
+    <button class="mode" data-m="rev" aria-pressed="false"><b>🔁 Meaning first</b><span>Read the meaning. Name the word.</span></button>
+  </div>
+
+  <h3>Which days? <span style="text-transform:none;letter-spacing:0;font-weight:400">(tap to turn on or off)</span></h3>
+  <div class="days" id="days"></div>
+
+  <details class="why">
+    <summary>Why this works</summary>
+    <ul>
+      <li><b>Say it before you flip.</b> Pulling an answer out of your memory makes it stick far better than re-reading it (retrieval practice).</li>
+      <li><b>Picture + words.</b> Memory stores a picture and a word in two different ways, so you get two routes back to the answer (dual coding).</li>
+      <li><b>Hard cards come back.</b> "Not yet" cards return a few cards later, and the round only ends once you've gotten every card right (successive relearning).</li>
+      <li><b>Spread it out.</b> Cards you know move up a box and come back days later, right before you'd forget (spacing, the Leitner box method).</li>
+      <li><b>Mixed up.</b> Topics are shuffled together, so you learn to tell look-alike words apart (interleaving).</li>
+    </ul>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="resetBtn">Start all cards over</button></div>
+  </details>
+</section>
+
+<section id="study" class="hide" style="flex:1;display:flex;flex-direction:column">
+  <div class="bar"><button class="x" id="quitBtn" aria-label="Stop">✕</button><div class="prog"><i id="prog"></i></div><div class="cnt" id="cnt"></div></div>
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+  <div class="rate" id="rate">
+    <button class="no" data-r="0">Not yet<small>see it soon</small></button>
+    <button class="mid" data-r="1">Almost<small>a bit later</small></button>
+    <button class="yes" data-r="2">Got it<small>next box</small></button>
+  </div>
+  <div class="tip" id="tip">Say it in your head first. Then tap the card.</div>
+</section>
+
+<section id="done" class="hide" style="flex:1;display:flex;flex-direction:column">
+  <div class="done">
+    <div class="big">🎉</div>
+    <h2 id="dT">Round done!</h2>
+    <p id="dS"></p>
+    <div class="tough" id="tough"></div>
+    <button class="go" id="againBtn"><span>Keep going<small>Next set of due cards</small></span><span class="arrow">→</span></button>
+    <button class="go alt" id="homeBtn">Back to the deck</button>
+  </div>
+</section>
+</div>
+
+<script>
+// Picture Cards — AP Psych Unit 2 (her teacher's "Biological Basis of Behavior" vocab lists + core slide terms)
+// [id, term, back (plain definition), hook (memory trick), emoji, star (1 = most-tested), day group, picture prompt]
+const DAYS = [
+  ["d1", "Neurons & neurotransmitters", "Fri 9/25 · pp. 76–85"],
+  ["d2", "Nervous & endocrine systems", "Tue 9/29 · pp. 86–93"],
+  ["d3", "Brain tools & the older brain", "Thu 10/1 · pp. 94–103"],
+  ["d4", "The cerebral cortex", "Mon 10/5 · pp. 104–113"],
+  ["d5", "The divided brain", "Fri 10/9 · pp. 114–122"],
+  ["d6", "Genetics", "Wed 10/14 · pp. 123–134"],
+  ["d7", "Environment & evolution", "Fri 10/16 · pp. 135–145"]
+];
+
+const CARDS = [
+// ---------------- d1 Neurons & neurotransmitters
+["biopsych","Biological psychologists","Scientists who study how the body and brain connect to how we think, feel and act.","Bio = body. They link body → behavior.","🔬",0,"d1","the golden monkey with round glasses, in a lab coat, holding a magnifying glass up to a glowing pink brain in one hand while watching a monkey dance on the other side, linked by a dotted line"],
+["neuron","Neuron","A nerve cell — the basic building block of the nervous system.","Every thought, move or feeling = neurons at work.","🧬",1,"d1","one big glowing purple nerve cell with branching ends, a round body and a long tail, held up proudly by the small monkey kid like a trophy"],
+["dendrite","Dendrites","The bushy branches of a neuron that RECEIVE messages.","Dendrites = Detect. Branches that catch.","🌿",1,"d1","the bushy branching end of a glowing neuron shaped like tree branches, catching glowing sparkles like a catcher's mitt, a monkey pointing at the branches"],
+["axon","Axon","The long cable that carries the electric message away from the cell body.","Axon = Away. The long highway.","➰",1,"d1","a long glowing tube stretching across the picture like a highway, a tiny electric spark racing along it, the monkey kid running beside it"],
+["myelin","Myelin sheath","Fatty coating on the axon that speeds up messages and protects them. Not finished until about age 25.","Myelin = insulation on a wire.","🌭",1,"d1","a neuron's long tube wrapped in shiny white sausage-like segments, a spark leaping quickly from segment to segment, a monkey wrapping one more segment on with tape"],
+["synapse","Synapse","The tiny gap between one neuron and the next.","Syn-apse = the gap you must jump.","↔️",1,"d1","two glowing neuron tips almost touching with a small gap between them, tiny colorful balls floating across the gap, two monkeys reaching toward each other across a little canyon in the background"],
+["neurotransmitter","Neurotransmitters","Chemical messengers that cross the synapse and fit into receptor sites like a key in a lock.","Chemical keys → receptor locks.","🔑",1,"d1","tiny colorful glowing keys floating across a gap and slotting into matching keyholes on a big glowing cell, the golden monkey holding a ring of keys"],
+["threshold","Threshold","The level of stimulation needed to make a neuron fire.","Enough push to tip the first domino.","🎚️",1,"d1","a row of colorful dominoes, the monkey kid gently pushing the first one just enough that it starts to tip, a line on the ground marking 'the tipping point' (no words)"],
+["allornone","All-or-none response","A neuron fires at full strength or not at all.","A light switch: ON or OFF, never half.","💡",1,"d1","a big wall light switch with a monkey flipping it; one side the bulb fully blazing, the other side fully dark, nothing in between"],
+["resting","Resting potential","The neuron before it fires: gates closed, negative inside, positive outside.","Negative ions inside the neuron is natural.","😴",0,"d1","a cross-section of a calm neuron tube with closed gates, little red plus signs on the outside and blue minus signs inside, a monkey napping on top of it"],
+["actionpotential","Action potential","The quick electrical charge that runs down the axon when the neuron fires.","The neuron's lightning bolt.","⚡",1,"d1","a bright lightning bolt racing down a long glowing neuron tube, gates popping open as it passes, monkeys cheering on the side"],
+["depolarization","Depolarization","When positive ions rush in and the inside of the neuron swings toward zero — the start of firing.","De-polar = loses its negative.","➕",0,"d1","gates opening on a neuron tube and little red plus-sign ions rushing inside like a crowd through open doors, a monkey holding the door open"],
+["permeability","Selective permeability","The neuron's wall lets only certain ions in or out.","A bouncer who only lets some in.","🚪",0,"d1","a monkey bouncer at a doorway in a cell wall, letting small red plus-shaped balls through and blocking big blue ones with a raised hand"],
+["refractory","Refractory period","A short rest after firing when the neuron can't fire again yet.","Recharge time, like a camera flash.","⏳",1,"d1","a tired glowing neuron with a small hourglass beside it, a monkey sitting on it waiting with a water bottle, a camera flash recharging nearby"],
+["reuptake","Reuptake","The sending neuron soaks back up the extra neurotransmitter.","Re-uptake = take it back up.","🧽",1,"d1","a glowing neuron tip vacuuming leftover colorful balls back into itself with a little vacuum hose, a monkey pushing the vacuum"],
+["excitatory","Excitatory","A signal that pushes the next neuron TOWARD firing — the gas pedal.","Excitatory = Exciting = Go.","🟢",0,"d1","a monkey's foot pressing a bright green gas pedal in a little go-kart shaped like a neuron, speed lines behind it"],
+["inhibitory","Inhibitory","A signal that pushes the next neuron AWAY from firing — the brake pedal.","Inhibit = hold back = Stop.","🔴",0,"d1","a monkey's foot pressing a big red brake pedal in a little go-kart shaped like a neuron, the kart skidding to a stop"],
+["ach","Acetylcholine (ACh)","Used in memory, learning and moving your muscles.","ACh = Action (muscles) + memory.","💪",1,"d1","a monkey flexing big arms while a thought bubble shows a little stack of memory photos, tiny glowing balls flowing from nerve to arm muscle"],
+["endorphins","Endorphins","The body's natural painkillers.","Endo-morphine: your inner pain relief.","🏃",1,"d1","a monkey runner crossing a finish line with a scraped knee, smiling and relaxed, soft golden glow around the body"],
+["substancep","Substance P","Carries pain messages.","P = Pain.","🌶️",0,"d1","a monkey touching a hot pan and jumping back, a red jagged pain zigzag traveling up the arm toward the head"],
+["dopamine","Dopamine","Controls movement and is tied to reward; too little is linked to Parkinson's.","Dopamine = motion + reward.","🎮",1,"d1","a monkey dancing happily after winning a game, a sparkly trophy, motion lines showing smooth movement"],
+["glutamate","Glutamate","The brain's main EXCITATORY chemical; helps learning and memory.","Glu-tamate = the glue that sticks memories.","🔋",0,"d1","a monkey studying flash cards with a brain glowing bright green and buzzing with energy, a little battery icon fully charged"],
+["serotonin","Serotonin","Helps control mood, sleep and anxiety. Many depression medicines raise it.","Serotonin = serene mood.","🌤️",1,"d1","a monkey sitting peacefully in a sunny meadow after a storm cloud drifts away, calm smile"],
+["norepinephrine","Norepinephrine","Helps control alertness and attention.","Nor-epi = wide-awake alert.","👀",0,"d1","a monkey suddenly wide-eyed and alert, ears perked, hearing a twig snap in a dark forest"],
+["gaba","GABA","The brain's main INHIBITORY chemical — it calms firing down.","GABA = Gotta Always Be Avoiding (firing).","🛑",1,"d1","a monkey gently turning down a big glowing volume knob on a noisy brain, sound waves shrinking"],
+["ms","Multiple sclerosis","A disease where the myelin coating breaks down, so messages to the muscles slow down.","MS = Myelin Shredded.","🧶",0,"d1","a neuron tube whose white coating segments are crumbling, a slow tired spark trying to get through, a monkey looking concerned"],
+["parkinsons","Parkinson's disease","Dopamine-making neurons die, causing shaking and slow, stiff movement.","Parkinson's = not enough dopamine for movement.","🫨",0,"d1","an elderly gray-furred monkey with a gently shaking hand holding a teacup, with a cane, a kind younger monkey helping"],
+["agonist","Agonist","A drug that INCREASES a neurotransmitter's action — it copies it or helps it work.","Agonist = Amplifies.","📢",1,"d1","a fake key that fits perfectly into a glowing lock and turns it, a monkey with a megaphone making a sound louder"],
+["antagonist","Antagonist","A drug that BLOCKS a neurotransmitter's action.","Antagonist = Against.","🚫",1,"d1","a key jammed in a glowing lock that will not turn, blocking the real key from getting in, a monkey frowning at it"],
+["soma","Cell body (soma)","The part of the neuron with the nucleus — its life-support center.","Soma = the neuron's body.","🔵",0,"d1","a neuron's round middle part glowing, with a little heart-shaped nucleus inside, a monkey listening to it with a stethoscope"],
+["terminal","Terminal branches","The ends of the axon, holding sacs of neurotransmitters ready to release.","The end of the line = terminal.","🫧",0,"d1","the end of a neuron splitting into little branches with bubble sacs full of colorful balls, a monkey popping one bubble"],
+
+// ---------------- d2 Nervous & endocrine
+["nervoussystem","Nervous system","The body's fast electrical communication network — all the neurons.","The body's wiring.","🕸️",0,"d2","a monkey silhouette with a glowing web of nerves running through the whole body from brain to toes"],
+["cns","Central nervous system","The brain and spinal cord.","Central = center: brain + spine.","🧠",1,"d2","a monkey silhouette with only the brain and spinal cord glowing bright, the rest of the body dim"],
+["pns","Peripheral nervous system","All the nerves outside the brain and spinal cord.","Peripheral = on the edges.","🖐️",1,"d2","a monkey silhouette with the arms, legs, fingers and toes nerves glowing while the brain and spine are dim"],
+["somatic","Somatic nervous system","Controls the skeletal muscles you move on purpose.","Soma = body you move by choice.","⚽",1,"d2","a monkey choosing to kick a soccer ball, a glowing nerve line running from brain down the kicking leg"],
+["autonomic","Autonomic nervous system","Runs your glands and organs on its own — heartbeat, digestion.","Autonomic = automatic.","🫀",1,"d2","a sleeping monkey whose heart and stomach glow and keep working on their own, little gears turning inside"],
+["sympathetic","Sympathetic nervous system","SPEEDS YOU UP for fight or flight.","Sympathetic = Stress. Speeds up.","🐯",1,"d2","a monkey running from a tiger, heart pounding, pupils wide, hair standing up, speed lines"],
+["parasympathetic","Parasympathetic nervous system","SLOWS YOU DOWN to rest and digest.","Para = parachute: a calm, slow landing.","🛋️",1,"d2","a monkey relaxing in a hammock after a big meal, slow breathing, calm smile, a parachute drifting down gently in the sky"],
+["sensory","Sensory neurons","Carry information IN from the body to the brain and spinal cord.","Sensory = Signals coming in.","📥",1,"d2","a monkey stepping on a pebble, a glowing arrow traveling UP the leg toward the spine and brain"],
+["motor","Motor neurons","Carry orders OUT from the brain and spinal cord to the muscles.","Motor = Move it.","📤",1,"d2","a glowing arrow traveling DOWN from a monkey's spine to its arm, the arm lifting a box"],
+["interneuron","Interneurons","Connect neurons inside the brain and spinal cord.","Inter = in between.","🔀",0,"d2","inside a glowing spinal cord, a small neuron in the middle passing a spark from an incoming neuron to an outgoing one, like a relay baton"],
+["reflex","Reflex arc","A fast loop through the spinal cord — you pull away before your brain even knows.","Spine acts first, brain finds out later.","🔥",1,"d2","a monkey yanking its hand away from a candle flame, a glowing loop going from hand to spine and back to the arm, the brain still unaware with a sleepy face"],
+["network","Neural network","A team of linked neurons; the more you use the path, the stronger it gets.","A trail through the woods gets clearer the more you walk it.","🛤️",0,"d2","a clear worn path through a jungle getting brighter where many monkey footprints have walked, glowing neuron dots along the path"],
+["endocrine","Endocrine system","The glands that send hormones through the blood. Slower than nerves, but lasts longer.","Endocrine = glands + blood mail.","🧪",1,"d2","a monkey silhouette with glowing glands in the head, neck, kidneys and belly, little bottles of colored liquid flowing in the blood"],
+["hormone","Hormone","A chemical messenger that travels through the BLOOD. Not a neurotransmitter.","Hormones ride the blood bus.","🚌",1,"d2","tiny colorful messenger bottles riding a red bus through a blood vessel tunnel"],
+["pituitary","Pituitary gland","The master gland: controls other glands; releases growth hormone and oxytocin.","Pituitary = the boss gland.","👑",1,"d2","a tiny pea-sized gland under the brain wearing a little crown and conducting other glands like an orchestra"],
+["pineal","Pineal gland","Makes melatonin, which runs your sleep rhythm.","Pineal = pillow (sleep).","🌙",0,"d2","a small pine-cone shaped gland in the middle of a monkey's head glowing softly, a moon and stars outside the window"],
+["thyroid","Thyroid","A neck gland whose hormones set how fast your body uses energy.","Thyroid = the body's thermostat-speed dial.","🦋",0,"d2","a butterfly-shaped glowing gland in a monkey's neck connected to a speed dial"],
+["adrenaline","Adrenaline (adrenal glands)","Released by the adrenal glands on the kidneys for fight or flight.","Adrenaline rush on the kidneys.","🎢",1,"d2","a monkey screaming with joy on a roller coaster drop, two small glands on top of the kidneys glowing"],
+["pancreas","Pancreas","Makes insulin, which controls blood sugar.","Pancreas = sugar boss.","🍬",0,"d2","a monkey eating a donut while a glowing gland near the stomach sends out little insulin keys"],
+["gonads","Testes and ovaries","Glands that make the sex hormones.","They make the puberty hormones.","🧬",0,"d2","two simple glowing glands, one blue-ish and one pink-ish, side by side on a simple body diagram of a monkey, tasteful and simple"],
+["testosterone","Testosterone","A sex hormone, higher in males; drives male body changes at puberty.","T = higher in Testes.","🧔",0,"d2","a teenage boy monkey looking in a mirror at a first little chin fuzz, growing taller"],
+["estrogen","Estrogen","A sex hormone, higher in females; drives female body changes at puberty.","E = higher with Eggs (ovaries).","🌸",0,"d2","a teenage girl monkey with a flower crown looking in a mirror, growing taller"],
+
+// ---------------- d3 Tools & older brain
+["lesion","Lesion","Brain tissue removed or damaged — scientists watch what changes.","Lesion = take a piece out, see what's missing.","✂️",0,"d3","a cartoon brain with a small missing piece like a puzzle piece taken out, a monkey scientist holding the puzzle piece and taking notes"],
+["gage","Phineas Gage","Survived an iron rod through his frontal lobe; became rude and impulsive.","Rod through the front = personality changed.","🛤️",0,"d3","an old-fashioned railroad worker monkey with a long iron rod near his head, before and after: calm face, then grumpy face (cartoonish, no blood)"],
+["eeg","EEG","Measures the brain's ELECTRICAL waves with wires on the scalp.","EEG = Electric waves.","〰️",1,"d3","a sleeping monkey wearing a cap of wires, a screen beside showing wavy lines"],
+["pet","PET scan","Tracks glucose (sugar) used by active neurons — shows activity.","PET = sugar treat for busy neurons.","🍭",1,"d3","a monkey doing math in a scanner, the brain image glowing orange and yellow in the busy spots, a lollipop nearby"],
+["mri","MRI","Uses magnets to make a detailed picture of the brain's STRUCTURE.","MRI = Magnet picture of the shape.","🧲",1,"d3","a monkey lying in a big round scanner, a giant horseshoe magnet above, a crisp black-and-white brain picture on screen"],
+["fmri","fMRI","An MRI that also shows ACTIVITY (blood flow) — structure and function.","f = function.","🎥",1,"d3","a monkey in a scanner looking at a photo of a face, the screen showing a brain picture with one bright colorful spot lighting up"],
+["brainstem","Brainstem","The oldest, most basic part of the brain — automatic survival jobs.","The stem holds up the brain.","🌱",0,"d3","a cartoon brain like a flower on a sturdy stem, the stem glowing, an old turtle sitting next to it"],
+["medulla","Medulla","Controls heartbeat and breathing.","Medulla = must have to live.","❤️",1,"d3","the bottom of the brainstem glowing, connected by lines to a beating heart and puffing lungs"],
+["reticular","Reticular formation","Controls alertness and staying awake.","Reticular = the brain's alarm clock.","⏰",0,"d3","a net of glowing threads in the brainstem ringing a big alarm clock, a monkey waking up and stretching"],
+["thalamus","Thalamus","The switchboard: routes messages from every sense except smell.","Thalamus = traffic cop for senses (not smell).","🔌",1,"d3","an old-fashioned telephone switchboard in the middle of a brain, a monkey operator plugging in cables from an eye, an ear, a hand and a tongue, a nose waiting outside"],
+["cerebellum","Cerebellum","The \"little brain\" at the back: balance and coordinated movement.","Cerebellum = balance-ellum.","🛹",1,"d3","a monkey balancing on a skateboard on a rail, a small wrinkly glowing part at the back-bottom of its brain"],
+["limbic","Limbic system","Brain parts for emotion, memory and drives (hippocampus, amygdala, hypothalamus).","Limbic = feelings + memory center.","💞",0,"d3","a ring of glowing parts deep in a brain with three small characters: a memory photo, a scared face and a thermometer"],
+["amygdala","Amygdala","Fear and aggression.","Amygdala = almond of alarm.","😱",1,"d3","a glowing almond-shaped part in the brain, a monkey jumping in fright at a rubber snake"],
+["hippocampus","Hippocampus","Forms NEW memories.","A hippo on campus remembers everything.","🦛",1,"d3","a friendly hippo in a graduation cap on a school campus holding a photo album full of new pictures"],
+["hypothalamus","Hypothalamus","Keeps the body in balance — hunger, thirst, temperature, sleep — and steers the pituitary.","Hypo-thalamus = the body's thermostat under the thalamus.","🌡️",1,"d3","a small glowing part under the middle of the brain holding a thermometer, a water glass and a sandwich, pulling strings on the pituitary gland below"],
+["pons","Pons","In the brainstem; helps coordinate movement.","Pons = bridge (in Latin) — it links parts.","🌉",0,"d3","a little glowing bridge in the brainstem with tiny monkeys crossing it"],
+["ct","CT scan","Many X-rays from different angles combined into a 3-D picture.","CT = X-rays from all sides.","🩻",0,"d3","a monkey in a ring-shaped X-ray machine with many slices of a skull image fanned out"],
+
+// ---------------- d4 Cerebral cortex
+["cortex","Cerebral cortex","The thin, wrinkly outer layer of the brain where most thinking happens.","Cortex = bark (on a tree).","🧠",0,"d4","a cartoon brain with its wrinkly outer layer glowing, compared side by side to the bark of a tree"],
+["glial","Glial cells","Helper cells that feed, protect and insulate neurons.","Glia = glue that supports.","🧤",0,"d4","small helper cells hugging a neuron, one wrapping it in a blanket, one bringing snacks"],
+["frontal","Frontal lobe","Front of the brain: decisions, planning, personality and movement.","Frontal = in front = the planner.","🗺️",1,"d4","a cartoon brain with the front section glowing blue, a monkey in front of it studying a map and planning"],
+["parietal","Parietal lobe","Top-back of the brain: touch, pain and temperature.","Parietal = Physical feelings.","🤚",1,"d4","a cartoon brain with the top-back section glowing yellow, a monkey feeling soft fur and a cold ice cube"],
+["occipital","Occipital lobe","Back of the head: vision.","Occipital = Ocular (eyes) at the back.","👁️",1,"d4","a cartoon brain with the very back section glowing green, an eye drawn on the back of a monkey's head"],
+["temporal","Temporal lobe","Sides, above the ears: hearing.","Temporal = near your temples and ears.","👂",1,"d4","a cartoon brain with the side section glowing pink, a monkey with headphones above the ears"],
+["motorcortex","Motor cortex","Back of the frontal lobe: controls voluntary movement on the OPPOSITE side of the body.","Motor = move. Left brain moves right body.","🕹️",1,"d4","a headband strip across the top of a monkey's brain glowing like a control panel, puppet strings going to the opposite arm"],
+["sensorycortex","Sensory (somatosensory) cortex","Front of the parietal lobe: feels touch, temperature and pain from the OPPOSITE side.","Right behind the motor strip — feeling strip.","🪶",1,"d4","a second glowing strip right behind the movement strip on a brain, a feather tickling a monkey's opposite foot"],
+["association","Association areas","Parts of the cortex for higher thinking — not basic sensing or moving.","They associate (connect) ideas.","🧩",0,"d4","a cartoon brain with big glowing puzzle pieces connecting between the lobes, a thinking monkey"],
+["aphasia","Aphasia","Trouble with language caused by brain damage.","A-phasia = without speech.","💬",0,"d4","a monkey with a jumbled speech bubble full of scattered puzzle pieces instead of words"],
+["broca","Broca's area","Left frontal lobe: SPEAKING. Damage = slow, broken speech, but understanding stays.","Broca = Broken speech.","🗣️",1,"d4","a monkey trying to talk with a broken, cracked speech bubble, a small spot glowing in the front-left of the brain"],
+["wernicke","Wernicke's area","Left temporal lobe: UNDERSTANDING language. Damage = smooth speech that makes no sense.","Wernicke = What? (can't understand)","❓",1,"d4","a monkey talking fluently with a speech bubble full of random objects (a fish, a shoe, a cloud), a small spot glowing on the left side of the brain"],
+["angular","Angular gyrus","Helps turn written words into spoken words (reading aloud).","Angular = an angle from eyes to mouth.","📖",0,"d4","a monkey reading a book aloud, a glowing arrow bending at an angle from the eyes to the mouth"],
+["plasticity","Plasticity","The brain's ability to rewire and change, especially in childhood.","Plastic = moldable.","🧸",1,"d4","a brain made of soft play-dough being reshaped by small monkey hands, new pathways forming"],
+["neurogenesis","Neurogenesis","Making new neurons.","Neuro-genesis = neuron birth.","🐣",0,"d4","a tiny new glowing neuron hatching out of an egg, a proud monkey parent watching"],
+["prefrontal","Prefrontal cortex","Very front of the frontal lobe: planning, self-control and focus. Finished about age 25.","Pre-frontal = the brain's CEO.","🧑‍💼",1,"d4","the very front of a brain glowing, a monkey in a tiny business suit at a desk making a careful plan, a 25 birthday candle nearby"],
+
+// ---------------- d5 The divided brain
+["corpus","Corpus callosum","The band of fibers connecting the two halves of the brain.","The bridge between hemispheres.","🌉",1,"d5","a brain seen from the top split into two halves joined by a glowing rope bridge, monkeys passing messages across"],
+["splitbrain","Split brain","When the corpus callosum is cut, the two halves can't share information.","Cut the bridge = two separate minds.","✂️",0,"d5","the rope bridge between two brain halves cut, a monkey on each side with a different thought bubble"],
+["leftbrain","Left hemisphere jobs","Language, speech and logic. Controls the RIGHT side of the body.","Left = Language, Logic.","🔤",1,"d5","the left half of a brain glowing blue with a speech bubble and a step-by-step staircase, connected by a line to a monkey's raised right hand"],
+["rightbrain","Right hemisphere jobs","Faces, spatial skills and reading emotion. Controls the LEFT side of the body.","Right = Recognize faces, room shapes.","🧑‍🎨",1,"d5","the right half of a brain glowing orange with a smiling face, a block puzzle and a map, connected by a line to a monkey's raised left hand"],
+["lateralization","Lateralization","Each half of the brain specializing in different jobs.","Lateral = side. Each side has jobs.","⚖️",0,"d5","a brain as two halves on a balance scale, each half holding different tools"],
+["gazzaniga","Gazzaniga & Sperry","Scientists who studied split-brain patients.","They found the halves can act separately.","🔎",0,"d5","two scientist monkeys in lab coats showing a patient monkey a picture on the left and a picture on the right of a screen with a dot in the middle"],
+["consciousness","Consciousness","Being aware of yourself and the world around you.","Conscious = awake and aware.","🪞",0,"d5","a monkey looking at itself in a mirror with a small light bulb glowing over its head"],
+["cogneuro","Cognitive neuroscience","Studying the brain activity behind thinking — memory, language, perception.","Cognition + neuroscience = thinking + brain.","🖥️",0,"d5","a monkey in a scanner solving a puzzle while a screen shows brain spots lighting up"],
+["dualprocessing","Dual processing","Your mind works on two tracks at once: aware and unaware.","Two tracks: high road and low road.","🛣️",0,"d5","two parallel roads, one high in bright sunlight with a monkey driving carefully, one lower in shadow with a monkey on autopilot"],
+
+// ---------------- d6 Genetics
+["chromosome","Chromosomes","Threadlike structures that hold the genes. Humans have 46.","Chromosomes = the bookshelves.","📚",0,"d6","colorful X-shaped threads on a bookshelf, each shelf a chromosome, a monkey librarian"],
+["dna","DNA","The twisted molecule that carries the code for heredity.","DNA = the twisted ladder recipe.","🧬",0,"d6","a glowing twisted ladder, a monkey climbing it while holding a recipe card"],
+["gene","Genes","Units of heredity — pieces of DNA on the chromosomes.","Gene = one recipe in the cookbook.","📗",0,"d6","a monkey pulling one book off a shelf, the book glowing with a small DNA ladder on the cover"],
+["mutation","Mutation","A change in the structure of a gene.","A typo in the recipe.","✏️",0,"d6","a recipe card with one ingredient scribbled out and changed, the cake coming out a funny color, a surprised monkey baker"],
+["behaviorgenetics","Behavior genetics","Studies how genes and environment shape our differences.","Behavior + genes + environment.","⚖️",0,"d6","a balance scale with a DNA ladder on one side and a house with a family on the other, a monkey scientist taking notes"],
+["moleculargenetics","Molecular genetics","Studies the structure and job of genes themselves.","Zoom into the molecule.","🔬",0,"d6","a monkey at a microscope zooming in on one glowing gene on a DNA ladder"],
+["identical","Identical twins","Come from ONE egg that splits — the same genes.","One egg, one recipe.","👯",1,"d6","one egg splitting into two, becoming two baby monkeys who look exactly alike"],
+["fraternal","Fraternal twins","Come from TWO eggs — as alike as any brother and sister.","Two eggs, two recipes.","👫",1,"d6","two separate eggs side by side hatching two baby monkeys that look different, one with lighter fur"],
+["heritability","Heritability","How much of the DIFFERENCE between people in a GROUP comes from genes. Never about one person.","Group, not person.","📊",1,"d6","a crowd of monkeys of different heights, a big group bar chart above them, a spotlight on the group, not on one monkey"],
+["interaction","Interaction (gene–environment)","Genes and environment work together — each changes the effect of the other.","Nature AND nurture, not versus.","🤝",0,"d6","a DNA ladder and a small house shaking hands, a happy monkey growing between them"],
+["eugenics","Eugenics","The discredited, racist idea of \"improving\" people through controlled breeding.","Discredited — science used for harm.","⛔",0,"d6","an old torn paper document with a big red X stamped over it, a serious monkey judge"],
+["epigenetics","Epigenetics","Environment turns genes on or off without changing the DNA.","Epi = above the genes: light switches on the DNA.","🎛️",1,"d6","a DNA ladder with tiny light switches on it, some flipped on and some off, a monkey flipping one"],
+["twinadoption","Twin & adoption studies","Compare twins and adopted kids to separate genes (nature) from home (nurture).","Separated twins alike → nature. Adopted kids like adoptive parents → nurture.","🏠",1,"d6","two identical monkey twins in two different houses waving at each other across a valley"],
+
+// ---------------- d7 Environment & evolution
+["evopsych","Evolutionary psychology","Studies how natural selection shaped behaviors that helped ancestors survive.","Why did this help cavemen survive?","🦴",1,"d7","an early-human-style monkey family by a campfire, one staying alert for danger, ancient cave paintings behind"],
+["naturalselection","Natural selection","Traits that help survival and having children get passed on more.","Survival of the fittest.","🌳",0,"d7","a family tree where monkeys with longer arms reach the fruit and their branch of the tree grows bigger"],
+["culture","Culture","The shared ideas, habits and traditions a group passes down.","Culture = a group's shared way of life.","🎎",0,"d7","a monkey family sharing a holiday meal, music, traditional clothes and a grandparent teaching a child"],
+["norm","Norm","An unwritten rule for how to act in a group.","Norm = normal for the group.","🤫",0,"d7","a row of monkeys quietly waiting in a line, one monkey about to cut in and everyone giving it a look"],
+["genderrole","Gender role","What a culture expects of men and women.","Role = the part the culture expects you to play.","🎭",0,"d7","a stage with a script being handed to a monkey, two costumes on a rack"],
+["genderidentity","Gender identity","A person's own inner sense of their gender.","Identity = who YOU know you are.","🪪",0,"d7","a monkey looking in a mirror and smiling confidently, a heart glowing in its chest"],
+["gendertyping","Gender typing","A child learning and taking on a traditional gender role.","Typing = fitting yourself into the type.","🧸",0,"d7","a small monkey child in a toy store picking a toy to match what other kids are picking"]
+];
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const DAYC = { d1:"var(--d1)", d2:"var(--d2)", d3:"var(--d3)", d4:"var(--d4)", d5:"var(--d5)", d6:"var(--d6)", d7:"var(--d7)" };
+  const DAYN = Object.fromEntries(DAYS.map(d => [d[0], d[1]]));
+  const K = "psych2-cards-v1";
+  const BOXDAYS = [0, 0, 1, 2, 4, 7];          // box n → days until it's due again
+  const ROUND = 20;
+  const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  let st = load();
+  function load(){ try { const s = JSON.parse(localStorage.getItem(K)); if (s && s.c) return s; } catch(e){} return { c: {}, mode: "smart", days: DAYS.map(d => d[0]) }; }
+  function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){} }
+  const card = c => ({ id: c[0], term: c[1], def: c[2], hook: c[3], emo: c[4], star: !!c[5], day: c[6] });
+  const ALL = CARDS.map(card);
+  const rec = id => st.c[id] || (st.c[id] = { box: 1, due: 0, seen: 0, miss: 0 });
+
+  // ---------- home
+  $("nCards").textContent = ALL.length;
+  function drawHome(){
+    const counts = [0,0,0,0,0,0];
+    ALL.forEach(c => counts[(st.c[c.id] || { box: 1 }).box]++);
+    const labels = ["", "learning", "box 2", "box 3", "box 4", "mastered"];
+    $("boxes").innerHTML = [1,2,3,4,5].map(b => `<div class="bx b${b}"><b>${counts[b]}</b><span>${labels[b]}</span></div>`).join("");
+    $("days").innerHTML = "";
+    DAYS.forEach(([id, name, when]) => {
+      const n = ALL.filter(c => c.day === id).length;
+      const m = ALL.filter(c => c.day === id && (st.c[c.id] || {}).box >= 4).length;
+      const b = document.createElement("button");
+      b.className = "day"; b.style.setProperty("--c", DAYC[id]);
+      b.setAttribute("aria-pressed", st.days.includes(id));
+      b.innerHTML = `<i></i><span><b>${name}</b><small>${when}</small></span><span class="ct">${m}/${n}<br>known</span>`;
+      b.onclick = () => { st.days = st.days.includes(id) ? st.days.filter(x => x !== id) : st.days.concat(id); if (!st.days.length) st.days = [id]; save(); drawHome(); };
+      $("days").appendChild(b);
+    });
+    document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.mode));
+    const due = pool().length;
+    $("goT").textContent = due ? "Study now" : "Practice anyway";
+    $("goS").textContent = due ? `${Math.min(due, ROUND)} cards ready · ${due} due` : "Nothing due today — these will be your weakest cards";
+  }
+  document.querySelectorAll(".mode").forEach(b => b.onclick = () => { st.mode = b.dataset.m; save(); drawHome(); });
+
+  function pool(force){
+    let p = ALL.filter(c => st.days.includes(c.day));
+    if (st.mode === "star") p = p.filter(c => c.star);
+    const t = today();
+    const due = p.filter(c => (st.c[c.id] ? st.c[c.id].due : 0) <= t);
+    return force && !due.length ? p : due;
+  }
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  // ---------- study
+  let q = [], done = 0, size = 0, curC = null, flipped = false, firstTry = {}, tough = [];
+  function begin(){
+    let p = pool(true).slice();
+    // hardest first: low box, then most misses; stars before others; then shuffle within the chosen set (interleaving)
+    p.sort((a, b) => ((st.c[a.id]||{box:1}).box - (st.c[b.id]||{box:1}).box) || (((st.c[b.id]||{}).miss||0) - ((st.c[a.id]||{}).miss||0)) || (b.star - a.star) || (Math.random() - .5));
+    q = shuffle(p.slice(0, ROUND));
+    size = q.length; done = 0; firstTry = {}; tough = [];
+    show("study"); next(true);
+  }
+  function show(id){ ["home","study","done"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0,0); }
+  function next(first){
+    if (!q.length) return finish();
+    curC = q.shift(); flipped = false;
+    const el = $("card"); el.className = "card"; void el.offsetWidth; el.classList.add("in");
+    const c = curC, color = DAYC[c.day];
+    el.style.setProperty("--c", color);
+    const mode = st.mode;
+    const showPic = mode !== "rev", showTerm = mode === "smart" || mode === "star";
+    const picHTML = `<div class="pic"><span class="emo">${c.emo}</span><img alt="" src="img/${c.id}.webp" onerror="this.remove()"><span class="chip">${DAYN[c.day]}</span>${c.star ? '<span class="star">★ most-tested</span>' : ""}</div>`;
+    let front;
+    if (mode === "rev") {
+      front = `<div class="backin"><div class="btop"><span class="e">❓</span><span class="t">What's the word?</span></div><div class="def"></div><div class="hook"><b>Say it, then tap</b>Name the term out loud or in your head before you flip.</div></div>`;
+    } else {
+      front = picHTML + `<div class="termbox">${showTerm ? `<div class="term"></div><div class="prompt">What does it mean? Say it, then tap.</div>` : `<div class="term">Which word is this?</div><div class="prompt">Name it, then tap to check.</div>`}</div>`;
+    }
+    $("front").innerHTML = front;
+    if (mode === "rev") $("front").querySelector(".def").textContent = c.def;
+    else if (showTerm) $("front").querySelector(".term").textContent = c.term;
+    const back = `<div class="backin"><div class="btop"><span class="e">${c.emo}</span><span class="t"></span></div><div class="def"></div><div class="hook"><b>Memory hook</b><span class="h"></span></div></div>`;
+    $("back").innerHTML = back;
+    $("back").querySelector(".t").textContent = c.term;
+    $("back").querySelector(".def").textContent = mode === "rev" ? c.def : c.def;
+    $("back").querySelector(".h").textContent = c.hook;
+    if (mode === "rev") $("back").querySelector(".def").textContent = c.term + " — " + c.def;
+    $("rate").classList.remove("on");
+    $("tip").textContent = "Say it in your head first. Then tap the card.";
+    $("prog").style.width = (done / size * 100) + "%";
+    $("cnt").textContent = `${done} / ${size}`;
+  }
+  function flip(){
+    flipped = !flipped; $("card").classList.toggle("flip", flipped);
+    if (flipped){ $("rate").classList.add("on"); $("tip").textContent = "Be honest — swipe ← not yet · → got it"; }
+  }
+  $("card").addEventListener("click", () => { if (!dragged) flip(); });
+  function rate(r){
+    if (!flipped) return;
+    const c = curC, s = rec(c.id), t = today();
+    const first = !(c.id in firstTry);
+    if (first) {
+      firstTry[c.id] = r;
+      s.seen++;
+      if (r === 2) { s.box = Math.min(5, s.box + 1); s.due = t + BOXDAYS[s.box]; }
+      else if (r === 1) { s.due = t; }
+      else { s.box = 1; s.miss++; s.due = t; tough.push(c); }
+    } else if (r === 2) {
+      // relearned in this round: stays in its box, due again tomorrow
+      s.due = Math.max(s.due, t + 1);
+    }
+    save();
+    const el = $("card");
+    el.classList.add(r === 2 ? "sr" : "sl");
+    setTimeout(() => {
+      if (r === 0) q.splice(Math.min(3, q.length), 0, c);
+      else if (r === 1) q.splice(Math.min(7, q.length), 0, c);
+      else done++;
+      next();
+    }, 230);
+  }
+  document.querySelectorAll("#rate button").forEach(b => b.onclick = () => rate(+b.dataset.r));
+
+  // swipe
+  let sx = 0, sy = 0, dragged = false, dragging = false;
+  const stage = $("stage");
+  stage.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; dragged = false; dragging = true; });
+  stage.addEventListener("pointermove", e => {
+    if (!dragging || !flipped) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - sy)) { dragged = true; $("card").style.transform = `translateX(${dx}px) rotate(${dx / 25}deg) rotateY(180deg)`; $("card").style.transition = "none"; }
+  });
+  const end = e => {
+    if (!dragging) return; dragging = false;
+    const dx = e.clientX - sx; $("card").style.transform = ""; $("card").style.transition = "";
+    if (dragged && flipped && Math.abs(dx) > 90) rate(dx > 0 ? 2 : 0);
+    setTimeout(() => dragged = false, 30);
+  };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  document.addEventListener("keydown", e => {
+    if ($("study").classList.contains("hide")) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+    else if (e.key === "1" || e.key === "ArrowLeft") rate(0);
+    else if (e.key === "2" || e.key === "ArrowDown") rate(1);
+    else if (e.key === "3" || e.key === "ArrowRight") rate(2);
+  });
+
+  function finish(){
+    const right = Object.values(firstTry).filter(v => v === 2).length;
+    $("dT").textContent = size ? "Round done!" : "Nothing here yet";
+    $("dS").textContent = size ? `${right} of ${size} right on the first try · every card recalled at least once` : "Turn on a day or switch modes.";
+    $("tough").classList.toggle("hide", !tough.length);
+    $("tough").innerHTML = tough.length ? `<h3 style="margin:4px 0">Tough ones this round</h3>` + tough.map(c => `<div><b></b> — <span></span></div>`).join("") : "";
+    [...$("tough").querySelectorAll("div")].forEach((d, i) => { d.querySelector("b").textContent = tough[i].term; d.querySelector("span").textContent = tough[i].hook; });
+    $("prog").style.width = "100%";
+    show("done");
+  }
+  $("goBtn").onclick = begin;
+  $("againBtn").onclick = begin;
+  $("homeBtn").onclick = () => { show("home"); drawHome(); };
+  $("quitBtn").onclick = () => { show("home"); drawHome(); };
+  $("resetBtn").onclick = () => { st.c = {}; save(); drawHome(); };
+  drawHome();
+})();
+</script>
+</body>
+</html>
