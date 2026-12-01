@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Davis and the Offer Letter — First Paycheck</title>
+<meta name="description" content="An interactive introduction to paying for college for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.18.">
+<meta name="theme-color" content="#0f1419">
+<style>
+/* ================================================
+   RESET + BASE
+   ================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f1419;
+  color: #e8e8ec;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:root { --accent: #7B4FA3; --accent-soft: rgba(123, 79, 163, 0.10); }
+
+/* ================================================
+   LAYOUT
+   ================================================ */
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top:    calc(16px + env(safe-area-inset-top, 0px));
+  padding-right:  calc(16px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left:   calc(16px + env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+}
+
+/* ================================================
+   HEADER / NAVIGATION / PROGRESS
+   ================================================ */
+.header {
+  padding: 12px 8px;
+  border-bottom: 1px solid #2a2f38;
+  margin-bottom: 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a8290;
+  font-weight: 600;
+}
+.header-title .accent { color: var(--accent); }
+
+.home-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid #2a2f38; background: #1a1e25; color: #7a8290;
+  font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+
+.lang-toggle {
+  background: #1a1e25; color: #e4e7ec; border: 1px solid #3a3f48;
+  padding: 7px 13px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  border-radius: 20px; cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  font-family: inherit;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress-stamps { display: flex; gap: 6px; flex-wrap: wrap; }
+.stamp {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #3a3f48; background: #1a1e25; color: #5a6170;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; transition: all .3s;
+}
+.stamp.completed { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stamp.current {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stop-nav {
+  width: 100%; display: flex; gap: 6px; overflow-x: auto;
+  padding: 10px 0 4px 0; border-top: 1px solid #2a2f38; margin-top: 10px;
+  scrollbar-width: thin;
+}
+.stop-nav::-webkit-scrollbar { height: 6px; }
+.stop-nav::-webkit-scrollbar-thumb { background: #3a3f48; border-radius: 3px; }
+.nav-stop {
+  flex: 0 0 auto; background: #1a1e25; color: #8a929d;
+  border: 1px solid #2a2f38; padding: 7px 13px; font-size: 12px;
+  font-weight: 600; border-radius: 16px; cursor: pointer; transition: all .2s;
+  white-space: nowrap; font-family: inherit; min-height: 34px;
+}
+.nav-stop:hover:not(:disabled) { border-color: var(--accent); color: #e4e7ec; }
+.nav-stop.completed { border-color: #3a5c4d; color: #c9ded3; }
+.nav-stop.current {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.nav-stop:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ================================================
+   SCREEN SYSTEM
+   ================================================ */
+.screen { animation: fadeIn .45s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================
+   CARDS
+   ================================================ */
+.card {
+  background: #1a1e25; border: 1px solid #2a2f38;
+  border-radius: 12px; padding: 24px; margin-bottom: 18px;
+}
+.card.accent { border-left: 4px solid var(--accent); }
+
+.title-hero {
+  text-align: center; padding: 40px 24px;
+  background: linear-gradient(160deg, #171c24 0%, #0f1419 100%);
+  border: 1px solid #2a2f38; border-radius: 16px; margin-bottom: 20px;
+}
+.title-kicker {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 14px;
+}
+.title-main { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.title-sub { font-size: 16px; color: #9aa3b0; max-width: 560px; margin: 0 auto; }
+.figures-note {
+  margin: 14px auto 0; max-width: 480px;
+  font-size: 12.5px; line-height: 1.55; color: #7a8290; font-style: italic;
+}
+.title-standard {
+  display: inline-block; margin-top: 18px; padding: 6px 14px;
+  border: 1px solid #3a3f48; border-radius: 20px;
+  font-size: 11px; letter-spacing: 1.5px; color: #7a8290; text-transform: uppercase;
+}
+
+/* ================================================
+   ILLUSTRATIONS
+   Images are optional. If a file is missing, the whole
+   figure removes itself so the activity still works.
+   ================================================ */
+.game-figure {
+  margin: 0 0 18px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a2f38;
+  background: #15181e;
+}
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keeps a tall illustration from pushing the reading off screen */
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+.game-figure figcaption {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8a929d;
+  font-style: italic;
+  border-top: 1px solid #2a2f38;
+}
+.game-figure.hero { margin-bottom: 20px; }
+.game-figure.hero img { max-height: 360px; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+
+/* ================================================
+   DAVIS'S VOICE
+   ================================================ */
+.davis-voice {
+  font-style: italic; color: #b4c1d1;
+  padding: 16px 20px 16px 48px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0; margin: 16px 0; position: relative;
+}
+.davis-voice::before {
+  content: "\270E"; position: absolute; left: 18px; top: 15px;
+  font-size: 20px; color: var(--accent); font-style: normal;
+}
+
+/* ================================================
+   DISPATCH (FIELD NOTES) CARD
+   ================================================ */
+.dispatch {
+  background: #f5f1e8; color: #2a2419; border-radius: 8px;
+  padding: 24px; margin: 20px 0; position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.dispatch::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+  border-radius: 8px 8px 0 0;
+}
+.dispatch-header {
+  border-bottom: 1px solid #c9bfa8; padding-bottom: 12px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.dispatch-label {
+  font-size: 11px; letter-spacing: 3px; font-weight: 700;
+  color: var(--accent); text-transform: uppercase;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+.dispatch-timestamp { font-size: 12px; color: #6b6356; font-family: "Courier New", monospace; }
+.dispatch-title { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.dispatch-body { font-size: 16px; line-height: 1.75; color: #3a3327; overflow-wrap: break-word; }
+.dispatch-body p { margin-bottom: 12px; }
+.dispatch-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   GLOSSARY TERMS + POPUP CARD
+   ================================================ */
+.def-term {
+  font-weight: 700; color: #8a5a12; cursor: pointer;
+  border-bottom: 2px dotted #c19a4b; padding: 0 1px;
+}
+.def-term:hover { background: rgba(193,154,75,.18); border-radius: 3px; }
+.davis-voice .def-term, .card .def-term, .oneness .def-term {
+  color: var(--accent); border-bottom-color: var(--accent);
+}
+.def-card {
+  position: absolute; z-index: 9999; width: 320px; max-width: calc(100vw - 24px);
+  background: #15181e; border: 2px solid var(--accent); border-radius: 12px;
+  padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.65); color: #e8e8ec;
+}
+.def-card-close {
+  position: absolute; top: 8px; right: 10px; background: none; border: none;
+  color: #7a8290; font-size: 20px; cursor: pointer; line-height: 1;
+}
+.def-card-kind {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 6px;
+}
+.def-card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.def-card-def { font-size: 14px; color: #c9d1dc; margin-bottom: 10px; line-height: 1.55; }
+.def-card-es {
+  font-size: 13px; color: #a8b8c8; font-style: italic;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+}
+
+/* ================================================
+   FACT STRIP
+   ================================================ */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+.fact {
+  background: #15181e; border: 1px solid #2a2f38;
+  border-radius: 10px; padding: 14px 16px;
+}
+.fact-k {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 5px;
+}
+.fact-v { font-size: 15px; color: #dfe4ea; line-height: 1.5; }
+
+/* ================================================
+   SPANISH TRANSLATION BLOCKS
+   ================================================ */
+.es-translation {
+  display: none; margin-top: 14px; padding: 12px 14px;
+  background: rgba(184,136,67,.10); border-left: 3px solid var(--accent);
+  border-radius: 6px; font-style: italic; color: #3a2f1f;
+}
+.davis-voice .es-translation, .card .es-translation, .oneness .es-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.es-translation .es-flag { display: inline-block; font-style: normal; margin-right: 6px; font-size: 14px; }
+.es-translation .es-title {
+  display: block; font-size: 15px; font-weight: 700; font-style: normal;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .es-translation .es-title,
+.card .es-translation .es-title,
+.oneness .es-translation .es-title { color: var(--accent); }
+.es-translation p { margin: 0 0 8px 0; line-height: 1.55; }
+.es-translation p:last-child { margin-bottom: 0; }
+body.spanish-on .es-translation { display: block; }
+body.spanish-on #lang-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* ================================================
+   DARI TRANSLATION BLOCKS
+   Dari is written right to left in Perso-Arabic
+   script. The font stack is deliberately all
+   system fonts so the games still work offline:
+   Windows has Tahoma and Segoe UI, macOS and iOS
+   have Geeza Pro, ChromeOS and Android have the
+   Noto Arabic faces.
+   ================================================ */
+.fa-translation {
+  display: none; margin-top: 14px; padding: 12px 16px;
+  background: rgba(184,136,67,.10); border-right: 3px solid var(--accent);
+  border-radius: 6px; color: #3a2f1f;
+  direction: rtl; text-align: right;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+  font-size: 16px; line-height: 1.9;
+  /* Davis's voice is italic; Perso-Arabic script should not be slanted,
+     so this block opts out of whatever it is nested inside. */
+  font-style: normal;
+}
+.davis-voice .fa-translation, .card .fa-translation, .oneness .fa-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.fa-translation .fa-flag {
+  display: inline-block; margin-left: 8px; font-size: 11px;
+  font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 10px;
+  background: rgba(0,0,0,.10); color: inherit; opacity: .75;
+  vertical-align: middle;
+}
+.fa-translation .fa-title {
+  display: block; font-size: 16px; font-weight: 700;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .fa-translation .fa-title,
+.card .fa-translation .fa-title,
+.oneness .fa-translation .fa-title { color: var(--accent); }
+.fa-translation p { margin: 0 0 9px 0; line-height: 1.9; }
+.fa-translation p:last-child { margin-bottom: 0; }
+/* Terms bolded in the English keep their emphasis in the Dari */
+.fa-translation strong { font-weight: 700; }
+body.dari-on .fa-translation { display: block; }
+body.dari-on #dari-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.def-card-fa {
+  font-size: 15px; color: #a8b8c8;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+  direction: rtl; text-align: right; line-height: 1.85;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   ================================================ */
+.gate {
+  background: #15181e; border: 2px dashed var(--accent);
+  border-radius: 12px; padding: 22px; margin: 22px 0;
+}
+.gate-header {
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.gate-question { font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+.gate-options { display: flex; flex-direction: column; gap: 10px; }
+.gate-option {
+  background: #1f242d; border: 1.5px solid #3a3f48; color: #e8e8ec;
+  padding: 14px 18px; border-radius: 8px; text-align: left; font-size: 15px;
+  cursor: pointer; transition: all .2s; font-family: inherit; line-height: 1.5;
+  min-height: 46px; display: flex; align-items: center;
+}
+.gate-option:hover:not(:disabled) { border-color: var(--accent); background: #262b35; }
+.gate-option.wrong { border-color: #c06060; background: rgba(192,96,96,.10); animation: shake .4s; }
+.gate-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.gate-feedback {
+  margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+  font-size: 14.5px; line-height: 1.6; display: none;
+}
+.gate-feedback.hint { background: rgba(192,96,96,.10); color: #e8a8a8; border-left: 3px solid #c06060; }
+.gate-feedback.pass { background: var(--accent-soft); color: #b8dccc; border-left: 3px solid var(--accent); }
+
+/* ================================================
+   ONENESS / WE ARE ONE CARD
+   ================================================ */
+.oneness {
+  background: linear-gradient(135deg, #15181e 0%, #1f242d 100%);
+  border: 1px solid var(--accent); border-radius: 12px;
+  padding: 26px; margin: 22px 0;
+}
+.oneness-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.oneness-title { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+.oneness-body { font-size: 15.5px; color: #c9d1dc; line-height: 1.75; }
+.oneness-body p { margin-bottom: 10px; }
+.oneness-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   RESPECT NOTE
+   ================================================ */
+.respect {
+  background: #15181e; border: 1px solid #2a2f38; border-left: 4px solid #c19a4b;
+  border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 18px 0;
+  font-size: 14.5px; color: #b8c0cb; line-height: 1.65;
+}
+.respect strong { color: #d9b76a; }
+
+/* ================================================
+   VOCAB PREVIEW
+   ================================================ */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.vocab-chip {
+  background: #15181e; border: 1px solid #2a2f38; border-radius: 10px;
+  padding: 12px 14px;
+}
+.vocab-chip-term { font-weight: 700; color: var(--accent); font-size: 15px; margin-bottom: 3px; }
+.vocab-chip-def { font-size: 13.5px; color: #a8b0bc; line-height: 1.5; }
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+.btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .2s;
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; border: 1.5px solid #3a3f48; color: #c9d1dc; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ================================================
+   FINAL REVIEW QUIZ
+   ================================================ */
+.quiz-q { background: #15181e; border: 1px solid #2a2f38; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.quiz-num {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.quiz-text { font-size: 16.5px; font-weight: 600; margin-bottom: 14px; }
+.quiz-why {
+  margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+  background: var(--accent-soft); color: #b8dccc; font-size: 14.5px;
+  line-height: 1.6; display: none; border-left: 3px solid var(--accent);
+}
+.score-box { text-align: center; padding: 32px 24px; }
+.score-num { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+.score-label { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a8290; margin-top: 8px; }
+.score-msg { font-size: 16px; color: #c9d1dc; margin-top: 16px; }
+
+/* ================================================
+   MOBILE RESPONSIVE
+   ================================================ */
+@media (max-width: 640px) {
+  .app { padding-left: 12px; padding-right: 12px; }
+  .title-main { font-size: 26px; }
+  .title-hero { padding: 30px 18px; }
+  .card, .dispatch, .oneness { padding: 18px; }
+  .section-title { font-size: 20px; }
+  .dispatch-title { font-size: 19px; }
+  .dispatch-body { font-size: 15.5px; }
+  .facts { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .btn-row { flex-direction: column; }
+  .lang-toggle { padding: 6px 9px; font-size: 11px; }
+  .fa-translation { padding: 10px 13px; font-size: 15px; }
+  .header-title { font-size: 11px; letter-spacing: 1.5px; }
+  .es-translation { padding: 10px 12px; font-size: 14px; }
+  .score-num { font-size: 42px; }
+  /* Let illustrations show more of themselves on a narrow screen
+     rather than cropping hard to a fixed height */
+  .game-figure img, .game-figure.hero img { max-height: 240px; }
+  .game-figure figcaption { padding: 9px 13px; font-size: 12.5px; }
+}
+
+/* ================================================
+   SOUND CONTROL
+   ================================================ */
+.davis-sound-btn {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s, opacity .18s;
+}
+.davis-sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-sound-btn .ds-icon { font-size: 15px; line-height: 1; }
+.davis-sound-btn.fx-only { color: #b9c0cc; }
+.davis-sound-btn.muted { opacity: .62; color: #8b93a1; }
+
+/* Keep the button clear of the last button on the page. */
+.app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 560px) {
+  .davis-sound-btn { padding: 8px 13px; font-size: 11px; }
+  .davis-sound-btn .ds-text { display: none; }  /* icon only on phones */
+}
+
+/* ================================================
+   EXPORT + REFLECTION
+   ================================================ */
+.davis-export-btn {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s;
+}
+.davis-export-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-export-btn.inline {
+  position: static;
+  box-shadow: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #10141a;
+  font-size: 14px;
+  padding: 13px 22px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+/* -- the reflection box -- */
+.reflect-card textarea {
+  width: 100%;
+  min-height: 130px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3f48;
+  background: #14181e;
+  color: #e8e8ec;
+  font-family: inherit;
+  font-size: 15.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.reflect-card textarea:focus { outline: none; border-color: var(--accent); }
+.reflect-starter {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--accent);
+  font-style: italic;
+}
+.reflect-saved {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7a8290;
+  min-height: 17px;
+}
+
+/* -- the panel -- */
+.dx-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8, 10, 14, 0.72);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.dx-overlay.show { display: flex; }
+.dx-modal {
+  position: relative;
+  width: 100%; max-width: 520px;
+  max-height: 88vh; overflow-y: auto;
+  background: #171b22;
+  border: 1px solid #2a2f38;
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.dx-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 32px; height: 32px;
+  background: none; border: none; color: #7a8290;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.dx-close:hover { color: var(--accent); }
+.dx-title { font-size: 21px; font-weight: 800; color: #f2f4f8; }
+.dx-sub { margin-top: 7px; font-size: 14.5px; color: #9aa3b0; line-height: 1.6; }
+.dx-label {
+  display: block; margin-top: 18px; margin-bottom: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #8a93a2;
+}
+.dx-input, .dx-text {
+  width: 100%; padding: 11px 13px;
+  border-radius: 9px; border: 1px solid #3a3f48;
+  background: #10141a; color: #e8e8ec;
+  font-family: inherit; font-size: 15px;
+}
+.dx-text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+.dx-input:focus, .dx-text:focus { outline: none; border-color: var(--accent); }
+.dx-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.dx-btn {
+  flex: 1 1 160px;
+  padding: 13px 16px; min-height: 46px;
+  border-radius: 10px; border: 1px solid #3a3f48;
+  background: #1d222a; color: #e8e8ec;
+  font-family: inherit; font-size: 14.5px; font-weight: 700;
+  cursor: pointer;
+}
+.dx-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dx-btn.primary { background: var(--accent); border-color: var(--accent); color: #10141a; }
+.dx-btn.primary:hover { color: #10141a; filter: brightness(1.08); }
+
+/* -- the printed sheet -- */
+#dx-print { display: none; }
+@media print {
+  /* The games are dark-themed, and html keeps its own background
+     past the end of the body — which prints as a black bar down
+     the rest of the sheet. Nobody wants that on paper. */
+  html { background: #fff !important; }
+  body.dx-printing > *:not(#dx-print) { display: none !important; }
+  body.dx-printing #dx-print { display: block !important; }
+  body.dx-printing {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+  .dx-sheet { font-family: Georgia, "Times New Roman", serif; color: #111; max-width: 100%; }
+  .dx-head { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 16px; }
+  .dx-kicker { font-size: 9pt; letter-spacing: 1.4px; text-transform: uppercase; color: #555; }
+  .dx-sheet h1 { font-size: 19pt; margin: 4px 0 6px; }
+  .dx-meta { font-size: 11pt; color: #333; }
+  .dx-h2 {
+    font-size: 10pt; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #444; margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 1px solid #bbb;
+  }
+  .dx-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 4px; }
+  .dx-fact { font-size: 11pt; }
+  .dx-fact span { color: #555; }
+  .dx-fact strong { margin-left: 6px; }
+  .dx-q { margin: 0 0 11px; padding-left: 10px; border-left: 3px solid #ccc; page-break-inside: avoid; }
+  .dx-q.ok { border-left-color: #2e7d4f; }
+  .dx-q.no { border-left-color: #a33; }
+  .dx-qt { font-size: 11.5pt; font-weight: bold; }
+  .dx-n { display: inline-block; min-width: 20px; color: #777; font-weight: normal; }
+  .dx-a, .dx-c { font-size: 11pt; margin-top: 3px; }
+  .dx-c { color: #a33; }
+  .dx-why { font-size: 10pt; color: #555; margin-top: 3px; font-style: italic; }
+  .dx-tag { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; }
+  .dx-tag.ok { color: #2e7d4f; }
+  .dx-tag.no { color: #a33; }
+  .dx-prompt { font-size: 11pt; font-style: italic; color: #444; margin-bottom: 6px; }
+  .dx-written {
+    font-size: 11.5pt; line-height: 1.6;
+    border: 1px solid #ccc; padding: 10px 12px; min-height: 70px;
+  }
+  .dx-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 9pt; color: #666; }
+}
+
+@media (max-width: 560px) {
+  .davis-export-btn { padding: 8px 12px; font-size: 11px; }
+}
+
+/* The hub link borrows the home button's shape so the header keeps
+   one visual language. */
+a.home-btn { text-decoration: none; }
+a.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+a.btn.ghost { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- Sound: synthesised in the browser, no audio files. -->
+<script>
+/* ================================================================
+   DAVIS SOUND ENGINE
+   One shared audio system for every Davis game.
+
+   Everything here is synthesised in the browser with the Web Audio
+   API. There are no .mp3 files, no downloads, and no network calls,
+   which is the only way this survives a school laptop with no
+   speaker permission, an offline Chromebook, and a Canvas iframe all
+   at once. The whole engine is about 15 KB of text.
+
+   HOW SOUND IS ALLOWED TO START
+   Browsers refuse to play audio until the user has interacted with
+   the page. That is not a bug we can code around, so the engine arms
+   itself on the first click, tap, or keypress and starts the music
+   then. Before that first touch the page is silent no matter what
+   the settings say.
+
+   THE THREE MODES
+   The speaker button cycles: everything -> effects only -> silent.
+   In a room with thirty laptops, "effects only" is the setting a
+   teacher actually reaches for, so it gets its own stop on the dial
+   rather than being buried in a menu.
+
+   TWO SEPARATE PATHS
+   The music and the sound effects run through their own buses, their
+   own reverbs, and their own lists of sounding notes. They are kept
+   apart on purpose: sharing any of the three lets a fanfare change
+   the volume of the music, or lets a music fade cut a fanfare in
+   half. Both of those happened while this was being built.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  /* ---- Volume. Deliberately low; laptop speakers are harsh. ---- */
+  const MASTER_VOL = 0.75;   // everything, after the mode gate
+  const BED_VOL    = 0.34;   // the looping music underneath
+  const FX_VOL     = 0.90;   // clicks, chimes, stings
+
+  const MODES = ["all", "fx", "off"];
+  const STORE_KEY = "davis-sound-mode";
+
+  /* ================================================================
+     STATE
+     ================================================================ */
+  let ctx = null;
+  let ctxFailed = false;  // give up quietly rather than throw per note
+  let master = null;
+  let bedBus = null;      // music only
+  let fxBus = null;       // effects only
+  const verbs = {};       // convolvers cached by tail length
+  let mode = readMode();
+  let armed = false;      // has a user gesture unlocked the context?
+  let hidden = false;     // is the tab in the background?
+  let inited = false;
+  let palette = null;
+  let bedTimer = null;
+  let bedStep = 0;
+  let nextNoteTime = 0;
+  let bedWet = null;      // the bed's reverb send, built once per bed
+  let droneOsc = null;    // one continuous oscillator, not one per bar
+  let droneGain = null;
+  let stopTimer = null;
+  // Two lists, never one. Stopping the music must not stop a chime
+  // that happens to be ringing at the same moment.
+  const liveBed = new Set();
+  const liveFx = new Set();
+
+  function readMode() {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (MODES.indexOf(saved) !== -1) return saved;
+    } catch (e) { /* storage blocked — fall through to the default */ }
+    return "all";
+  }
+  function writeMode() {
+    try { localStorage.setItem(STORE_KEY, mode); } catch (e) { /* fine */ }
+  }
+
+  /* ================================================================
+     GRAPH
+     ================================================================ */
+  function getCtx() {
+    if (ctxFailed) return null;
+    if (!ctx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) { ctxFailed = true; return null; }
+      try {
+        ctx = new AC();
+      } catch (e) {
+        // Chrome throws past the per-document context limit. A page
+        // with no sound is fine; a page that throws on every note is
+        // not, so stop trying.
+        ctxFailed = true;
+        return null;
+      }
+
+      master = ctx.createGain();
+      master.gain.value = MASTER_VOL;
+
+      // Nothing in these palettes is meant to be felt rather than
+      // heard. Rolling off the bottom keeps sub-bass out of the
+      // limiter, where it would duck the parts students can actually
+      // hear on a Chromebook speaker.
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 72;
+
+      // A gentle ceiling. Students wear cheap headphones and a
+      // stacked chord plus a chime can otherwise clip into a crackle.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 12;
+      limiter.ratio.value = 6;
+      limiter.attack.value = 0.004;
+      limiter.release.value = 0.18;
+
+      master.connect(hp);
+      hp.connect(limiter);
+      limiter.connect(ctx.destination);
+
+      bedBus = ctx.createGain();
+      bedBus.gain.value = mode === "all" ? BED_VOL : 0;
+      bedBus.connect(master);
+
+      fxBus = ctx.createGain();
+      fxBus.gain.value = mode === "off" ? 0 : FX_VOL;
+      fxBus.connect(master);
+    }
+    return ctx;
+  }
+
+  function resume() {
+    if (!ctx || hidden) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && r.catch) r.catch(() => { /* nothing useful to do */ });
+    }
+  }
+
+  /* One convolver per distinct tail length, built once and reused.
+     Building an impulse response per note is what makes browser audio
+     stutter, and a single shared one made every palette's `reverb`
+     setting meaningless. */
+  function verb(secs) {
+    const c = getCtx();
+    if (!c) return null;
+    const key = Math.round((secs || 2.6) * 2) / 2;   // half-second buckets
+    if (!verbs[key]) {
+      const conv = c.createConvolver();
+      const len = Math.floor(c.sampleRate * key);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      conv.buffer = buf;
+      verbs[key] = conv;
+    }
+    return verbs[key];
+  }
+
+  function track(node, bed) {
+    const set = bed ? liveBed : liveFx;
+    set.add(node);
+    node.onended = () => set.delete(node);
+  }
+
+  /* ================================================================
+     VOICES
+     `bed` marks a note as part of the music, so that stopping the
+     music does not also stop sound effects.
+     ================================================================ */
+  function tone(out, freq, at, dur, vol, wave, detune, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "sine";
+    osc.frequency.value = freq;
+    osc.detune.value = detune || 0;
+    const peak = Math.max(0.0001, vol);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.35);
+    g.gain.setValueAtTime(peak, at + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + dur + 0.05);
+    track(osc, bed);
+  }
+
+  function pluck(out, freq, at, decay, vol, wave, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + decay + 0.05);
+    track(osc, bed);
+  }
+
+  /* Noise beds for percussion, built once. A fresh AudioBuffer per
+     drum hit is thousands of allocations over a class period, on the
+     exact hardware this engine exists to be kind to. */
+  const noiseCache = {};
+  function noiseBuffer(curve) {
+    const c = getCtx();
+    const key = String(curve);
+    if (!noiseCache[key]) {
+      const len = Math.ceil(c.sampleRate);          // one second, reused
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      noiseCache[key] = buf;
+    }
+    return noiseCache[key];
+  }
+
+  // "noise" for skin and shaker, "pitched" for drums with a tuned
+  // body, "wood" for clave and block.
+  function hit(out, freq, at, decay, vol, kind, bed) {
+    const c = getCtx(); if (!c) return;
+    if (kind === "pitched") {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq * 2.2, at);
+      osc.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+      osc.connect(g); g.connect(out);
+      osc.start(at); osc.stop(at + decay + 0.05);
+      track(osc, bed);
+      return;
+    }
+    const src = c.createBufferSource();
+    const filt = c.createBiquadFilter();
+    const g = c.createGain();
+    src.buffer = noiseBuffer(kind === "wood" ? 4 : 1.8);
+    filt.type = "bandpass";
+    filt.frequency.value = freq;
+    filt.Q.value = kind === "wood" ? 4 : 2.2;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    src.connect(filt); filt.connect(g); g.connect(out);
+    src.start(at, 0, decay * 1.4);
+    track(src, bed);
+  }
+
+  /* ================================================================
+     THE AMBIENT BED
+     A lookahead scheduler. A timer wakes every 120 ms and schedules
+     any notes falling inside the next 400 ms, handing exact start
+     times to the audio clock. Scheduling straight from setInterval
+     instead would put every note on the JavaScript clock, which
+     drifts and stutters the moment the page does layout work.
+     ================================================================ */
+  const LOOKAHEAD_MS = 120;
+  const SCHEDULE_AHEAD = 0.4;
+  const MAX_STEPS_PER_TICK = 32;   // a stalled tab must not burst
+
+  function midiToHz(root, semis) {
+    return root * Math.pow(2, semis / 12);
+  }
+
+  function bedSend() {
+    const c = getCtx();
+    if (!bedWet) {
+      bedWet = c.createGain();
+      const rev = verb(palette.reverb);
+      bedWet.connect(rev);
+      rev.connect(bedBus);
+    }
+    bedWet.gain.value = palette.wetness == null ? 0.5 : palette.wetness;
+    return bedWet;
+  }
+
+  // One step of the pattern. Steps are eighth notes.
+  function scheduleStep(step, at) {
+    const p = palette;
+    if (!p) return;
+    const wet = bedSend();
+
+    const bar = 8;                       // eighth notes per bar
+    const inBar = step % bar;
+    const barNo = Math.floor(step / bar);
+
+    /* -- Pad: one slow chord per bar, changing every four bars -- */
+    if (inBar === 0) {
+      const prog = p.progression || [0];
+      const degree = prog[barNo % prog.length];
+      const dur = (60 / p.bpm) * 4 * 1.05;
+      (p.chord || [0, 7, 12]).forEach((iv, i) => {
+        const f = midiToHz(p.root, degree + iv);
+        // Two slightly detuned voices per note read as one warm
+        // instrument rather than two thin ones.
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7), p.padWave, -4, true);
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7) * 0.8, p.padWave, +5, true);
+      });
+    }
+
+    /* -- Motif: sparse, probabilistic, always in the scale.
+          The even-step test comes first so that `motifChance` means
+          what the palette file says it means; testing it after the
+          random draw silently halved every stated rate. -- */
+    if (inBar % 2 === 0 && p.motifChance && Math.random() < p.motifChance) {
+      const scale = p.scale;
+      const deg = scale[Math.floor(Math.random() * scale.length)];
+      const oct = 12 * (Math.random() < 0.35 ? 2 : 1);
+      pluck(wet, midiToHz(p.root, deg + oct), at, p.motifDecay, p.motifVol, p.motifWave, true);
+    }
+
+    /* -- Percussion: a fixed pattern, mixed well under the pad -- */
+    if (p.perc) {
+      const v = p.perc[inBar];
+      if (v) hit(bedBus, p.percFreq, at, p.percDecay, p.percVol * v, p.percKind, true);
+    }
+  }
+
+  /* A drone should be one unbroken note. Retriggering it every bar
+     gave it an envelope, and two copies at the same pitch overlapping
+     by a tenth of a bar phase-cancelled into an audible wow. */
+  function startDrone() {
+    const c = getCtx();
+    if (!palette.drone || droneOsc || !c) return;
+    droneGain = c.createGain();
+    droneGain.gain.setValueAtTime(0.0001, c.currentTime);
+    droneGain.gain.exponentialRampToValueAtTime(
+      Math.max(0.0001, palette.padVol * 0.9), c.currentTime + 3);
+    droneGain.connect(bedBus);
+    droneOsc = c.createOscillator();
+    droneOsc.type = "sine";
+    droneOsc.frequency.value = midiToHz(palette.root, -12);
+    droneOsc.connect(droneGain);
+    droneOsc.start();
+  }
+
+  function stopDrone(fade) {
+    if (!droneOsc || !ctx) return;
+    const osc = droneOsc, g = droneGain, now = ctx.currentTime;
+    droneOsc = null; droneGain = null;
+    try {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + fade);
+      osc.stop(now + fade + 0.1);
+    } catch (e) { try { osc.stop(); } catch (e2) { /* already stopped */ } }
+  }
+
+  function scheduler() {
+    const c = getCtx(); if (!c || hidden) return;
+    // Clamped so that a hand-edited palette cannot produce a zero or
+    // negative step and spin this loop forever.
+    const bpm = Math.min(200, Math.max(20, palette.bpm || 60));
+    const spb = 60 / bpm / 2;
+    let n = 0;
+    while (nextNoteTime < c.currentTime + SCHEDULE_AHEAD && n < MAX_STEPS_PER_TICK) {
+      scheduleStep(bedStep, nextNoteTime);
+      bedStep++;
+      nextNoteTime += spb;
+      n++;
+    }
+    // If the page stalled long enough to fall behind, skip forward
+    // rather than trying to play the notes it missed.
+    if (nextNoteTime < c.currentTime) nextNoteTime = c.currentTime + 0.05;
+  }
+
+  function startBed() {
+    if (bedTimer || !palette || mode !== "all" || !armed || hidden) return;
+    const c = getCtx(); if (!c) return;
+    // A restart must cancel any cleanup still pending from the last
+    // stop, or that timer fires a moment later and silences the notes
+    // this call just scheduled.
+    if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+    bedStep = 0;
+    nextNoteTime = c.currentTime + 0.12;
+    bedBus.gain.cancelScheduledValues(c.currentTime);
+    bedBus.gain.setValueAtTime(0.0001, c.currentTime);
+    bedBus.gain.exponentialRampToValueAtTime(BED_VOL, c.currentTime + 2.2);
+    startDrone();
+    scheduler();
+    bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+  }
+
+  function stopBed(fadeSecs) {
+    if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+    if (!ctx || !bedBus) return;
+    const f = fadeSecs == null ? 1.1 : fadeSecs;
+    const now = ctx.currentTime;
+    bedBus.gain.cancelScheduledValues(now);
+    bedBus.gain.setValueAtTime(Math.max(0.0001, bedBus.gain.value), now);
+    bedBus.gain.exponentialRampToValueAtTime(0.0001, now + f);
+    stopDrone(f);
+    // Let scheduled notes ring out under the fade rather than cutting
+    // them, which clicks. Only the music's notes — an effect that is
+    // sounding right now is none of this function's business.
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      liveBed.forEach((n) => { try { n.stop(); } catch (e) { /* done */ } });
+      liveBed.clear();
+      if (bedWet) { try { bedWet.disconnect(); } catch (e) { /* fine */ } bedWet = null; }
+    }, (f + 0.3) * 1000);
+  }
+
+  /* ================================================================
+     SOUND EFFECTS
+     Short, tuned to the current palette where it costs nothing, so a
+     correct answer in the Shinto module and a correct answer in the
+     credit card module do not sound identical.
+
+     The effects have their own reverb send. Sharing the music's send
+     wired one convolver into both buses, and from the first fanfare
+     onward the music played twice, the second time much louder.
+     ================================================================ */
+  let fxWet = null;
+  function fxOut() { getCtx(); return fxBus; }
+  function fxReverb() {
+    const c = getCtx(); if (!c) return fxBus;
+    if (!fxWet) {
+      fxWet = c.createGain();
+      fxWet.gain.value = 0.6;
+      const rev = verb(2.5);
+      fxWet.connect(rev);
+      rev.connect(fxBus);
+    }
+    return fxWet;
+  }
+  function canPlay() { return mode !== "off" && armed && !hidden && getCtx(); }
+  function tuned(semis) {
+    const r = palette ? palette.root : 220;
+    return midiToHz(r, semis) * 2;
+  }
+
+  const sfx = {
+    // Small click for ordinary buttons.
+    tap() {
+      if (!canPlay()) return;
+      const now = ctx.currentTime;
+      hit(fxOut(), 1800, now, 0.03, 0.16, "wood", false);
+      pluck(fxOut(), 720, now, 0.06, 0.07, "sine", false);
+    },
+
+    // Bigger movement — Begin, Next stop, Continue.
+    whoosh() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime, dur = 0.3;
+      const src = c.createBufferSource();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      src.buffer = noiseBuffer(1.5);
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(3400, now);
+      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+      g.gain.setValueAtTime(0.20, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filt); filt.connect(g); g.connect(fxOut());
+      src.start(now, 0, dur);
+      track(src, false);
+    },
+
+    // Correct: a rising third out of the game's own scale.
+    correct() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      const a = sc[0], b = sc[Math.min(2, sc.length - 1)];
+      [a, b, 12].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.075, 0.42, 0.20, "triangle", false);
+      });
+    },
+
+    // Wrong: soft, low, short. It marks the moment without scolding —
+    // these students get enough of that from other software.
+    wrong() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime;
+      const osc = c.createOscillator();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(196, now + 0.22);
+      filt.type = "lowpass"; filt.frequency.value = 500;
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      osc.connect(filt); filt.connect(g); g.connect(fxOut());
+      osc.start(now); osc.stop(now + 0.45);
+      track(osc, false);
+    },
+
+    // A stop unlocks.
+    unlock() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [sc[0], sc[Math.min(3, sc.length - 1)], 12, 19].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.09, 0.7, 0.17, "sine", false);
+      });
+    },
+
+    // Arriving somewhere new.
+    arrive() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [0, sc[Math.min(2, sc.length - 1)], 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + i * 0.14, 1.5, 0.13,
+             palette ? palette.padWave : "sine", i * 3, false);
+      });
+    },
+
+    // Finishing the whole module. The only sound allowed to feel big.
+    complete() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 2, 4, 7, 9];
+      const run = [sc[0], sc[Math.min(1, sc.length - 1)], sc[Math.min(2, sc.length - 1)],
+                   sc[Math.min(4, sc.length - 1)], 12, 12 + sc[Math.min(2, sc.length - 1)], 19];
+      run.forEach((s, i) => {
+        pluck(out, tuned(s), ctx.currentTime + i * 0.085, 0.9, 0.19, "triangle", false);
+      });
+      [0, 7, 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + 0.5, 2.2, 0.10, "sine", i * 4, false);
+      });
+    },
+
+    // Opening a definition card or a panel.
+    ui() {
+      if (!canPlay()) return;
+      pluck(fxOut(), 640, ctx.currentTime, 0.09, 0.075, "sine", false);
+    },
+
+    // A language toggle flips. Two languages, two directions.
+    toggle(on) {
+      if (!canPlay()) return;
+      const a = on ? 520 : 660, b = on ? 780 : 440;
+      pluck(fxOut(), a, ctx.currentTime, 0.12, 0.10, "sine", false);
+      pluck(fxOut(), b, ctx.currentTime + 0.07, 0.16, 0.09, "sine", false);
+    },
+  };
+
+  /* ================================================================
+     MODE CONTROL
+     ================================================================ */
+  function applyMode() {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    fxBus.gain.setTargetAtTime(mode === "off" ? 0 : FX_VOL, now, 0.06);
+    if (mode === "all") {
+      if (!bedTimer) startBed();
+      else bedBus.gain.setTargetAtTime(BED_VOL, now, 0.3);
+    } else {
+      stopBed(0.5);
+    }
+  }
+
+  function setMode(next) {
+    if (MODES.indexOf(next) === -1) return;
+    mode = next;
+    writeMode();
+    applyMode();
+    paintButtons();
+  }
+
+  function cycleMode() {
+    // The button is also a gesture, so this is a legitimate place to
+    // unlock audio for a student who arrived with sound turned off.
+    arm();
+    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    // Confirm the new setting audibly — silence is confusing feedback.
+    if (mode !== "off") sfx.ui();
+  }
+
+  const LABELS = {
+    all: { icon: "🔊", text: "Sound", title: "Music and effects on — click for effects only" },
+    fx:  { icon: "🔉", text: "Effects", title: "Effects only, music off — click to silence" },
+    off: { icon: "🔇", text: "Silent", title: "All sound off — click to turn everything on" },
+  };
+
+  function paintButtons() {
+    const l = LABELS[mode];
+    document.querySelectorAll("[data-davis-sound]").forEach((btn) => {
+      const icon = btn.querySelector(".ds-icon");
+      const text = btn.querySelector(".ds-text");
+      if (icon) icon.textContent = l.icon; else btn.textContent = l.icon;
+      if (text) text.textContent = l.text;
+      btn.title = l.title;
+      btn.setAttribute("aria-label", l.title);
+      btn.classList.toggle("muted", mode === "off");
+      btn.classList.toggle("fx-only", mode === "fx");
+    });
+  }
+
+  /* ================================================================
+     ARMING
+     Nothing may make a sound until the student has touched the page.
+     ================================================================ */
+  function arm() {
+    if (armed) return;
+    armed = true;
+    getCtx();
+    resume();
+    if (mode === "all") startBed();
+  }
+
+  function bindArm() {
+    const once = () => {
+      arm();
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+        document.removeEventListener(ev, once, true));
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+      document.addEventListener(ev, once, true));
+  }
+
+  /* The button is wired by delegation rather than by an inline
+     onclick, because a Canvas page served with a content policy that
+     forbids inline script would otherwise render a button that looks
+     live and does nothing. */
+  function bindButton() {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest("[data-davis-sound]")) cycleMode();
+    });
+  }
+
+  /* ================================================================
+     TAB VISIBILITY
+     Music from a tab a student switched away from is the fastest way
+     to get a whole class to mute their laptops permanently.
+     ================================================================ */
+  function bindVisibility() {
+    document.addEventListener("visibilitychange", () => {
+      hidden = !!document.hidden;
+      if (!ctx) return;
+      if (hidden) {
+        if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+        const s = ctx.suspend();
+        if (s && s.catch) s.catch(() => {});
+      } else if (mode !== "off") {
+        resume();
+        if (mode === "all" && armed && !bedTimer) {
+          // The audio clock froze while suspended, so the time
+          // already scheduled is still in the future. Rewinding it
+          // here re-scheduled notes on top of queued ones and made
+          // the drums flam every time a student came back to the tab.
+          nextNoteTime = Math.max(nextNoteTime, ctx.currentTime + 0.12);
+          bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+        }
+      }
+    });
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DEFAULTS = {
+    root: 220, scale: [0, 2, 4, 5, 7, 9, 11], bpm: 60,
+    chord: [0, 7, 12], progression: [0], drone: false,
+    padWave: "sine", padVol: 0.09,
+    motifWave: "triangle", motifVol: 0.10, motifDecay: 1.8, motifChance: 0.28,
+    perc: null, percFreq: 200, percVol: 0.10, percDecay: 0.18, percKind: "noise",
+    reverb: 2.6, wetness: 0.5,
+  };
+  function withDefaults(pal) {
+    return Object.assign({}, DEFAULTS, pal || {});
+  }
+
+  const DavisAudio = {
+    sfx: sfx,
+
+    /* Call once, with this game's palette. Safe to call again — the
+       all-in-one file has been known to. */
+    init(pal) {
+      palette = withDefaults(pal);
+      if (!inited) {
+        inited = true;
+        bindArm();
+        bindVisibility();
+        bindButton();
+      }
+      paintButtons();
+      // Games that place their button in the markup have not been
+      // parsed this far yet, so paint again once the document is up.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", paintButtons);
+      } else {
+        setTimeout(paintButtons, 0);
+      }
+      return DavisAudio;
+    },
+
+    /* Swap the palette — used by the all-in-one file, where one page
+       holds nine games. Rebuilt from the defaults rather than merged
+       onto the outgoing palette, so a game with no percussion never
+       inherits a drum pattern from the game before it. */
+    setPalette(pal) {
+      const wasPlaying = !!bedTimer;
+      stopBed(0.6);
+      palette = withDefaults(pal);
+      // Restart just after the old bed's cleanup, which releases the
+      // reverb send so the new palette can build its own.
+      if (wasPlaying) setTimeout(startBed, 950);
+    },
+
+    cycleMode: cycleMode,
+    setMode: setMode,
+    getMode() { return mode; },
+    stopBed: stopBed,
+    startBed: startBed,
+
+    /* The markup for the speaker button. Kept here so all the games
+       get the identical control without pasting HTML into each.
+
+       It renders the *current* mode, not a hardcoded speaker icon,
+       because a student who set this to Silent last lesson opens the
+       page with mode already restored from storage, and a button
+       reading "Sound" over a silent page is a bug they would report
+       as "the sound is broken." */
+    buttonHTML(extraClass) {
+      const l = LABELS[mode];
+      const cls = "davis-sound-btn " + (extraClass || "") +
+        (mode === "off" ? " muted" : mode === "fx" ? " fx-only" : "");
+      return '<button type="button" data-davis-sound class="' + cls + '" ' +
+        'title="' + l.title + '" aria-label="' + l.title + '">' +
+        '<span class="ds-icon">' + l.icon + '</span>' +
+        '<span class="ds-text">' + l.text + '</span></button>';
+    },
+  };
+
+  global.DavisAudio = DavisAudio;
+})(window);
+
+</script>
+<script>
+/* ================================================================
+   DAVIS EXPORT
+   One "Export my work" panel for every Davis game.
+
+   Two ways out, because school networks break in different ways:
+
+     Save as PDF   builds a clean printable sheet inside this same
+                   page and calls print(). The browser's own print
+                   dialog offers "Save as PDF" on every platform we
+                   care about. No popup window, so nothing for a
+                   popup blocker to eat, and no library to load.
+
+     Copy as text  puts a plain-text transcript on the clipboard for
+                   pasting into a Canvas submission box, a Google
+                   Doc, or an email. If the clipboard API is blocked
+                   — which it often is inside an LMS iframe — the
+                   text is shown in a selected textarea instead, so
+                   Ctrl+C still works. There is always a way out.
+
+   The game supplies a collect() function returning sections. This
+   module knows nothing about religions, governments, money or
+   geography; it only knows how to lay out what it is handed.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  const NAME_KEY = "davis-student-name";
+  let config = null;
+
+  function studentName() {
+    try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* fine */ }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Strip the glossary markup and any other tags out of a string that
+  // was written for the screen, so the printed sheet reads as prose.
+  function plain(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&#8217;|&rsquo;/g, "’")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function today() {
+    const d = new Date();
+    return d.toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  /* ================================================================
+     THE REPORT
+     collect() returns an array of sections:
+       { heading, rows:  [ {q, answer, correct, right, why} ] }
+       { heading, lines: [ {label, value} ] }
+       { heading, text:  "free writing", prompt: "the question" }
+     ================================================================ */
+  function gather() {
+    const name = (document.getElementById("dx-name") || {}).value;
+    if (name != null) saveName(name.trim());
+    return {
+      name: (name || studentName() || "").trim(),
+      title: config.title(),
+      subtitle: config.subtitle ? config.subtitle() : "",
+      date: today(),
+      sections: config.collect() || [],
+    };
+  }
+
+  /* -- Plain text, for pasting -------------------------------- */
+  function asText(r) {
+    const L = [];
+    const rule = (c) => c.repeat(58);
+    L.push(r.title.toUpperCase());
+    if (r.subtitle) L.push(r.subtitle);
+    L.push(rule("="));
+    L.push("Student: " + (r.name || "(no name given)"));
+    L.push("Date: " + r.date);
+    L.push("");
+
+    r.sections.forEach((sec) => {
+      L.push(rule("-"));
+      L.push(sec.heading.toUpperCase());
+      L.push(rule("-"));
+
+      if (sec.lines) {
+        sec.lines.forEach((ln) => L.push("  " + ln.label + ": " + plain(ln.value)));
+        L.push("");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          L.push((i + 1) + ". " + plain(row.q));
+          const mark = row.right === true ? "  [correct]"
+                     : row.right === false ? "  [incorrect]" : "";
+          L.push("   Your answer: " + (plain(row.answer) || "(not answered)") + mark);
+          if (row.right === false && row.correct) {
+            L.push("   Correct answer: " + plain(row.correct));
+          }
+          if (row.why) L.push("   Why: " + plain(row.why));
+          if (row.attempts && row.attempts.length > 1) {
+            L.push("   Tries before getting it: " + row.attempts.length);
+          }
+          L.push("");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) L.push(plain(sec.prompt));
+        L.push("");
+        L.push(plain(sec.text) || "(left blank)");
+        L.push("");
+      }
+    });
+    L.push(rule("="));
+    L.push("Exported from " + r.title + " on " + r.date + ".");
+    return L.join("\n");
+  }
+
+  /* -- Print sheet -------------------------------------------- */
+  function asPrintHTML(r) {
+    const h = [];
+    h.push('<div class="dx-sheet">');
+    h.push('<div class="dx-head">');
+    h.push('<div class="dx-kicker">' + esc(r.subtitle) + "</div>");
+    h.push("<h1>" + esc(r.title) + "</h1>");
+    h.push('<div class="dx-meta"><strong>' +
+      esc(r.name || "(no name given)") + "</strong> &nbsp;·&nbsp; " + esc(r.date) + "</div>");
+    h.push("</div>");
+
+    r.sections.forEach((sec) => {
+      h.push('<h2 class="dx-h2">' + esc(sec.heading) + "</h2>");
+
+      if (sec.lines) {
+        h.push('<div class="dx-facts">');
+        sec.lines.forEach((ln) => {
+          h.push('<div class="dx-fact"><span>' + esc(ln.label) + "</span><strong>" +
+            esc(plain(ln.value)) + "</strong></div>");
+        });
+        h.push("</div>");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          const cls = row.right === true ? "ok" : row.right === false ? "no" : "un";
+          h.push('<div class="dx-q ' + cls + '">');
+          h.push('<div class="dx-qt"><span class="dx-n">' + (i + 1) + "</span>" +
+            esc(plain(row.q)) + "</div>");
+          h.push('<div class="dx-a">Your answer: <strong>' +
+            esc(plain(row.answer) || "(not answered)") + "</strong>" +
+            (row.right === true ? ' <span class="dx-tag ok">correct</span>' :
+             row.right === false ? ' <span class="dx-tag no">incorrect</span>' : "") +
+            "</div>");
+          if (row.right === false && row.correct) {
+            h.push('<div class="dx-c">Correct answer: <strong>' +
+              esc(plain(row.correct)) + "</strong></div>");
+          }
+          if (row.why) h.push('<div class="dx-why">' + esc(plain(row.why)) + "</div>");
+          if (row.attempts && row.attempts.length > 1) {
+            h.push('<div class="dx-why">Tries before getting it: ' +
+              row.attempts.length + "</div>");
+          }
+          h.push("</div>");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) h.push('<div class="dx-prompt">' + esc(plain(sec.prompt)) + "</div>");
+        const body = plain(sec.text);
+        h.push('<div class="dx-written">' +
+          (body ? esc(body).replace(/\n/g, "<br>") : "<em>(left blank)</em>") + "</div>");
+      }
+    });
+
+    h.push('<div class="dx-foot">Exported from ' + esc(r.title) + " on " + esc(r.date) + ".</div>");
+    h.push("</div>");
+    return h.join("");
+  }
+
+  /* ================================================================
+     ACTIONS
+     ================================================================ */
+  function doPrint() {
+    const r = gather();
+    let host = document.getElementById("dx-print");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dx-print";
+      document.body.appendChild(host);
+    }
+    host.innerHTML = asPrintHTML(r);
+    document.body.classList.add("dx-printing");
+    // Give the browser a frame to lay the sheet out before the print
+    // dialog freezes the page.
+    setTimeout(() => {
+      try { global.print(); } catch (e) { /* nothing sensible to do */ }
+      setTimeout(() => document.body.classList.remove("dx-printing"), 400);
+    }, 60);
+  }
+
+  function doCopy(btn) {
+    const r = gather();
+    const text = asText(r);
+    const box = document.getElementById("dx-textbox");
+    if (box) { box.value = text; }
+
+    const done = (msg) => {
+      if (!btn) return;
+      const old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = msg;
+      setTimeout(() => { btn.textContent = old; }, 2200);
+    };
+
+    // The clipboard API needs a secure context and is often refused
+    // inside an LMS iframe, so the textarea is not a fallback so much
+    // as the reliable path with a shortcut in front of it.
+    if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done("Copied"),
+        () => { revealBox(); done("Select and copy"); }
+      );
+    } else {
+      revealBox();
+      done("Select and copy");
+    }
+  }
+
+  function revealBox() {
+    const wrap = document.getElementById("dx-textwrap");
+    const box = document.getElementById("dx-textbox");
+    if (wrap) wrap.style.display = "block";
+    if (box) { box.focus(); box.select(); }
+  }
+
+  /* ================================================================
+     PANEL
+     ================================================================ */
+  function open() {
+    let panel = document.getElementById("dx-panel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "dx-panel";
+      panel.className = "dx-overlay";
+      panel.innerHTML =
+        '<div class="dx-modal" role="dialog" aria-modal="true" aria-labelledby="dx-title">' +
+          '<button class="dx-close" type="button" aria-label="Close">&times;</button>' +
+          '<div class="dx-title" id="dx-title">Export my work</div>' +
+          '<p class="dx-sub">Put your name on it, then save it as a PDF or copy it as text ' +
+            "to paste where your teacher asked.</p>" +
+          '<label class="dx-label" for="dx-name">Your name</label>' +
+          '<input class="dx-input" id="dx-name" type="text" autocomplete="name" ' +
+            'placeholder="First and last name">' +
+          '<div class="dx-actions">' +
+            '<button class="dx-btn primary" type="button" id="dx-pdf">Save as PDF</button>' +
+            '<button class="dx-btn" type="button" id="dx-copy">Copy as text</button>' +
+          "</div>" +
+          '<div id="dx-textwrap" style="display:none;">' +
+            '<label class="dx-label" for="dx-textbox">Your work as text — copy all of this</label>' +
+            '<textarea class="dx-text" id="dx-textbox" readonly rows="9"></textarea>' +
+          "</div>" +
+        "</div>";
+      document.body.appendChild(panel);
+
+      panel.querySelector(".dx-close").onclick = close;
+      panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+      panel.querySelector("#dx-pdf").onclick = doPrint;
+      panel.querySelector("#dx-copy").onclick = function () { doCopy(this); };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && panel.classList.contains("show")) close();
+      });
+    }
+    const nameField = panel.querySelector("#dx-name");
+    nameField.value = studentName();
+    const wrap = panel.querySelector("#dx-textwrap");
+    if (wrap) wrap.style.display = "none";
+    panel.classList.add("show");
+    setTimeout(() => nameField.focus(), 40);
+  }
+
+  function close() {
+    const panel = document.getElementById("dx-panel");
+    if (panel) panel.classList.remove("show");
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DavisExport = {
+    init(cfg) {
+      config = cfg;
+      // Delegated, so a button rendered later still works, and so a
+      // page served with a policy that forbids inline script is not
+      // left with a button that looks live and does nothing.
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest) return;
+        if (e.target.closest("[data-davis-export]")) open();
+      });
+      return DavisExport;
+    },
+    open: open,
+    close: close,
+    asText() { return asText(gather()); },
+    buttonHTML(label, extraClass) {
+      return '<button type="button" data-davis-export class="davis-export-btn ' +
+        (extraClass || "") + '" title="Save or copy your answers">' +
+        "⬇︎ " + (label || "Export my work") + "</button>";
+    },
+  };
+
+  global.DavisExport = DavisExport;
+})(window);
+
+</script>
+<script>
+DavisAudio.init({"root":293.66,"scale":[0,2,4,6,7,9,11],"chord":[0,7,12,16],"progression":[0,0,2,5],"bpm":56,"drone":false,"padWave":"sine","padVol":0.085,"motifWave":"triangle","motifVol":0.095,"motifDecay":2.4,"motifChance":0.36,"perc":null,"reverb":2.9,"wetness":0.52});
+document.write(DavisAudio.buttonHTML());
+</script>
+
+
+<div class="app">
+
+  <!-- ============================================
+       HEADER + NAVIGATION + PROGRESS
+       ============================================ -->
+  <div class="header" id="game-header" style="display:none;">
+    <div class="header-top">
+      <div class="header-left">
+        <a class="home-btn hub-link" href="../index.html" title="All nine modules" aria-label="All nine modules">&#9776;</a>
+        <button class="home-btn" type="button" onclick="goToTitle()" title="Back to the start" aria-label="Back to the start">&#8962;</button>
+        <div class="header-title">DAVIS <span class="accent">&amp;</span> <span id="header-name"></span></div>
+        <button class="lang-toggle" id="lang-toggle" type="button" onclick="toggleSpanish()"
+                aria-label="Show Spanish translations" title="Show Spanish translations">
+          &#127760; <span id="lang-toggle-label">ES</span>
+        </button>
+        <!-- Independent of the Spanish button, so a student can show either
+             language, both, or neither. -->
+        <button class="lang-toggle" id="dari-toggle" type="button" onclick="toggleDari()"
+                aria-label="Show Dari translations" title="Show Dari translations · نمایش ترجمه دری">
+          &#127760; <span id="dari-toggle-label" lang="fa">دری</span>
+        </button>
+      </div>
+      <div class="progress-stamps" id="progress-stamps"></div>
+    </div>
+    <div class="stop-nav" id="stop-nav"></div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT — screens injected here
+       ============================================ -->
+  <div id="screen-container"></div>
+
+</div>
+
+<script>
+/* ================================================
+   RELIGION DATA
+   All content for this game lives in this one object.
+   A teacher can edit any string here without touching
+   the engine code below it.
+   ================================================ */
+const DATA = {
+  id: "college",
+  title: "Davis and the Offer Letter",
+  headerName: "THE OFFER LETTER",
+  name: "Paying for College",
+  tagline: "One letter, one total. Half of it is money and half of it is a bill that arrives later.",
+  standard: "Virginia SOL · EPF.18",
+  figuresAsOf: "August 2026",
+  color: "#7B4FA3",
+  colorSoft: "rgba(123, 79, 163, 0.10)",
+  metaDesc: "An interactive introduction to paying for college for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.18.",
+
+  essentialQuestion: "If two lines on the same letter both help pay the bill, why does it matter which line the money came from?",
+
+  respect:
+    "This module explains how college aid and student loans work. It is not financial advice, and nobody here knows your situation. " +
+    "Every number has a date on it, because these numbers change every year. " +
+    "College is a good choice for some people and not for others, and that is not what this is about. " +
+    "The goal is that you can read the letter yourself and ask better questions.",
+
+  arrival: {
+    davis:
+      "I am eighteen. A letter came with the word offer at the top and a big number at the bottom. " +
+      "My friend said I basically got the money. So I read it twice. " +
+      "Half of it is money they are giving me, and half of it is a bill that shows up six months after I finish.",
+    davisEs:
+      "<p>Tengo dieciocho años. Llegó una carta con la palabra oferta arriba y un número grande abajo. " +
+      "Mi amigo dijo que básicamente ya tenía el dinero. Así que la leí dos veces. " +
+      "La mitad es dinero que me están dando, y la otra mitad es una cuenta que llega seis meses después de terminar.</p>",
+    davisDari:
+      "<p>هجده ساله هستم. یک مکتوب آمد که بالایش کلمه «پیشنهاد» نوشته بود و پایینش یک عدد بزرگ. " +
+      "دوستم گفت که تقریباً پول را گرفته‌ام. پس دو بار خواندمش. " +
+      "نصف آن پولی است که به من می‌دهند، و نصف دیگرش بلی است که شش ماه پس از ختم درس می‌رسد.</p>"
+  },
+
+  stops: [
+    {
+      short: "How it works",
+      label: "Stop One · How it works",
+      title: "Two kinds of money on one page",
+      davis:
+        "There is one form. Everybody fills it out, and it decides almost everything. " +
+        "Then a letter comes back with two very different kinds of money printed in the same font. " +
+        "Nobody circles which is which. You have to do that part yourself.",
+      davisEs:
+        "<p>Hay un solo formulario. Todos lo llenan, y decide casi todo. " +
+        "Después llega una carta con dos tipos de dinero muy distintos impresos en la misma letra. " +
+        "Nadie marca cuál es cuál. Esa parte la tienes que hacer tú.</p>",
+      davisDari:
+        "<p>یک فورم وجود دارد. همه آن را پُر می‌کنند، و تقریباً همه چیز را تعیین می‌کند. " +
+        "بعد مکتوبی می‌آید که در آن دو نوع کاملاً متفاوت پول با یک قلم چاپ شده است. " +
+        "هیچ‌کس نشانی نمی‌گذارد که کدام کدام است. آن بخش را باید خودت انجام بدهی.</p>",
+      facts: [
+        { k: "The one form", v: "FAFSA — free, federal, and used by states and schools too" },
+        { k: "What it produces", v: "Your Student Aid Index. It used to be called the EFC" },
+        { k: "Gift aid", v: "Grants and scholarships. Never repaid" },
+        { k: "Self-help aid", v: "Loans and work-study. Repaid, or worked for" }
+      ],
+      dispatch: {
+        label: "Field Notes · How it works",
+        timestamp: "Day 1",
+        title: "One form, then two columns that look the same",
+        body:
+          "Almost all college money starts with one form: the <strong>FAFSA</strong>, the Free Application for " +
+          "Federal Student Aid. It costs nothing. States and individual schools use the same form for their own money.<br><br>" +
+          "The FAFSA produces a number called the <strong>Student Aid Index</strong>. Older materials call it the EFC, " +
+          "or Expected Family Contribution, and the name was changed because it was never really what a family was " +
+          "expected to pay. Two other names changed with it. The Student Aid Report is now the FAFSA Submission Summary. " +
+          "What used to be an award letter is now a <strong>financial aid offer</strong>.<br><br>" +
+          "Aid arrives in two kinds. <strong>Gift aid</strong> is money you keep. A <strong>grant</strong> is gift aid " +
+          "given mostly for financial need. A <strong>scholarship</strong> is gift aid given mostly for something you " +
+          "did — grades, sport, music, service. The largest federal one is the <strong>Pell Grant</strong>. " +
+          "None of it is repaid, ever.<br><br>" +
+          "<strong>Self-help aid</strong> is the other kind: loans and work-study. A <strong>subsidized loan</strong> " +
+          "builds no interest while you are enrolled, because the government pays that interest for you. An " +
+          "<strong>unsubsidized loan</strong> starts building interest the day the money is paid out, including all " +
+          "four years you are still in class. Work-study is a job. All of it counts as aid on the letter.<br><br>" +
+          "Here is the part that catches people. The offer prints one total at the bottom, and gift aid and self-help " +
+          "aid sit in the same column above it, in the same font, with the same dollar signs. Two students can be " +
+          "offered the same total and owe completely different amounts four years later.",
+        titleEs: "Un formulario, y luego dos columnas que se ven iguales",
+        bodyEs:
+          "<p>Casi todo el dinero para la universidad empieza con un formulario: la <strong>FAFSA</strong>, la Solicitud " +
+          "Gratuita de Ayuda Federal para Estudiantes. No cuesta nada. Los estados y las escuelas usan el mismo formulario " +
+          "para su propio dinero.</p>" +
+          "<p>La FAFSA produce un número llamado <strong>Student Aid Index</strong> — Índice de Ayuda Estudiantil. " +
+          "Los materiales viejos lo llaman EFC, y le cambiaron el nombre porque nunca fue de verdad lo que una familia " +
+          "iba a pagar. Otros dos nombres cambiaron también. El Student Aid Report ahora es el FAFSA Submission Summary. " +
+          "Lo que antes era una carta de adjudicación ahora es una <strong>oferta de ayuda financiera</strong>.</p>" +
+          "<p>La ayuda llega en dos tipos. La <strong>ayuda gratuita</strong> (gift aid) es dinero que te quedas. " +
+          "Una <strong>subvención</strong> (grant) es ayuda gratuita dada sobre todo por necesidad económica. " +
+          "Una <strong>beca</strong> (scholarship) es ayuda gratuita dada sobre todo por algo que hiciste — notas, " +
+          "deporte, música, servicio. La federal más grande es la <strong>Beca Pell</strong>. Nada de eso se devuelve.</p>" +
+          "<p>La <strong>autoayuda</strong> (self-help aid) es el otro tipo: préstamos y trabajo-estudio. Un " +
+          "<strong>préstamo subsidiado</strong> no acumula intereses mientras estás inscrito, porque el gobierno los paga. " +
+          "Un <strong>préstamo no subsidiado</strong> empieza a acumular intereses el día que sale el dinero, incluidos " +
+          "los cuatro años que sigues en clase. El trabajo-estudio es un empleo. Todo cuenta como ayuda en la carta.</p>" +
+          "<p>Esta es la parte que confunde. La oferta imprime un solo total abajo, y la ayuda gratuita y la autoayuda " +
+          "están en la misma columna arriba, con la misma letra y el mismo signo de dólar. Dos estudiantes pueden recibir " +
+          "el mismo total y deber cantidades completamente distintas cuatro años después.</p>",
+        titleDari: "یک فورم، و بعد دو ستون که یک‌شکل به نظر می‌رسند",
+        bodyDari:
+          "<p>تقریباً تمام پول پوهنتون با یک فورم شروع می‌شود: <strong>FAFSA</strong>، درخواست رایگان کمک فدرال برای " +
+          "محصلان. هیچ مصرفی ندارد. ایالت‌ها و خود پوهنتون‌ها هم از همین فورم برای پول خودشان استفاده می‌کنند.</p>" +
+          "<p>FAFSA یک عدد می‌سازد به نام <strong>شاخص کمک محصل</strong> (Student Aid Index). مواد قدیمی به آن EFC " +
+          "می‌گویند، و نامش تغییر کرد چون هیچ‌وقت واقعاً آن مبلغی نبود که یک خانواده باید می‌پرداخت. دو نام دیگر هم " +
+          "تغییر کرد. Student Aid Report حالا FAFSA Submission Summary است. آنچه قبلاً مکتوب اعطا نامیده می‌شد، حالا " +
+          "<strong>پیشنهاد کمک مالی</strong> نام دارد.</p>" +
+          "<p>کمک به دو شکل می‌آید. <strong>کمک بلاعوض</strong> (gift aid) پولی است که مال خودت می‌ماند. " +
+          "<strong>گرنت</strong> کمک بلاعوضی است که بیشتر بر اساس ضرورت مالی داده می‌شود. <strong>بورسیه</strong> " +
+          "کمک بلاعوضی است که بیشتر برای کاری که کرده‌ای داده می‌شود — نمرات، ورزش، موسیقی، خدمت. بزرگ‌ترین نوع فدرال " +
+          "آن <strong>گرنت پل</strong> (Pell Grant) است. هیچ‌کدام هرگز بازپرداخت نمی‌شود.</p>" +
+          "<p><strong>کمک خودیاری</strong> (self-help aid) نوع دیگر است: قرضه‌ها و کار-درس. یک " +
+          "<strong>قرضه سبسیدی‌دار</strong> تا وقتی که مصروف درس هستی سود نمی‌گیرد، چون دولت آن سود را می‌پردازد. " +
+          "یک <strong>قرضه بدون سبسیدی</strong> از همان روزی که پول داده می‌شود سود می‌گیرد، از جمله در هر چهار سالی " +
+          "که هنوز در صنف هستی. کار-درس یک وظیفه است. همه اینها در مکتوب به حیث کمک شمرده می‌شود.</p>" +
+          "<p>این بخشی است که مردم را گیر می‌اندازد. پیشنهاد در پایین یک مجموع می‌نویسد، و کمک بلاعوض و کمک خودیاری " +
+          "بالای آن در یک ستون قرار دارند، با همان قلم و همان نشان دالر. دو محصل می‌توانند یک مجموع یکسان بگیرند و " +
+          "چهار سال بعد مبالغ کاملاً متفاوت قرضدار باشند.</p>"
+      },
+      gate: {
+        question: "Two financial aid offers both total $20,000 a year. What is the first thing to check?",
+        options: [
+          "Which school sent its letter first",
+          "How much of each total is gift aid and how much is self-help aid",
+          "Which school has the bigger campus",
+          "Which letter is longer"
+        ],
+        correctIndex: 1,
+        hint:
+          "The totals are the same. So the difference has to be inside the total, not at the bottom of it. " +
+          "One kind of money you keep. One kind you give back.",
+        pass:
+          "Right. The same $20,000 could be $18,000 in grants and $2,000 in loans, or the reverse. " +
+          "Same number at the bottom, very different amounts owed after graduation. The split is the real offer."
+      }
+    },
+
+    {
+      short: "Run the numbers",
+      label: "Stop Two · Run the numbers",
+      title: "Fifteen thousand, or five",
+      davis:
+        "I sat down with the actual Virginia prices instead of what people say at lunch. " +
+        "The first two years can cost about fifteen thousand a year, or about five. " +
+        "Both are real doors. I just wanted to know the size of the difference before I picked one.",
+      davisEs:
+        "<p>Me senté con los precios reales de Virginia en vez de lo que la gente dice en el almuerzo. " +
+        "Los primeros dos años pueden costar como quince mil al año, o como cinco. " +
+        "Las dos son puertas reales. Solo quería saber el tamaño de la diferencia antes de escoger.</p>",
+      davisDari:
+        "<p>نشستم با قیمت‌های واقعی ویرجینیا، نه با آنچه مردم وقت نان چاشت می‌گویند. " +
+        "دو سال اول می‌تواند سالانه حدود پانزده هزار دالر باشد، یا حدود پنج هزار. " +
+        "هر دو دروازه واقعی هستند. فقط می‌خواستم اندازه این تفاوت را پیش از انتخاب بدانم.</p>",
+      facts: [
+        { k: "Public four-year, in-state", v: "$15,356 tuition and fees · $30,759 with room and board" },
+        { k: "Community college", v: "About $175 per credit hour — roughly $5,250 for 30 credits" },
+        { k: "Associate first, then transfer", v: "SCHEV puts the saving at $22,637" },
+        { k: "Federal loans", v: "6.52% fixed · $5,500 first year · $31,000 total limit" }
+      ],
+      dispatch: {
+        label: "Field Notes · Run the numbers",
+        timestamp: "Day 2",
+        title: "Virginia prices, and what the aid actually reaches",
+        body:
+          "Virginia public four-year, in-state, 2026-27: tuition plus all mandatory fees is <strong>$15,356</strong>. " +
+          "Add room and board of $14,357 and the published total is <strong>$30,759</strong> for one year.<br><br>" +
+          "A Virginia community college charges about <strong>$175 per credit hour</strong>. A full load of 30 credits " +
+          "in a year is about <strong>$5,250</strong>. Comparing tuition and fees only, that is a gap of $10,106 a year " +
+          "($15,356 minus $5,250).<br><br>" +
+          "SCHEV, the state council that tracks this, has published a figure for the whole path: finishing an associate " +
+          "degree first and then transferring saves <strong>$22,637</strong>. That is one route, with a real number on it. " +
+          "Plenty of students go straight to a four-year school, and that is an ordinary choice with ordinary reasons behind " +
+          "it. The useful thing is that the other route is no longer a vague feeling of being cheaper.<br><br>" +
+          "Now the aid. The maximum <strong>Pell Grant</strong> for 2026-27 is <strong>$7,395</strong>. Against $15,356 " +
+          "of tuition and fees that covers about 48%. Against the full $30,759 it covers about 24%. Most students receive " +
+          "less than the maximum, and this figure has moved before.<br><br>" +
+          "Federal undergraduate loans for 2026-27 are fixed at <strong>6.52%</strong>. A dependent student can borrow " +
+          "$5,500 in year one, $6,500 in year two, and $7,500 in each of years three and four — $27,000 across four years, " +
+          "under a total cap of <strong>$31,000</strong>. There is also an <strong>origination fee</strong> of 1.057%, " +
+          "taken off the top: borrow $5,500 and about $5,442 reaches the school, but you owe the whole $5,500.",
+        titleEs: "Precios de Virginia, y hasta dónde llega la ayuda",
+        bodyEs:
+          "<p>Universidad pública de cuatro años en Virginia, residente del estado, 2026-27: la matrícula más todas las " +
+          "cuotas obligatorias es <strong>$15,356</strong>. Suma alojamiento y comida de $14,357 y el total publicado es " +
+          "<strong>$30,759</strong> por un año.</p>" +
+          "<p>Un colegio comunitario de Virginia cobra unos <strong>$175 por hora crédito</strong>. Una carga completa de " +
+          "30 créditos en un año es como <strong>$5,250</strong>. Comparando solo matrícula y cuotas, la diferencia es de " +
+          "$10,106 al año ($15,356 menos $5,250).</p>" +
+          "<p>SCHEV, el consejo estatal que sigue estos datos, publicó una cifra para el camino completo: terminar un " +
+          "grado asociado primero y luego transferirse ahorra <strong>$22,637</strong>. Esa es una ruta, con un número real. " +
+          "Muchos estudiantes van directo a una universidad de cuatro años, y esa es una decisión normal con razones normales. " +
+          "Lo útil es que la otra ruta ya no es una sensación vaga de ser más barata.</p>" +
+          "<p>Ahora la ayuda. La <strong>Beca Pell</strong> máxima para 2026-27 es de <strong>$7,395</strong>. Frente a " +
+          "$15,356 de matrícula y cuotas, eso cubre como 48%. Frente al total de $30,759, cubre como 24%. La mayoría de los " +
+          "estudiantes recibe menos del máximo, y esta cifra ya ha cambiado antes.</p>" +
+          "<p>Los préstamos federales para estudiantes de licenciatura en 2026-27 están fijos en <strong>6.52%</strong>. " +
+          "Un estudiante dependiente puede pedir $5,500 el primer año, $6,500 el segundo y $7,500 en el tercero y el cuarto " +
+          "— $27,000 en cuatro años, bajo un límite total de <strong>$31,000</strong>. También hay una " +
+          "<strong>comisión de originación</strong> de 1.057%, que se quita antes: pides $5,500 y llegan unos $5,442 a la " +
+          "escuela, pero debes los $5,500 completos.</p>",
+        titleDari: "قیمت‌های ویرجینیا، و اینکه کمک تا کجا می‌رسد",
+        bodyDari:
+          "<p>پوهنتون دولتی چهارساله ویرجینیا، برای باشندگان همین ایالت، ۲۰۲۶-۲۷: فیس درسی به علاوه تمام فیس‌های حتمی " +
+          "برابر است با <strong>۱۵،۳۵۶ دالر</strong>. لیلیه و طعام ۱۴،۳۵۷ دالر را هم علاوه کن و مجموع اعلام‌شده " +
+          "<strong>۳۰،۷۵۹ دالر</strong> برای یک سال می‌شود.</p>" +
+          "<p>کالج محلی ویرجینیا حدود <strong>۱۷۵ دالر برای هر ساعت کریدت</strong> می‌گیرد. یک بار درسی مکمل ۳۰ کریدتی " +
+          "در یک سال حدود <strong>۵،۲۵۰ دالر</strong> می‌شود. اگر فقط فیس درسی و فیس‌های حتمی را مقایسه کنیم، تفاوت " +
+          "سالانه ۱۰،۱۰۶ دالر است (۱۵،۳۵۶ منهای ۵،۲۵۰).</p>" +
+          "<p>SCHEV، شورای ایالتی که این ارقام را ثبت می‌کند، برای تمام این مسیر یک رقم نشر کرده است: اول تمام کردن " +
+          "دیپلوم دوساله و بعد انتقال به پوهنتون، <strong>۲۲،۶۳۷ دالر</strong> صرفه‌جویی می‌کند. این یک راه است، با " +
+          "یک عدد واقعی. بسیاری از محصلان مستقیم به پوهنتون چهارساله می‌روند، و این هم یک انتخاب عادی با دلایل عادی " +
+          "است. چیز مفید این است که راه دیگر دیگر یک احساس مبهم «ارزان‌تر بودن» نیست.</p>" +
+          "<p>حالا کمک. حداکثر <strong>گرنت پل</strong> برای ۲۰۲۶-۲۷ برابر است با <strong>۷،۳۹۵ دالر</strong>. در برابر " +
+          "۱۵،۳۵۶ دالر فیس درسی و فیس‌ها، این حدود ۴۸ فیصد را می‌پوشاند. در برابر مجموع ۳۰،۷۵۹ دالر، حدود ۲۴ فیصد. " +
+          "بیشتر محصلان کمتر از حداکثر می‌گیرند، و این رقم قبلاً هم تغییر کرده است.</p>" +
+          "<p>قرضه‌های فدرال لیسانس برای ۲۰۲۶-۲۷ روی <strong>۶.۵۲ فیصد</strong> ثابت است. یک محصل وابسته می‌تواند در " +
+          "سال اول ۵،۵۰۰ دالر، در سال دوم ۶،۵۰۰ دالر، و در سال‌های سوم و چهارم هرکدام ۷،۵۰۰ دالر قرض بگیرد — ۲۷،۰۰۰ " +
+          "دالر در چهار سال، زیر سقف مجموعی <strong>۳۱،۰۰۰ دالر</strong>. یک <strong>فیس صدور قرضه</strong> به اندازه " +
+          "۱.۰۵۷ فیصد هم وجود دارد که از اول کم می‌شود: ۵،۵۰۰ دالر قرض می‌گیری و حدود ۵،۴۴۲ دالر به پوهنتون می‌رسد، " +
+          "اما قرضدار تمام ۵،۵۰۰ دالر هستی.</p>"
+      },
+      gate: {
+        question: "Virginia tuition and fees run $15,356 a year and community college is about $5,250. What does SCHEV's $22,637 figure measure?",
+        options: [
+          "The most a student is allowed to borrow from the federal government",
+          "What a student saves by finishing an associate degree first and then transferring",
+          "The average cost of one year with room and board",
+          "The average student loan debt in Virginia"
+        ],
+        correctIndex: 1,
+        hint:
+          "It is not a price and it is not a limit. It is the size of a gap between two routes to the same degree.",
+        pass:
+          "Yes. It is the measured saving on one specific path: two years at community college, associate degree finished, " +
+          "then transfer. Going straight to a four-year school is still a normal choice. Now you know what it costs."
+      }
+    },
+
+    {
+      short: "The trap",
+      label: "Stop Three · The trap",
+      title: "The payment nobody prints",
+      davis:
+        "The loan paperwork tells you the amount and the rate. It does not put the monthly payment on the front page. " +
+        "So I worked it out, and then I worked out how many hours of my job that is. " +
+        "Also the borrowing rules changed this July, which nobody I asked knew about.",
+      davisEs:
+        "<p>El papeleo del préstamo te dice el monto y la tasa. No pone el pago mensual en la primera página. " +
+        "Así que lo calculé, y luego calculé cuántas horas de mi trabajo son. " +
+        "Además las reglas de préstamos cambiaron este julio, y nadie a quien pregunté lo sabía.</p>",
+      davisDari:
+        "<p>اسناد قرضه مبلغ و نرخ سود را می‌گوید. اما پرداخت ماهانه را در صفحه اول نمی‌نویسد. " +
+        "پس خودم حسابش کردم، و بعد حساب کردم که این چند ساعت کار من است. " +
+        "علاوه بر آن، قواعد قرض گرفتن در همین جولای تغییر کرد، و هیچ‌کسی که پرسیدم از آن خبر نداشت.</p>",
+      facts: [
+        { k: "$31,000 at 6.52%, ten years", v: "$352.31 a month · $42,278 paid · $11,278 interest" },
+        { k: "New from 1 July 2026", v: "Parent PLUS capped at $20,000/yr and $65,000 total" },
+        { k: "Also new", v: "A $257,500 lifetime cap across federal student loans" },
+        { k: "The other half of the story", v: "47% of bachelor's graduates finish owing nothing" }
+      ],
+      dispatch: {
+        label: "Field Notes · The trap",
+        timestamp: "Day 3",
+        title: "What $31,000 costs a month, and the rules that just changed",
+        body:
+          "Borrow the full federal undergraduate limit of <strong>$31,000</strong> at <strong>6.52%</strong> and repay it " +
+          "on the standard ten-year plan. Inputs: $31,000 principal, 6.52% annual rate, 120 monthly payments. " +
+          "The payment is <strong>$352.31 a month</strong>. Total paid: $42,278. Interest: $11,278.<br><br>" +
+          "That payment does not care what job you get, so run it the other way. Virginia's minimum wage is $12.77 an hour. " +
+          "Full time — 40 hours, 52 weeks — that is $26,561.60 a year before tax, about $2,213 a month gross. " +
+          "The loan payment is roughly 16% of that: about 28 hours of work every month, before rent, food, or a bus pass. " +
+          "At a higher wage the same payment is a smaller share. The payment itself never moves. That is the whole reason " +
+          "to find the monthly number before signing rather than after.<br><br>" +
+          "The second trap is brand new. Since <strong>1 July 2026</strong>, Parent PLUS borrowing is capped at $20,000 a " +
+          "year and $65,000 in total, where it previously had no cap at all. There is also a new lifetime cap of $257,500 " +
+          "across federal student loans. A student starting college now is in the first group under these rules, so a plan " +
+          "built on how it worked for an older sibling may not be available.<br><br>" +
+          "Now the part that usually gets left out. Average debt among bachelor's graduates <em>who borrowed</em> is " +
+          "<strong>$29,560</strong> — and <strong>47%</strong> of bachelor's graduates finish owing nothing at all. " +
+          "Those two numbers belong together. Almost half carry none of this, and most of the rest carry a number closer " +
+          "to a used car than a house. The headline horror stories are real, and they are not the middle of the range.<br><br>" +
+          "One practical thing. The 2027-28 <strong>FAFSA</strong> opens <strong>1 October 2026</strong> and uses 2025 tax " +
+          "data. Many state and school programmes hand money out first-come, first-served, with deadlines as early as " +
+          "January. Filing late does not change your <strong>Student Aid Index</strong>. It just means some of the money " +
+          "is already gone.",
+        titleEs: "Lo que cuestan $31,000 al mes, y las reglas que acaban de cambiar",
+        bodyEs:
+          "<p>Pide el límite federal completo de <strong>$31,000</strong> al <strong>6.52%</strong> y págalo en el plan " +
+          "estándar de diez años. Datos: $31,000 de capital, 6.52% anual, 120 pagos mensuales. El pago es de " +
+          "<strong>$352.31 al mes</strong>. Total pagado: $42,278. Intereses: $11,278.</p>" +
+          "<p>Ese pago no sabe qué trabajo vas a conseguir, así que dale la vuelta. El salario mínimo de Virginia es de " +
+          "$12.77 la hora. Tiempo completo — 40 horas, 52 semanas — son $26,561.60 al año antes de impuestos, unos $2,213 " +
+          "al mes en bruto. El pago del préstamo es como el 16% de eso: unas 28 horas de trabajo cada mes, antes de la renta, " +
+          "la comida o el pasaje. Con un salario más alto, el mismo pago es una parte más pequeña. El pago nunca se mueve. " +
+          "Por eso conviene encontrar el número mensual antes de firmar y no después.</p>" +
+          "<p>La segunda trampa es nueva. Desde el <strong>1 de julio de 2026</strong>, el préstamo Parent PLUS tiene un " +
+          "límite de $20,000 al año y $65,000 en total, cuando antes no tenía ninguno. También hay un nuevo límite de por " +
+          "vida de $257,500 en préstamos federales. Un estudiante que empieza ahora está en el primer grupo bajo estas " +
+          "reglas, así que un plan basado en lo que le funcionó a un hermano mayor puede que ya no exista.</p>" +
+          "<p>Ahora la parte que casi siempre se omite. La deuda promedio entre graduados de licenciatura <em>que pidieron " +
+          "prestado</em> es de <strong>$29,560</strong> — y el <strong>47%</strong> de los graduados de licenciatura termina " +
+          "sin deber nada. Esos dos números van juntos. Casi la mitad no carga nada de esto, y la mayoría del resto carga " +
+          "una cifra más parecida a un carro usado que a una casa. Las historias de terror de los titulares son reales, " +
+          "y no son el punto medio.</p>" +
+          "<p>Una cosa práctica. La <strong>FAFSA</strong> de 2027-28 abre el <strong>1 de octubre de 2026</strong> y usa " +
+          "datos de impuestos de 2025. Muchos programas estatales y escolares reparten el dinero por orden de llegada, con " +
+          "fechas límite desde enero. Llenarla tarde no cambia tu <strong>Student Aid Index</strong>. Solo significa que " +
+          "parte del dinero ya se fue.</p>",
+        titleDari: "۳۱،۰۰۰ دالر ماهانه چقدر تمام می‌شود، و قواعدی که تازه تغییر کرد",
+        bodyDari:
+          "<p>تمام سقف فدرال لیسانس یعنی <strong>۳۱،۰۰۰ دالر</strong> را با <strong>۶.۵۲ فیصد</strong> قرض بگیر و در " +
+          "پلان معیاری ده‌ساله بازپرداخت کن. ارقام ورودی: ۳۱،۰۰۰ دالر اصل پول، ۶.۵۲ فیصد سالانه، ۱۲۰ پرداخت ماهانه. " +
+          "پرداخت برابر است با <strong>۳۵۲.۳۱ دالر در ماه</strong>. مجموع پرداخت‌شده: ۴۲،۲۷۸ دالر. سود: ۱۱،۲۷۸ دالر.</p>" +
+          "<p>این پرداخت کاری ندارد که تو چه وظیفه‌ای پیدا می‌کنی، پس از طرف دیگر حسابش کن. حداقل معاش ساعتی در ویرجینیا " +
+          "۱۲.۷۷ دالر است. وقت مکمل — ۴۰ ساعت، ۵۲ هفته — یعنی ۲۶،۵۶۱.۶۰ دالر در سال پیش از مالیه، تقریباً ۲،۲۱۳ دالر " +
+          "در ماه به شکل خام. پرداخت قرضه حدود ۱۶ فیصد آن است: تقریباً ۲۸ ساعت کار در هر ماه، پیش از کرایه، طعام یا " +
+          "تکت سرویس. با معاش بلندتر، همین پرداخت حصه کوچک‌تری می‌شود. اما خود پرداخت هرگز تغییر نمی‌کند. به همین دلیل " +
+          "بهتر است عدد ماهانه را پیش از امضا پیدا کنی، نه بعد از آن.</p>" +
+          "<p>دام دوم کاملاً تازه است. از <strong>۱ جولای ۲۰۲۶</strong>، قرضه Parent PLUS سقف سالانه ۲۰،۰۰۰ دالر و سقف " +
+          "مجموعی ۶۵،۰۰۰ دالر دارد، در حالی که پیش از آن هیچ سقفی نداشت. یک سقف تازه مادام‌العمر ۲۵۷،۵۰۰ دالری هم برای " +
+          "مجموع قرضه‌های فدرال وضع شده است. محصلی که همین حالا شروع می‌کند، در اولین گروه زیر این قواعد است، پس پلانی " +
+          "که برای برادر یا خواهر بزرگ‌تر کار می‌کرد شاید دیگر موجود نباشد.</p>" +
+          "<p>حالا بخشی که معمولاً حذف می‌شود. اوسط قرض در میان فارغان لیسانس <em>که قرض گرفته‌اند</em> برابر است با " +
+          "<strong>۲۹،۵۶۰ دالر</strong> — و <strong>۴۷ فیصد</strong> فارغان لیسانس بدون هیچ قرضی فارغ می‌شوند. این دو " +
+          "عدد با هم معنا دارند. تقریباً نصف‌شان هیچ‌چیز از این را حمل نمی‌کنند، و بیشتر بقیه رقمی را حمل می‌کنند که به " +
+          "قیمت یک موتر کارکرده نزدیک‌تر است تا به یک خانه. داستان‌های ترسناک خبرها واقعی هستند، اما وسط این دامنه نیستند.</p>" +
+          "<p>یک نکته عملی. <strong>FAFSA</strong> برای ۲۰۲۷-۲۸ در <strong>۱ اکتوبر ۲۰۲۶</strong> باز می‌شود و از " +
+          "معلومات مالیاتی ۲۰۲۵ استفاده می‌کند. بسیاری از برنامه‌های ایالتی و پوهنتونی پول را به ترتیب رسیدن درخواست " +
+          "تقسیم می‌کنند، با مهلت‌هایی که گاهی از جنوری شروع می‌شود. دیر پُر کردن فورم <strong>شاخص کمک محصل</strong> " +
+          "تو را تغییر نمی‌دهد. فقط یعنی بخشی از پول قبلاً رفته است.</p>"
+      },
+      gate: {
+        question: "$31,000 borrowed at 6.52% comes to $352.31 a month for ten years. What does the monthly number tell you that the loan total does not?",
+        options: [
+          "Whether the school is any good",
+          "What the loan takes out of a paycheck, every month, for 120 months",
+          "How much gift aid you were offered",
+          "Whether the interest rate can change later"
+        ],
+        correctIndex: 1,
+        hint:
+          "A total is a fact about the past. A payment is a fact about every month of the next decade.",
+        pass:
+          "Exactly. $31,000 is abstract; $352.31 a month is a thing you have to earn 120 times. " +
+          "That is the number worth knowing before you sign, because it is the one that shows up in a future budget."
+      }
+    }
+  ],
+
+  closing: {
+    title: "What I did in October",
+    davis:
+      "I filed the FAFSA the week it opened, because some of the money runs out. " +
+      "Then I took a highlighter to my offer and marked the gift aid in one colour and the loans in another. " +
+      "The total looked smaller after that, and honestly it was more useful smaller.",
+    davisEs:
+      "<p>Llené la FAFSA la semana que abrió, porque parte del dinero se acaba. " +
+      "Después tomé un marcador y pinté la ayuda gratuita de un color y los préstamos de otro. " +
+      "El total se veía más chico después de eso, y la verdad era más útil más chico.</p>",
+    davisDari:
+      "<p>همان هفته‌ای که FAFSA باز شد آن را پُر کردم، چون بخشی از پول تمام می‌شود. " +
+      "بعد یک قلم رنگه گرفتم و کمک بلاعوض را با یک رنگ و قرضه‌ها را با رنگ دیگر نشانی کردم. " +
+      "بعد از آن مجموع کوچک‌تر به نظر می‌رسید، و راستش کوچک‌تر بودنش مفیدتر بود.</p>"
+  },
+
+  oneness: {
+    label: "What Davis is doing",
+    title: "The four lines from my notebook",
+    body:
+      "<strong>Do:</strong> split the offer before you read the total. <strong>Gift aid</strong> in one column, " +
+      "<strong>self-help aid</strong> in the other. The bottom line is not the offer — the split is.<br><br>" +
+      "<strong>Do:</strong> file the <strong>FAFSA</strong> early. It opens 1 October and some state and school money " +
+      "is first-come, first-served, with deadlines as early as January.<br><br>" +
+      "<strong>Watch:</strong> the rules that changed on 1 July 2026. Parent PLUS now has caps and there is a " +
+      "$257,500 lifetime limit. Advice from a few years ago describes a system that no longer exists.<br><br>" +
+      "<strong>Know the limit:</strong> the FAFSA decides what you are <em>offered</em>, not what you can carry. " +
+      "Nobody who processed that form knows your rent. Working out the monthly payment is a job that stays with you.",
+    titleEs: "Las cuatro líneas de mi cuaderno",
+    bodyEs:
+      "<p><strong>Haz:</strong> separa la oferta antes de leer el total. La <strong>ayuda gratuita</strong> en una columna, " +
+      "la <strong>autoayuda</strong> en la otra. El número de abajo no es la oferta — la división sí lo es.</p>" +
+      "<p><strong>Haz:</strong> llena la <strong>FAFSA</strong> temprano. Abre el 1 de octubre y parte del dinero estatal " +
+      "y escolar se da por orden de llegada, con fechas límite desde enero.</p>" +
+      "<p><strong>Cuidado:</strong> las reglas que cambiaron el 1 de julio de 2026. Parent PLUS ya tiene límites y hay un " +
+      "tope de por vida de $257,500. Los consejos de hace unos años describen un sistema que ya no existe.</p>" +
+      "<p><strong>Conoce el límite:</strong> la FAFSA decide lo que te <em>ofrecen</em>, no lo que puedes cargar. " +
+      "Nadie que procesó ese formulario sabe cuánto es tu renta. Calcular el pago mensual es un trabajo que te toca a ti.</p>",
+    titleDari: "چهار سطر از کتابچه‌ام",
+    bodyDari:
+      "<p><strong>بکن:</strong> پیش از خواندن مجموع، پیشنهاد را جدا کن. <strong>کمک بلاعوض</strong> در یک ستون، " +
+      "<strong>کمک خودیاری</strong> در ستون دیگر. عدد پایین صفحه پیشنهاد نیست — همین تقسیم است.</p>" +
+      "<p><strong>بکن:</strong> <strong>FAFSA</strong> را زود پُر کن. اول اکتوبر باز می‌شود و بخشی از پول ایالتی و " +
+      "پوهنتونی به ترتیب رسیدن درخواست داده می‌شود، با مهلت‌هایی که گاهی از جنوری شروع می‌شود.</p>" +
+      "<p><strong>مواظب باش:</strong> قواعدی که در ۱ جولای ۲۰۲۶ تغییر کرد. Parent PLUS حالا سقف دارد و یک حد " +
+      "مادام‌العمر ۲۵۷،۵۰۰ دالری وجود دارد. مشورهٔ چند سال پیش سیستمی را وصف می‌کند که دیگر موجود نیست.</p>" +
+      "<p><strong>حد آن را بدان:</strong> FAFSA تعیین می‌کند چه چیزی به تو <em>پیشنهاد</em> می‌شود، نه اینکه چه چیزی را " +
+      "می‌توانی حمل کنی. هیچ‌کسی که آن فورم را پروسس کرد از کرایه خانه تو خبر ندارد. حساب کردن پرداخت ماهانه کاری است " +
+      "که با خودت می‌ماند.</p>"
+  },
+
+  terms: {
+    "FAFSA": {
+      kind: "The one form",
+      title: "FAFSA",
+      def: "Free Application for Federal Student Aid. One free form that federal, state, and school aid all start from. Opens 1 October.",
+      defEs: "Solicitud Gratuita de Ayuda Federal para Estudiantes. Un formulario gratis del que parte la ayuda federal, estatal y escolar. Abre el 1 de octubre.",
+      defDari: "درخواست رایگان کمک فدرال برای محصلان. یک فورم رایگان که کمک فدرال، ایالتی و پوهنتونی همه از آن شروع می‌شود. اول اکتوبر باز می‌شود."
+    },
+    "Student Aid Index": {
+      kind: "Your number",
+      title: "Student Aid Index",
+      def: "The number the FAFSA produces, used to work out what aid you qualify for. It replaced the old EFC, and it is not a bill.",
+      defEs: "El número que produce la FAFSA, usado para calcular a qué ayuda calificas. Reemplazó al viejo EFC, y no es una cuenta por pagar.",
+      defDari: "عددی که FAFSA می‌سازد و برای تعیین کمکی که مستحق آن هستی به کار می‌رود. جای EFC قدیمی را گرفت، و بل نیست."
+    },
+    "gift aid": {
+      kind: "Money you keep",
+      title: "Gift aid",
+      def: "Aid that is never repaid — grants and scholarships. On the offer letter it sits in the same column as the loans.",
+      defEs: "Ayuda que nunca se devuelve — subvenciones y becas. En la carta de oferta está en la misma columna que los préstamos.",
+      defDari: "کمکی که هرگز بازپرداخت نمی‌شود — گرنت‌ها و بورسیه‌ها. در مکتوب پیشنهاد، در همان ستونی است که قرضه‌ها هستند."
+    },
+    "self-help aid": {
+      kind: "Money you pay back",
+      title: "Self-help aid",
+      def: "Loans and work-study. It counts as aid on the offer, but a loan is repaid with interest and work-study is a job.",
+      defEs: "Préstamos y trabajo-estudio. Cuenta como ayuda en la oferta, pero un préstamo se devuelve con intereses y el trabajo-estudio es un empleo.",
+      defDari: "قرضه‌ها و کار-درس. در پیشنهاد به حیث کمک شمرده می‌شود، اما قرضه با سود بازپرداخت می‌شود و کار-درس یک وظیفه است."
+    },
+    "grant": {
+      kind: "Gift aid",
+      title: "Grant",
+      def: "Gift aid given mostly because of financial need. Not repaid, unless you drop out partway through a term.",
+      defEs: "Ayuda gratuita dada sobre todo por necesidad económica. No se devuelve, salvo que abandones a mitad de un periodo.",
+      defDari: "کمک بلاعوضی که بیشتر بر اساس ضرورت مالی داده می‌شود. بازپرداخت نمی‌شود، مگر اینکه در وسط سمستر درس را رها کنی."
+    },
+    "scholarship": {
+      kind: "Gift aid",
+      title: "Scholarship",
+      def: "Gift aid given mostly for something you did — grades, sport, music, service. Not repaid. Often has conditions to keep it.",
+      defEs: "Ayuda gratuita dada sobre todo por algo que hiciste — notas, deporte, música, servicio. No se devuelve. Suele tener condiciones para mantenerla.",
+      defDari: "کمک بلاعوضی که بیشتر برای کاری که کرده‌ای داده می‌شود — نمرات، ورزش، موسیقی، خدمت. بازپرداخت نمی‌شود. اغلب شرط‌هایی برای نگه داشتنش دارد."
+    },
+    "subsidized loan": {
+      kind: "Loan type",
+      title: "Subsidized loan",
+      def: "A federal loan that builds no interest while you are enrolled, because the government pays that interest for you. Need-based.",
+      defEs: "Un préstamo federal que no acumula intereses mientras estás inscrito, porque el gobierno los paga. Se basa en la necesidad económica.",
+      defDari: "یک قرضه فدرال که تا وقتی مصروف درس هستی سود نمی‌گیرد، چون دولت آن سود را می‌پردازد. بر اساس ضرورت مالی داده می‌شود."
+    },
+    "unsubsidized loan": {
+      kind: "Loan type",
+      title: "Unsubsidized loan",
+      def: "A federal loan that starts building interest the day it is paid out, including every year you are still in class.",
+      defEs: "Un préstamo federal que empieza a acumular intereses el día que sale el dinero, incluidos todos los años que sigues en clase.",
+      defDari: "یک قرضه فدرال که از همان روزی که پول داده می‌شود سود می‌گیرد، از جمله در هر سالی که هنوز در صنف هستی."
+    },
+    "origination fee": {
+      kind: "The quiet subtraction",
+      title: "Origination fee",
+      def: "A fee taken off a loan before you get it. At 1.057%, borrowing $5,500 delivers about $5,442 — but you owe $5,500.",
+      defEs: "Una comisión que se quita del préstamo antes de que lo recibas. Al 1.057%, pedir $5,500 entrega unos $5,442 — pero debes $5,500.",
+      defDari: "فیسی که پیش از رسیدن قرضه از آن کم می‌شود. با ۱.۰۵۷ فیصد، قرض گرفتن ۵،۵۰۰ دالر حدود ۵،۴۴۲ دالر می‌رساند — اما قرضدار ۵،۵۰۰ دالر هستی."
+    },
+    "Pell Grant": {
+      kind: "The largest federal grant",
+      title: "Pell Grant",
+      def: "Need-based federal gift aid. The 2026-27 maximum is $7,395, and most students receive less than the maximum.",
+      defEs: "Ayuda gratuita federal basada en la necesidad económica. El máximo de 2026-27 es $7,395, y la mayoría recibe menos del máximo.",
+      defDari: "کمک بلاعوض فدرال بر اساس ضرورت مالی. حداکثر آن برای ۲۰۲۶-۲۷ برابر ۷،۳۹۵ دالر است، و بیشتر محصلان کمتر از حداکثر می‌گیرند."
+    }
+  },
+
+  quiz: [
+    {
+      q: "Two financial aid offers both total $20,000. What actually makes them different?",
+      options: [
+        "The name of the school at the top",
+        "How the total splits between gift aid and self-help aid",
+        "Which one arrived first",
+        "Nothing — the totals are equal"
+      ],
+      correct: 1,
+      why: "The total is the least useful number on the page. One offer might be $18,000 in grants and $2,000 in loans; the other the reverse. Same bottom line, very different debt four years later. Gift aid is never repaid; self-help aid is loans and work-study."
+    },
+    {
+      q: "What is the Student Aid Index?",
+      options: [
+        "A bill for what your family owes the school",
+        "The number the FAFSA produces, used to work out what aid you qualify for",
+        "Your class rank at graduation",
+        "The interest rate on federal student loans"
+      ],
+      correct: 1,
+      why: "The Student Aid Index replaced the old EFC, or Expected Family Contribution. The name changed precisely because families read the old one as a bill, which it never was. It is an input to an aid calculation, not an amount you owe."
+    },
+    {
+      q: "The maximum Pell Grant is $7,395. Virginia public four-year tuition and fees are $15,356, and the total with room and board is $30,759. What does the maximum Pell cover?",
+      options: [
+        "All of tuition and fees",
+        "About half of tuition and fees, and about a quarter of the full cost",
+        "Nothing at a public school",
+        "Everything except books"
+      ],
+      correct: 1,
+      why: "$7,395 against $15,356 is about 48%, and against $30,759 it is about 24%. It is a serious amount of money that still leaves a gap, and most students receive less than the maximum. Pell is also one of the figures most likely to change from year to year."
+    },
+    {
+      q: "You borrow $31,000 at 6.52% and repay it over ten years. What is the monthly payment?",
+      options: ["About $258", "About $352", "About $431", "About $520"],
+      correct: 1,
+      why: "$352.31 a month, using $31,000 of principal, a 6.52% annual rate, and 120 payments. Over ten years that is $42,278 paid and $11,278 of interest. The loan paperwork shows the amount and the rate; the monthly payment is the number that shows up in a future budget."
+    },
+    {
+      q: "Which statement about student debt is accurate as of August 2026?",
+      options: [
+        "Nearly every bachelor's graduate leaves with over $100,000 of debt",
+        "Average debt among borrowers is $29,560, and 47% of bachelor's graduates owe nothing",
+        "Federal loans have no borrowing limits at all",
+        "Parent PLUS loans are still uncapped"
+      ],
+      correct: 1,
+      why: "Both halves matter. Almost half of bachelor's graduates finish with zero debt, and among those who did borrow the average is $29,560 — closer to a used car than a house. Also note that Parent PLUS is no longer uncapped: since 1 July 2026 it is limited to $20,000 a year and $65,000 in total, alongside a new $257,500 lifetime cap."
+    }
+  ]
+};
+DATA.reflection = {"prompt":"A grant and a loan can sit on the same aid letter and look almost the same. What is one question you would ask before signing anything?","starter":"Before I signed, I would ask","promptEs":"Una beca y un préstamo pueden estar en la misma carta de ayuda y verse casi iguales. ¿Cuál es una pregunta que harías antes de firmar algo?","starterEs":"Antes de firmar, yo preguntaría","promptDari":"کمک بلاعوض و قرضه می‌توانند در یک مکتوب کمک مالی در پهلوی هم باشند و تقریباً یک‌سان معلوم شوند. پیش از اینکه چیزی را امضا کنی، یک سوالی که می‌پرسی چیست؟","starterDari":"پیش از امضا کردن، من می‌پرسم"};
+
+/* ================================================
+   ILLUSTRATIONS
+   Filenames are fixed by convention and sit beside
+   this file. To swap an image, replace the .jpg and
+   keep the name. To change a caption, edit it here —
+   the caption is also the alt text a screen reader
+   announces, so keep it descriptive.
+   ================================================ */
+const IMAGES = {
+  hero: null,
+  stops: [
+    null,
+    null,
+    null
+  ]
+};
+
+/* ================================================
+   STATE + SAVE SYSTEM
+   ================================================ */
+const SAVE_KEY = "davis-lite-" + DATA.id;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return Object.assign(freshState(), parsed);
+    }
+  } catch (e) { /* storage blocked — run without saving */ }
+  return freshState();
+}
+function freshState() {
+  return { currentStop: -1, completed: [], spanishOn: false, dariOn: false,
+           quizAnswers: {}, gateAttempts: {}, reflection: "" };
+}
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (e) { /* storage blocked — keep playing in memory */ }
+}
+let state = loadState();
+
+/* ================================================
+   GLOSSARY — auto-highlight + popup definition card
+   ================================================ */
+const TERM_KEYS = Object.keys(DATA.terms)
+  .sort((a, b) => b.length - a.length); // longest first so multi-word terms win
+
+function markDefinitions(text) {
+  if (!text || typeof text !== "string") return text || "";
+  if (text.indexOf("def-term") !== -1) return text; // already marked
+  let working = text;
+  const placeholders = [];
+  TERM_KEYS.forEach((key) => {
+    const isConcept = /^[a-z]/.test(key);
+    const flags = isConcept ? "gi" : "g";
+    const escaped = key.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+    // Word boundaries only work next to word characters. A term like
+    // "401(k)" ends in a parenthesis, so a trailing \b can never match and
+    // the term would silently never highlight. Add each boundary only
+    // where the key's own edge is a word character.
+    const lead = /^\w/.test(key) ? "\\b" : "";
+    const tail = /\w$/.test(key) ? "\\b" : "";
+    const re = new RegExp(lead + "(" + escaped + ")" + tail, flags);
+    working = working.replace(re, (match) => {
+      const token = "~~DT" + placeholders.length + "~~";
+      placeholders.push('<span class="def-term" data-term="' + key + '">' + match + "</span>");
+      return token;
+    });
+  });
+  placeholders.forEach((html, i) => { working = working.replace("~~DT" + i + "~~", html); });
+  return working;
+}
+
+function closeDefCards() {
+  document.querySelectorAll(".def-card").forEach((c) => c.remove());
+}
+
+function showDefCard(termEl) {
+  DavisAudio.sfx.ui();
+  closeDefCards();
+  const entry = DATA.terms[termEl.dataset.term];
+  if (!entry) return;
+  const card = document.createElement("div");
+  card.className = "def-card";
+  card.innerHTML =
+    '<button class="def-card-close" type="button" aria-label="Close">&times;</button>' +
+    '<div class="def-card-kind">' + entry.kind + "</div>" +
+    '<div class="def-card-title">' + entry.title + "</div>" +
+    '<div class="def-card-def">' + entry.def + "</div>" +
+    (entry.defEs ? '<div class="def-card-es">' + entry.defEs + "</div>" : "") +
+    (entry.defDari ? '<div class="def-card-fa" lang="fa" dir="rtl">' + entry.defDari + "</div>" : "");
+  document.body.appendChild(card);
+
+  const rect = termEl.getBoundingClientRect();
+  const cardW = card.offsetWidth;
+  let left = rect.left + window.scrollX + rect.width / 2 - cardW / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+  let top = rect.bottom + window.scrollY + 8;
+  if (rect.bottom + card.offsetHeight + 20 > window.innerHeight) {
+    top = rect.top + window.scrollY - card.offsetHeight - 8;
+  }
+  card.style.left = left + "px";
+  card.style.top = Math.max(8, top) + "px";
+  card.querySelector(".def-card-close").onclick = closeDefCards;
+}
+
+document.addEventListener("click", (e) => {
+  const term = e.target.closest(".def-term");
+  if (term) { showDefCard(term); return; }
+  if (!e.target.closest(".def-card")) closeDefCards();
+});
+
+/* ================================================
+   SPANISH TOGGLE
+   Flips a body class; every .es-translation block
+   in the page becomes visible at once.
+   ================================================ */
+function toggleSpanish() {
+  DavisAudio.sfx.toggle(!state.spanishOn);
+  state.spanishOn = !state.spanishOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+function toggleDari() {
+  DavisAudio.sfx.toggle(!state.dariOn);
+  state.dariOn = !state.dariOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+// One function drives both, so the two buttons can never disagree
+// with what is actually on screen.
+function applyLanguageClasses() {
+  document.body.classList.toggle("spanish-on", !!state.spanishOn);
+  document.body.classList.toggle("dari-on", !!state.dariOn);
+  const es = document.getElementById("lang-toggle-label");
+  if (es) es.textContent = state.spanishOn ? "ES \u2713" : "ES";
+  const fa = document.getElementById("dari-toggle-label");
+  if (fa) fa.textContent = state.dariOn ? "\u062F\u0631\u06CC \u2713" : "\u062F\u0631\u06CC";
+}
+
+// Kept so any older call site still works
+function applySpanishClass() { applyLanguageClasses(); }
+
+/* ================================================
+   RENDER HELPERS
+   ================================================ */
+// Illustration figure. `onerror` removes the whole figure if the image
+// file is not there, so a missing or not-yet-generated picture leaves no
+// broken-image icon and no empty frame behind.
+function figure(img, extraClass) {
+  if (!img || !img.src) return "";
+  return '<figure class="game-figure' + (extraClass ? " " + extraClass : "") + '">' +
+    '<img src="' + img.src + '" alt="' + img.alt + '" loading="lazy" ' +
+    'onerror="this.closest(\'.game-figure\').remove()">' +
+    '<figcaption>' + img.alt + "</figcaption>" +
+  "</figure>";
+}
+
+function davisVoice(text, textEs, textDari) {
+  return '<div class="davis-voice">' + markDefinitions(text) +
+         renderEsBlock(null, textEs) + renderDariBlock(null, textDari) + "</div>";
+}
+
+function renderEsBlock(titleEs, bodyEs) {
+  if (!bodyEs && !titleEs) return "";
+  const titleHtml = titleEs
+    ? '<span class="es-title"><span class="es-flag">\u{1F1EA}\u{1F1F8}</span>' + titleEs + "</span>"
+    : '<span class="es-flag" aria-hidden="true">\u{1F1EA}\u{1F1F8}</span>';
+  return '<div class="es-translation" lang="es" aria-label="Traducción al español">' +
+         titleHtml + (bodyEs || "") + "</div>";
+}
+
+// Dari translation block. Pass raw HTML, same as the Spanish helper.
+function renderDariBlock(titleDari, bodyDari) {
+  if (!bodyDari && !titleDari) return "";
+  const titleHtml = titleDari
+    ? '<span class="fa-title"><span class="fa-flag">\u062F\u0631\u06CC</span>' + titleDari + "</span>"
+    : '<span class="fa-flag">\u062F\u0631\u06CC</span>';
+  return '<div class="fa-translation" lang="fa" dir="rtl" aria-label="\u062A\u0631\u062C\u0645\u0647 \u062F\u0631\u06CC">' +
+         titleHtml + (bodyDari || "") + "</div>";
+}
+
+function dispatch(opts) {
+  return '<div class="dispatch">' +
+    '<div class="dispatch-header">' +
+      '<div class="dispatch-label">' + opts.label + "</div>" +
+      '<div class="dispatch-timestamp">' + opts.timestamp + "</div>" +
+    "</div>" +
+    '<div class="dispatch-title">' + opts.title + "</div>" +
+    '<div class="dispatch-body">' + markDefinitions(opts.body) + "</div>" +
+    renderEsBlock(opts.titleEs, opts.bodyEs) +
+    renderDariBlock(opts.titleDari, opts.bodyDari) +
+  "</div>";
+}
+
+function factStrip(facts) {
+  if (!facts || !facts.length) return "";
+  return '<div class="facts">' + facts.map((f) =>
+    '<div class="fact"><div class="fact-k">' + f.k + '</div><div class="fact-v">' +
+    markDefinitions(f.v) + "</div></div>"
+  ).join("") + "</div>";
+}
+
+function onenessCard(o) {
+  if (!o) return "";
+  return '<div class="oneness">' +
+    '<div class="oneness-label">\u25B8 ' + (o.label || 'What Davis is doing') + '</div>' +
+    '<div class="oneness-title">' + o.title + "</div>" +
+    '<div class="oneness-body">' + markDefinitions(o.body) + "</div>" +
+    renderEsBlock(o.titleEs, o.bodyEs) +
+    renderDariBlock(o.titleDari, o.bodyDari) +
+  "</div>";
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   One question between the reading and the next stop.
+   A wrong answer teaches instead of punishing: the
+   hint explains the idea and the student tries again.
+   ================================================ */
+function wireGate(rootEl, gateData, onPass, stopIndex) {
+  const optsWrap = rootEl.querySelector(".gate-options");
+  const feedback = rootEl.querySelector(".gate-feedback");
+  let passed = false;
+
+  gateData.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-option";
+    btn.textContent = optText;
+    btn.onclick = () => {
+      if (passed) return;
+      // Kept so the export can show which way a student went first.
+      if (!state.gateAttempts[stopIndex]) state.gateAttempts[stopIndex] = [];
+      state.gateAttempts[stopIndex].push(i);
+      saveState();
+      if (i === gateData.correctIndex) {
+        DavisAudio.sfx.correct();
+        passed = true;
+        btn.classList.add("correct");
+        optsWrap.querySelectorAll(".gate-option").forEach((b) => (b.disabled = true));
+        feedback.className = "gate-feedback pass";
+        feedback.innerHTML = markDefinitions(gateData.pass);
+        feedback.style.display = "block";
+        onPass();
+      } else {
+        DavisAudio.sfx.wrong();
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedback.className = "gate-feedback hint";
+        feedback.innerHTML = markDefinitions(gateData.hint);
+        feedback.style.display = "block";
+      }
+    };
+    optsWrap.appendChild(btn);
+  });
+}
+
+/* ================================================
+   SCREEN: TITLE
+   ================================================ */
+function goToTitle() {
+  state.currentStop = -1;
+  saveState();
+  document.getElementById("game-header").style.display = "none";
+  const c = document.getElementById("screen-container");
+
+  const vocabHtml = Object.keys(DATA.terms).slice(0, 6).map((k) => {
+    const t = DATA.terms[k];
+    return '<div class="vocab-chip"><div class="vocab-chip-term">' + t.title +
+           '</div><div class="vocab-chip-def">' + t.def + "</div></div>";
+  }).join("");
+
+  c.innerHTML =
+    '<div class="screen">' +
+      figure(IMAGES.hero, "hero") +
+      '<div class="title-hero">' +
+        '<div class="title-kicker">First Paycheck · Economics &amp; Personal Finance</div>' +
+        '<h1 class="title-main">' + DATA.title + "</h1>" +
+        '<p class="title-sub">' + DATA.tagline + "</p>" +
+        '<div class="title-standard">' + DATA.standard + "</div>" +
+        (DATA.figuresAsOf
+          ? '<div class="figures-note">Figures in this module are from ' + DATA.figuresAsOf +
+            '. Money numbers change — check the date before you trust one.</div>'
+          : "") +
+      "</div>" +
+
+      '<div class="card accent">' +
+        '<div class="section-label">The Question</div>' +
+        '<div class="section-title">' + DATA.essentialQuestion + "</div>" +
+        davisVoice(DATA.arrival.davis, DATA.arrival.davisEs, DATA.arrival.davisDari) +
+      "</div>" +
+
+      '<div class="respect">' +
+        "<strong>Before you start.</strong> " + DATA.respect +
+      "</div>" +
+
+      '<div class="card">' +
+        '<div class="section-label">Words to carry with you</div>' +
+        '<div class="section-title">Six words you will meet</div>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">Tap any ' +
+        '<span class="def-term" data-term="' + TERM_KEYS[0] + '">highlighted word</span>' +
+        " anywhere in this journey to see what it means.</p>" +
+        '<div class="vocab-grid">' + vocabHtml + "</div>" +
+      "</div>" +
+
+      '<div class="btn-row">' +
+        '<button class="btn" type="button" onclick="goToStop(0)">Begin the journey &rarr;</button>' +
+        '<a class="btn ghost hub-link" href="../index.html">&larr; All nine modules</a>' +
+        (state.completed.length
+          ? '<button class="btn ghost" type="button" onclick="resetProgress()">Start over</button>'
+          : "") +
+      "</div>" +
+    "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: A STOP (Location / Beliefs / Figures)
+   ================================================ */
+function goToStop(i) {
+  const stop = DATA.stops[i];
+  if (!stop) return;
+  DavisAudio.sfx.arrive();
+  state.currentStop = i;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  const alreadyDone = state.completed.indexOf(i) !== -1;
+
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">' + stop.label + "</div>" +
+        '<h2 class="section-title">' + stop.title + "</h2>" +
+        davisVoice(stop.davis, stop.davisEs, stop.davisDari) +
+      "</div>" +
+      figure(IMAGES.stops[i]) +
+      factStrip(stop.facts) +
+      dispatch(stop.dispatch) +
+      (stop.oneness ? onenessCard(stop.oneness) : "") +
+      '<div class="gate" id="gate">' +
+        '<div class="gate-header">✓ Before Davis moves on</div>' +
+        '<div class="gate-question">' + markDefinitions(stop.gate.question) + "</div>" +
+        '<div class="gate-options"></div>' +
+        '<div class="gate-feedback"></div>' +
+      "</div>" +
+      '<div class="btn-row" id="advance-row"></div>' +
+    "</div>";
+
+  const advanceRow = document.getElementById("advance-row");
+  const isLast = i === DATA.stops.length - 1;
+  const nextLabel = isLast ? "Finish the journey →" : "Next stop →";
+
+  function unlockNext() {
+    const firstTime = state.completed.indexOf(i) === -1;
+    if (firstTime) state.completed.push(i);
+    if (firstTime) DavisAudio.sfx.unlock();
+    saveState();
+    renderHeader();
+    if (advanceRow.children.length) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = nextLabel;
+    btn.onclick = () => (isLast ? goToClosing() : goToStop(i + 1));
+    advanceRow.appendChild(btn);
+    btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  wireGate(document.getElementById("gate"), stop.gate, unlockNext, i);
+  if (alreadyDone) unlockNext();
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: CLOSING + REVIEW QUIZ
+   ================================================ */
+function goToClosing() {
+  DavisAudio.sfx.arrive();
+  state.currentStop = DATA.stops.length;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">Davis closes the notebook</div>' +
+        '<h2 class="section-title">' + DATA.closing.title + "</h2>" +
+        davisVoice(DATA.closing.davis, DATA.closing.davisEs, DATA.closing.davisDari) +
+      "</div>" +
+      onenessCard(DATA.oneness) +
+      reflectionCard() +
+      '<div class="card">' +
+        '<div class="section-label">Show what you know</div>' +
+        '<h2 class="section-title">Five questions</h2>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">' +
+        "Answer all five. Every answer explains itself, right or wrong.</p>" +
+      "</div>" +
+      '<div id="quiz-wrap"></div>' +
+      '<div id="score-wrap"></div>' +
+    "</div>";
+
+  renderQuiz();
+  wireReflection();
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quiz-wrap");
+  wrap.innerHTML = "";
+  DATA.quiz.forEach((q, qi) => {
+    const el = document.createElement("div");
+    el.className = "quiz-q";
+    el.innerHTML =
+      '<div class="quiz-num">Question ' + (qi + 1) + " of " + DATA.quiz.length + "</div>" +
+      '<div class="quiz-text">' + markDefinitions(q.q) + "</div>" +
+      '<div class="gate-options"></div>' +
+      '<div class="quiz-why"></div>';
+    const optsWrap = el.querySelector(".gate-options");
+    const why = el.querySelector(".quiz-why");
+
+    q.options.forEach((optText, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-option";
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (state.quizAnswers[qi] !== undefined) return;
+        if (oi === q.correct) DavisAudio.sfx.correct(); else DavisAudio.sfx.wrong();
+        state.quizAnswers[qi] = oi;
+        saveState();
+        optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.correct) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        why.innerHTML = markDefinitions(q.why);
+        why.style.display = "block";
+        updateScore();
+      };
+      optsWrap.appendChild(btn);
+    });
+
+    // Restore a previously answered question
+    const prev = state.quizAnswers[qi];
+    if (prev !== undefined) {
+      optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === q.correct) b.classList.add("correct");
+        else if (bi === prev) b.classList.add("wrong");
+      });
+      why.innerHTML = markDefinitions(q.why);
+      why.style.display = "block";
+    }
+    wrap.appendChild(el);
+  });
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(state.quizAnswers).length;
+  const scoreWrap = document.getElementById("score-wrap");
+  if (!scoreWrap) return;
+  if (answered < DATA.quiz.length) { scoreWrap.innerHTML = ""; return; }
+
+  let correct = 0;
+  DATA.quiz.forEach((q, qi) => { if (state.quizAnswers[qi] === q.correct) correct++; });
+
+  if (!updateScore.celebrated) { updateScore.celebrated = true; DavisAudio.sfx.complete(); }
+
+  let msg;
+  if (correct === DATA.quiz.length) msg = "Every one. You listened carefully.";
+  else if (correct >= 3) msg = "Solid work. Scroll up and read the answers you missed — they explain themselves.";
+  else msg = "Worth another walk through. Scroll up, read the explanations, then try the stops again.";
+
+  scoreWrap.innerHTML =
+    '<div class="card score-box">' +
+      '<div class="score-num">' + correct + " / " + DATA.quiz.length + "</div>" +
+      '<div class="score-label">Questions correct</div>' +
+      '<div class="score-msg">' + msg + "</div>" +
+      '<div class="btn-row" style="justify-content:center;">' +
+        DavisExport.buttonHTML("Export my work", "inline") +
+        '<button class="btn ghost" type="button" onclick="retryQuiz()">Try the questions again</button>' +
+        '<button class="btn ghost" type="button" onclick="goToTitle()">Back to the start</button>' +
+      "</div>" +
+    "</div>";
+}
+
+function retryQuiz() {
+  updateScore.celebrated = false;
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function resetProgress() {
+  if (state.reflection && state.reflection.trim() &&
+      !confirm("Starting over will erase what you wrote. Export it first if you need it.\\n\\nStart over anyway?")) return;
+  state = freshState();
+  saveState();
+  applySpanishClass();
+  goToTitle();
+}
+
+/* ================================================
+   HEADER RENDER (stamps + stop nav)
+   ================================================ */
+function renderHeader() {
+  const header = document.getElementById("game-header");
+  header.style.display = "block";
+  document.getElementById("header-name").textContent = DATA.headerName;
+
+  const stamps = document.getElementById("progress-stamps");
+  stamps.innerHTML = DATA.stops.map((s, i) => {
+    let cls = "stamp";
+    if (state.completed.indexOf(i) !== -1) cls += " completed";
+    else if (state.currentStop === i) cls += " current";
+    return '<div class="' + cls + '" title="' + s.short + '">' + (i + 1) + "</div>";
+  }).join("");
+
+  const nav = document.getElementById("stop-nav");
+  nav.innerHTML = "";
+  DATA.stops.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "nav-stop";
+    if (state.currentStop === i) cls += " current";
+    else if (state.completed.indexOf(i) !== -1) cls += " completed";
+    btn.className = cls;
+    btn.textContent = (i + 1) + ". " + s.short;
+    // A stop opens once it is reached or already finished — no dead ends,
+    // but no skipping ahead past reading the student hasn't seen.
+    const unlocked = i === 0 || state.completed.indexOf(i - 1) !== -1 || state.completed.indexOf(i) !== -1;
+    btn.disabled = !unlocked;
+    btn.onclick = () => goToStop(i);
+    nav.appendChild(btn);
+  });
+
+  const finishBtn = document.createElement("button");
+  finishBtn.type = "button";
+  let fcls = "nav-stop";
+  if (state.currentStop === DATA.stops.length) fcls += " current";
+  finishBtn.className = fcls;
+  finishBtn.textContent = "★ Review";
+  finishBtn.disabled = state.completed.length < DATA.stops.length;
+  finishBtn.onclick = goToClosing;
+  nav.appendChild(finishBtn);
+}
+
+/* ================================================
+   BOOT
+   ================================================ */
+
+/* ================================================
+   BUTTON SOUND
+   One listener for the whole page. Buttons that already play
+   something specific are listed here so they do not double up.
+   ================================================ */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const own = ["gate-option", "davis-sound-btn", "lang-toggle", "def-card-close"];
+  if (own.some((c) => btn.classList.contains(c))) return;
+  // The big moves get a whoosh; small controls get a tap.
+  if (btn.classList.contains("btn") && !btn.classList.contains("ghost")) {
+    DavisAudio.sfx.whoosh();
+  } else {
+    DavisAudio.sfx.tap();
+  }
+}, true);
+
+
+/* ================================================
+   REFLECTION
+   Saved as the student types. There is no submit
+   button on purpose — a lost paragraph because
+   somebody forgot to press Save is the kind of
+   thing that stops a class trusting the tool.
+   ================================================ */
+function reflectionCard() {
+  if (!DATA.reflection) return "";
+  const r = DATA.reflection;
+  return '<div class="card reflect-card">' +
+    '<div class="section-label">In your own words</div>' +
+    '<h2 class="section-title">One question before you go</h2>' +
+    '<p style="margin-top:8px;font-size:15.5px;line-height:1.7;">' + r.prompt + "</p>" +
+    renderEsBlock("", r.promptEs) +
+    renderDariBlock("", r.promptDari) +
+    '<div class="reflect-starter">' + r.starter + " ...</div>" +
+    '<textarea id="reflect-box" rows="5" aria-label="Your answer" ' +
+      'placeholder="Write a few sentences."></textarea>' +
+    '<div class="reflect-saved" id="reflect-saved"></div>' +
+  "</div>";
+}
+
+function wireReflection() {
+  const box = document.getElementById("reflect-box");
+  if (!box) return;
+  box.value = state.reflection || "";
+  const note = document.getElementById("reflect-saved");
+  let t = null;
+  box.addEventListener("input", () => {
+    state.reflection = box.value;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      saveState();
+      if (note) {
+        note.textContent = box.value.trim() ? "Saved on this device." : "";
+      }
+    }, 400);
+  });
+  if (box.value.trim() && note) note.textContent = "Saved on this device.";
+}
+
+/* ================================================
+   EXPORT REPORT
+   Turns saved state back into readable work.
+   ================================================ */
+function buildReportSections() {
+  // In the all-in-one file the hub screen has no game loaded, so an
+  // export from there has nothing to report. Say so plainly rather
+  // than throwing on DATA.quiz.
+  if (!DATA) {
+    return [{
+      heading: "Nothing to export yet",
+      text: "Open one of the modules from this page and work through it. " +
+            "The export button inside a module will have your answers in it.",
+    }];
+  }
+  const secs = [];
+  const done = (state.completed || []).length;
+  const answered = Object.keys(state.quizAnswers || {}).length;
+  let correct = 0;
+  DATA.quiz.forEach((q, i) => { if (state.quizAnswers[i] === q.correct) correct++; });
+
+  secs.push({
+    heading: "Progress",
+    lines: [
+      { label: "Module", value: DATA.title },
+      { label: "Standard", value: DATA.standard },
+      { label: "Stops finished", value: done + " of " + DATA.stops.length },
+      { label: "Review quiz", value: answered
+          ? correct + " of " + DATA.quiz.length + " correct"
+          : "not started" },
+    ],
+  });
+
+  // One check question per stop, with the wrong turns kept in.
+  const gateRows = [];
+  DATA.stops.forEach((stop, i) => {
+    const tries = (state.gateAttempts && state.gateAttempts[i]) || [];
+    if (!tries.length) return;
+    const last = tries[tries.length - 1];
+    gateRows.push({
+      q: stop.short + " — " + stop.gate.question,
+      answer: stop.gate.options[last],
+      right: last === stop.gate.correctIndex,
+      correct: stop.gate.options[stop.gate.correctIndex],
+      attempts: tries,
+    });
+  });
+  if (gateRows.length) {
+    secs.push({ heading: "Check questions, one per stop", rows: gateRows });
+  }
+
+  if (answered) {
+    secs.push({
+      heading: "Review quiz",
+      rows: DATA.quiz.map((q) => {
+        const pick = state.quizAnswers[DATA.quiz.indexOf(q)];
+        return {
+          q: q.q,
+          answer: pick === undefined ? "" : q.options[pick],
+          right: pick === undefined ? null : pick === q.correct,
+          correct: q.options[q.correct],
+          why: q.why,
+        };
+      }),
+    });
+  }
+
+  if (DATA.reflection) {
+    secs.push({
+      heading: "In your own words",
+      prompt: DATA.reflection.prompt,
+      text: state.reflection || "",
+    });
+  }
+  return secs;
+}
+
+DavisExport.init({
+  title: () => (DATA ? DATA.title : "First Paycheck"),
+  subtitle: () => "First Paycheck" + (DATA ? " · " + DATA.standard : ""),
+  collect: buildReportSections,
+});
+document.write(DavisExport.buttonHTML());
+
+document.title = DATA.title + " — First Paycheck";
+applyLanguageClasses();
+if (state.currentStop === -1) goToTitle();
+else if (state.currentStop >= DATA.stops.length) goToClosing();
+else goToStop(state.currentStop);
+</script>
+</body>
+</html>

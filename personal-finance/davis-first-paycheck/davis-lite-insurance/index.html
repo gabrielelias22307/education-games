@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Davis and the Thing That Has Not Happened — First Paycheck</title>
+<meta name="description" content="An interactive introduction to insurance, risk, and Virginia's coverage rules for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.14a through 14d.">
+<meta name="theme-color" content="#0f1419">
+<style>
+/* ================================================
+   RESET + BASE
+   ================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f1419;
+  color: #e8e8ec;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:root { --accent: #6B7A99; --accent-soft: rgba(107, 122, 153, 0.10); }
+
+/* ================================================
+   LAYOUT
+   ================================================ */
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top:    calc(16px + env(safe-area-inset-top, 0px));
+  padding-right:  calc(16px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left:   calc(16px + env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+}
+
+/* ================================================
+   HEADER / NAVIGATION / PROGRESS
+   ================================================ */
+.header {
+  padding: 12px 8px;
+  border-bottom: 1px solid #2a2f38;
+  margin-bottom: 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a8290;
+  font-weight: 600;
+}
+.header-title .accent { color: var(--accent); }
+
+.home-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid #2a2f38; background: #1a1e25; color: #7a8290;
+  font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+
+.lang-toggle {
+  background: #1a1e25; color: #e4e7ec; border: 1px solid #3a3f48;
+  padding: 7px 13px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  border-radius: 20px; cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  font-family: inherit;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress-stamps { display: flex; gap: 6px; flex-wrap: wrap; }
+.stamp {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #3a3f48; background: #1a1e25; color: #5a6170;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; transition: all .3s;
+}
+.stamp.completed { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stamp.current {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stop-nav {
+  width: 100%; display: flex; gap: 6px; overflow-x: auto;
+  padding: 10px 0 4px 0; border-top: 1px solid #2a2f38; margin-top: 10px;
+  scrollbar-width: thin;
+}
+.stop-nav::-webkit-scrollbar { height: 6px; }
+.stop-nav::-webkit-scrollbar-thumb { background: #3a3f48; border-radius: 3px; }
+.nav-stop {
+  flex: 0 0 auto; background: #1a1e25; color: #8a929d;
+  border: 1px solid #2a2f38; padding: 7px 13px; font-size: 12px;
+  font-weight: 600; border-radius: 16px; cursor: pointer; transition: all .2s;
+  white-space: nowrap; font-family: inherit; min-height: 34px;
+}
+.nav-stop:hover:not(:disabled) { border-color: var(--accent); color: #e4e7ec; }
+.nav-stop.completed { border-color: #3a5c4d; color: #c9ded3; }
+.nav-stop.current {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.nav-stop:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ================================================
+   SCREEN SYSTEM
+   ================================================ */
+.screen { animation: fadeIn .45s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================
+   CARDS
+   ================================================ */
+.card {
+  background: #1a1e25; border: 1px solid #2a2f38;
+  border-radius: 12px; padding: 24px; margin-bottom: 18px;
+}
+.card.accent { border-left: 4px solid var(--accent); }
+
+.title-hero {
+  text-align: center; padding: 40px 24px;
+  background: linear-gradient(160deg, #171c24 0%, #0f1419 100%);
+  border: 1px solid #2a2f38; border-radius: 16px; margin-bottom: 20px;
+}
+.title-kicker {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 14px;
+}
+.title-main { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.title-sub { font-size: 16px; color: #9aa3b0; max-width: 560px; margin: 0 auto; }
+.figures-note {
+  margin: 14px auto 0; max-width: 480px;
+  font-size: 12.5px; line-height: 1.55; color: #7a8290; font-style: italic;
+}
+.title-standard {
+  display: inline-block; margin-top: 18px; padding: 6px 14px;
+  border: 1px solid #3a3f48; border-radius: 20px;
+  font-size: 11px; letter-spacing: 1.5px; color: #7a8290; text-transform: uppercase;
+}
+
+/* ================================================
+   ILLUSTRATIONS
+   Images are optional. If a file is missing, the whole
+   figure removes itself so the activity still works.
+   ================================================ */
+.game-figure {
+  margin: 0 0 18px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a2f38;
+  background: #15181e;
+}
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keeps a tall illustration from pushing the reading off screen */
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+.game-figure figcaption {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8a929d;
+  font-style: italic;
+  border-top: 1px solid #2a2f38;
+}
+.game-figure.hero { margin-bottom: 20px; }
+.game-figure.hero img { max-height: 360px; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+
+/* ================================================
+   DAVIS'S VOICE
+   ================================================ */
+.davis-voice {
+  font-style: italic; color: #b4c1d1;
+  padding: 16px 20px 16px 48px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0; margin: 16px 0; position: relative;
+}
+.davis-voice::before {
+  content: "\270E"; position: absolute; left: 18px; top: 15px;
+  font-size: 20px; color: var(--accent); font-style: normal;
+}
+
+/* ================================================
+   DISPATCH (FIELD NOTES) CARD
+   ================================================ */
+.dispatch {
+  background: #f5f1e8; color: #2a2419; border-radius: 8px;
+  padding: 24px; margin: 20px 0; position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.dispatch::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+  border-radius: 8px 8px 0 0;
+}
+.dispatch-header {
+  border-bottom: 1px solid #c9bfa8; padding-bottom: 12px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.dispatch-label {
+  font-size: 11px; letter-spacing: 3px; font-weight: 700;
+  color: var(--accent); text-transform: uppercase;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+.dispatch-timestamp { font-size: 12px; color: #6b6356; font-family: "Courier New", monospace; }
+.dispatch-title { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.dispatch-body { font-size: 16px; line-height: 1.75; color: #3a3327; overflow-wrap: break-word; }
+.dispatch-body p { margin-bottom: 12px; }
+.dispatch-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   GLOSSARY TERMS + POPUP CARD
+   ================================================ */
+.def-term {
+  font-weight: 700; color: #8a5a12; cursor: pointer;
+  border-bottom: 2px dotted #c19a4b; padding: 0 1px;
+}
+.def-term:hover { background: rgba(193,154,75,.18); border-radius: 3px; }
+.davis-voice .def-term, .card .def-term, .oneness .def-term {
+  color: var(--accent); border-bottom-color: var(--accent);
+}
+.def-card {
+  position: absolute; z-index: 9999; width: 320px; max-width: calc(100vw - 24px);
+  background: #15181e; border: 2px solid var(--accent); border-radius: 12px;
+  padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.65); color: #e8e8ec;
+}
+.def-card-close {
+  position: absolute; top: 8px; right: 10px; background: none; border: none;
+  color: #7a8290; font-size: 20px; cursor: pointer; line-height: 1;
+}
+.def-card-kind {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 6px;
+}
+.def-card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.def-card-def { font-size: 14px; color: #c9d1dc; margin-bottom: 10px; line-height: 1.55; }
+.def-card-es {
+  font-size: 13px; color: #a8b8c8; font-style: italic;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+}
+
+/* ================================================
+   FACT STRIP
+   ================================================ */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+.fact {
+  background: #15181e; border: 1px solid #2a2f38;
+  border-radius: 10px; padding: 14px 16px;
+}
+.fact-k {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 5px;
+}
+.fact-v { font-size: 15px; color: #dfe4ea; line-height: 1.5; }
+
+/* ================================================
+   SPANISH TRANSLATION BLOCKS
+   ================================================ */
+.es-translation {
+  display: none; margin-top: 14px; padding: 12px 14px;
+  background: rgba(184,136,67,.10); border-left: 3px solid var(--accent);
+  border-radius: 6px; font-style: italic; color: #3a2f1f;
+}
+.davis-voice .es-translation, .card .es-translation, .oneness .es-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.es-translation .es-flag { display: inline-block; font-style: normal; margin-right: 6px; font-size: 14px; }
+.es-translation .es-title {
+  display: block; font-size: 15px; font-weight: 700; font-style: normal;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .es-translation .es-title,
+.card .es-translation .es-title,
+.oneness .es-translation .es-title { color: var(--accent); }
+.es-translation p { margin: 0 0 8px 0; line-height: 1.55; }
+.es-translation p:last-child { margin-bottom: 0; }
+body.spanish-on .es-translation { display: block; }
+body.spanish-on #lang-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* ================================================
+   DARI TRANSLATION BLOCKS
+   Dari is written right to left in Perso-Arabic
+   script. The font stack is deliberately all
+   system fonts so the games still work offline:
+   Windows has Tahoma and Segoe UI, macOS and iOS
+   have Geeza Pro, ChromeOS and Android have the
+   Noto Arabic faces.
+   ================================================ */
+.fa-translation {
+  display: none; margin-top: 14px; padding: 12px 16px;
+  background: rgba(184,136,67,.10); border-right: 3px solid var(--accent);
+  border-radius: 6px; color: #3a2f1f;
+  direction: rtl; text-align: right;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+  font-size: 16px; line-height: 1.9;
+  /* Davis's voice is italic; Perso-Arabic script should not be slanted,
+     so this block opts out of whatever it is nested inside. */
+  font-style: normal;
+}
+.davis-voice .fa-translation, .card .fa-translation, .oneness .fa-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.fa-translation .fa-flag {
+  display: inline-block; margin-left: 8px; font-size: 11px;
+  font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 10px;
+  background: rgba(0,0,0,.10); color: inherit; opacity: .75;
+  vertical-align: middle;
+}
+.fa-translation .fa-title {
+  display: block; font-size: 16px; font-weight: 700;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .fa-translation .fa-title,
+.card .fa-translation .fa-title,
+.oneness .fa-translation .fa-title { color: var(--accent); }
+.fa-translation p { margin: 0 0 9px 0; line-height: 1.9; }
+.fa-translation p:last-child { margin-bottom: 0; }
+/* Terms bolded in the English keep their emphasis in the Dari */
+.fa-translation strong { font-weight: 700; }
+body.dari-on .fa-translation { display: block; }
+body.dari-on #dari-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.def-card-fa {
+  font-size: 15px; color: #a8b8c8;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+  direction: rtl; text-align: right; line-height: 1.85;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   ================================================ */
+.gate {
+  background: #15181e; border: 2px dashed var(--accent);
+  border-radius: 12px; padding: 22px; margin: 22px 0;
+}
+.gate-header {
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.gate-question { font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+.gate-options { display: flex; flex-direction: column; gap: 10px; }
+.gate-option {
+  background: #1f242d; border: 1.5px solid #3a3f48; color: #e8e8ec;
+  padding: 14px 18px; border-radius: 8px; text-align: left; font-size: 15px;
+  cursor: pointer; transition: all .2s; font-family: inherit; line-height: 1.5;
+  min-height: 46px; display: flex; align-items: center;
+}
+.gate-option:hover:not(:disabled) { border-color: var(--accent); background: #262b35; }
+.gate-option.wrong { border-color: #c06060; background: rgba(192,96,96,.10); animation: shake .4s; }
+.gate-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.gate-feedback {
+  margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+  font-size: 14.5px; line-height: 1.6; display: none;
+}
+.gate-feedback.hint { background: rgba(192,96,96,.10); color: #e8a8a8; border-left: 3px solid #c06060; }
+.gate-feedback.pass { background: var(--accent-soft); color: #b8dccc; border-left: 3px solid var(--accent); }
+
+/* ================================================
+   ONENESS / WE ARE ONE CARD
+   ================================================ */
+.oneness {
+  background: linear-gradient(135deg, #15181e 0%, #1f242d 100%);
+  border: 1px solid var(--accent); border-radius: 12px;
+  padding: 26px; margin: 22px 0;
+}
+.oneness-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.oneness-title { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+.oneness-body { font-size: 15.5px; color: #c9d1dc; line-height: 1.75; }
+.oneness-body p { margin-bottom: 10px; }
+.oneness-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   RESPECT NOTE
+   ================================================ */
+.respect {
+  background: #15181e; border: 1px solid #2a2f38; border-left: 4px solid #c19a4b;
+  border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 18px 0;
+  font-size: 14.5px; color: #b8c0cb; line-height: 1.65;
+}
+.respect strong { color: #d9b76a; }
+
+/* ================================================
+   VOCAB PREVIEW
+   ================================================ */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.vocab-chip {
+  background: #15181e; border: 1px solid #2a2f38; border-radius: 10px;
+  padding: 12px 14px;
+}
+.vocab-chip-term { font-weight: 700; color: var(--accent); font-size: 15px; margin-bottom: 3px; }
+.vocab-chip-def { font-size: 13.5px; color: #a8b0bc; line-height: 1.5; }
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+.btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .2s;
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; border: 1.5px solid #3a3f48; color: #c9d1dc; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ================================================
+   FINAL REVIEW QUIZ
+   ================================================ */
+.quiz-q { background: #15181e; border: 1px solid #2a2f38; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.quiz-num {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.quiz-text { font-size: 16.5px; font-weight: 600; margin-bottom: 14px; }
+.quiz-why {
+  margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+  background: var(--accent-soft); color: #b8dccc; font-size: 14.5px;
+  line-height: 1.6; display: none; border-left: 3px solid var(--accent);
+}
+.score-box { text-align: center; padding: 32px 24px; }
+.score-num { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+.score-label { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a8290; margin-top: 8px; }
+.score-msg { font-size: 16px; color: #c9d1dc; margin-top: 16px; }
+
+/* ================================================
+   MOBILE RESPONSIVE
+   ================================================ */
+@media (max-width: 640px) {
+  .app { padding-left: 12px; padding-right: 12px; }
+  .title-main { font-size: 26px; }
+  .title-hero { padding: 30px 18px; }
+  .card, .dispatch, .oneness { padding: 18px; }
+  .section-title { font-size: 20px; }
+  .dispatch-title { font-size: 19px; }
+  .dispatch-body { font-size: 15.5px; }
+  .facts { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .btn-row { flex-direction: column; }
+  .lang-toggle { padding: 6px 9px; font-size: 11px; }
+  .fa-translation { padding: 10px 13px; font-size: 15px; }
+  .header-title { font-size: 11px; letter-spacing: 1.5px; }
+  .es-translation { padding: 10px 12px; font-size: 14px; }
+  .score-num { font-size: 42px; }
+  /* Let illustrations show more of themselves on a narrow screen
+     rather than cropping hard to a fixed height */
+  .game-figure img, .game-figure.hero img { max-height: 240px; }
+  .game-figure figcaption { padding: 9px 13px; font-size: 12.5px; }
+}
+
+/* ================================================
+   SOUND CONTROL
+   ================================================ */
+.davis-sound-btn {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s, opacity .18s;
+}
+.davis-sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-sound-btn .ds-icon { font-size: 15px; line-height: 1; }
+.davis-sound-btn.fx-only { color: #b9c0cc; }
+.davis-sound-btn.muted { opacity: .62; color: #8b93a1; }
+
+/* Keep the button clear of the last button on the page. */
+.app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 560px) {
+  .davis-sound-btn { padding: 8px 13px; font-size: 11px; }
+  .davis-sound-btn .ds-text { display: none; }  /* icon only on phones */
+}
+
+/* ================================================
+   EXPORT + REFLECTION
+   ================================================ */
+.davis-export-btn {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s;
+}
+.davis-export-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-export-btn.inline {
+  position: static;
+  box-shadow: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #10141a;
+  font-size: 14px;
+  padding: 13px 22px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+/* -- the reflection box -- */
+.reflect-card textarea {
+  width: 100%;
+  min-height: 130px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3f48;
+  background: #14181e;
+  color: #e8e8ec;
+  font-family: inherit;
+  font-size: 15.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.reflect-card textarea:focus { outline: none; border-color: var(--accent); }
+.reflect-starter {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--accent);
+  font-style: italic;
+}
+.reflect-saved {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7a8290;
+  min-height: 17px;
+}
+
+/* -- the panel -- */
+.dx-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8, 10, 14, 0.72);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.dx-overlay.show { display: flex; }
+.dx-modal {
+  position: relative;
+  width: 100%; max-width: 520px;
+  max-height: 88vh; overflow-y: auto;
+  background: #171b22;
+  border: 1px solid #2a2f38;
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.dx-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 32px; height: 32px;
+  background: none; border: none; color: #7a8290;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.dx-close:hover { color: var(--accent); }
+.dx-title { font-size: 21px; font-weight: 800; color: #f2f4f8; }
+.dx-sub { margin-top: 7px; font-size: 14.5px; color: #9aa3b0; line-height: 1.6; }
+.dx-label {
+  display: block; margin-top: 18px; margin-bottom: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #8a93a2;
+}
+.dx-input, .dx-text {
+  width: 100%; padding: 11px 13px;
+  border-radius: 9px; border: 1px solid #3a3f48;
+  background: #10141a; color: #e8e8ec;
+  font-family: inherit; font-size: 15px;
+}
+.dx-text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+.dx-input:focus, .dx-text:focus { outline: none; border-color: var(--accent); }
+.dx-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.dx-btn {
+  flex: 1 1 160px;
+  padding: 13px 16px; min-height: 46px;
+  border-radius: 10px; border: 1px solid #3a3f48;
+  background: #1d222a; color: #e8e8ec;
+  font-family: inherit; font-size: 14.5px; font-weight: 700;
+  cursor: pointer;
+}
+.dx-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dx-btn.primary { background: var(--accent); border-color: var(--accent); color: #10141a; }
+.dx-btn.primary:hover { color: #10141a; filter: brightness(1.08); }
+
+/* -- the printed sheet -- */
+#dx-print { display: none; }
+@media print {
+  /* The games are dark-themed, and html keeps its own background
+     past the end of the body — which prints as a black bar down
+     the rest of the sheet. Nobody wants that on paper. */
+  html { background: #fff !important; }
+  body.dx-printing > *:not(#dx-print) { display: none !important; }
+  body.dx-printing #dx-print { display: block !important; }
+  body.dx-printing {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+  .dx-sheet { font-family: Georgia, "Times New Roman", serif; color: #111; max-width: 100%; }
+  .dx-head { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 16px; }
+  .dx-kicker { font-size: 9pt; letter-spacing: 1.4px; text-transform: uppercase; color: #555; }
+  .dx-sheet h1 { font-size: 19pt; margin: 4px 0 6px; }
+  .dx-meta { font-size: 11pt; color: #333; }
+  .dx-h2 {
+    font-size: 10pt; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #444; margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 1px solid #bbb;
+  }
+  .dx-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 4px; }
+  .dx-fact { font-size: 11pt; }
+  .dx-fact span { color: #555; }
+  .dx-fact strong { margin-left: 6px; }
+  .dx-q { margin: 0 0 11px; padding-left: 10px; border-left: 3px solid #ccc; page-break-inside: avoid; }
+  .dx-q.ok { border-left-color: #2e7d4f; }
+  .dx-q.no { border-left-color: #a33; }
+  .dx-qt { font-size: 11.5pt; font-weight: bold; }
+  .dx-n { display: inline-block; min-width: 20px; color: #777; font-weight: normal; }
+  .dx-a, .dx-c { font-size: 11pt; margin-top: 3px; }
+  .dx-c { color: #a33; }
+  .dx-why { font-size: 10pt; color: #555; margin-top: 3px; font-style: italic; }
+  .dx-tag { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; }
+  .dx-tag.ok { color: #2e7d4f; }
+  .dx-tag.no { color: #a33; }
+  .dx-prompt { font-size: 11pt; font-style: italic; color: #444; margin-bottom: 6px; }
+  .dx-written {
+    font-size: 11.5pt; line-height: 1.6;
+    border: 1px solid #ccc; padding: 10px 12px; min-height: 70px;
+  }
+  .dx-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 9pt; color: #666; }
+}
+
+@media (max-width: 560px) {
+  .davis-export-btn { padding: 8px 12px; font-size: 11px; }
+}
+
+/* The hub link borrows the home button's shape so the header keeps
+   one visual language. */
+a.home-btn { text-decoration: none; }
+a.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+a.btn.ghost { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- Sound: synthesised in the browser, no audio files. -->
+<script>
+/* ================================================================
+   DAVIS SOUND ENGINE
+   One shared audio system for every Davis game.
+
+   Everything here is synthesised in the browser with the Web Audio
+   API. There are no .mp3 files, no downloads, and no network calls,
+   which is the only way this survives a school laptop with no
+   speaker permission, an offline Chromebook, and a Canvas iframe all
+   at once. The whole engine is about 15 KB of text.
+
+   HOW SOUND IS ALLOWED TO START
+   Browsers refuse to play audio until the user has interacted with
+   the page. That is not a bug we can code around, so the engine arms
+   itself on the first click, tap, or keypress and starts the music
+   then. Before that first touch the page is silent no matter what
+   the settings say.
+
+   THE THREE MODES
+   The speaker button cycles: everything -> effects only -> silent.
+   In a room with thirty laptops, "effects only" is the setting a
+   teacher actually reaches for, so it gets its own stop on the dial
+   rather than being buried in a menu.
+
+   TWO SEPARATE PATHS
+   The music and the sound effects run through their own buses, their
+   own reverbs, and their own lists of sounding notes. They are kept
+   apart on purpose: sharing any of the three lets a fanfare change
+   the volume of the music, or lets a music fade cut a fanfare in
+   half. Both of those happened while this was being built.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  /* ---- Volume. Deliberately low; laptop speakers are harsh. ---- */
+  const MASTER_VOL = 0.75;   // everything, after the mode gate
+  const BED_VOL    = 0.34;   // the looping music underneath
+  const FX_VOL     = 0.90;   // clicks, chimes, stings
+
+  const MODES = ["all", "fx", "off"];
+  const STORE_KEY = "davis-sound-mode";
+
+  /* ================================================================
+     STATE
+     ================================================================ */
+  let ctx = null;
+  let ctxFailed = false;  // give up quietly rather than throw per note
+  let master = null;
+  let bedBus = null;      // music only
+  let fxBus = null;       // effects only
+  const verbs = {};       // convolvers cached by tail length
+  let mode = readMode();
+  let armed = false;      // has a user gesture unlocked the context?
+  let hidden = false;     // is the tab in the background?
+  let inited = false;
+  let palette = null;
+  let bedTimer = null;
+  let bedStep = 0;
+  let nextNoteTime = 0;
+  let bedWet = null;      // the bed's reverb send, built once per bed
+  let droneOsc = null;    // one continuous oscillator, not one per bar
+  let droneGain = null;
+  let stopTimer = null;
+  // Two lists, never one. Stopping the music must not stop a chime
+  // that happens to be ringing at the same moment.
+  const liveBed = new Set();
+  const liveFx = new Set();
+
+  function readMode() {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (MODES.indexOf(saved) !== -1) return saved;
+    } catch (e) { /* storage blocked — fall through to the default */ }
+    return "all";
+  }
+  function writeMode() {
+    try { localStorage.setItem(STORE_KEY, mode); } catch (e) { /* fine */ }
+  }
+
+  /* ================================================================
+     GRAPH
+     ================================================================ */
+  function getCtx() {
+    if (ctxFailed) return null;
+    if (!ctx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) { ctxFailed = true; return null; }
+      try {
+        ctx = new AC();
+      } catch (e) {
+        // Chrome throws past the per-document context limit. A page
+        // with no sound is fine; a page that throws on every note is
+        // not, so stop trying.
+        ctxFailed = true;
+        return null;
+      }
+
+      master = ctx.createGain();
+      master.gain.value = MASTER_VOL;
+
+      // Nothing in these palettes is meant to be felt rather than
+      // heard. Rolling off the bottom keeps sub-bass out of the
+      // limiter, where it would duck the parts students can actually
+      // hear on a Chromebook speaker.
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 72;
+
+      // A gentle ceiling. Students wear cheap headphones and a
+      // stacked chord plus a chime can otherwise clip into a crackle.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 12;
+      limiter.ratio.value = 6;
+      limiter.attack.value = 0.004;
+      limiter.release.value = 0.18;
+
+      master.connect(hp);
+      hp.connect(limiter);
+      limiter.connect(ctx.destination);
+
+      bedBus = ctx.createGain();
+      bedBus.gain.value = mode === "all" ? BED_VOL : 0;
+      bedBus.connect(master);
+
+      fxBus = ctx.createGain();
+      fxBus.gain.value = mode === "off" ? 0 : FX_VOL;
+      fxBus.connect(master);
+    }
+    return ctx;
+  }
+
+  function resume() {
+    if (!ctx || hidden) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && r.catch) r.catch(() => { /* nothing useful to do */ });
+    }
+  }
+
+  /* One convolver per distinct tail length, built once and reused.
+     Building an impulse response per note is what makes browser audio
+     stutter, and a single shared one made every palette's `reverb`
+     setting meaningless. */
+  function verb(secs) {
+    const c = getCtx();
+    if (!c) return null;
+    const key = Math.round((secs || 2.6) * 2) / 2;   // half-second buckets
+    if (!verbs[key]) {
+      const conv = c.createConvolver();
+      const len = Math.floor(c.sampleRate * key);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      conv.buffer = buf;
+      verbs[key] = conv;
+    }
+    return verbs[key];
+  }
+
+  function track(node, bed) {
+    const set = bed ? liveBed : liveFx;
+    set.add(node);
+    node.onended = () => set.delete(node);
+  }
+
+  /* ================================================================
+     VOICES
+     `bed` marks a note as part of the music, so that stopping the
+     music does not also stop sound effects.
+     ================================================================ */
+  function tone(out, freq, at, dur, vol, wave, detune, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "sine";
+    osc.frequency.value = freq;
+    osc.detune.value = detune || 0;
+    const peak = Math.max(0.0001, vol);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.35);
+    g.gain.setValueAtTime(peak, at + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + dur + 0.05);
+    track(osc, bed);
+  }
+
+  function pluck(out, freq, at, decay, vol, wave, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + decay + 0.05);
+    track(osc, bed);
+  }
+
+  /* Noise beds for percussion, built once. A fresh AudioBuffer per
+     drum hit is thousands of allocations over a class period, on the
+     exact hardware this engine exists to be kind to. */
+  const noiseCache = {};
+  function noiseBuffer(curve) {
+    const c = getCtx();
+    const key = String(curve);
+    if (!noiseCache[key]) {
+      const len = Math.ceil(c.sampleRate);          // one second, reused
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      noiseCache[key] = buf;
+    }
+    return noiseCache[key];
+  }
+
+  // "noise" for skin and shaker, "pitched" for drums with a tuned
+  // body, "wood" for clave and block.
+  function hit(out, freq, at, decay, vol, kind, bed) {
+    const c = getCtx(); if (!c) return;
+    if (kind === "pitched") {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq * 2.2, at);
+      osc.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+      osc.connect(g); g.connect(out);
+      osc.start(at); osc.stop(at + decay + 0.05);
+      track(osc, bed);
+      return;
+    }
+    const src = c.createBufferSource();
+    const filt = c.createBiquadFilter();
+    const g = c.createGain();
+    src.buffer = noiseBuffer(kind === "wood" ? 4 : 1.8);
+    filt.type = "bandpass";
+    filt.frequency.value = freq;
+    filt.Q.value = kind === "wood" ? 4 : 2.2;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    src.connect(filt); filt.connect(g); g.connect(out);
+    src.start(at, 0, decay * 1.4);
+    track(src, bed);
+  }
+
+  /* ================================================================
+     THE AMBIENT BED
+     A lookahead scheduler. A timer wakes every 120 ms and schedules
+     any notes falling inside the next 400 ms, handing exact start
+     times to the audio clock. Scheduling straight from setInterval
+     instead would put every note on the JavaScript clock, which
+     drifts and stutters the moment the page does layout work.
+     ================================================================ */
+  const LOOKAHEAD_MS = 120;
+  const SCHEDULE_AHEAD = 0.4;
+  const MAX_STEPS_PER_TICK = 32;   // a stalled tab must not burst
+
+  function midiToHz(root, semis) {
+    return root * Math.pow(2, semis / 12);
+  }
+
+  function bedSend() {
+    const c = getCtx();
+    if (!bedWet) {
+      bedWet = c.createGain();
+      const rev = verb(palette.reverb);
+      bedWet.connect(rev);
+      rev.connect(bedBus);
+    }
+    bedWet.gain.value = palette.wetness == null ? 0.5 : palette.wetness;
+    return bedWet;
+  }
+
+  // One step of the pattern. Steps are eighth notes.
+  function scheduleStep(step, at) {
+    const p = palette;
+    if (!p) return;
+    const wet = bedSend();
+
+    const bar = 8;                       // eighth notes per bar
+    const inBar = step % bar;
+    const barNo = Math.floor(step / bar);
+
+    /* -- Pad: one slow chord per bar, changing every four bars -- */
+    if (inBar === 0) {
+      const prog = p.progression || [0];
+      const degree = prog[barNo % prog.length];
+      const dur = (60 / p.bpm) * 4 * 1.05;
+      (p.chord || [0, 7, 12]).forEach((iv, i) => {
+        const f = midiToHz(p.root, degree + iv);
+        // Two slightly detuned voices per note read as one warm
+        // instrument rather than two thin ones.
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7), p.padWave, -4, true);
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7) * 0.8, p.padWave, +5, true);
+      });
+    }
+
+    /* -- Motif: sparse, probabilistic, always in the scale.
+          The even-step test comes first so that `motifChance` means
+          what the palette file says it means; testing it after the
+          random draw silently halved every stated rate. -- */
+    if (inBar % 2 === 0 && p.motifChance && Math.random() < p.motifChance) {
+      const scale = p.scale;
+      const deg = scale[Math.floor(Math.random() * scale.length)];
+      const oct = 12 * (Math.random() < 0.35 ? 2 : 1);
+      pluck(wet, midiToHz(p.root, deg + oct), at, p.motifDecay, p.motifVol, p.motifWave, true);
+    }
+
+    /* -- Percussion: a fixed pattern, mixed well under the pad -- */
+    if (p.perc) {
+      const v = p.perc[inBar];
+      if (v) hit(bedBus, p.percFreq, at, p.percDecay, p.percVol * v, p.percKind, true);
+    }
+  }
+
+  /* A drone should be one unbroken note. Retriggering it every bar
+     gave it an envelope, and two copies at the same pitch overlapping
+     by a tenth of a bar phase-cancelled into an audible wow. */
+  function startDrone() {
+    const c = getCtx();
+    if (!palette.drone || droneOsc || !c) return;
+    droneGain = c.createGain();
+    droneGain.gain.setValueAtTime(0.0001, c.currentTime);
+    droneGain.gain.exponentialRampToValueAtTime(
+      Math.max(0.0001, palette.padVol * 0.9), c.currentTime + 3);
+    droneGain.connect(bedBus);
+    droneOsc = c.createOscillator();
+    droneOsc.type = "sine";
+    droneOsc.frequency.value = midiToHz(palette.root, -12);
+    droneOsc.connect(droneGain);
+    droneOsc.start();
+  }
+
+  function stopDrone(fade) {
+    if (!droneOsc || !ctx) return;
+    const osc = droneOsc, g = droneGain, now = ctx.currentTime;
+    droneOsc = null; droneGain = null;
+    try {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + fade);
+      osc.stop(now + fade + 0.1);
+    } catch (e) { try { osc.stop(); } catch (e2) { /* already stopped */ } }
+  }
+
+  function scheduler() {
+    const c = getCtx(); if (!c || hidden) return;
+    // Clamped so that a hand-edited palette cannot produce a zero or
+    // negative step and spin this loop forever.
+    const bpm = Math.min(200, Math.max(20, palette.bpm || 60));
+    const spb = 60 / bpm / 2;
+    let n = 0;
+    while (nextNoteTime < c.currentTime + SCHEDULE_AHEAD && n < MAX_STEPS_PER_TICK) {
+      scheduleStep(bedStep, nextNoteTime);
+      bedStep++;
+      nextNoteTime += spb;
+      n++;
+    }
+    // If the page stalled long enough to fall behind, skip forward
+    // rather than trying to play the notes it missed.
+    if (nextNoteTime < c.currentTime) nextNoteTime = c.currentTime + 0.05;
+  }
+
+  function startBed() {
+    if (bedTimer || !palette || mode !== "all" || !armed || hidden) return;
+    const c = getCtx(); if (!c) return;
+    // A restart must cancel any cleanup still pending from the last
+    // stop, or that timer fires a moment later and silences the notes
+    // this call just scheduled.
+    if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+    bedStep = 0;
+    nextNoteTime = c.currentTime + 0.12;
+    bedBus.gain.cancelScheduledValues(c.currentTime);
+    bedBus.gain.setValueAtTime(0.0001, c.currentTime);
+    bedBus.gain.exponentialRampToValueAtTime(BED_VOL, c.currentTime + 2.2);
+    startDrone();
+    scheduler();
+    bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+  }
+
+  function stopBed(fadeSecs) {
+    if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+    if (!ctx || !bedBus) return;
+    const f = fadeSecs == null ? 1.1 : fadeSecs;
+    const now = ctx.currentTime;
+    bedBus.gain.cancelScheduledValues(now);
+    bedBus.gain.setValueAtTime(Math.max(0.0001, bedBus.gain.value), now);
+    bedBus.gain.exponentialRampToValueAtTime(0.0001, now + f);
+    stopDrone(f);
+    // Let scheduled notes ring out under the fade rather than cutting
+    // them, which clicks. Only the music's notes — an effect that is
+    // sounding right now is none of this function's business.
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      liveBed.forEach((n) => { try { n.stop(); } catch (e) { /* done */ } });
+      liveBed.clear();
+      if (bedWet) { try { bedWet.disconnect(); } catch (e) { /* fine */ } bedWet = null; }
+    }, (f + 0.3) * 1000);
+  }
+
+  /* ================================================================
+     SOUND EFFECTS
+     Short, tuned to the current palette where it costs nothing, so a
+     correct answer in the Shinto module and a correct answer in the
+     credit card module do not sound identical.
+
+     The effects have their own reverb send. Sharing the music's send
+     wired one convolver into both buses, and from the first fanfare
+     onward the music played twice, the second time much louder.
+     ================================================================ */
+  let fxWet = null;
+  function fxOut() { getCtx(); return fxBus; }
+  function fxReverb() {
+    const c = getCtx(); if (!c) return fxBus;
+    if (!fxWet) {
+      fxWet = c.createGain();
+      fxWet.gain.value = 0.6;
+      const rev = verb(2.5);
+      fxWet.connect(rev);
+      rev.connect(fxBus);
+    }
+    return fxWet;
+  }
+  function canPlay() { return mode !== "off" && armed && !hidden && getCtx(); }
+  function tuned(semis) {
+    const r = palette ? palette.root : 220;
+    return midiToHz(r, semis) * 2;
+  }
+
+  const sfx = {
+    // Small click for ordinary buttons.
+    tap() {
+      if (!canPlay()) return;
+      const now = ctx.currentTime;
+      hit(fxOut(), 1800, now, 0.03, 0.16, "wood", false);
+      pluck(fxOut(), 720, now, 0.06, 0.07, "sine", false);
+    },
+
+    // Bigger movement — Begin, Next stop, Continue.
+    whoosh() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime, dur = 0.3;
+      const src = c.createBufferSource();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      src.buffer = noiseBuffer(1.5);
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(3400, now);
+      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+      g.gain.setValueAtTime(0.20, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filt); filt.connect(g); g.connect(fxOut());
+      src.start(now, 0, dur);
+      track(src, false);
+    },
+
+    // Correct: a rising third out of the game's own scale.
+    correct() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      const a = sc[0], b = sc[Math.min(2, sc.length - 1)];
+      [a, b, 12].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.075, 0.42, 0.20, "triangle", false);
+      });
+    },
+
+    // Wrong: soft, low, short. It marks the moment without scolding —
+    // these students get enough of that from other software.
+    wrong() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime;
+      const osc = c.createOscillator();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(196, now + 0.22);
+      filt.type = "lowpass"; filt.frequency.value = 500;
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      osc.connect(filt); filt.connect(g); g.connect(fxOut());
+      osc.start(now); osc.stop(now + 0.45);
+      track(osc, false);
+    },
+
+    // A stop unlocks.
+    unlock() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [sc[0], sc[Math.min(3, sc.length - 1)], 12, 19].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.09, 0.7, 0.17, "sine", false);
+      });
+    },
+
+    // Arriving somewhere new.
+    arrive() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [0, sc[Math.min(2, sc.length - 1)], 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + i * 0.14, 1.5, 0.13,
+             palette ? palette.padWave : "sine", i * 3, false);
+      });
+    },
+
+    // Finishing the whole module. The only sound allowed to feel big.
+    complete() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 2, 4, 7, 9];
+      const run = [sc[0], sc[Math.min(1, sc.length - 1)], sc[Math.min(2, sc.length - 1)],
+                   sc[Math.min(4, sc.length - 1)], 12, 12 + sc[Math.min(2, sc.length - 1)], 19];
+      run.forEach((s, i) => {
+        pluck(out, tuned(s), ctx.currentTime + i * 0.085, 0.9, 0.19, "triangle", false);
+      });
+      [0, 7, 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + 0.5, 2.2, 0.10, "sine", i * 4, false);
+      });
+    },
+
+    // Opening a definition card or a panel.
+    ui() {
+      if (!canPlay()) return;
+      pluck(fxOut(), 640, ctx.currentTime, 0.09, 0.075, "sine", false);
+    },
+
+    // A language toggle flips. Two languages, two directions.
+    toggle(on) {
+      if (!canPlay()) return;
+      const a = on ? 520 : 660, b = on ? 780 : 440;
+      pluck(fxOut(), a, ctx.currentTime, 0.12, 0.10, "sine", false);
+      pluck(fxOut(), b, ctx.currentTime + 0.07, 0.16, 0.09, "sine", false);
+    },
+  };
+
+  /* ================================================================
+     MODE CONTROL
+     ================================================================ */
+  function applyMode() {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    fxBus.gain.setTargetAtTime(mode === "off" ? 0 : FX_VOL, now, 0.06);
+    if (mode === "all") {
+      if (!bedTimer) startBed();
+      else bedBus.gain.setTargetAtTime(BED_VOL, now, 0.3);
+    } else {
+      stopBed(0.5);
+    }
+  }
+
+  function setMode(next) {
+    if (MODES.indexOf(next) === -1) return;
+    mode = next;
+    writeMode();
+    applyMode();
+    paintButtons();
+  }
+
+  function cycleMode() {
+    // The button is also a gesture, so this is a legitimate place to
+    // unlock audio for a student who arrived with sound turned off.
+    arm();
+    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    // Confirm the new setting audibly — silence is confusing feedback.
+    if (mode !== "off") sfx.ui();
+  }
+
+  const LABELS = {
+    all: { icon: "🔊", text: "Sound", title: "Music and effects on — click for effects only" },
+    fx:  { icon: "🔉", text: "Effects", title: "Effects only, music off — click to silence" },
+    off: { icon: "🔇", text: "Silent", title: "All sound off — click to turn everything on" },
+  };
+
+  function paintButtons() {
+    const l = LABELS[mode];
+    document.querySelectorAll("[data-davis-sound]").forEach((btn) => {
+      const icon = btn.querySelector(".ds-icon");
+      const text = btn.querySelector(".ds-text");
+      if (icon) icon.textContent = l.icon; else btn.textContent = l.icon;
+      if (text) text.textContent = l.text;
+      btn.title = l.title;
+      btn.setAttribute("aria-label", l.title);
+      btn.classList.toggle("muted", mode === "off");
+      btn.classList.toggle("fx-only", mode === "fx");
+    });
+  }
+
+  /* ================================================================
+     ARMING
+     Nothing may make a sound until the student has touched the page.
+     ================================================================ */
+  function arm() {
+    if (armed) return;
+    armed = true;
+    getCtx();
+    resume();
+    if (mode === "all") startBed();
+  }
+
+  function bindArm() {
+    const once = () => {
+      arm();
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+        document.removeEventListener(ev, once, true));
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+      document.addEventListener(ev, once, true));
+  }
+
+  /* The button is wired by delegation rather than by an inline
+     onclick, because a Canvas page served with a content policy that
+     forbids inline script would otherwise render a button that looks
+     live and does nothing. */
+  function bindButton() {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest("[data-davis-sound]")) cycleMode();
+    });
+  }
+
+  /* ================================================================
+     TAB VISIBILITY
+     Music from a tab a student switched away from is the fastest way
+     to get a whole class to mute their laptops permanently.
+     ================================================================ */
+  function bindVisibility() {
+    document.addEventListener("visibilitychange", () => {
+      hidden = !!document.hidden;
+      if (!ctx) return;
+      if (hidden) {
+        if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+        const s = ctx.suspend();
+        if (s && s.catch) s.catch(() => {});
+      } else if (mode !== "off") {
+        resume();
+        if (mode === "all" && armed && !bedTimer) {
+          // The audio clock froze while suspended, so the time
+          // already scheduled is still in the future. Rewinding it
+          // here re-scheduled notes on top of queued ones and made
+          // the drums flam every time a student came back to the tab.
+          nextNoteTime = Math.max(nextNoteTime, ctx.currentTime + 0.12);
+          bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+        }
+      }
+    });
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DEFAULTS = {
+    root: 220, scale: [0, 2, 4, 5, 7, 9, 11], bpm: 60,
+    chord: [0, 7, 12], progression: [0], drone: false,
+    padWave: "sine", padVol: 0.09,
+    motifWave: "triangle", motifVol: 0.10, motifDecay: 1.8, motifChance: 0.28,
+    perc: null, percFreq: 200, percVol: 0.10, percDecay: 0.18, percKind: "noise",
+    reverb: 2.6, wetness: 0.5,
+  };
+  function withDefaults(pal) {
+    return Object.assign({}, DEFAULTS, pal || {});
+  }
+
+  const DavisAudio = {
+    sfx: sfx,
+
+    /* Call once, with this game's palette. Safe to call again — the
+       all-in-one file has been known to. */
+    init(pal) {
+      palette = withDefaults(pal);
+      if (!inited) {
+        inited = true;
+        bindArm();
+        bindVisibility();
+        bindButton();
+      }
+      paintButtons();
+      // Games that place their button in the markup have not been
+      // parsed this far yet, so paint again once the document is up.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", paintButtons);
+      } else {
+        setTimeout(paintButtons, 0);
+      }
+      return DavisAudio;
+    },
+
+    /* Swap the palette — used by the all-in-one file, where one page
+       holds nine games. Rebuilt from the defaults rather than merged
+       onto the outgoing palette, so a game with no percussion never
+       inherits a drum pattern from the game before it. */
+    setPalette(pal) {
+      const wasPlaying = !!bedTimer;
+      stopBed(0.6);
+      palette = withDefaults(pal);
+      // Restart just after the old bed's cleanup, which releases the
+      // reverb send so the new palette can build its own.
+      if (wasPlaying) setTimeout(startBed, 950);
+    },
+
+    cycleMode: cycleMode,
+    setMode: setMode,
+    getMode() { return mode; },
+    stopBed: stopBed,
+    startBed: startBed,
+
+    /* The markup for the speaker button. Kept here so all the games
+       get the identical control without pasting HTML into each.
+
+       It renders the *current* mode, not a hardcoded speaker icon,
+       because a student who set this to Silent last lesson opens the
+       page with mode already restored from storage, and a button
+       reading "Sound" over a silent page is a bug they would report
+       as "the sound is broken." */
+    buttonHTML(extraClass) {
+      const l = LABELS[mode];
+      const cls = "davis-sound-btn " + (extraClass || "") +
+        (mode === "off" ? " muted" : mode === "fx" ? " fx-only" : "");
+      return '<button type="button" data-davis-sound class="' + cls + '" ' +
+        'title="' + l.title + '" aria-label="' + l.title + '">' +
+        '<span class="ds-icon">' + l.icon + '</span>' +
+        '<span class="ds-text">' + l.text + '</span></button>';
+    },
+  };
+
+  global.DavisAudio = DavisAudio;
+})(window);
+
+</script>
+<script>
+/* ================================================================
+   DAVIS EXPORT
+   One "Export my work" panel for every Davis game.
+
+   Two ways out, because school networks break in different ways:
+
+     Save as PDF   builds a clean printable sheet inside this same
+                   page and calls print(). The browser's own print
+                   dialog offers "Save as PDF" on every platform we
+                   care about. No popup window, so nothing for a
+                   popup blocker to eat, and no library to load.
+
+     Copy as text  puts a plain-text transcript on the clipboard for
+                   pasting into a Canvas submission box, a Google
+                   Doc, or an email. If the clipboard API is blocked
+                   — which it often is inside an LMS iframe — the
+                   text is shown in a selected textarea instead, so
+                   Ctrl+C still works. There is always a way out.
+
+   The game supplies a collect() function returning sections. This
+   module knows nothing about religions, governments, money or
+   geography; it only knows how to lay out what it is handed.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  const NAME_KEY = "davis-student-name";
+  let config = null;
+
+  function studentName() {
+    try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* fine */ }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Strip the glossary markup and any other tags out of a string that
+  // was written for the screen, so the printed sheet reads as prose.
+  function plain(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&#8217;|&rsquo;/g, "’")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function today() {
+    const d = new Date();
+    return d.toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  /* ================================================================
+     THE REPORT
+     collect() returns an array of sections:
+       { heading, rows:  [ {q, answer, correct, right, why} ] }
+       { heading, lines: [ {label, value} ] }
+       { heading, text:  "free writing", prompt: "the question" }
+     ================================================================ */
+  function gather() {
+    const name = (document.getElementById("dx-name") || {}).value;
+    if (name != null) saveName(name.trim());
+    return {
+      name: (name || studentName() || "").trim(),
+      title: config.title(),
+      subtitle: config.subtitle ? config.subtitle() : "",
+      date: today(),
+      sections: config.collect() || [],
+    };
+  }
+
+  /* -- Plain text, for pasting -------------------------------- */
+  function asText(r) {
+    const L = [];
+    const rule = (c) => c.repeat(58);
+    L.push(r.title.toUpperCase());
+    if (r.subtitle) L.push(r.subtitle);
+    L.push(rule("="));
+    L.push("Student: " + (r.name || "(no name given)"));
+    L.push("Date: " + r.date);
+    L.push("");
+
+    r.sections.forEach((sec) => {
+      L.push(rule("-"));
+      L.push(sec.heading.toUpperCase());
+      L.push(rule("-"));
+
+      if (sec.lines) {
+        sec.lines.forEach((ln) => L.push("  " + ln.label + ": " + plain(ln.value)));
+        L.push("");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          L.push((i + 1) + ". " + plain(row.q));
+          const mark = row.right === true ? "  [correct]"
+                     : row.right === false ? "  [incorrect]" : "";
+          L.push("   Your answer: " + (plain(row.answer) || "(not answered)") + mark);
+          if (row.right === false && row.correct) {
+            L.push("   Correct answer: " + plain(row.correct));
+          }
+          if (row.why) L.push("   Why: " + plain(row.why));
+          if (row.attempts && row.attempts.length > 1) {
+            L.push("   Tries before getting it: " + row.attempts.length);
+          }
+          L.push("");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) L.push(plain(sec.prompt));
+        L.push("");
+        L.push(plain(sec.text) || "(left blank)");
+        L.push("");
+      }
+    });
+    L.push(rule("="));
+    L.push("Exported from " + r.title + " on " + r.date + ".");
+    return L.join("\n");
+  }
+
+  /* -- Print sheet -------------------------------------------- */
+  function asPrintHTML(r) {
+    const h = [];
+    h.push('<div class="dx-sheet">');
+    h.push('<div class="dx-head">');
+    h.push('<div class="dx-kicker">' + esc(r.subtitle) + "</div>");
+    h.push("<h1>" + esc(r.title) + "</h1>");
+    h.push('<div class="dx-meta"><strong>' +
+      esc(r.name || "(no name given)") + "</strong> &nbsp;·&nbsp; " + esc(r.date) + "</div>");
+    h.push("</div>");
+
+    r.sections.forEach((sec) => {
+      h.push('<h2 class="dx-h2">' + esc(sec.heading) + "</h2>");
+
+      if (sec.lines) {
+        h.push('<div class="dx-facts">');
+        sec.lines.forEach((ln) => {
+          h.push('<div class="dx-fact"><span>' + esc(ln.label) + "</span><strong>" +
+            esc(plain(ln.value)) + "</strong></div>");
+        });
+        h.push("</div>");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          const cls = row.right === true ? "ok" : row.right === false ? "no" : "un";
+          h.push('<div class="dx-q ' + cls + '">');
+          h.push('<div class="dx-qt"><span class="dx-n">' + (i + 1) + "</span>" +
+            esc(plain(row.q)) + "</div>");
+          h.push('<div class="dx-a">Your answer: <strong>' +
+            esc(plain(row.answer) || "(not answered)") + "</strong>" +
+            (row.right === true ? ' <span class="dx-tag ok">correct</span>' :
+             row.right === false ? ' <span class="dx-tag no">incorrect</span>' : "") +
+            "</div>");
+          if (row.right === false && row.correct) {
+            h.push('<div class="dx-c">Correct answer: <strong>' +
+              esc(plain(row.correct)) + "</strong></div>");
+          }
+          if (row.why) h.push('<div class="dx-why">' + esc(plain(row.why)) + "</div>");
+          if (row.attempts && row.attempts.length > 1) {
+            h.push('<div class="dx-why">Tries before getting it: ' +
+              row.attempts.length + "</div>");
+          }
+          h.push("</div>");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) h.push('<div class="dx-prompt">' + esc(plain(sec.prompt)) + "</div>");
+        const body = plain(sec.text);
+        h.push('<div class="dx-written">' +
+          (body ? esc(body).replace(/\n/g, "<br>") : "<em>(left blank)</em>") + "</div>");
+      }
+    });
+
+    h.push('<div class="dx-foot">Exported from ' + esc(r.title) + " on " + esc(r.date) + ".</div>");
+    h.push("</div>");
+    return h.join("");
+  }
+
+  /* ================================================================
+     ACTIONS
+     ================================================================ */
+  function doPrint() {
+    const r = gather();
+    let host = document.getElementById("dx-print");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dx-print";
+      document.body.appendChild(host);
+    }
+    host.innerHTML = asPrintHTML(r);
+    document.body.classList.add("dx-printing");
+    // Give the browser a frame to lay the sheet out before the print
+    // dialog freezes the page.
+    setTimeout(() => {
+      try { global.print(); } catch (e) { /* nothing sensible to do */ }
+      setTimeout(() => document.body.classList.remove("dx-printing"), 400);
+    }, 60);
+  }
+
+  function doCopy(btn) {
+    const r = gather();
+    const text = asText(r);
+    const box = document.getElementById("dx-textbox");
+    if (box) { box.value = text; }
+
+    const done = (msg) => {
+      if (!btn) return;
+      const old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = msg;
+      setTimeout(() => { btn.textContent = old; }, 2200);
+    };
+
+    // The clipboard API needs a secure context and is often refused
+    // inside an LMS iframe, so the textarea is not a fallback so much
+    // as the reliable path with a shortcut in front of it.
+    if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done("Copied"),
+        () => { revealBox(); done("Select and copy"); }
+      );
+    } else {
+      revealBox();
+      done("Select and copy");
+    }
+  }
+
+  function revealBox() {
+    const wrap = document.getElementById("dx-textwrap");
+    const box = document.getElementById("dx-textbox");
+    if (wrap) wrap.style.display = "block";
+    if (box) { box.focus(); box.select(); }
+  }
+
+  /* ================================================================
+     PANEL
+     ================================================================ */
+  function open() {
+    let panel = document.getElementById("dx-panel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "dx-panel";
+      panel.className = "dx-overlay";
+      panel.innerHTML =
+        '<div class="dx-modal" role="dialog" aria-modal="true" aria-labelledby="dx-title">' +
+          '<button class="dx-close" type="button" aria-label="Close">&times;</button>' +
+          '<div class="dx-title" id="dx-title">Export my work</div>' +
+          '<p class="dx-sub">Put your name on it, then save it as a PDF or copy it as text ' +
+            "to paste where your teacher asked.</p>" +
+          '<label class="dx-label" for="dx-name">Your name</label>' +
+          '<input class="dx-input" id="dx-name" type="text" autocomplete="name" ' +
+            'placeholder="First and last name">' +
+          '<div class="dx-actions">' +
+            '<button class="dx-btn primary" type="button" id="dx-pdf">Save as PDF</button>' +
+            '<button class="dx-btn" type="button" id="dx-copy">Copy as text</button>' +
+          "</div>" +
+          '<div id="dx-textwrap" style="display:none;">' +
+            '<label class="dx-label" for="dx-textbox">Your work as text — copy all of this</label>' +
+            '<textarea class="dx-text" id="dx-textbox" readonly rows="9"></textarea>' +
+          "</div>" +
+        "</div>";
+      document.body.appendChild(panel);
+
+      panel.querySelector(".dx-close").onclick = close;
+      panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+      panel.querySelector("#dx-pdf").onclick = doPrint;
+      panel.querySelector("#dx-copy").onclick = function () { doCopy(this); };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && panel.classList.contains("show")) close();
+      });
+    }
+    const nameField = panel.querySelector("#dx-name");
+    nameField.value = studentName();
+    const wrap = panel.querySelector("#dx-textwrap");
+    if (wrap) wrap.style.display = "none";
+    panel.classList.add("show");
+    setTimeout(() => nameField.focus(), 40);
+  }
+
+  function close() {
+    const panel = document.getElementById("dx-panel");
+    if (panel) panel.classList.remove("show");
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DavisExport = {
+    init(cfg) {
+      config = cfg;
+      // Delegated, so a button rendered later still works, and so a
+      // page served with a policy that forbids inline script is not
+      // left with a button that looks live and does nothing.
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest) return;
+        if (e.target.closest("[data-davis-export]")) open();
+      });
+      return DavisExport;
+    },
+    open: open,
+    close: close,
+    asText() { return asText(gather()); },
+    buttonHTML(label, extraClass) {
+      return '<button type="button" data-davis-export class="davis-export-btn ' +
+        (extraClass || "") + '" title="Save or copy your answers">' +
+        "⬇︎ " + (label || "Export my work") + "</button>";
+    },
+  };
+
+  global.DavisExport = DavisExport;
+})(window);
+
+</script>
+<script>
+DavisAudio.init({"root":174.61,"scale":[0,2,3,5,7,9,10],"chord":[0,7,12],"progression":[0,0,0,-2],"bpm":54,"drone":true,"padWave":"sine","padVol":0.08,"motifWave":"sine","motifVol":0.07,"motifDecay":2.2,"motifChance":0.24,"perc":[0.6,0,0,0,0.6,0,0,0],"percFreq":800,"percVol":0.04,"percDecay":0.09,"percKind":"wood","reverb":2.4,"wetness":0.42});
+document.write(DavisAudio.buttonHTML());
+</script>
+
+
+<div class="app">
+
+  <!-- ============================================
+       HEADER + NAVIGATION + PROGRESS
+       ============================================ -->
+  <div class="header" id="game-header" style="display:none;">
+    <div class="header-top">
+      <div class="header-left">
+        <a class="home-btn hub-link" href="../index.html" title="All nine modules" aria-label="All nine modules">&#9776;</a>
+        <button class="home-btn" type="button" onclick="goToTitle()" title="Back to the start" aria-label="Back to the start">&#8962;</button>
+        <div class="header-title">DAVIS <span class="accent">&amp;</span> <span id="header-name"></span></div>
+        <button class="lang-toggle" id="lang-toggle" type="button" onclick="toggleSpanish()"
+                aria-label="Show Spanish translations" title="Show Spanish translations">
+          &#127760; <span id="lang-toggle-label">ES</span>
+        </button>
+        <!-- Independent of the Spanish button, so a student can show either
+             language, both, or neither. -->
+        <button class="lang-toggle" id="dari-toggle" type="button" onclick="toggleDari()"
+                aria-label="Show Dari translations" title="Show Dari translations · نمایش ترجمه دری">
+          &#127760; <span id="dari-toggle-label" lang="fa">دری</span>
+        </button>
+      </div>
+      <div class="progress-stamps" id="progress-stamps"></div>
+    </div>
+    <div class="stop-nav" id="stop-nav"></div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT — screens injected here
+       ============================================ -->
+  <div id="screen-container"></div>
+
+</div>
+
+<script>
+/* ================================================
+   RELIGION DATA
+   All content for this game lives in this one object.
+   A teacher can edit any string here without touching
+   the engine code below it.
+   ================================================ */
+const DATA = {
+  id: "insurance",
+  title: "Davis and the Thing That Has Not Happened",
+  headerName: "WHAT HAS NOT HAPPENED",
+  name: "Insurance",
+  tagline: "Virginia's minimum covers $25,000 of damage to someone else's car. The average new car costs $49,855.",
+  standard: "Virginia SOL · EPF.14a–d",
+  figuresAsOf: "August 2026",
+  color: "#6B7A99",
+  colorSoft: "rgba(107, 122, 153, 0.10)",
+  metaDesc: "An interactive introduction to insurance, risk, and Virginia's coverage rules for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.14a through 14d.",
+
+  essentialQuestion: "Why would you pay every month for something you hope never happens?",
+
+  respect:
+    "This module explains how insurance works. It is not financial advice, and nobody here knows your situation. " +
+    "Every number has a date on it, because insurance rules and prices change — several of these changed recently. " +
+    "The goal is that you can read your own policy and ask better questions.",
+
+  arrival: {
+    davis:
+      "My cousin got hit in a parking lot last month. Nobody was hurt, but the other car was wrecked. " +
+      "Everyone kept using words at him — deductible, limits, claim — and he did not know any of them. " +
+      "Neither did I. So I sat down and read an actual policy, which took a while.",
+    davisEs:
+      "<p>A mi primo lo chocaron en un estacionamiento el mes pasado. Nadie salió herido, pero el otro carro quedó destrozado. " +
+      "Todos le decían palabras — deducible, límites, reclamo — y él no conocía ninguna. " +
+      "Yo tampoco. Así que me senté a leer una póliza de verdad, y me tomó un rato.</p>",
+    davisDari:
+      "<p>ماه گذشته موتر بچه‌کاکایم در پارکینگ تصادف کرد. کسی زخمی نشد، اما موتر دیگر خراب شد. " +
+      "همه با او کلمه‌هایی می‌گفتند — مبلغ قابل کسر، حدود، ادعا — و او هیچ‌کدام را نمی‌دانست. " +
+      "من هم نمی‌دانستم. پس نشستم و یک پالیسی واقعی بیمه را خواندم، که وقت گرفت.</p>"
+  },
+
+  stops: [
+    {
+      short: "How it works",
+      label: "Stop One · How it works",
+      title: "Many people pay a little so one person is covered",
+      davis:
+        "I thought insurance was a company betting against me. It is closer to a group of strangers agreeing to catch each other. " +
+        "Everyone pays a small amount in. The few people who have a bad year get paid out of that pile. " +
+        "Once I saw it that way, the three numbers on the policy finally made sense.",
+      davisEs:
+        "<p>Yo pensaba que el seguro era una empresa apostando contra mí. Se parece más a un grupo de desconocidos que acuerdan cuidarse entre sí. " +
+        "Todos ponen una cantidad pequeña. Las pocas personas que tienen un año malo cobran de ese montón. " +
+        "Cuando lo vi así, los tres números de la póliza por fin tuvieron sentido.</p>",
+      davisDari:
+        "<p>فکر می‌کردم بیمه یعنی یک شرکت که علیه من شرط می‌بندد. اما بیشتر شبیه گروهی از مردم است که قبول می‌کنند همدیگر را بگیرند. " +
+        "همه مبلغ کوچکی می‌پردازند. آن چند نفری که سال بدی دارند، از همان توده پول پرداخت می‌شوند. " +
+        "وقتی این‌طور دیدمش، آن سه عدد روی پالیسی بالاخره معنا پیدا کرد.</p>",
+      facts: [
+        { k: "What it is", v: "Many people pay in. The few with a large loss are paid out of the pool" },
+        { k: "What you pay", v: "The premium — a set amount every month or every six months" },
+        { k: "What you pay first", v: "The deductible — your share before the company pays anything" },
+        { k: "Where it stops", v: "The coverage limit — the most the policy will pay for one event" }
+      ],
+      dispatch: {
+        label: "Field Notes · How it works",
+        timestamp: "Day 1",
+        title: "Pooling, and the three numbers that describe any policy",
+        body:
+          "Insurance is a group arrangement. A large number of people each pay a small amount into a pool. " +
+          "The few who suffer a large loss are paid out of that pool. That is <strong>risk</strong> pooling, " +
+          "and it is the entire idea. Most people pay in more than they take out. That is not a trick — " +
+          "it is what makes the money there for the person who needs it.<br><br>" +
+          "There are four ways to handle a risk. You can <strong>avoid</strong> it and not do the dangerous thing at all. " +
+          "You can <strong>reduce</strong> it — drive slower, put in a smoke alarm, lock the door. " +
+          "You can <strong>transfer</strong> it, which means paying someone else to carry the cost. That is insurance. " +
+          "Or you can <strong>accept</strong> it, keep the risk yourself, and pay the bill if it happens.<br><br>" +
+          "Insurance is only the transfer option. It does not make the accident less likely. " +
+          "It changes who pays for it. People often use more than one method at once — a locked door and a policy.<br><br>" +
+          "Three numbers describe any policy. The <strong>premium</strong> is what you pay to keep the policy running. " +
+          "The <strong>deductible</strong> is what you pay first when something happens, before the company pays anything. " +
+          "The <strong>coverage limit</strong> is the most the policy will ever pay for one event. Above the limit, the rest is yours.<br><br>" +
+          "Those numbers pull against each other. A higher deductible usually buys a lower premium, because you are " +
+          "agreeing to carry more of the loss yourself. A lower deductible costs more every month. " +
+          "Here are made-up numbers, just to show the shape: a $3,000 repair with a $1,000 deductible means you pay $1,000 " +
+          "and the company pays $2,000. The real question is not which choice is cheaper each month. " +
+          "It is which bill you could actually pay on the day it happens.",
+        titleEs: "El fondo común, y los tres números de cualquier póliza",
+        bodyEs:
+          "<p>El seguro es un arreglo de grupo. Muchas personas ponen una cantidad pequeña en un fondo común. " +
+          "Las pocas que sufren una pérdida grande cobran de ese fondo. Eso es juntar el <strong>riesgo</strong>, " +
+          "y es toda la idea. La mayoría paga más de lo que saca. No es un truco — " +
+          "es lo que hace que el dinero esté ahí para quien lo necesita.</p>" +
+          "<p>Hay cuatro maneras de manejar un riesgo. Puedes <strong>evitarlo</strong> y no hacer la cosa peligrosa. " +
+          "Puedes <strong>reducirlo</strong> — manejar más despacio, poner una alarma de humo, cerrar la puerta. " +
+          "Puedes <strong>transferirlo</strong>, que significa pagarle a otro para que cargue el costo. Eso es el seguro. " +
+          "O puedes <strong>aceptarlo</strong>, quedarte con el riesgo y pagar la cuenta si pasa.</p>" +
+          "<p>El seguro es solo la opción de transferir. No hace que el accidente sea menos probable. " +
+          "Cambia quién paga. La gente suele usar varios métodos a la vez — una puerta con llave y una póliza.</p>" +
+          "<p>Tres números describen cualquier póliza. La <strong>prima</strong> es lo que pagas para mantener la póliza. " +
+          "El <strong>deducible</strong> es lo que pagas primero cuando algo pasa, antes de que la compañía pague nada. " +
+          "El <strong>límite de cobertura</strong> es lo máximo que la póliza pagará por un evento. Arriba del límite, el resto es tuyo.</p>" +
+          "<p>Esos números jalan en contra uno del otro. Un deducible más alto normalmente compra una prima más baja, porque " +
+          "estás aceptando cargar más de la pérdida tú mismo. Un deducible más bajo cuesta más cada mes. " +
+          "Aquí van números inventados, solo para ver la forma: una reparación de $3,000 con un deducible de $1,000 significa que tú pagas $1,000 " +
+          "y la compañía paga $2,000. La pregunta real no es qué opción cuesta menos al mes. " +
+          "Es cuál cuenta podrías pagar de verdad el día que pase.</p>",
+        titleDari: "جمع کردن خطر، و سه عددی که هر پالیسی را توضیح می‌دهد",
+        bodyDari:
+          "<p>بیمه یک ترتیب گروهی است. شمار زیادی از مردم هر کدام مبلغ کوچکی را در یک صندوق مشترک می‌گذارند. " +
+          "آن چند نفری که زیان بزرگ می‌بینند، از همان صندوق پرداخت می‌شوند. به این کار جمع کردن <strong>خطر</strong> می‌گویند، " +
+          "و تمام ایده همین است. بیشتر مردم بیشتر از آنچه می‌گیرند می‌پردازند. این فریب نیست — " +
+          "همین است که پول را برای کسی که ضرورت دارد آماده نگه می‌دارد.</p>" +
+          "<p>چهار راه برای برخورد با خطر وجود دارد. می‌توانی از آن <strong>دوری کنی</strong> و کار خطرناک را اصلاً نکنی. " +
+          "می‌توانی آن را <strong>کم کنی</strong> — آهسته‌تر رانندگی کنی، زنگ خطر دود بگذاری، دروازه را قفل کنی. " +
+          "می‌توانی آن را <strong>انتقال بدهی</strong>، یعنی به کسی دیگر پول بدهی تا مصرف آن را به دوش بگیرد. این همان بیمه است. " +
+          "یا می‌توانی آن را <strong>بپذیری</strong>، خطر را خودت نگه داری و اگر پیش آمد، بل را بپردازی.</p>" +
+          "<p>بیمه فقط راه انتقال است. حادثه را کم‌احتمال‌تر نمی‌سازد. " +
+          "تنها تعیین می‌کند چه کسی می‌پردازد. مردم اغلب چند راه را با هم به کار می‌برند — هم قفل دروازه، هم پالیسی.</p>" +
+          "<p>سه عدد هر پالیسی را توضیح می‌دهد. <strong>حق بیمه</strong> پولی است که برای فعال نگه داشتن پالیسی می‌پردازی. " +
+          "<strong>مبلغ قابل کسر</strong> پولی است که هنگام حادثه اول خودت می‌پردازی، پیش از آنکه شرکت چیزی بپردازد. " +
+          "<strong>حد پوشش</strong> بیشترین مبلغی است که پالیسی برای یک حادثه می‌پردازد. بالاتر از آن حد، باقی به دوش توست.</p>" +
+          "<p>این عددها یکدیگر را می‌کشند. مبلغ قابل کسر بلندتر معمولاً حق بیمه پایین‌تر می‌آورد، چون " +
+          "قبول کرده‌ای بخش بیشتری از زیان را خودت به دوش بگیری. مبلغ قابل کسر پایین‌تر هر ماه گران‌تر تمام می‌شود. " +
+          "این عددها ساختگی است، فقط برای نشان دادن شکل کار: ترمیم ۳۰۰۰ دالری با مبلغ قابل کسر ۱۰۰۰ دالری یعنی تو ۱۰۰۰ دالر می‌پردازی " +
+          "و شرکت ۲۰۰۰ دالر. پرسش اصلی این نیست که کدام انتخاب در ماه ارزان‌تر است. " +
+          "پرسش این است که کدام بل را واقعاً می‌توانی در همان روز بپردازی.</p>"
+      },
+      gate: {
+        question: "A company offers you the same coverage with a higher deductible for a lower premium. What are you agreeing to?",
+        options: [
+          "Less protection overall, because the coverage limit drops too",
+          "To pay more of the loss yourself before the company pays anything",
+          "To pay nothing if you never file a claim",
+          "To let the company decide later how much it will pay"
+        ],
+        correctIndex: 1,
+        hint:
+          "The coverage limit is not what changed. Think about which number decides who pays the first part of a repair bill.",
+        pass:
+          "Right. A higher deductible means you carry more of the first part of any loss, so the company charges less each month. " +
+          "The trade only works if you could actually cover that first part on the day something happens."
+      }
+    },
+
+    {
+      short: "Run the numbers",
+      label: "Stop Two · Run the numbers",
+      title: "Fifty, one hundred, twenty-five",
+      davis:
+        "Two things surprised me. Virginia raised its minimum coverage in 2025, so old advice is now wrong. " +
+        "And an adult told me you can just pay a fee instead of buying insurance. That option was removed in 2024. " +
+        "The other surprise was the price for someone my age, which is not one number at all.",
+      davisEs:
+        "<p>Dos cosas me sorprendieron. Virginia subió su cobertura mínima en 2025, así que los consejos viejos ahora están mal. " +
+        "Y un adulto me dijo que puedes pagar una cuota en vez de comprar seguro. Esa opción se eliminó en 2024. " +
+        "La otra sorpresa fue el precio para alguien de mi edad, que no es un solo número.</p>",
+      davisDari:
+        "<p>دو چیز مرا حیران کرد. ویرجینیا در سال ۲۰۲۵ حد اقل پوشش خود را بلند برد، پس معلومات کهنه حالا غلط است. " +
+        "و یک بزرگسال به من گفت که می‌شود به جای خریدن بیمه یک فیس پرداخت. آن گزینه در سال ۲۰۲۴ برداشته شد. " +
+        "حیرانی دیگر قیمت برای کسی به سن من بود، که اصلاً یک عدد واحد نیست.</p>",
+      facts: [
+        { k: "Virginia minimum", v: "50/100/25 — raised from 25/50/20 on 1 January 2025" },
+        { k: "Also required now", v: "Uninsured and underinsured motorist coverage, at 50/100" },
+        { k: "The $500 fee", v: "Eliminated 1 July 2024. Insurance is mandatory in Virginia" },
+        { k: "Age 18, own policy", v: "Roughly $2,900 to $7,900 a year — about 2 to 3 times an adult" }
+      ],
+      dispatch: {
+        label: "Field Notes · Run the numbers",
+        timestamp: "Day 2",
+        title: "What Virginia requires, and what it costs at eighteen",
+        body:
+          "Virginia's minimum <strong>liability</strong> coverage is written as <strong>50/100/25</strong>. " +
+          "That is $50,000 for injuries to one person, $100,000 for all injuries in one accident, " +
+          "and $25,000 for damage to someone else's property. Those are three separate coverage limit numbers. " +
+          "They were raised from 25/50/20 on <strong>1 January 2025</strong>, so anything printed before that is out of date. " +
+          "Liability pays other people. It does not repair your own car.<br><br>" +
+          "<strong>Uninsured motorist</strong> and underinsured motorist coverage is now mandatory too, at 50/100. " +
+          "It covers you when the person who hit you has no policy, or a policy too small to cover what they did.<br><br>" +
+          "Read this part twice, because adults will tell you otherwise. Virginia used to let a driver pay a " +
+          "<strong>$500 uninsured motor vehicle fee</strong> and drive without insurance, at their own risk. " +
+          "That fee was eliminated on <strong>1 July 2024</strong>. Insurance is now mandatory in Virginia, full stop. " +
+          "Any website, worksheet, or older relative that says you can pay a fee instead is describing a rule that no longer exists. " +
+          "The fee was never insurance anyway — it bought no coverage at all.<br><br>" +
+          "Now the price. Sources put an 18-year-old on their own policy at roughly <strong>$2,900 to $7,900 a year</strong>. " +
+          "That is a range, not a typo, and it works out to about $242 to $658 a month. " +
+          "The same sources put an adult at roughly $1,974 to $3,151. Comparing the middle of each range, " +
+          "about $5,400 against about $2,563, a young driver pays somewhere near two to three times what an adult pays. " +
+          "The $5,000 spread inside the teen range depends on where you live, what you drive, how much coverage you buy, and your record.<br><br>" +
+          "Why so high? <strong>Underwriting</strong>. Before selling a policy, a company sorts people into groups by " +
+          "how much the group has cost to insure in the past. Drivers under 25 crash more often as a group, so the group price is higher. " +
+          "It is a group judgement, not a personal one. The single largest difference in price is whether a young driver " +
+          "is on their own policy or listed on a parent's or guardian's policy — not every student has that option, " +
+          "but where it exists it moves the number more than anything else on the list.<br><br>" +
+          "One more, because young renters skip it. <strong>Renters insurance</strong> runs about " +
+          "<strong>$153 to $276 a year</strong>, which is roughly $12.75 to $23 a month. What moves that price is the coverage limit " +
+          "you pick. The landlord's policy covers the building. Renters insurance covers your things inside it.",
+        titleEs: "Qué exige Virginia, y cuánto cuesta a los dieciocho",
+        bodyEs:
+          "<p>La cobertura mínima de <strong>responsabilidad civil</strong> en Virginia se escribe <strong>50/100/25</strong>. " +
+          "Eso es $50,000 por lesiones a una persona, $100,000 por todas las lesiones en un accidente, " +
+          "y $25,000 por daños a la propiedad de otro. Son tres límites de cobertura distintos. " +
+          "Subieron desde 25/50/20 el <strong>1 de enero de 2025</strong>, así que todo lo impreso antes de esa fecha está desactualizado. " +
+          "La responsabilidad civil paga a otras personas. No repara tu propio carro.</p>" +
+          "<p>La cobertura contra <strong>conductor sin seguro</strong> y con seguro insuficiente ahora también es obligatoria, a 50/100. " +
+          "Te cubre cuando quien te chocó no tiene póliza, o tiene una demasiado pequeña para lo que hizo.</p>" +
+          "<p>Lee esta parte dos veces, porque los adultos te dirán otra cosa. Virginia permitía pagar una " +
+          "<strong>cuota de $500 por vehículo sin seguro</strong> y manejar sin seguro, por tu cuenta y riesgo. " +
+          "Esa cuota se eliminó el <strong>1 de julio de 2024</strong>. El seguro ahora es obligatorio en Virginia, punto. " +
+          "Cualquier sitio web, hoja de trabajo o pariente mayor que diga que puedes pagar una cuota está describiendo una regla que ya no existe. " +
+          "Además, esa cuota nunca fue seguro — no compraba ninguna cobertura.</p>" +
+          "<p>Ahora el precio. Las fuentes ponen a un joven de 18 años en su propia póliza en unos <strong>$2,900 a $7,900 al año</strong>. " +
+          "Eso es un rango, no un error, y sale como $242 a $658 al mes. " +
+          "Las mismas fuentes ponen a un adulto en unos $1,974 a $3,151. Comparando el punto medio de cada rango, " +
+          "unos $5,400 contra unos $2,563, un conductor joven paga cerca de dos a tres veces lo que paga un adulto. " +
+          "La diferencia de $5,000 dentro del rango juvenil depende de dónde vives, qué manejas, cuánta cobertura compras y tu historial.</p>" +
+          "<p>¿Por qué tan alto? La <strong>evaluación de riesgo</strong>. Antes de vender una póliza, la compañía agrupa a las personas según " +
+          "cuánto ha costado asegurar a ese grupo en el pasado. Los conductores menores de 25 chocan más como grupo, así que el precio del grupo es más alto. " +
+          "Es un juicio de grupo, no personal. La mayor diferencia de precio es si un conductor joven " +
+          "tiene su propia póliza o está incluido en la de un padre o tutor — no todos los estudiantes tienen esa opción, " +
+          "pero donde existe mueve el número más que cualquier otra cosa.</p>" +
+          "<p>Una más, porque los inquilinos jóvenes la saltan. El <strong>seguro de inquilino</strong> cuesta como " +
+          "<strong>$153 a $276 al año</strong>, o sea unos $12.75 a $23 al mes. Lo que mueve ese precio es el límite de cobertura " +
+          "que eliges. La póliza del dueño cubre el edificio. El seguro de inquilino cubre tus cosas adentro.</p>",
+        titleDari: "ویرجینیا چه می‌خواهد، و در هجده سالگی چقدر تمام می‌شود",
+        bodyDari:
+          "<p>حد اقل پوشش <strong>مسئولیت</strong> در ویرجینیا این‌طور نوشته می‌شود: <strong>۵۰/۱۰۰/۲۵</strong>. " +
+          "یعنی ۵۰،۰۰۰ دالر برای زخم یک نفر، ۱۰۰،۰۰۰ دالر برای همه زخمی‌های یک حادثه، " +
+          "و ۲۵،۰۰۰ دالر برای خسارت به مال دیگران. این سه حد پوشش جدا از هم است. " +
+          "در تاریخ <strong>۱ جنوری ۲۰۲۵</strong> از ۲۵/۵۰/۲۰ بلند برده شد، پس هر چیزی که پیش از آن چاپ شده کهنه است. " +
+          "بیمه مسئولیت به مردم دیگر می‌پردازد. موتر خودت را ترمیم نمی‌کند.</p>" +
+          "<p>پوشش <strong>راننده بدون بیمه</strong> و راننده با بیمه ناکافی هم اکنون حتمی است، در سطح ۵۰/۱۰۰. " +
+          "این پوشش وقتی به کار می‌آید که کسی که به تو زده هیچ پالیسی ندارد، یا پالیسی‌اش برای جبران کافی نیست.</p>" +
+          "<p>این بخش را دو بار بخوان، چون بزرگسالان چیز دیگری خواهند گفت. پیش‌تر در ویرجینیا راننده می‌توانست " +
+          "<strong>فیس ۵۰۰ دالری موتر بدون بیمه</strong> را بپردازد و بدون بیمه رانندگی کند، به خطر خودش. " +
+          "آن فیس در تاریخ <strong>۱ جولای ۲۰۲۴</strong> برداشته شد. بیمه حالا در ویرجینیا حتمی است، بدون استثنا. " +
+          "هر ویب‌سایت، ورق کاری یا خویشاوند بزرگ‌تری که بگوید می‌توانی به جایش فیس بدهی، از قانونی حرف می‌زند که دیگر وجود ندارد. " +
+          "آن فیس هیچ‌وقت بیمه نبود — هیچ پوششی نمی‌خرید.</p>" +
+          "<p>حالا قیمت. منابع، یک جوان هجده ساله را روی پالیسی خودش حدود <strong>۲۹۰۰ تا ۷۹۰۰ دالر در سال</strong> نشان می‌دهند. " +
+          "این یک حدود است، غلطی نیست، و ماهانه حدود ۲۴۲ تا ۶۵۸ دالر می‌شود. " +
+          "همان منابع یک بزرگسال را حدود ۱۹۷۴ تا ۳۱۵۱ دالر نشان می‌دهند. اگر وسط هر دو حدود را مقایسه کنیم، " +
+          "حدود ۵۴۰۰ دالر در برابر حدود ۲۵۶۳ دالر، یک راننده جوان نزدیک به دو تا سه برابر یک بزرگسال می‌پردازد. " +
+          "آن تفاوت ۵۰۰۰ دالری در داخل حدود جوانان به محل زندگی، نوع موتر، اندازه پوشش، و سابقه رانندگی بستگی دارد.</p>" +
+          "<p>چرا این‌قدر بلند؟ <strong>ارزیابی خطر</strong>. شرکت پیش از فروش پالیسی، مردم را بر اساس اینکه " +
+          "بیمه کردن آن گروه در گذشته چقدر تمام شده، گروه‌بندی می‌کند. رانندگان زیر ۲۵ سال به حیث یک گروه بیشتر تصادف می‌کنند، پس قیمت گروه بلندتر است. " +
+          "این قضاوت درباره گروه است، نه درباره شخص. بزرگ‌ترین تفاوت در قیمت این است که راننده جوان " +
+          "پالیسی جدا دارد یا در پالیسی پدر، مادر یا سرپرست خود شامل است — هر شاگرد این گزینه را ندارد، " +
+          "اما جایی که وجود دارد، عدد را بیشتر از هر چیز دیگر تغییر می‌دهد.</p>" +
+          "<p>یک نکته دیگر، چون کرایه‌نشینان جوان آن را نادیده می‌گیرند. <strong>بیمه کرایه‌نشین</strong> حدود " +
+          "<strong>۱۵۳ تا ۲۷۶ دالر در سال</strong> است، یعنی تقریباً ۱۲.۷۵ تا ۲۳ دالر در ماه. آنچه این قیمت را تعیین می‌کند حد پوششی است " +
+          "که انتخاب می‌کنی. پالیسی صاحب خانه از ساختمان محافظت می‌کند. بیمه کرایه‌نشین از وسایل تو در داخل آن.</p>"
+      },
+      gate: {
+        question: "Someone tells you that in Virginia you can pay a $500 fee instead of buying auto insurance. What should you know?",
+        options: [
+          "It is true, and the fee also gives you minimum coverage",
+          "It is true, but only for drivers under 21",
+          "That option was eliminated on 1 July 2024 — insurance is now mandatory",
+          "It is true, but the fee went up to $1,000"
+        ],
+        correctIndex: 2,
+        hint:
+          "This rule changed very recently. Ask what year the person learned it, and whether the fee ever bought any coverage.",
+        pass:
+          "Correct, and this is worth remembering. The $500 uninsured motor vehicle fee ended on 1 July 2024. " +
+          "Insurance is mandatory in Virginia now. The fee never bought coverage either — a driver who paid it still owed every dollar of any crash."
+      }
+    },
+
+    {
+      short: "The trap",
+      label: "Stop Three · The trap",
+      title: "Three ways this goes wrong quietly",
+      davis:
+        "Every trap I found has the same shape. Nothing feels wrong until the day something happens. " +
+        "You saved money on a smaller policy, or never looked up one number, or assumed someone else's insurance covered you. " +
+        "None of that shows up until the worst possible moment.",
+      davisEs:
+        "<p>Cada trampa que encontré tiene la misma forma. Nada se siente mal hasta el día en que algo pasa. " +
+        "Ahorraste con una póliza más pequeña, o nunca buscaste un número, o supusiste que el seguro de otro te cubría. " +
+        "Nada de eso aparece hasta el peor momento posible.</p>",
+      davisDari:
+        "<p>هر دامی که پیدا کردم یک شکل دارد. تا روزی که چیزی پیش بیاید، هیچ چیز خراب به نظر نمی‌رسد. " +
+        "پول را با یک پالیسی کوچک‌تر ذخیره کردی، یا یک عدد را هرگز نگاه نکردی، یا فکر کردی بیمه کسی دیگر تو را پوشش می‌دهد. " +
+        "هیچ‌کدام تا بدترین لحظه خود را نشان نمی‌دهد.</p>",
+      facts: [
+        { k: "Trap one", v: "The legal minimum is a floor, not an estimate of what a crash costs" },
+        { k: "Trap two", v: "Most people learn their deductible on the day they need it" },
+        { k: "Trap three", v: "A landlord's policy covers the building, not your belongings" },
+        { k: "Worth knowing", v: "A young adult can stay on a parent's health plan until age 26" }
+      ],
+      dispatch: {
+        label: "Field Notes · The trap",
+        timestamp: "Day 3",
+        title: "Underinsured, unread, and uncovered",
+        body:
+          "Trap one is being underinsured to keep the premium down. The legal minimum is a floor set by a legislature. " +
+          "It is not an estimate of what a crash costs. Virginia requires $25,000 of property damage coverage. " +
+          "The average new vehicle sold for $49,855 in July 2026. Damage that car badly enough and the policy pays $25,000, " +
+          "leaving about $24,855 that is legally yours to pay. The same logic applies to the injury limits, " +
+          "which is why the minimum is where coverage starts rather than where it should stop.<br><br>" +
+          "Trap two is not knowing your deductible until you need it. It is printed on the policy, " +
+          "and almost nobody reads it before the day they file a <strong>claim</strong>. " +
+          "If it is high, that is money you have to produce immediately, while your car is in a shop and you still need to get to work. " +
+          "Knowing the number in advance does not cost anything.<br><br>" +
+          "Trap three is assuming the landlord's insurance covers your belongings. It does not, and it never has. " +
+          "The landlord insures the building — walls, roof, plumbing. Your clothes, laptop, phone, bed, and kitchen things " +
+          "are not on that policy. If a pipe bursts or there is a fire, <strong>renters insurance</strong> is what pays for your side of it, " +
+          "for roughly $153 to $276 a year.<br><br>" +
+          "A fact worth carrying out of this room. Under federal law, a young adult can stay on a parent's health plan " +
+          "until they turn <strong>26</strong>. That holds whether or not they are married, whether or not they live at home, " +
+          "whether or not they are in school, and even if their own job offers a plan. Many people believe it ends " +
+          "at graduation or at marriage. It does not.<br><br>" +
+          "One accuracy note, because a study list may get this wrong. Virginia is an <strong>at-fault</strong> state. " +
+          "The driver responsible for the crash is responsible for the damage, and their liability coverage pays. " +
+          "Virginia does not use a no-fault system and does not use personal injury protection, or PIP. " +
+          "Some review materials list PIP as Virginia coverage. The Virginia equivalent is called medical expense benefits, " +
+          "it is optional, and it pays medical bills after a crash no matter who was at fault.",
+        titleEs: "Con poca cobertura, sin leer, y sin protección",
+        bodyEs:
+          "<p>La trampa uno es tener poca cobertura para bajar la prima. El mínimo legal es un piso puesto por una legislatura. " +
+          "No es un cálculo de lo que cuesta un choque. Virginia exige $25,000 de cobertura por daños a la propiedad. " +
+          "El vehículo nuevo promedio se vendió en $49,855 en julio de 2026. Daña ese carro lo suficiente y la póliza paga $25,000, " +
+          "y quedan unos $24,855 que legalmente te toca pagar a ti. La misma lógica aplica a los límites por lesiones, " +
+          "por eso el mínimo es donde empieza la cobertura, no donde debería terminar.</p>" +
+          "<p>La trampa dos es no conocer tu deducible hasta que lo necesitas. Está impreso en la póliza, " +
+          "y casi nadie lo lee antes del día en que presenta un <strong>reclamo</strong>. " +
+          "Si es alto, es dinero que tienes que conseguir de inmediato, con el carro en el taller y todavía necesitando llegar al trabajo. " +
+          "Saber el número por adelantado no cuesta nada.</p>" +
+          "<p>La trampa tres es suponer que el seguro del dueño cubre tus cosas. No las cubre, y nunca lo ha hecho. " +
+          "El dueño asegura el edificio — paredes, techo, tuberías. Tu ropa, laptop, teléfono, cama y cosas de cocina " +
+          "no están en esa póliza. Si revienta un tubo o hay un incendio, el <strong>seguro de inquilino</strong> es lo que paga tu lado, " +
+          "por unos $153 a $276 al año.</p>" +
+          "<p>Un dato para llevarte de aquí. Por ley federal, un joven adulto puede quedarse en el plan de salud de un padre " +
+          "hasta cumplir <strong>26</strong> años. Eso vale esté casado o no, viva en casa o no, " +
+          "esté estudiando o no, e incluso si su propio trabajo le ofrece un plan. Mucha gente cree que termina " +
+          "al graduarse o al casarse. No es así.</p>" +
+          "<p>Una nota de exactitud, porque una guía de estudio puede equivocarse aquí. Virginia es un estado de <strong>culpa</strong>. " +
+          "El conductor responsable del choque es responsable del daño, y paga su cobertura de responsabilidad civil. " +
+          "Virginia no usa un sistema sin culpa y no usa protección contra lesiones personales, o PIP. " +
+          "Algunos materiales de repaso listan PIP como cobertura de Virginia. El equivalente en Virginia se llama beneficios de gastos médicos, " +
+          "es opcional, y paga cuentas médicas después de un choque sin importar quién tuvo la culpa.</p>",
+        titleDari: "پوشش کم، ناخوانده، و بدون محافظت",
+        bodyDari:
+          "<p>دام اول این است که برای پایین نگه داشتن حق بیمه، پوشش کم بگیری. حد اقل قانونی سطحی است که مجلس تعیین کرده. " +
+          "این عدد برآورد مصرف یک تصادف نیست. ویرجینیا ۲۵،۰۰۰ دالر پوشش خسارت مال را حتمی ساخته است. " +
+          "اوسط قیمت یک موتر نو در جولای ۲۰۲۶ برابر ۴۹،۸۵۵ دالر بود. اگر چنین موتری را سخت خراب کنی، پالیسی ۲۵،۰۰۰ دالر می‌پردازد، " +
+          "و حدود ۲۴،۸۵۵ دالر می‌ماند که از نظر قانون به دوش خودت است. همین منطق برای حدود زخمی شدن هم صدق می‌کند، " +
+          "و به همین دلیل حد اقل جایی است که پوشش شروع می‌شود، نه جایی که باید ختم شود.</p>" +
+          "<p>دام دوم این است که مبلغ قابل کسر خود را تا روز ضرورت ندانی. این عدد روی پالیسی چاپ شده است، " +
+          "و تقریباً هیچ‌کس آن را پیش از روزی که <strong>ادعا</strong> ثبت می‌کند نمی‌خواند. " +
+          "اگر بلند باشد، پولی است که باید فوراً آماده کنی، در حالی که موترت در ورکشاپ است و باید به کار هم برسی. " +
+          "دانستن این عدد از پیش هیچ مصرفی ندارد.</p>" +
+          "<p>دام سوم این است که فکر کنی بیمه صاحب خانه از وسایل تو محافظت می‌کند. نمی‌کند، و هیچ‌وقت نکرده است. " +
+          "صاحب خانه ساختمان را بیمه می‌کند — دیوار، چت، و پایپ‌ها. کالا، لپ‌تاپ، تیلفون، بستر و لوازم آشپزخانه تو " +
+          "در آن پالیسی شامل نیست. اگر پایپ بترکد یا آتش‌سوزی شود، <strong>بیمه کرایه‌نشین</strong> است که سهم تو را می‌پردازد، " +
+          "به قیمت حدود ۱۵۳ تا ۲۷۶ دالر در سال.</p>" +
+          "<p>یک حقیقت که ارزش دارد با خود ببری. طبق قانون فدرال، یک جوان می‌تواند تا سن <strong>۲۶</strong> سالگی " +
+          "در پلان صحی پدر یا مادر خود بماند. این قاعده فرق نمی‌کند که ازدواج کرده باشد یا نه، در خانه زندگی کند یا نه، " +
+          "به مکتب یا پوهنتون برود یا نه، و حتی اگر کار خودش پلان صحی پیشنهاد کند. بسیاری فکر می‌کنند این حق " +
+          "با فراغت یا با ازدواج ختم می‌شود. این‌طور نیست.</p>" +
+          "<p>یک نکته دقیق، چون بعضی مواد درسی این را غلط می‌نویسند. ویرجینیا یک ایالت «مقصر» است. " +
+          "راننده‌ای که مقصر تصادف است، مسئول خسارت است و پوشش مسئولیت او می‌پردازد. " +
+          "ویرجینیا سیستم بدون مقصر ندارد و از پوشش PIP استفاده نمی‌کند. " +
+          "بعضی مواد مرور، PIP را به حیث پوشش ویرجینیا فهرست می‌کنند. معادل آن در ویرجینیا «مزایای مصارف طبی» نام دارد، " +
+          "اختیاری است، و مصارف داکتر و شفاخانه را پس از تصادف می‌پردازد، فرق نمی‌کند مقصر کی بوده است.</p>"
+      },
+      gate: {
+        question: "Your apartment building has a fire. The landlord has insurance on the building. What happens to your belongings?",
+        options: [
+          "The landlord's policy replaces your belongings",
+          "The landlord's policy covers the building only — your things are covered by renters insurance or not at all",
+          "The city pays for anything a landlord's policy does not",
+          "Belongings are always covered by the building's policy up to $25,000"
+        ],
+        correctIndex: 1,
+        hint:
+          "Ask what the landlord actually bought insurance for. Whose property is the couch?",
+        pass:
+          "Yes. The landlord insured the landlord's property — the building. Your clothes, computer, and furniture are yours, " +
+          "and only a policy in your name covers them. That is what renters insurance is, at roughly $153 to $276 a year."
+      }
+    }
+  ],
+
+  closing: {
+    title: "What I did on Monday",
+    davis:
+      "I asked to be added to my mom's policy instead of starting my own, because for us that was possible. " +
+      "Then I found the deductible on it, which took four minutes, and put the number in my phone. " +
+      "I also checked the health plan question and I am covered until I am 26. None of this was hard. It was just never explained.",
+    davisEs:
+      "<p>Pedí que me agregaran a la póliza de mi mamá en vez de abrir la mía, porque para nosotros eso era posible. " +
+      "Después busqué el deducible, que me tomó cuatro minutos, y guardé el número en mi teléfono. " +
+      "También revisé lo del plan de salud y estoy cubierto hasta los 26. Nada de esto fue difícil. Solo nunca me lo explicaron.</p>",
+    davisDari:
+      "<p>خواستم مرا در پالیسی مادرم شامل کنند به جای اینکه پالیسی جدا باز کنم، چون برای ما این کار ممکن بود. " +
+      "بعد مبلغ قابل کسر آن را پیدا کردم، که چهار دقیقه وقت گرفت، و عدد را در تیلفونم نوشتم. " +
+      "موضوع پلان صحی را هم پرسیدم و تا ۲۶ سالگی زیر پوشش هستم. هیچ‌کدام سخت نبود. فقط هیچ‌وقت کسی توضیح نداده بود.</p>"
+  },
+
+  oneness: {
+    label: "What Davis is doing",
+    title: "The four lines from my notebook",
+    body:
+      "<strong>Do:</strong> find my <strong>deductible</strong> now, while nothing is wrong. It is one line on the policy and it decides what a bad day costs me.<br><br>" +
+      "<strong>Do:</strong> compare the <strong>coverage limit</strong> and not only the price. Two policies at the same premium can protect very different amounts.<br><br>" +
+      "<strong>Watch:</strong> the legal minimum. In Virginia that is 50/100/25, and $25,000 of property damage does not cover a $49,855 car.<br><br>" +
+      "<strong>Know the limit:</strong> insurance does not stop the accident. It stops one bad afternoon from deciding the next ten years. " +
+      "And it only pays for what the policy actually lists, which is why the boring pages matter.",
+    titleEs: "Las cuatro líneas de mi cuaderno",
+    bodyEs:
+      "<p><strong>Haz:</strong> busca mi <strong>deducible</strong> ahora, mientras nada anda mal. Es una línea de la póliza y decide cuánto me cuesta un mal día.</p>" +
+      "<p><strong>Haz:</strong> compara el <strong>límite de cobertura</strong> y no solo el precio. Dos pólizas con la misma prima pueden proteger cantidades muy distintas.</p>" +
+      "<p><strong>Cuidado:</strong> con el mínimo legal. En Virginia es 50/100/25, y $25,000 de daños a la propiedad no cubren un carro de $49,855.</p>" +
+      "<p><strong>Conoce el límite:</strong> el seguro no evita el accidente. Evita que una mala tarde decida los próximos diez años. " +
+      "Y solo paga lo que la póliza realmente enumera, por eso importan las páginas aburridas.</p>",
+    titleDari: "چهار سطر از کتابچه‌ام",
+    bodyDari:
+      "<p><strong>بکن:</strong> همین حالا که هیچ مشکلی نیست، <strong>مبلغ قابل کسر</strong> خود را پیدا کن. یک سطر روی پالیسی است و تعیین می‌کند یک روز بد چقدر برایت تمام می‌شود.</p>" +
+      "<p><strong>بکن:</strong> <strong>حد پوشش</strong> را مقایسه کن، نه تنها قیمت را. دو پالیسی با حق بیمه یکسان می‌توانند اندازه‌های بسیار متفاوت را پوشش بدهند.</p>" +
+      "<p><strong>مواظب باش:</strong> از حد اقل قانونی. در ویرجینیا این حد ۵۰/۱۰۰/۲۵ است، و ۲۵،۰۰۰ دالر خسارت مال، موتر ۴۹،۸۵۵ دالری را پوره نمی‌کند.</p>" +
+      "<p><strong>حد آن را بدان:</strong> بیمه جلو حادثه را نمی‌گیرد. جلو این را می‌گیرد که یک بعدازظهر بد، ده سال بعدی را تعیین کند. " +
+      "و فقط چیزی را می‌پردازد که در پالیسی نوشته شده، به همین دلیل صفحه‌های کسل‌کننده اهمیت دارند.</p>"
+  },
+
+  terms: {
+    "risk": {
+      kind: "Core idea",
+      title: "Risk",
+      def: "The chance that something costly happens. You can avoid it, reduce it, transfer it to an insurer, or accept it yourself.",
+      defEs: "La posibilidad de que pase algo costoso. Puedes evitarlo, reducirlo, transferirlo a una aseguradora, o aceptarlo tú mismo.",
+      defDari: "احتمال اینکه چیزی گران‌تمام رخ بدهد. می‌توانی از آن دوری کنی، کمش کنی، به شرکت بیمه انتقالش بدهی، یا خودت بپذیری."
+    },
+    "premium": {
+      kind: "The number you pay",
+      title: "Premium",
+      def: "What you pay to keep a policy active — monthly, or every six months. You pay it whether or not anything happens.",
+      defEs: "Lo que pagas para mantener activa una póliza — cada mes, o cada seis meses. La pagas pase algo o no.",
+      defDari: "پولی که برای فعال نگه داشتن پالیسی می‌پردازی — ماهانه، یا هر شش ماه. چه حادثه‌ای پیش بیاید چه نیاید، باید پرداخته شود."
+    },
+    "deductible": {
+      kind: "The number that matters",
+      title: "Deductible",
+      def: "What you pay first when something happens, before the insurer pays anything. A higher deductible usually means a lower premium.",
+      defEs: "Lo que pagas primero cuando algo pasa, antes de que la aseguradora pague. Un deducible más alto normalmente significa una prima más baja.",
+      defDari: "پولی که هنگام حادثه اول خودت می‌پردازی، پیش از آنکه شرکت بیمه چیزی بپردازد. مبلغ قابل کسر بلندتر معمولاً حق بیمه پایین‌تر می‌آورد."
+    },
+    "coverage limit": {
+      kind: "Where it stops",
+      title: "Coverage limit",
+      def: "The most a policy will pay for one event. Anything above the limit is yours to pay.",
+      defEs: "Lo máximo que una póliza pagará por un evento. Todo lo que pase del límite lo pagas tú.",
+      defDari: "بیشترین مبلغی که پالیسی برای یک حادثه می‌پردازد. هر چه بالاتر از آن حد باشد، به دوش خودت است."
+    },
+    "liability": {
+      kind: "Virginia rule",
+      title: "Liability",
+      def: "Coverage that pays other people for harm you caused. Virginia requires 50/100/25 and it does not repair your own car.",
+      defEs: "Cobertura que paga a otras personas por el daño que tú causaste. Virginia exige 50/100/25 y no repara tu propio carro.",
+      defDari: "پوششی که به مردم دیگر برای زیانی که تو وارد کرده‌ای می‌پردازد. ویرجینیا ۵۰/۱۰۰/۲۵ را حتمی ساخته، و این پوشش موتر خودت را ترمیم نمی‌کند."
+    },
+    "uninsured motorist": {
+      kind: "Virginia rule",
+      title: "Uninsured motorist",
+      def: "Coverage for when the driver who hit you has no insurance, or too little. Mandatory in Virginia at 50/100.",
+      defEs: "Cobertura para cuando el conductor que te chocó no tiene seguro, o tiene muy poco. Obligatoria en Virginia a 50/100.",
+      defDari: "پوششی برای وقتی که راننده‌ای که به تو زده بیمه ندارد، یا بیمه‌اش کم است. در ویرجینیا در سطح ۵۰/۱۰۰ حتمی است."
+    },
+    "claim": {
+      kind: "Paperwork",
+      title: "Claim",
+      def: "The request you file asking the insurer to pay after a loss. The day you file one is the day your deductible becomes real.",
+      defEs: "La solicitud que presentas pidiendo que la aseguradora pague después de una pérdida. El día que la presentas es el día en que tu deducible se vuelve real.",
+      defDari: "درخواستی که ثبت می‌کنی تا شرکت بیمه پس از زیان بپردازد. روزی که آن را ثبت می‌کنی، همان روزی است که مبلغ قابل کسر واقعی می‌شود."
+    },
+    "renters insurance": {
+      kind: "Cheap and skipped",
+      title: "Renters insurance",
+      def: "A policy on your belongings inside a place you rent. About $153 to $276 a year. The landlord's policy covers the building, not your things.",
+      defEs: "Una póliza sobre tus cosas dentro de un lugar que rentas. Como $153 a $276 al año. La póliza del dueño cubre el edificio, no tus cosas.",
+      defDari: "پالیسی برای وسایل تو در جایی که کرایه گرفته‌ای. حدود ۱۵۳ تا ۲۷۶ دالر در سال. پالیسی صاحب خانه ساختمان را پوشش می‌دهد، نه وسایل تو را."
+    },
+    "underwriting": {
+      kind: "How the price is set",
+      title: "Underwriting",
+      def: "How an insurer sorts people into groups and prices the policy by what that group has cost in the past. It is a group judgement, not a personal one.",
+      defEs: "Cómo una aseguradora agrupa a las personas y pone el precio según lo que ese grupo ha costado en el pasado. Es un juicio de grupo, no personal.",
+      defDari: "روشی که شرکت بیمه مردم را گروه‌بندی می‌کند و قیمت پالیسی را بر اساس مصرف گذشته آن گروه تعیین می‌کند. قضاوت درباره گروه است، نه درباره شخص."
+    }
+  },
+
+  quiz: [
+    {
+      q: "Insurance is which of the four ways of handling risk?",
+      options: ["Avoiding it", "Reducing it", "Transferring it", "Accepting it"],
+      correct: 2,
+      why: "Insurance transfers the cost of a loss to someone else in exchange for a premium. It does not make the crash or the fire less likely — that would be avoiding or reducing the risk. Most people use several methods at once: a smoke alarm reduces risk, and a policy transfers what is left."
+    },
+    {
+      q: "What is Virginia's minimum liability coverage, and when did it change?",
+      options: [
+        "25/50/20, unchanged for years",
+        "50/100/25, raised from 25/50/20 on 1 January 2025",
+        "100/300/50, raised in 2024",
+        "There is no minimum in Virginia"
+      ],
+      correct: 1,
+      why: "50/100/25 means $50,000 per injured person, $100,000 per accident, and $25,000 for property damage. The old figures were 25/50/20 until 1 January 2025, so older worksheets and websites still show the wrong numbers. Uninsured and underinsured motorist coverage is now required as well, at 50/100."
+    },
+    {
+      q: "What does a deductible do?",
+      options: [
+        "It is the monthly cost of the policy",
+        "It is the most the policy will ever pay",
+        "It is the amount you pay first, before the insurer pays anything",
+        "It is a discount for safe drivers"
+      ],
+      correct: 2,
+      why: "The deductible is your share of a loss, paid before the company pays. The monthly cost is the premium and the ceiling is the coverage limit — three different numbers. A higher deductible lowers the premium, which only helps if you could produce that amount on the day something happens."
+    },
+    {
+      q: "You carry Virginia's minimum $25,000 of property damage coverage and badly damage a new car worth $49,855. Who pays the difference?",
+      options: [
+        "The insurer pays it all anyway",
+        "You do — about $24,855 is legally yours",
+        "The other driver's policy covers the rest automatically",
+        "Nobody; damage above a limit is forgiven"
+      ],
+      correct: 1,
+      why: "$49,855 minus the $25,000 limit leaves about $24,855, and that is your responsibility. The average new vehicle sold for $49,855 in July 2026, so the legal minimum is well below the cost of one common accident. The minimum is a legal floor, not an estimate of what a crash costs."
+    },
+    {
+      q: "How long can a young adult stay on a parent's health plan?",
+      options: [
+        "Until they graduate from high school",
+        "Until they get married",
+        "Until age 26, regardless of marriage, residence, school, or their own job offer",
+        "Until age 21, and only if they are a full-time student"
+      ],
+      correct: 2,
+      why: "Federal law sets the age at 26, and none of the usual assumptions apply — being married, moving out, finishing school, or being offered a plan at work do not end it early. This is one of the most commonly misunderstood rules in personal finance, and it is worth checking rather than guessing."
+    }
+  ]
+};
+DATA.reflection = {"prompt":"Insurance is money you pay every month for something you hope never happens. So what is it actually buying you?","starter":"What insurance is really buying is","promptEs":"El seguro es dinero que pagas cada mes por algo que esperas que nunca pase. Entonces, ¿qué te está comprando en realidad?","starterEs":"Lo que el seguro realmente te compra es","promptDari":"بیمه پولی است که هر ماه می‌پردازی، برای چیزی که امید داری هیچ‌وقت واقع نشود. پس بیمه در حقیقت چه چیزی برایت می‌خرد؟","starterDari":"چیزی که بیمه در حقیقت برایت می‌خرد، این است:"};
+
+/* ================================================
+   ILLUSTRATIONS
+   Filenames are fixed by convention and sit beside
+   this file. To swap an image, replace the .jpg and
+   keep the name. To change a caption, edit it here —
+   the caption is also the alt text a screen reader
+   announces, so keep it descriptive.
+   ================================================ */
+const IMAGES = {
+  hero: null,
+  stops: [
+    null,
+    null,
+    null
+  ]
+};
+
+/* ================================================
+   STATE + SAVE SYSTEM
+   ================================================ */
+const SAVE_KEY = "davis-lite-" + DATA.id;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return Object.assign(freshState(), parsed);
+    }
+  } catch (e) { /* storage blocked — run without saving */ }
+  return freshState();
+}
+function freshState() {
+  return { currentStop: -1, completed: [], spanishOn: false, dariOn: false,
+           quizAnswers: {}, gateAttempts: {}, reflection: "" };
+}
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (e) { /* storage blocked — keep playing in memory */ }
+}
+let state = loadState();
+
+/* ================================================
+   GLOSSARY — auto-highlight + popup definition card
+   ================================================ */
+const TERM_KEYS = Object.keys(DATA.terms)
+  .sort((a, b) => b.length - a.length); // longest first so multi-word terms win
+
+function markDefinitions(text) {
+  if (!text || typeof text !== "string") return text || "";
+  if (text.indexOf("def-term") !== -1) return text; // already marked
+  let working = text;
+  const placeholders = [];
+  TERM_KEYS.forEach((key) => {
+    const isConcept = /^[a-z]/.test(key);
+    const flags = isConcept ? "gi" : "g";
+    const escaped = key.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+    // Word boundaries only work next to word characters. A term like
+    // "401(k)" ends in a parenthesis, so a trailing \b can never match and
+    // the term would silently never highlight. Add each boundary only
+    // where the key's own edge is a word character.
+    const lead = /^\w/.test(key) ? "\\b" : "";
+    const tail = /\w$/.test(key) ? "\\b" : "";
+    const re = new RegExp(lead + "(" + escaped + ")" + tail, flags);
+    working = working.replace(re, (match) => {
+      const token = "~~DT" + placeholders.length + "~~";
+      placeholders.push('<span class="def-term" data-term="' + key + '">' + match + "</span>");
+      return token;
+    });
+  });
+  placeholders.forEach((html, i) => { working = working.replace("~~DT" + i + "~~", html); });
+  return working;
+}
+
+function closeDefCards() {
+  document.querySelectorAll(".def-card").forEach((c) => c.remove());
+}
+
+function showDefCard(termEl) {
+  DavisAudio.sfx.ui();
+  closeDefCards();
+  const entry = DATA.terms[termEl.dataset.term];
+  if (!entry) return;
+  const card = document.createElement("div");
+  card.className = "def-card";
+  card.innerHTML =
+    '<button class="def-card-close" type="button" aria-label="Close">&times;</button>' +
+    '<div class="def-card-kind">' + entry.kind + "</div>" +
+    '<div class="def-card-title">' + entry.title + "</div>" +
+    '<div class="def-card-def">' + entry.def + "</div>" +
+    (entry.defEs ? '<div class="def-card-es">' + entry.defEs + "</div>" : "") +
+    (entry.defDari ? '<div class="def-card-fa" lang="fa" dir="rtl">' + entry.defDari + "</div>" : "");
+  document.body.appendChild(card);
+
+  const rect = termEl.getBoundingClientRect();
+  const cardW = card.offsetWidth;
+  let left = rect.left + window.scrollX + rect.width / 2 - cardW / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+  let top = rect.bottom + window.scrollY + 8;
+  if (rect.bottom + card.offsetHeight + 20 > window.innerHeight) {
+    top = rect.top + window.scrollY - card.offsetHeight - 8;
+  }
+  card.style.left = left + "px";
+  card.style.top = Math.max(8, top) + "px";
+  card.querySelector(".def-card-close").onclick = closeDefCards;
+}
+
+document.addEventListener("click", (e) => {
+  const term = e.target.closest(".def-term");
+  if (term) { showDefCard(term); return; }
+  if (!e.target.closest(".def-card")) closeDefCards();
+});
+
+/* ================================================
+   SPANISH TOGGLE
+   Flips a body class; every .es-translation block
+   in the page becomes visible at once.
+   ================================================ */
+function toggleSpanish() {
+  DavisAudio.sfx.toggle(!state.spanishOn);
+  state.spanishOn = !state.spanishOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+function toggleDari() {
+  DavisAudio.sfx.toggle(!state.dariOn);
+  state.dariOn = !state.dariOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+// One function drives both, so the two buttons can never disagree
+// with what is actually on screen.
+function applyLanguageClasses() {
+  document.body.classList.toggle("spanish-on", !!state.spanishOn);
+  document.body.classList.toggle("dari-on", !!state.dariOn);
+  const es = document.getElementById("lang-toggle-label");
+  if (es) es.textContent = state.spanishOn ? "ES \u2713" : "ES";
+  const fa = document.getElementById("dari-toggle-label");
+  if (fa) fa.textContent = state.dariOn ? "\u062F\u0631\u06CC \u2713" : "\u062F\u0631\u06CC";
+}
+
+// Kept so any older call site still works
+function applySpanishClass() { applyLanguageClasses(); }
+
+/* ================================================
+   RENDER HELPERS
+   ================================================ */
+// Illustration figure. `onerror` removes the whole figure if the image
+// file is not there, so a missing or not-yet-generated picture leaves no
+// broken-image icon and no empty frame behind.
+function figure(img, extraClass) {
+  if (!img || !img.src) return "";
+  return '<figure class="game-figure' + (extraClass ? " " + extraClass : "") + '">' +
+    '<img src="' + img.src + '" alt="' + img.alt + '" loading="lazy" ' +
+    'onerror="this.closest(\'.game-figure\').remove()">' +
+    '<figcaption>' + img.alt + "</figcaption>" +
+  "</figure>";
+}
+
+function davisVoice(text, textEs, textDari) {
+  return '<div class="davis-voice">' + markDefinitions(text) +
+         renderEsBlock(null, textEs) + renderDariBlock(null, textDari) + "</div>";
+}
+
+function renderEsBlock(titleEs, bodyEs) {
+  if (!bodyEs && !titleEs) return "";
+  const titleHtml = titleEs
+    ? '<span class="es-title"><span class="es-flag">\u{1F1EA}\u{1F1F8}</span>' + titleEs + "</span>"
+    : '<span class="es-flag" aria-hidden="true">\u{1F1EA}\u{1F1F8}</span>';
+  return '<div class="es-translation" lang="es" aria-label="Traducción al español">' +
+         titleHtml + (bodyEs || "") + "</div>";
+}
+
+// Dari translation block. Pass raw HTML, same as the Spanish helper.
+function renderDariBlock(titleDari, bodyDari) {
+  if (!bodyDari && !titleDari) return "";
+  const titleHtml = titleDari
+    ? '<span class="fa-title"><span class="fa-flag">\u062F\u0631\u06CC</span>' + titleDari + "</span>"
+    : '<span class="fa-flag">\u062F\u0631\u06CC</span>';
+  return '<div class="fa-translation" lang="fa" dir="rtl" aria-label="\u062A\u0631\u062C\u0645\u0647 \u062F\u0631\u06CC">' +
+         titleHtml + (bodyDari || "") + "</div>";
+}
+
+function dispatch(opts) {
+  return '<div class="dispatch">' +
+    '<div class="dispatch-header">' +
+      '<div class="dispatch-label">' + opts.label + "</div>" +
+      '<div class="dispatch-timestamp">' + opts.timestamp + "</div>" +
+    "</div>" +
+    '<div class="dispatch-title">' + opts.title + "</div>" +
+    '<div class="dispatch-body">' + markDefinitions(opts.body) + "</div>" +
+    renderEsBlock(opts.titleEs, opts.bodyEs) +
+    renderDariBlock(opts.titleDari, opts.bodyDari) +
+  "</div>";
+}
+
+function factStrip(facts) {
+  if (!facts || !facts.length) return "";
+  return '<div class="facts">' + facts.map((f) =>
+    '<div class="fact"><div class="fact-k">' + f.k + '</div><div class="fact-v">' +
+    markDefinitions(f.v) + "</div></div>"
+  ).join("") + "</div>";
+}
+
+function onenessCard(o) {
+  if (!o) return "";
+  return '<div class="oneness">' +
+    '<div class="oneness-label">\u25B8 ' + (o.label || 'What Davis is doing') + '</div>' +
+    '<div class="oneness-title">' + o.title + "</div>" +
+    '<div class="oneness-body">' + markDefinitions(o.body) + "</div>" +
+    renderEsBlock(o.titleEs, o.bodyEs) +
+    renderDariBlock(o.titleDari, o.bodyDari) +
+  "</div>";
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   One question between the reading and the next stop.
+   A wrong answer teaches instead of punishing: the
+   hint explains the idea and the student tries again.
+   ================================================ */
+function wireGate(rootEl, gateData, onPass, stopIndex) {
+  const optsWrap = rootEl.querySelector(".gate-options");
+  const feedback = rootEl.querySelector(".gate-feedback");
+  let passed = false;
+
+  gateData.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-option";
+    btn.textContent = optText;
+    btn.onclick = () => {
+      if (passed) return;
+      // Kept so the export can show which way a student went first.
+      if (!state.gateAttempts[stopIndex]) state.gateAttempts[stopIndex] = [];
+      state.gateAttempts[stopIndex].push(i);
+      saveState();
+      if (i === gateData.correctIndex) {
+        DavisAudio.sfx.correct();
+        passed = true;
+        btn.classList.add("correct");
+        optsWrap.querySelectorAll(".gate-option").forEach((b) => (b.disabled = true));
+        feedback.className = "gate-feedback pass";
+        feedback.innerHTML = markDefinitions(gateData.pass);
+        feedback.style.display = "block";
+        onPass();
+      } else {
+        DavisAudio.sfx.wrong();
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedback.className = "gate-feedback hint";
+        feedback.innerHTML = markDefinitions(gateData.hint);
+        feedback.style.display = "block";
+      }
+    };
+    optsWrap.appendChild(btn);
+  });
+}
+
+/* ================================================
+   SCREEN: TITLE
+   ================================================ */
+function goToTitle() {
+  state.currentStop = -1;
+  saveState();
+  document.getElementById("game-header").style.display = "none";
+  const c = document.getElementById("screen-container");
+
+  const vocabHtml = Object.keys(DATA.terms).slice(0, 6).map((k) => {
+    const t = DATA.terms[k];
+    return '<div class="vocab-chip"><div class="vocab-chip-term">' + t.title +
+           '</div><div class="vocab-chip-def">' + t.def + "</div></div>";
+  }).join("");
+
+  c.innerHTML =
+    '<div class="screen">' +
+      figure(IMAGES.hero, "hero") +
+      '<div class="title-hero">' +
+        '<div class="title-kicker">First Paycheck · Economics &amp; Personal Finance</div>' +
+        '<h1 class="title-main">' + DATA.title + "</h1>" +
+        '<p class="title-sub">' + DATA.tagline + "</p>" +
+        '<div class="title-standard">' + DATA.standard + "</div>" +
+        (DATA.figuresAsOf
+          ? '<div class="figures-note">Figures in this module are from ' + DATA.figuresAsOf +
+            '. Money numbers change — check the date before you trust one.</div>'
+          : "") +
+      "</div>" +
+
+      '<div class="card accent">' +
+        '<div class="section-label">The Question</div>' +
+        '<div class="section-title">' + DATA.essentialQuestion + "</div>" +
+        davisVoice(DATA.arrival.davis, DATA.arrival.davisEs, DATA.arrival.davisDari) +
+      "</div>" +
+
+      '<div class="respect">' +
+        "<strong>Before you start.</strong> " + DATA.respect +
+      "</div>" +
+
+      '<div class="card">' +
+        '<div class="section-label">Words to carry with you</div>' +
+        '<div class="section-title">Six words you will meet</div>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">Tap any ' +
+        '<span class="def-term" data-term="' + TERM_KEYS[0] + '">highlighted word</span>' +
+        " anywhere in this journey to see what it means.</p>" +
+        '<div class="vocab-grid">' + vocabHtml + "</div>" +
+      "</div>" +
+
+      '<div class="btn-row">' +
+        '<button class="btn" type="button" onclick="goToStop(0)">Begin the journey &rarr;</button>' +
+        '<a class="btn ghost hub-link" href="../index.html">&larr; All nine modules</a>' +
+        (state.completed.length
+          ? '<button class="btn ghost" type="button" onclick="resetProgress()">Start over</button>'
+          : "") +
+      "</div>" +
+    "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: A STOP (Location / Beliefs / Figures)
+   ================================================ */
+function goToStop(i) {
+  const stop = DATA.stops[i];
+  if (!stop) return;
+  DavisAudio.sfx.arrive();
+  state.currentStop = i;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  const alreadyDone = state.completed.indexOf(i) !== -1;
+
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">' + stop.label + "</div>" +
+        '<h2 class="section-title">' + stop.title + "</h2>" +
+        davisVoice(stop.davis, stop.davisEs, stop.davisDari) +
+      "</div>" +
+      figure(IMAGES.stops[i]) +
+      factStrip(stop.facts) +
+      dispatch(stop.dispatch) +
+      (stop.oneness ? onenessCard(stop.oneness) : "") +
+      '<div class="gate" id="gate">' +
+        '<div class="gate-header">✓ Before Davis moves on</div>' +
+        '<div class="gate-question">' + markDefinitions(stop.gate.question) + "</div>" +
+        '<div class="gate-options"></div>' +
+        '<div class="gate-feedback"></div>' +
+      "</div>" +
+      '<div class="btn-row" id="advance-row"></div>' +
+    "</div>";
+
+  const advanceRow = document.getElementById("advance-row");
+  const isLast = i === DATA.stops.length - 1;
+  const nextLabel = isLast ? "Finish the journey →" : "Next stop →";
+
+  function unlockNext() {
+    const firstTime = state.completed.indexOf(i) === -1;
+    if (firstTime) state.completed.push(i);
+    if (firstTime) DavisAudio.sfx.unlock();
+    saveState();
+    renderHeader();
+    if (advanceRow.children.length) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = nextLabel;
+    btn.onclick = () => (isLast ? goToClosing() : goToStop(i + 1));
+    advanceRow.appendChild(btn);
+    btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  wireGate(document.getElementById("gate"), stop.gate, unlockNext, i);
+  if (alreadyDone) unlockNext();
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: CLOSING + REVIEW QUIZ
+   ================================================ */
+function goToClosing() {
+  DavisAudio.sfx.arrive();
+  state.currentStop = DATA.stops.length;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">Davis closes the notebook</div>' +
+        '<h2 class="section-title">' + DATA.closing.title + "</h2>" +
+        davisVoice(DATA.closing.davis, DATA.closing.davisEs, DATA.closing.davisDari) +
+      "</div>" +
+      onenessCard(DATA.oneness) +
+      reflectionCard() +
+      '<div class="card">' +
+        '<div class="section-label">Show what you know</div>' +
+        '<h2 class="section-title">Five questions</h2>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">' +
+        "Answer all five. Every answer explains itself, right or wrong.</p>" +
+      "</div>" +
+      '<div id="quiz-wrap"></div>' +
+      '<div id="score-wrap"></div>' +
+    "</div>";
+
+  renderQuiz();
+  wireReflection();
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quiz-wrap");
+  wrap.innerHTML = "";
+  DATA.quiz.forEach((q, qi) => {
+    const el = document.createElement("div");
+    el.className = "quiz-q";
+    el.innerHTML =
+      '<div class="quiz-num">Question ' + (qi + 1) + " of " + DATA.quiz.length + "</div>" +
+      '<div class="quiz-text">' + markDefinitions(q.q) + "</div>" +
+      '<div class="gate-options"></div>' +
+      '<div class="quiz-why"></div>';
+    const optsWrap = el.querySelector(".gate-options");
+    const why = el.querySelector(".quiz-why");
+
+    q.options.forEach((optText, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-option";
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (state.quizAnswers[qi] !== undefined) return;
+        if (oi === q.correct) DavisAudio.sfx.correct(); else DavisAudio.sfx.wrong();
+        state.quizAnswers[qi] = oi;
+        saveState();
+        optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.correct) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        why.innerHTML = markDefinitions(q.why);
+        why.style.display = "block";
+        updateScore();
+      };
+      optsWrap.appendChild(btn);
+    });
+
+    // Restore a previously answered question
+    const prev = state.quizAnswers[qi];
+    if (prev !== undefined) {
+      optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === q.correct) b.classList.add("correct");
+        else if (bi === prev) b.classList.add("wrong");
+      });
+      why.innerHTML = markDefinitions(q.why);
+      why.style.display = "block";
+    }
+    wrap.appendChild(el);
+  });
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(state.quizAnswers).length;
+  const scoreWrap = document.getElementById("score-wrap");
+  if (!scoreWrap) return;
+  if (answered < DATA.quiz.length) { scoreWrap.innerHTML = ""; return; }
+
+  let correct = 0;
+  DATA.quiz.forEach((q, qi) => { if (state.quizAnswers[qi] === q.correct) correct++; });
+
+  if (!updateScore.celebrated) { updateScore.celebrated = true; DavisAudio.sfx.complete(); }
+
+  let msg;
+  if (correct === DATA.quiz.length) msg = "Every one. You listened carefully.";
+  else if (correct >= 3) msg = "Solid work. Scroll up and read the answers you missed — they explain themselves.";
+  else msg = "Worth another walk through. Scroll up, read the explanations, then try the stops again.";
+
+  scoreWrap.innerHTML =
+    '<div class="card score-box">' +
+      '<div class="score-num">' + correct + " / " + DATA.quiz.length + "</div>" +
+      '<div class="score-label">Questions correct</div>' +
+      '<div class="score-msg">' + msg + "</div>" +
+      '<div class="btn-row" style="justify-content:center;">' +
+        DavisExport.buttonHTML("Export my work", "inline") +
+        '<button class="btn ghost" type="button" onclick="retryQuiz()">Try the questions again</button>' +
+        '<button class="btn ghost" type="button" onclick="goToTitle()">Back to the start</button>' +
+      "</div>" +
+    "</div>";
+}
+
+function retryQuiz() {
+  updateScore.celebrated = false;
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function resetProgress() {
+  if (state.reflection && state.reflection.trim() &&
+      !confirm("Starting over will erase what you wrote. Export it first if you need it.\\n\\nStart over anyway?")) return;
+  state = freshState();
+  saveState();
+  applySpanishClass();
+  goToTitle();
+}
+
+/* ================================================
+   HEADER RENDER (stamps + stop nav)
+   ================================================ */
+function renderHeader() {
+  const header = document.getElementById("game-header");
+  header.style.display = "block";
+  document.getElementById("header-name").textContent = DATA.headerName;
+
+  const stamps = document.getElementById("progress-stamps");
+  stamps.innerHTML = DATA.stops.map((s, i) => {
+    let cls = "stamp";
+    if (state.completed.indexOf(i) !== -1) cls += " completed";
+    else if (state.currentStop === i) cls += " current";
+    return '<div class="' + cls + '" title="' + s.short + '">' + (i + 1) + "</div>";
+  }).join("");
+
+  const nav = document.getElementById("stop-nav");
+  nav.innerHTML = "";
+  DATA.stops.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "nav-stop";
+    if (state.currentStop === i) cls += " current";
+    else if (state.completed.indexOf(i) !== -1) cls += " completed";
+    btn.className = cls;
+    btn.textContent = (i + 1) + ". " + s.short;
+    // A stop opens once it is reached or already finished — no dead ends,
+    // but no skipping ahead past reading the student hasn't seen.
+    const unlocked = i === 0 || state.completed.indexOf(i - 1) !== -1 || state.completed.indexOf(i) !== -1;
+    btn.disabled = !unlocked;
+    btn.onclick = () => goToStop(i);
+    nav.appendChild(btn);
+  });
+
+  const finishBtn = document.createElement("button");
+  finishBtn.type = "button";
+  let fcls = "nav-stop";
+  if (state.currentStop === DATA.stops.length) fcls += " current";
+  finishBtn.className = fcls;
+  finishBtn.textContent = "★ Review";
+  finishBtn.disabled = state.completed.length < DATA.stops.length;
+  finishBtn.onclick = goToClosing;
+  nav.appendChild(finishBtn);
+}
+
+/* ================================================
+   BOOT
+   ================================================ */
+
+/* ================================================
+   BUTTON SOUND
+   One listener for the whole page. Buttons that already play
+   something specific are listed here so they do not double up.
+   ================================================ */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const own = ["gate-option", "davis-sound-btn", "lang-toggle", "def-card-close"];
+  if (own.some((c) => btn.classList.contains(c))) return;
+  // The big moves get a whoosh; small controls get a tap.
+  if (btn.classList.contains("btn") && !btn.classList.contains("ghost")) {
+    DavisAudio.sfx.whoosh();
+  } else {
+    DavisAudio.sfx.tap();
+  }
+}, true);
+
+
+/* ================================================
+   REFLECTION
+   Saved as the student types. There is no submit
+   button on purpose — a lost paragraph because
+   somebody forgot to press Save is the kind of
+   thing that stops a class trusting the tool.
+   ================================================ */
+function reflectionCard() {
+  if (!DATA.reflection) return "";
+  const r = DATA.reflection;
+  return '<div class="card reflect-card">' +
+    '<div class="section-label">In your own words</div>' +
+    '<h2 class="section-title">One question before you go</h2>' +
+    '<p style="margin-top:8px;font-size:15.5px;line-height:1.7;">' + r.prompt + "</p>" +
+    renderEsBlock("", r.promptEs) +
+    renderDariBlock("", r.promptDari) +
+    '<div class="reflect-starter">' + r.starter + " ...</div>" +
+    '<textarea id="reflect-box" rows="5" aria-label="Your answer" ' +
+      'placeholder="Write a few sentences."></textarea>' +
+    '<div class="reflect-saved" id="reflect-saved"></div>' +
+  "</div>";
+}
+
+function wireReflection() {
+  const box = document.getElementById("reflect-box");
+  if (!box) return;
+  box.value = state.reflection || "";
+  const note = document.getElementById("reflect-saved");
+  let t = null;
+  box.addEventListener("input", () => {
+    state.reflection = box.value;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      saveState();
+      if (note) {
+        note.textContent = box.value.trim() ? "Saved on this device." : "";
+      }
+    }, 400);
+  });
+  if (box.value.trim() && note) note.textContent = "Saved on this device.";
+}
+
+/* ================================================
+   EXPORT REPORT
+   Turns saved state back into readable work.
+   ================================================ */
+function buildReportSections() {
+  // In the all-in-one file the hub screen has no game loaded, so an
+  // export from there has nothing to report. Say so plainly rather
+  // than throwing on DATA.quiz.
+  if (!DATA) {
+    return [{
+      heading: "Nothing to export yet",
+      text: "Open one of the modules from this page and work through it. " +
+            "The export button inside a module will have your answers in it.",
+    }];
+  }
+  const secs = [];
+  const done = (state.completed || []).length;
+  const answered = Object.keys(state.quizAnswers || {}).length;
+  let correct = 0;
+  DATA.quiz.forEach((q, i) => { if (state.quizAnswers[i] === q.correct) correct++; });
+
+  secs.push({
+    heading: "Progress",
+    lines: [
+      { label: "Module", value: DATA.title },
+      { label: "Standard", value: DATA.standard },
+      { label: "Stops finished", value: done + " of " + DATA.stops.length },
+      { label: "Review quiz", value: answered
+          ? correct + " of " + DATA.quiz.length + " correct"
+          : "not started" },
+    ],
+  });
+
+  // One check question per stop, with the wrong turns kept in.
+  const gateRows = [];
+  DATA.stops.forEach((stop, i) => {
+    const tries = (state.gateAttempts && state.gateAttempts[i]) || [];
+    if (!tries.length) return;
+    const last = tries[tries.length - 1];
+    gateRows.push({
+      q: stop.short + " — " + stop.gate.question,
+      answer: stop.gate.options[last],
+      right: last === stop.gate.correctIndex,
+      correct: stop.gate.options[stop.gate.correctIndex],
+      attempts: tries,
+    });
+  });
+  if (gateRows.length) {
+    secs.push({ heading: "Check questions, one per stop", rows: gateRows });
+  }
+
+  if (answered) {
+    secs.push({
+      heading: "Review quiz",
+      rows: DATA.quiz.map((q) => {
+        const pick = state.quizAnswers[DATA.quiz.indexOf(q)];
+        return {
+          q: q.q,
+          answer: pick === undefined ? "" : q.options[pick],
+          right: pick === undefined ? null : pick === q.correct,
+          correct: q.options[q.correct],
+          why: q.why,
+        };
+      }),
+    });
+  }
+
+  if (DATA.reflection) {
+    secs.push({
+      heading: "In your own words",
+      prompt: DATA.reflection.prompt,
+      text: state.reflection || "",
+    });
+  }
+  return secs;
+}
+
+DavisExport.init({
+  title: () => (DATA ? DATA.title : "First Paycheck"),
+  subtitle: () => "First Paycheck" + (DATA ? " · " + DATA.standard : ""),
+  collect: buildReportSections,
+});
+document.write(DavisExport.buttonHTML());
+
+document.title = DATA.title + " — First Paycheck";
+applyLanguageClasses();
+if (state.currentStop === -1) goToTitle();
+else if (state.currentStop >= DATA.stops.length) goToClosing();
+else goToStop(state.currentStop);
+</script>
+</body>
+</html>

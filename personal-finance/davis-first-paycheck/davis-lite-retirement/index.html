@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Davis and the Forty-Year Head Start — First Paycheck</title>
+<meta name="description" content="An interactive introduction to retirement saving for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.17c and EPF.17d.">
+<meta name="theme-color" content="#0f1419">
+<style>
+/* ================================================
+   RESET + BASE
+   ================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f1419;
+  color: #e8e8ec;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:root { --accent: #8C5A8C; --accent-soft: rgba(140, 90, 140, 0.10); }
+
+/* ================================================
+   LAYOUT
+   ================================================ */
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top:    calc(16px + env(safe-area-inset-top, 0px));
+  padding-right:  calc(16px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left:   calc(16px + env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+}
+
+/* ================================================
+   HEADER / NAVIGATION / PROGRESS
+   ================================================ */
+.header {
+  padding: 12px 8px;
+  border-bottom: 1px solid #2a2f38;
+  margin-bottom: 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a8290;
+  font-weight: 600;
+}
+.header-title .accent { color: var(--accent); }
+
+.home-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid #2a2f38; background: #1a1e25; color: #7a8290;
+  font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+
+.lang-toggle {
+  background: #1a1e25; color: #e4e7ec; border: 1px solid #3a3f48;
+  padding: 7px 13px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  border-radius: 20px; cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  font-family: inherit;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress-stamps { display: flex; gap: 6px; flex-wrap: wrap; }
+.stamp {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #3a3f48; background: #1a1e25; color: #5a6170;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; transition: all .3s;
+}
+.stamp.completed { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stamp.current {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stop-nav {
+  width: 100%; display: flex; gap: 6px; overflow-x: auto;
+  padding: 10px 0 4px 0; border-top: 1px solid #2a2f38; margin-top: 10px;
+  scrollbar-width: thin;
+}
+.stop-nav::-webkit-scrollbar { height: 6px; }
+.stop-nav::-webkit-scrollbar-thumb { background: #3a3f48; border-radius: 3px; }
+.nav-stop {
+  flex: 0 0 auto; background: #1a1e25; color: #8a929d;
+  border: 1px solid #2a2f38; padding: 7px 13px; font-size: 12px;
+  font-weight: 600; border-radius: 16px; cursor: pointer; transition: all .2s;
+  white-space: nowrap; font-family: inherit; min-height: 34px;
+}
+.nav-stop:hover:not(:disabled) { border-color: var(--accent); color: #e4e7ec; }
+.nav-stop.completed { border-color: #3a5c4d; color: #c9ded3; }
+.nav-stop.current {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.nav-stop:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ================================================
+   SCREEN SYSTEM
+   ================================================ */
+.screen { animation: fadeIn .45s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================
+   CARDS
+   ================================================ */
+.card {
+  background: #1a1e25; border: 1px solid #2a2f38;
+  border-radius: 12px; padding: 24px; margin-bottom: 18px;
+}
+.card.accent { border-left: 4px solid var(--accent); }
+
+.title-hero {
+  text-align: center; padding: 40px 24px;
+  background: linear-gradient(160deg, #171c24 0%, #0f1419 100%);
+  border: 1px solid #2a2f38; border-radius: 16px; margin-bottom: 20px;
+}
+.title-kicker {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 14px;
+}
+.title-main { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.title-sub { font-size: 16px; color: #9aa3b0; max-width: 560px; margin: 0 auto; }
+.figures-note {
+  margin: 14px auto 0; max-width: 480px;
+  font-size: 12.5px; line-height: 1.55; color: #7a8290; font-style: italic;
+}
+.title-standard {
+  display: inline-block; margin-top: 18px; padding: 6px 14px;
+  border: 1px solid #3a3f48; border-radius: 20px;
+  font-size: 11px; letter-spacing: 1.5px; color: #7a8290; text-transform: uppercase;
+}
+
+/* ================================================
+   ILLUSTRATIONS
+   Images are optional. If a file is missing, the whole
+   figure removes itself so the activity still works.
+   ================================================ */
+.game-figure {
+  margin: 0 0 18px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a2f38;
+  background: #15181e;
+}
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keeps a tall illustration from pushing the reading off screen */
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+.game-figure figcaption {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8a929d;
+  font-style: italic;
+  border-top: 1px solid #2a2f38;
+}
+.game-figure.hero { margin-bottom: 20px; }
+.game-figure.hero img { max-height: 360px; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+
+/* ================================================
+   DAVIS'S VOICE
+   ================================================ */
+.davis-voice {
+  font-style: italic; color: #b4c1d1;
+  padding: 16px 20px 16px 48px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0; margin: 16px 0; position: relative;
+}
+.davis-voice::before {
+  content: "\270E"; position: absolute; left: 18px; top: 15px;
+  font-size: 20px; color: var(--accent); font-style: normal;
+}
+
+/* ================================================
+   DISPATCH (FIELD NOTES) CARD
+   ================================================ */
+.dispatch {
+  background: #f5f1e8; color: #2a2419; border-radius: 8px;
+  padding: 24px; margin: 20px 0; position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.dispatch::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+  border-radius: 8px 8px 0 0;
+}
+.dispatch-header {
+  border-bottom: 1px solid #c9bfa8; padding-bottom: 12px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.dispatch-label {
+  font-size: 11px; letter-spacing: 3px; font-weight: 700;
+  color: var(--accent); text-transform: uppercase;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+.dispatch-timestamp { font-size: 12px; color: #6b6356; font-family: "Courier New", monospace; }
+.dispatch-title { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.dispatch-body { font-size: 16px; line-height: 1.75; color: #3a3327; overflow-wrap: break-word; }
+.dispatch-body p { margin-bottom: 12px; }
+.dispatch-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   GLOSSARY TERMS + POPUP CARD
+   ================================================ */
+.def-term {
+  font-weight: 700; color: #8a5a12; cursor: pointer;
+  border-bottom: 2px dotted #c19a4b; padding: 0 1px;
+}
+.def-term:hover { background: rgba(193,154,75,.18); border-radius: 3px; }
+.davis-voice .def-term, .card .def-term, .oneness .def-term {
+  color: var(--accent); border-bottom-color: var(--accent);
+}
+.def-card {
+  position: absolute; z-index: 9999; width: 320px; max-width: calc(100vw - 24px);
+  background: #15181e; border: 2px solid var(--accent); border-radius: 12px;
+  padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.65); color: #e8e8ec;
+}
+.def-card-close {
+  position: absolute; top: 8px; right: 10px; background: none; border: none;
+  color: #7a8290; font-size: 20px; cursor: pointer; line-height: 1;
+}
+.def-card-kind {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 6px;
+}
+.def-card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.def-card-def { font-size: 14px; color: #c9d1dc; margin-bottom: 10px; line-height: 1.55; }
+.def-card-es {
+  font-size: 13px; color: #a8b8c8; font-style: italic;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+}
+
+/* ================================================
+   FACT STRIP
+   ================================================ */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+.fact {
+  background: #15181e; border: 1px solid #2a2f38;
+  border-radius: 10px; padding: 14px 16px;
+}
+.fact-k {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 5px;
+}
+.fact-v { font-size: 15px; color: #dfe4ea; line-height: 1.5; }
+
+/* ================================================
+   SPANISH TRANSLATION BLOCKS
+   ================================================ */
+.es-translation {
+  display: none; margin-top: 14px; padding: 12px 14px;
+  background: rgba(184,136,67,.10); border-left: 3px solid var(--accent);
+  border-radius: 6px; font-style: italic; color: #3a2f1f;
+}
+.davis-voice .es-translation, .card .es-translation, .oneness .es-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.es-translation .es-flag { display: inline-block; font-style: normal; margin-right: 6px; font-size: 14px; }
+.es-translation .es-title {
+  display: block; font-size: 15px; font-weight: 700; font-style: normal;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .es-translation .es-title,
+.card .es-translation .es-title,
+.oneness .es-translation .es-title { color: var(--accent); }
+.es-translation p { margin: 0 0 8px 0; line-height: 1.55; }
+.es-translation p:last-child { margin-bottom: 0; }
+body.spanish-on .es-translation { display: block; }
+body.spanish-on #lang-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* ================================================
+   DARI TRANSLATION BLOCKS
+   Dari is written right to left in Perso-Arabic
+   script. The font stack is deliberately all
+   system fonts so the games still work offline:
+   Windows has Tahoma and Segoe UI, macOS and iOS
+   have Geeza Pro, ChromeOS and Android have the
+   Noto Arabic faces.
+   ================================================ */
+.fa-translation {
+  display: none; margin-top: 14px; padding: 12px 16px;
+  background: rgba(184,136,67,.10); border-right: 3px solid var(--accent);
+  border-radius: 6px; color: #3a2f1f;
+  direction: rtl; text-align: right;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+  font-size: 16px; line-height: 1.9;
+  /* Davis's voice is italic; Perso-Arabic script should not be slanted,
+     so this block opts out of whatever it is nested inside. */
+  font-style: normal;
+}
+.davis-voice .fa-translation, .card .fa-translation, .oneness .fa-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.fa-translation .fa-flag {
+  display: inline-block; margin-left: 8px; font-size: 11px;
+  font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 10px;
+  background: rgba(0,0,0,.10); color: inherit; opacity: .75;
+  vertical-align: middle;
+}
+.fa-translation .fa-title {
+  display: block; font-size: 16px; font-weight: 700;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .fa-translation .fa-title,
+.card .fa-translation .fa-title,
+.oneness .fa-translation .fa-title { color: var(--accent); }
+.fa-translation p { margin: 0 0 9px 0; line-height: 1.9; }
+.fa-translation p:last-child { margin-bottom: 0; }
+/* Terms bolded in the English keep their emphasis in the Dari */
+.fa-translation strong { font-weight: 700; }
+body.dari-on .fa-translation { display: block; }
+body.dari-on #dari-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.def-card-fa {
+  font-size: 15px; color: #a8b8c8;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+  direction: rtl; text-align: right; line-height: 1.85;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   ================================================ */
+.gate {
+  background: #15181e; border: 2px dashed var(--accent);
+  border-radius: 12px; padding: 22px; margin: 22px 0;
+}
+.gate-header {
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.gate-question { font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+.gate-options { display: flex; flex-direction: column; gap: 10px; }
+.gate-option {
+  background: #1f242d; border: 1.5px solid #3a3f48; color: #e8e8ec;
+  padding: 14px 18px; border-radius: 8px; text-align: left; font-size: 15px;
+  cursor: pointer; transition: all .2s; font-family: inherit; line-height: 1.5;
+  min-height: 46px; display: flex; align-items: center;
+}
+.gate-option:hover:not(:disabled) { border-color: var(--accent); background: #262b35; }
+.gate-option.wrong { border-color: #c06060; background: rgba(192,96,96,.10); animation: shake .4s; }
+.gate-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.gate-feedback {
+  margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+  font-size: 14.5px; line-height: 1.6; display: none;
+}
+.gate-feedback.hint { background: rgba(192,96,96,.10); color: #e8a8a8; border-left: 3px solid #c06060; }
+.gate-feedback.pass { background: var(--accent-soft); color: #b8dccc; border-left: 3px solid var(--accent); }
+
+/* ================================================
+   ONENESS / WE ARE ONE CARD
+   ================================================ */
+.oneness {
+  background: linear-gradient(135deg, #15181e 0%, #1f242d 100%);
+  border: 1px solid var(--accent); border-radius: 12px;
+  padding: 26px; margin: 22px 0;
+}
+.oneness-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.oneness-title { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+.oneness-body { font-size: 15.5px; color: #c9d1dc; line-height: 1.75; }
+.oneness-body p { margin-bottom: 10px; }
+.oneness-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   RESPECT NOTE
+   ================================================ */
+.respect {
+  background: #15181e; border: 1px solid #2a2f38; border-left: 4px solid #c19a4b;
+  border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 18px 0;
+  font-size: 14.5px; color: #b8c0cb; line-height: 1.65;
+}
+.respect strong { color: #d9b76a; }
+
+/* ================================================
+   VOCAB PREVIEW
+   ================================================ */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.vocab-chip {
+  background: #15181e; border: 1px solid #2a2f38; border-radius: 10px;
+  padding: 12px 14px;
+}
+.vocab-chip-term { font-weight: 700; color: var(--accent); font-size: 15px; margin-bottom: 3px; }
+.vocab-chip-def { font-size: 13.5px; color: #a8b0bc; line-height: 1.5; }
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+.btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .2s;
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; border: 1.5px solid #3a3f48; color: #c9d1dc; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ================================================
+   FINAL REVIEW QUIZ
+   ================================================ */
+.quiz-q { background: #15181e; border: 1px solid #2a2f38; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.quiz-num {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.quiz-text { font-size: 16.5px; font-weight: 600; margin-bottom: 14px; }
+.quiz-why {
+  margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+  background: var(--accent-soft); color: #b8dccc; font-size: 14.5px;
+  line-height: 1.6; display: none; border-left: 3px solid var(--accent);
+}
+.score-box { text-align: center; padding: 32px 24px; }
+.score-num { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+.score-label { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a8290; margin-top: 8px; }
+.score-msg { font-size: 16px; color: #c9d1dc; margin-top: 16px; }
+
+/* ================================================
+   MOBILE RESPONSIVE
+   ================================================ */
+@media (max-width: 640px) {
+  .app { padding-left: 12px; padding-right: 12px; }
+  .title-main { font-size: 26px; }
+  .title-hero { padding: 30px 18px; }
+  .card, .dispatch, .oneness { padding: 18px; }
+  .section-title { font-size: 20px; }
+  .dispatch-title { font-size: 19px; }
+  .dispatch-body { font-size: 15.5px; }
+  .facts { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .btn-row { flex-direction: column; }
+  .lang-toggle { padding: 6px 9px; font-size: 11px; }
+  .fa-translation { padding: 10px 13px; font-size: 15px; }
+  .header-title { font-size: 11px; letter-spacing: 1.5px; }
+  .es-translation { padding: 10px 12px; font-size: 14px; }
+  .score-num { font-size: 42px; }
+  /* Let illustrations show more of themselves on a narrow screen
+     rather than cropping hard to a fixed height */
+  .game-figure img, .game-figure.hero img { max-height: 240px; }
+  .game-figure figcaption { padding: 9px 13px; font-size: 12.5px; }
+}
+
+/* ================================================
+   SOUND CONTROL
+   ================================================ */
+.davis-sound-btn {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s, opacity .18s;
+}
+.davis-sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-sound-btn .ds-icon { font-size: 15px; line-height: 1; }
+.davis-sound-btn.fx-only { color: #b9c0cc; }
+.davis-sound-btn.muted { opacity: .62; color: #8b93a1; }
+
+/* Keep the button clear of the last button on the page. */
+.app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 560px) {
+  .davis-sound-btn { padding: 8px 13px; font-size: 11px; }
+  .davis-sound-btn .ds-text { display: none; }  /* icon only on phones */
+}
+
+/* ================================================
+   EXPORT + REFLECTION
+   ================================================ */
+.davis-export-btn {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s;
+}
+.davis-export-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-export-btn.inline {
+  position: static;
+  box-shadow: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #10141a;
+  font-size: 14px;
+  padding: 13px 22px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+/* -- the reflection box -- */
+.reflect-card textarea {
+  width: 100%;
+  min-height: 130px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3f48;
+  background: #14181e;
+  color: #e8e8ec;
+  font-family: inherit;
+  font-size: 15.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.reflect-card textarea:focus { outline: none; border-color: var(--accent); }
+.reflect-starter {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--accent);
+  font-style: italic;
+}
+.reflect-saved {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7a8290;
+  min-height: 17px;
+}
+
+/* -- the panel -- */
+.dx-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8, 10, 14, 0.72);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.dx-overlay.show { display: flex; }
+.dx-modal {
+  position: relative;
+  width: 100%; max-width: 520px;
+  max-height: 88vh; overflow-y: auto;
+  background: #171b22;
+  border: 1px solid #2a2f38;
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.dx-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 32px; height: 32px;
+  background: none; border: none; color: #7a8290;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.dx-close:hover { color: var(--accent); }
+.dx-title { font-size: 21px; font-weight: 800; color: #f2f4f8; }
+.dx-sub { margin-top: 7px; font-size: 14.5px; color: #9aa3b0; line-height: 1.6; }
+.dx-label {
+  display: block; margin-top: 18px; margin-bottom: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #8a93a2;
+}
+.dx-input, .dx-text {
+  width: 100%; padding: 11px 13px;
+  border-radius: 9px; border: 1px solid #3a3f48;
+  background: #10141a; color: #e8e8ec;
+  font-family: inherit; font-size: 15px;
+}
+.dx-text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+.dx-input:focus, .dx-text:focus { outline: none; border-color: var(--accent); }
+.dx-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.dx-btn {
+  flex: 1 1 160px;
+  padding: 13px 16px; min-height: 46px;
+  border-radius: 10px; border: 1px solid #3a3f48;
+  background: #1d222a; color: #e8e8ec;
+  font-family: inherit; font-size: 14.5px; font-weight: 700;
+  cursor: pointer;
+}
+.dx-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dx-btn.primary { background: var(--accent); border-color: var(--accent); color: #10141a; }
+.dx-btn.primary:hover { color: #10141a; filter: brightness(1.08); }
+
+/* -- the printed sheet -- */
+#dx-print { display: none; }
+@media print {
+  /* The games are dark-themed, and html keeps its own background
+     past the end of the body — which prints as a black bar down
+     the rest of the sheet. Nobody wants that on paper. */
+  html { background: #fff !important; }
+  body.dx-printing > *:not(#dx-print) { display: none !important; }
+  body.dx-printing #dx-print { display: block !important; }
+  body.dx-printing {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+  .dx-sheet { font-family: Georgia, "Times New Roman", serif; color: #111; max-width: 100%; }
+  .dx-head { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 16px; }
+  .dx-kicker { font-size: 9pt; letter-spacing: 1.4px; text-transform: uppercase; color: #555; }
+  .dx-sheet h1 { font-size: 19pt; margin: 4px 0 6px; }
+  .dx-meta { font-size: 11pt; color: #333; }
+  .dx-h2 {
+    font-size: 10pt; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #444; margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 1px solid #bbb;
+  }
+  .dx-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 4px; }
+  .dx-fact { font-size: 11pt; }
+  .dx-fact span { color: #555; }
+  .dx-fact strong { margin-left: 6px; }
+  .dx-q { margin: 0 0 11px; padding-left: 10px; border-left: 3px solid #ccc; page-break-inside: avoid; }
+  .dx-q.ok { border-left-color: #2e7d4f; }
+  .dx-q.no { border-left-color: #a33; }
+  .dx-qt { font-size: 11.5pt; font-weight: bold; }
+  .dx-n { display: inline-block; min-width: 20px; color: #777; font-weight: normal; }
+  .dx-a, .dx-c { font-size: 11pt; margin-top: 3px; }
+  .dx-c { color: #a33; }
+  .dx-why { font-size: 10pt; color: #555; margin-top: 3px; font-style: italic; }
+  .dx-tag { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; }
+  .dx-tag.ok { color: #2e7d4f; }
+  .dx-tag.no { color: #a33; }
+  .dx-prompt { font-size: 11pt; font-style: italic; color: #444; margin-bottom: 6px; }
+  .dx-written {
+    font-size: 11.5pt; line-height: 1.6;
+    border: 1px solid #ccc; padding: 10px 12px; min-height: 70px;
+  }
+  .dx-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 9pt; color: #666; }
+}
+
+@media (max-width: 560px) {
+  .davis-export-btn { padding: 8px 12px; font-size: 11px; }
+}
+
+/* The hub link borrows the home button's shape so the header keeps
+   one visual language. */
+a.home-btn { text-decoration: none; }
+a.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+a.btn.ghost { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- Sound: synthesised in the browser, no audio files. -->
+<script>
+/* ================================================================
+   DAVIS SOUND ENGINE
+   One shared audio system for every Davis game.
+
+   Everything here is synthesised in the browser with the Web Audio
+   API. There are no .mp3 files, no downloads, and no network calls,
+   which is the only way this survives a school laptop with no
+   speaker permission, an offline Chromebook, and a Canvas iframe all
+   at once. The whole engine is about 15 KB of text.
+
+   HOW SOUND IS ALLOWED TO START
+   Browsers refuse to play audio until the user has interacted with
+   the page. That is not a bug we can code around, so the engine arms
+   itself on the first click, tap, or keypress and starts the music
+   then. Before that first touch the page is silent no matter what
+   the settings say.
+
+   THE THREE MODES
+   The speaker button cycles: everything -> effects only -> silent.
+   In a room with thirty laptops, "effects only" is the setting a
+   teacher actually reaches for, so it gets its own stop on the dial
+   rather than being buried in a menu.
+
+   TWO SEPARATE PATHS
+   The music and the sound effects run through their own buses, their
+   own reverbs, and their own lists of sounding notes. They are kept
+   apart on purpose: sharing any of the three lets a fanfare change
+   the volume of the music, or lets a music fade cut a fanfare in
+   half. Both of those happened while this was being built.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  /* ---- Volume. Deliberately low; laptop speakers are harsh. ---- */
+  const MASTER_VOL = 0.75;   // everything, after the mode gate
+  const BED_VOL    = 0.34;   // the looping music underneath
+  const FX_VOL     = 0.90;   // clicks, chimes, stings
+
+  const MODES = ["all", "fx", "off"];
+  const STORE_KEY = "davis-sound-mode";
+
+  /* ================================================================
+     STATE
+     ================================================================ */
+  let ctx = null;
+  let ctxFailed = false;  // give up quietly rather than throw per note
+  let master = null;
+  let bedBus = null;      // music only
+  let fxBus = null;       // effects only
+  const verbs = {};       // convolvers cached by tail length
+  let mode = readMode();
+  let armed = false;      // has a user gesture unlocked the context?
+  let hidden = false;     // is the tab in the background?
+  let inited = false;
+  let palette = null;
+  let bedTimer = null;
+  let bedStep = 0;
+  let nextNoteTime = 0;
+  let bedWet = null;      // the bed's reverb send, built once per bed
+  let droneOsc = null;    // one continuous oscillator, not one per bar
+  let droneGain = null;
+  let stopTimer = null;
+  // Two lists, never one. Stopping the music must not stop a chime
+  // that happens to be ringing at the same moment.
+  const liveBed = new Set();
+  const liveFx = new Set();
+
+  function readMode() {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (MODES.indexOf(saved) !== -1) return saved;
+    } catch (e) { /* storage blocked — fall through to the default */ }
+    return "all";
+  }
+  function writeMode() {
+    try { localStorage.setItem(STORE_KEY, mode); } catch (e) { /* fine */ }
+  }
+
+  /* ================================================================
+     GRAPH
+     ================================================================ */
+  function getCtx() {
+    if (ctxFailed) return null;
+    if (!ctx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) { ctxFailed = true; return null; }
+      try {
+        ctx = new AC();
+      } catch (e) {
+        // Chrome throws past the per-document context limit. A page
+        // with no sound is fine; a page that throws on every note is
+        // not, so stop trying.
+        ctxFailed = true;
+        return null;
+      }
+
+      master = ctx.createGain();
+      master.gain.value = MASTER_VOL;
+
+      // Nothing in these palettes is meant to be felt rather than
+      // heard. Rolling off the bottom keeps sub-bass out of the
+      // limiter, where it would duck the parts students can actually
+      // hear on a Chromebook speaker.
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 72;
+
+      // A gentle ceiling. Students wear cheap headphones and a
+      // stacked chord plus a chime can otherwise clip into a crackle.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 12;
+      limiter.ratio.value = 6;
+      limiter.attack.value = 0.004;
+      limiter.release.value = 0.18;
+
+      master.connect(hp);
+      hp.connect(limiter);
+      limiter.connect(ctx.destination);
+
+      bedBus = ctx.createGain();
+      bedBus.gain.value = mode === "all" ? BED_VOL : 0;
+      bedBus.connect(master);
+
+      fxBus = ctx.createGain();
+      fxBus.gain.value = mode === "off" ? 0 : FX_VOL;
+      fxBus.connect(master);
+    }
+    return ctx;
+  }
+
+  function resume() {
+    if (!ctx || hidden) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && r.catch) r.catch(() => { /* nothing useful to do */ });
+    }
+  }
+
+  /* One convolver per distinct tail length, built once and reused.
+     Building an impulse response per note is what makes browser audio
+     stutter, and a single shared one made every palette's `reverb`
+     setting meaningless. */
+  function verb(secs) {
+    const c = getCtx();
+    if (!c) return null;
+    const key = Math.round((secs || 2.6) * 2) / 2;   // half-second buckets
+    if (!verbs[key]) {
+      const conv = c.createConvolver();
+      const len = Math.floor(c.sampleRate * key);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      conv.buffer = buf;
+      verbs[key] = conv;
+    }
+    return verbs[key];
+  }
+
+  function track(node, bed) {
+    const set = bed ? liveBed : liveFx;
+    set.add(node);
+    node.onended = () => set.delete(node);
+  }
+
+  /* ================================================================
+     VOICES
+     `bed` marks a note as part of the music, so that stopping the
+     music does not also stop sound effects.
+     ================================================================ */
+  function tone(out, freq, at, dur, vol, wave, detune, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "sine";
+    osc.frequency.value = freq;
+    osc.detune.value = detune || 0;
+    const peak = Math.max(0.0001, vol);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.35);
+    g.gain.setValueAtTime(peak, at + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + dur + 0.05);
+    track(osc, bed);
+  }
+
+  function pluck(out, freq, at, decay, vol, wave, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + decay + 0.05);
+    track(osc, bed);
+  }
+
+  /* Noise beds for percussion, built once. A fresh AudioBuffer per
+     drum hit is thousands of allocations over a class period, on the
+     exact hardware this engine exists to be kind to. */
+  const noiseCache = {};
+  function noiseBuffer(curve) {
+    const c = getCtx();
+    const key = String(curve);
+    if (!noiseCache[key]) {
+      const len = Math.ceil(c.sampleRate);          // one second, reused
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      noiseCache[key] = buf;
+    }
+    return noiseCache[key];
+  }
+
+  // "noise" for skin and shaker, "pitched" for drums with a tuned
+  // body, "wood" for clave and block.
+  function hit(out, freq, at, decay, vol, kind, bed) {
+    const c = getCtx(); if (!c) return;
+    if (kind === "pitched") {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq * 2.2, at);
+      osc.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+      osc.connect(g); g.connect(out);
+      osc.start(at); osc.stop(at + decay + 0.05);
+      track(osc, bed);
+      return;
+    }
+    const src = c.createBufferSource();
+    const filt = c.createBiquadFilter();
+    const g = c.createGain();
+    src.buffer = noiseBuffer(kind === "wood" ? 4 : 1.8);
+    filt.type = "bandpass";
+    filt.frequency.value = freq;
+    filt.Q.value = kind === "wood" ? 4 : 2.2;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    src.connect(filt); filt.connect(g); g.connect(out);
+    src.start(at, 0, decay * 1.4);
+    track(src, bed);
+  }
+
+  /* ================================================================
+     THE AMBIENT BED
+     A lookahead scheduler. A timer wakes every 120 ms and schedules
+     any notes falling inside the next 400 ms, handing exact start
+     times to the audio clock. Scheduling straight from setInterval
+     instead would put every note on the JavaScript clock, which
+     drifts and stutters the moment the page does layout work.
+     ================================================================ */
+  const LOOKAHEAD_MS = 120;
+  const SCHEDULE_AHEAD = 0.4;
+  const MAX_STEPS_PER_TICK = 32;   // a stalled tab must not burst
+
+  function midiToHz(root, semis) {
+    return root * Math.pow(2, semis / 12);
+  }
+
+  function bedSend() {
+    const c = getCtx();
+    if (!bedWet) {
+      bedWet = c.createGain();
+      const rev = verb(palette.reverb);
+      bedWet.connect(rev);
+      rev.connect(bedBus);
+    }
+    bedWet.gain.value = palette.wetness == null ? 0.5 : palette.wetness;
+    return bedWet;
+  }
+
+  // One step of the pattern. Steps are eighth notes.
+  function scheduleStep(step, at) {
+    const p = palette;
+    if (!p) return;
+    const wet = bedSend();
+
+    const bar = 8;                       // eighth notes per bar
+    const inBar = step % bar;
+    const barNo = Math.floor(step / bar);
+
+    /* -- Pad: one slow chord per bar, changing every four bars -- */
+    if (inBar === 0) {
+      const prog = p.progression || [0];
+      const degree = prog[barNo % prog.length];
+      const dur = (60 / p.bpm) * 4 * 1.05;
+      (p.chord || [0, 7, 12]).forEach((iv, i) => {
+        const f = midiToHz(p.root, degree + iv);
+        // Two slightly detuned voices per note read as one warm
+        // instrument rather than two thin ones.
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7), p.padWave, -4, true);
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7) * 0.8, p.padWave, +5, true);
+      });
+    }
+
+    /* -- Motif: sparse, probabilistic, always in the scale.
+          The even-step test comes first so that `motifChance` means
+          what the palette file says it means; testing it after the
+          random draw silently halved every stated rate. -- */
+    if (inBar % 2 === 0 && p.motifChance && Math.random() < p.motifChance) {
+      const scale = p.scale;
+      const deg = scale[Math.floor(Math.random() * scale.length)];
+      const oct = 12 * (Math.random() < 0.35 ? 2 : 1);
+      pluck(wet, midiToHz(p.root, deg + oct), at, p.motifDecay, p.motifVol, p.motifWave, true);
+    }
+
+    /* -- Percussion: a fixed pattern, mixed well under the pad -- */
+    if (p.perc) {
+      const v = p.perc[inBar];
+      if (v) hit(bedBus, p.percFreq, at, p.percDecay, p.percVol * v, p.percKind, true);
+    }
+  }
+
+  /* A drone should be one unbroken note. Retriggering it every bar
+     gave it an envelope, and two copies at the same pitch overlapping
+     by a tenth of a bar phase-cancelled into an audible wow. */
+  function startDrone() {
+    const c = getCtx();
+    if (!palette.drone || droneOsc || !c) return;
+    droneGain = c.createGain();
+    droneGain.gain.setValueAtTime(0.0001, c.currentTime);
+    droneGain.gain.exponentialRampToValueAtTime(
+      Math.max(0.0001, palette.padVol * 0.9), c.currentTime + 3);
+    droneGain.connect(bedBus);
+    droneOsc = c.createOscillator();
+    droneOsc.type = "sine";
+    droneOsc.frequency.value = midiToHz(palette.root, -12);
+    droneOsc.connect(droneGain);
+    droneOsc.start();
+  }
+
+  function stopDrone(fade) {
+    if (!droneOsc || !ctx) return;
+    const osc = droneOsc, g = droneGain, now = ctx.currentTime;
+    droneOsc = null; droneGain = null;
+    try {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + fade);
+      osc.stop(now + fade + 0.1);
+    } catch (e) { try { osc.stop(); } catch (e2) { /* already stopped */ } }
+  }
+
+  function scheduler() {
+    const c = getCtx(); if (!c || hidden) return;
+    // Clamped so that a hand-edited palette cannot produce a zero or
+    // negative step and spin this loop forever.
+    const bpm = Math.min(200, Math.max(20, palette.bpm || 60));
+    const spb = 60 / bpm / 2;
+    let n = 0;
+    while (nextNoteTime < c.currentTime + SCHEDULE_AHEAD && n < MAX_STEPS_PER_TICK) {
+      scheduleStep(bedStep, nextNoteTime);
+      bedStep++;
+      nextNoteTime += spb;
+      n++;
+    }
+    // If the page stalled long enough to fall behind, skip forward
+    // rather than trying to play the notes it missed.
+    if (nextNoteTime < c.currentTime) nextNoteTime = c.currentTime + 0.05;
+  }
+
+  function startBed() {
+    if (bedTimer || !palette || mode !== "all" || !armed || hidden) return;
+    const c = getCtx(); if (!c) return;
+    // A restart must cancel any cleanup still pending from the last
+    // stop, or that timer fires a moment later and silences the notes
+    // this call just scheduled.
+    if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+    bedStep = 0;
+    nextNoteTime = c.currentTime + 0.12;
+    bedBus.gain.cancelScheduledValues(c.currentTime);
+    bedBus.gain.setValueAtTime(0.0001, c.currentTime);
+    bedBus.gain.exponentialRampToValueAtTime(BED_VOL, c.currentTime + 2.2);
+    startDrone();
+    scheduler();
+    bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+  }
+
+  function stopBed(fadeSecs) {
+    if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+    if (!ctx || !bedBus) return;
+    const f = fadeSecs == null ? 1.1 : fadeSecs;
+    const now = ctx.currentTime;
+    bedBus.gain.cancelScheduledValues(now);
+    bedBus.gain.setValueAtTime(Math.max(0.0001, bedBus.gain.value), now);
+    bedBus.gain.exponentialRampToValueAtTime(0.0001, now + f);
+    stopDrone(f);
+    // Let scheduled notes ring out under the fade rather than cutting
+    // them, which clicks. Only the music's notes — an effect that is
+    // sounding right now is none of this function's business.
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      liveBed.forEach((n) => { try { n.stop(); } catch (e) { /* done */ } });
+      liveBed.clear();
+      if (bedWet) { try { bedWet.disconnect(); } catch (e) { /* fine */ } bedWet = null; }
+    }, (f + 0.3) * 1000);
+  }
+
+  /* ================================================================
+     SOUND EFFECTS
+     Short, tuned to the current palette where it costs nothing, so a
+     correct answer in the Shinto module and a correct answer in the
+     credit card module do not sound identical.
+
+     The effects have their own reverb send. Sharing the music's send
+     wired one convolver into both buses, and from the first fanfare
+     onward the music played twice, the second time much louder.
+     ================================================================ */
+  let fxWet = null;
+  function fxOut() { getCtx(); return fxBus; }
+  function fxReverb() {
+    const c = getCtx(); if (!c) return fxBus;
+    if (!fxWet) {
+      fxWet = c.createGain();
+      fxWet.gain.value = 0.6;
+      const rev = verb(2.5);
+      fxWet.connect(rev);
+      rev.connect(fxBus);
+    }
+    return fxWet;
+  }
+  function canPlay() { return mode !== "off" && armed && !hidden && getCtx(); }
+  function tuned(semis) {
+    const r = palette ? palette.root : 220;
+    return midiToHz(r, semis) * 2;
+  }
+
+  const sfx = {
+    // Small click for ordinary buttons.
+    tap() {
+      if (!canPlay()) return;
+      const now = ctx.currentTime;
+      hit(fxOut(), 1800, now, 0.03, 0.16, "wood", false);
+      pluck(fxOut(), 720, now, 0.06, 0.07, "sine", false);
+    },
+
+    // Bigger movement — Begin, Next stop, Continue.
+    whoosh() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime, dur = 0.3;
+      const src = c.createBufferSource();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      src.buffer = noiseBuffer(1.5);
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(3400, now);
+      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+      g.gain.setValueAtTime(0.20, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filt); filt.connect(g); g.connect(fxOut());
+      src.start(now, 0, dur);
+      track(src, false);
+    },
+
+    // Correct: a rising third out of the game's own scale.
+    correct() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      const a = sc[0], b = sc[Math.min(2, sc.length - 1)];
+      [a, b, 12].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.075, 0.42, 0.20, "triangle", false);
+      });
+    },
+
+    // Wrong: soft, low, short. It marks the moment without scolding —
+    // these students get enough of that from other software.
+    wrong() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime;
+      const osc = c.createOscillator();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(196, now + 0.22);
+      filt.type = "lowpass"; filt.frequency.value = 500;
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      osc.connect(filt); filt.connect(g); g.connect(fxOut());
+      osc.start(now); osc.stop(now + 0.45);
+      track(osc, false);
+    },
+
+    // A stop unlocks.
+    unlock() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [sc[0], sc[Math.min(3, sc.length - 1)], 12, 19].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.09, 0.7, 0.17, "sine", false);
+      });
+    },
+
+    // Arriving somewhere new.
+    arrive() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [0, sc[Math.min(2, sc.length - 1)], 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + i * 0.14, 1.5, 0.13,
+             palette ? palette.padWave : "sine", i * 3, false);
+      });
+    },
+
+    // Finishing the whole module. The only sound allowed to feel big.
+    complete() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 2, 4, 7, 9];
+      const run = [sc[0], sc[Math.min(1, sc.length - 1)], sc[Math.min(2, sc.length - 1)],
+                   sc[Math.min(4, sc.length - 1)], 12, 12 + sc[Math.min(2, sc.length - 1)], 19];
+      run.forEach((s, i) => {
+        pluck(out, tuned(s), ctx.currentTime + i * 0.085, 0.9, 0.19, "triangle", false);
+      });
+      [0, 7, 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + 0.5, 2.2, 0.10, "sine", i * 4, false);
+      });
+    },
+
+    // Opening a definition card or a panel.
+    ui() {
+      if (!canPlay()) return;
+      pluck(fxOut(), 640, ctx.currentTime, 0.09, 0.075, "sine", false);
+    },
+
+    // A language toggle flips. Two languages, two directions.
+    toggle(on) {
+      if (!canPlay()) return;
+      const a = on ? 520 : 660, b = on ? 780 : 440;
+      pluck(fxOut(), a, ctx.currentTime, 0.12, 0.10, "sine", false);
+      pluck(fxOut(), b, ctx.currentTime + 0.07, 0.16, 0.09, "sine", false);
+    },
+  };
+
+  /* ================================================================
+     MODE CONTROL
+     ================================================================ */
+  function applyMode() {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    fxBus.gain.setTargetAtTime(mode === "off" ? 0 : FX_VOL, now, 0.06);
+    if (mode === "all") {
+      if (!bedTimer) startBed();
+      else bedBus.gain.setTargetAtTime(BED_VOL, now, 0.3);
+    } else {
+      stopBed(0.5);
+    }
+  }
+
+  function setMode(next) {
+    if (MODES.indexOf(next) === -1) return;
+    mode = next;
+    writeMode();
+    applyMode();
+    paintButtons();
+  }
+
+  function cycleMode() {
+    // The button is also a gesture, so this is a legitimate place to
+    // unlock audio for a student who arrived with sound turned off.
+    arm();
+    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    // Confirm the new setting audibly — silence is confusing feedback.
+    if (mode !== "off") sfx.ui();
+  }
+
+  const LABELS = {
+    all: { icon: "🔊", text: "Sound", title: "Music and effects on — click for effects only" },
+    fx:  { icon: "🔉", text: "Effects", title: "Effects only, music off — click to silence" },
+    off: { icon: "🔇", text: "Silent", title: "All sound off — click to turn everything on" },
+  };
+
+  function paintButtons() {
+    const l = LABELS[mode];
+    document.querySelectorAll("[data-davis-sound]").forEach((btn) => {
+      const icon = btn.querySelector(".ds-icon");
+      const text = btn.querySelector(".ds-text");
+      if (icon) icon.textContent = l.icon; else btn.textContent = l.icon;
+      if (text) text.textContent = l.text;
+      btn.title = l.title;
+      btn.setAttribute("aria-label", l.title);
+      btn.classList.toggle("muted", mode === "off");
+      btn.classList.toggle("fx-only", mode === "fx");
+    });
+  }
+
+  /* ================================================================
+     ARMING
+     Nothing may make a sound until the student has touched the page.
+     ================================================================ */
+  function arm() {
+    if (armed) return;
+    armed = true;
+    getCtx();
+    resume();
+    if (mode === "all") startBed();
+  }
+
+  function bindArm() {
+    const once = () => {
+      arm();
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+        document.removeEventListener(ev, once, true));
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+      document.addEventListener(ev, once, true));
+  }
+
+  /* The button is wired by delegation rather than by an inline
+     onclick, because a Canvas page served with a content policy that
+     forbids inline script would otherwise render a button that looks
+     live and does nothing. */
+  function bindButton() {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest("[data-davis-sound]")) cycleMode();
+    });
+  }
+
+  /* ================================================================
+     TAB VISIBILITY
+     Music from a tab a student switched away from is the fastest way
+     to get a whole class to mute their laptops permanently.
+     ================================================================ */
+  function bindVisibility() {
+    document.addEventListener("visibilitychange", () => {
+      hidden = !!document.hidden;
+      if (!ctx) return;
+      if (hidden) {
+        if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+        const s = ctx.suspend();
+        if (s && s.catch) s.catch(() => {});
+      } else if (mode !== "off") {
+        resume();
+        if (mode === "all" && armed && !bedTimer) {
+          // The audio clock froze while suspended, so the time
+          // already scheduled is still in the future. Rewinding it
+          // here re-scheduled notes on top of queued ones and made
+          // the drums flam every time a student came back to the tab.
+          nextNoteTime = Math.max(nextNoteTime, ctx.currentTime + 0.12);
+          bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+        }
+      }
+    });
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DEFAULTS = {
+    root: 220, scale: [0, 2, 4, 5, 7, 9, 11], bpm: 60,
+    chord: [0, 7, 12], progression: [0], drone: false,
+    padWave: "sine", padVol: 0.09,
+    motifWave: "triangle", motifVol: 0.10, motifDecay: 1.8, motifChance: 0.28,
+    perc: null, percFreq: 200, percVol: 0.10, percDecay: 0.18, percKind: "noise",
+    reverb: 2.6, wetness: 0.5,
+  };
+  function withDefaults(pal) {
+    return Object.assign({}, DEFAULTS, pal || {});
+  }
+
+  const DavisAudio = {
+    sfx: sfx,
+
+    /* Call once, with this game's palette. Safe to call again — the
+       all-in-one file has been known to. */
+    init(pal) {
+      palette = withDefaults(pal);
+      if (!inited) {
+        inited = true;
+        bindArm();
+        bindVisibility();
+        bindButton();
+      }
+      paintButtons();
+      // Games that place their button in the markup have not been
+      // parsed this far yet, so paint again once the document is up.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", paintButtons);
+      } else {
+        setTimeout(paintButtons, 0);
+      }
+      return DavisAudio;
+    },
+
+    /* Swap the palette — used by the all-in-one file, where one page
+       holds nine games. Rebuilt from the defaults rather than merged
+       onto the outgoing palette, so a game with no percussion never
+       inherits a drum pattern from the game before it. */
+    setPalette(pal) {
+      const wasPlaying = !!bedTimer;
+      stopBed(0.6);
+      palette = withDefaults(pal);
+      // Restart just after the old bed's cleanup, which releases the
+      // reverb send so the new palette can build its own.
+      if (wasPlaying) setTimeout(startBed, 950);
+    },
+
+    cycleMode: cycleMode,
+    setMode: setMode,
+    getMode() { return mode; },
+    stopBed: stopBed,
+    startBed: startBed,
+
+    /* The markup for the speaker button. Kept here so all the games
+       get the identical control without pasting HTML into each.
+
+       It renders the *current* mode, not a hardcoded speaker icon,
+       because a student who set this to Silent last lesson opens the
+       page with mode already restored from storage, and a button
+       reading "Sound" over a silent page is a bug they would report
+       as "the sound is broken." */
+    buttonHTML(extraClass) {
+      const l = LABELS[mode];
+      const cls = "davis-sound-btn " + (extraClass || "") +
+        (mode === "off" ? " muted" : mode === "fx" ? " fx-only" : "");
+      return '<button type="button" data-davis-sound class="' + cls + '" ' +
+        'title="' + l.title + '" aria-label="' + l.title + '">' +
+        '<span class="ds-icon">' + l.icon + '</span>' +
+        '<span class="ds-text">' + l.text + '</span></button>';
+    },
+  };
+
+  global.DavisAudio = DavisAudio;
+})(window);
+
+</script>
+<script>
+/* ================================================================
+   DAVIS EXPORT
+   One "Export my work" panel for every Davis game.
+
+   Two ways out, because school networks break in different ways:
+
+     Save as PDF   builds a clean printable sheet inside this same
+                   page and calls print(). The browser's own print
+                   dialog offers "Save as PDF" on every platform we
+                   care about. No popup window, so nothing for a
+                   popup blocker to eat, and no library to load.
+
+     Copy as text  puts a plain-text transcript on the clipboard for
+                   pasting into a Canvas submission box, a Google
+                   Doc, or an email. If the clipboard API is blocked
+                   — which it often is inside an LMS iframe — the
+                   text is shown in a selected textarea instead, so
+                   Ctrl+C still works. There is always a way out.
+
+   The game supplies a collect() function returning sections. This
+   module knows nothing about religions, governments, money or
+   geography; it only knows how to lay out what it is handed.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  const NAME_KEY = "davis-student-name";
+  let config = null;
+
+  function studentName() {
+    try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* fine */ }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Strip the glossary markup and any other tags out of a string that
+  // was written for the screen, so the printed sheet reads as prose.
+  function plain(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&#8217;|&rsquo;/g, "’")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function today() {
+    const d = new Date();
+    return d.toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  /* ================================================================
+     THE REPORT
+     collect() returns an array of sections:
+       { heading, rows:  [ {q, answer, correct, right, why} ] }
+       { heading, lines: [ {label, value} ] }
+       { heading, text:  "free writing", prompt: "the question" }
+     ================================================================ */
+  function gather() {
+    const name = (document.getElementById("dx-name") || {}).value;
+    if (name != null) saveName(name.trim());
+    return {
+      name: (name || studentName() || "").trim(),
+      title: config.title(),
+      subtitle: config.subtitle ? config.subtitle() : "",
+      date: today(),
+      sections: config.collect() || [],
+    };
+  }
+
+  /* -- Plain text, for pasting -------------------------------- */
+  function asText(r) {
+    const L = [];
+    const rule = (c) => c.repeat(58);
+    L.push(r.title.toUpperCase());
+    if (r.subtitle) L.push(r.subtitle);
+    L.push(rule("="));
+    L.push("Student: " + (r.name || "(no name given)"));
+    L.push("Date: " + r.date);
+    L.push("");
+
+    r.sections.forEach((sec) => {
+      L.push(rule("-"));
+      L.push(sec.heading.toUpperCase());
+      L.push(rule("-"));
+
+      if (sec.lines) {
+        sec.lines.forEach((ln) => L.push("  " + ln.label + ": " + plain(ln.value)));
+        L.push("");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          L.push((i + 1) + ". " + plain(row.q));
+          const mark = row.right === true ? "  [correct]"
+                     : row.right === false ? "  [incorrect]" : "";
+          L.push("   Your answer: " + (plain(row.answer) || "(not answered)") + mark);
+          if (row.right === false && row.correct) {
+            L.push("   Correct answer: " + plain(row.correct));
+          }
+          if (row.why) L.push("   Why: " + plain(row.why));
+          if (row.attempts && row.attempts.length > 1) {
+            L.push("   Tries before getting it: " + row.attempts.length);
+          }
+          L.push("");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) L.push(plain(sec.prompt));
+        L.push("");
+        L.push(plain(sec.text) || "(left blank)");
+        L.push("");
+      }
+    });
+    L.push(rule("="));
+    L.push("Exported from " + r.title + " on " + r.date + ".");
+    return L.join("\n");
+  }
+
+  /* -- Print sheet -------------------------------------------- */
+  function asPrintHTML(r) {
+    const h = [];
+    h.push('<div class="dx-sheet">');
+    h.push('<div class="dx-head">');
+    h.push('<div class="dx-kicker">' + esc(r.subtitle) + "</div>");
+    h.push("<h1>" + esc(r.title) + "</h1>");
+    h.push('<div class="dx-meta"><strong>' +
+      esc(r.name || "(no name given)") + "</strong> &nbsp;·&nbsp; " + esc(r.date) + "</div>");
+    h.push("</div>");
+
+    r.sections.forEach((sec) => {
+      h.push('<h2 class="dx-h2">' + esc(sec.heading) + "</h2>");
+
+      if (sec.lines) {
+        h.push('<div class="dx-facts">');
+        sec.lines.forEach((ln) => {
+          h.push('<div class="dx-fact"><span>' + esc(ln.label) + "</span><strong>" +
+            esc(plain(ln.value)) + "</strong></div>");
+        });
+        h.push("</div>");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          const cls = row.right === true ? "ok" : row.right === false ? "no" : "un";
+          h.push('<div class="dx-q ' + cls + '">');
+          h.push('<div class="dx-qt"><span class="dx-n">' + (i + 1) + "</span>" +
+            esc(plain(row.q)) + "</div>");
+          h.push('<div class="dx-a">Your answer: <strong>' +
+            esc(plain(row.answer) || "(not answered)") + "</strong>" +
+            (row.right === true ? ' <span class="dx-tag ok">correct</span>' :
+             row.right === false ? ' <span class="dx-tag no">incorrect</span>' : "") +
+            "</div>");
+          if (row.right === false && row.correct) {
+            h.push('<div class="dx-c">Correct answer: <strong>' +
+              esc(plain(row.correct)) + "</strong></div>");
+          }
+          if (row.why) h.push('<div class="dx-why">' + esc(plain(row.why)) + "</div>");
+          if (row.attempts && row.attempts.length > 1) {
+            h.push('<div class="dx-why">Tries before getting it: ' +
+              row.attempts.length + "</div>");
+          }
+          h.push("</div>");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) h.push('<div class="dx-prompt">' + esc(plain(sec.prompt)) + "</div>");
+        const body = plain(sec.text);
+        h.push('<div class="dx-written">' +
+          (body ? esc(body).replace(/\n/g, "<br>") : "<em>(left blank)</em>") + "</div>");
+      }
+    });
+
+    h.push('<div class="dx-foot">Exported from ' + esc(r.title) + " on " + esc(r.date) + ".</div>");
+    h.push("</div>");
+    return h.join("");
+  }
+
+  /* ================================================================
+     ACTIONS
+     ================================================================ */
+  function doPrint() {
+    const r = gather();
+    let host = document.getElementById("dx-print");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dx-print";
+      document.body.appendChild(host);
+    }
+    host.innerHTML = asPrintHTML(r);
+    document.body.classList.add("dx-printing");
+    // Give the browser a frame to lay the sheet out before the print
+    // dialog freezes the page.
+    setTimeout(() => {
+      try { global.print(); } catch (e) { /* nothing sensible to do */ }
+      setTimeout(() => document.body.classList.remove("dx-printing"), 400);
+    }, 60);
+  }
+
+  function doCopy(btn) {
+    const r = gather();
+    const text = asText(r);
+    const box = document.getElementById("dx-textbox");
+    if (box) { box.value = text; }
+
+    const done = (msg) => {
+      if (!btn) return;
+      const old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = msg;
+      setTimeout(() => { btn.textContent = old; }, 2200);
+    };
+
+    // The clipboard API needs a secure context and is often refused
+    // inside an LMS iframe, so the textarea is not a fallback so much
+    // as the reliable path with a shortcut in front of it.
+    if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done("Copied"),
+        () => { revealBox(); done("Select and copy"); }
+      );
+    } else {
+      revealBox();
+      done("Select and copy");
+    }
+  }
+
+  function revealBox() {
+    const wrap = document.getElementById("dx-textwrap");
+    const box = document.getElementById("dx-textbox");
+    if (wrap) wrap.style.display = "block";
+    if (box) { box.focus(); box.select(); }
+  }
+
+  /* ================================================================
+     PANEL
+     ================================================================ */
+  function open() {
+    let panel = document.getElementById("dx-panel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "dx-panel";
+      panel.className = "dx-overlay";
+      panel.innerHTML =
+        '<div class="dx-modal" role="dialog" aria-modal="true" aria-labelledby="dx-title">' +
+          '<button class="dx-close" type="button" aria-label="Close">&times;</button>' +
+          '<div class="dx-title" id="dx-title">Export my work</div>' +
+          '<p class="dx-sub">Put your name on it, then save it as a PDF or copy it as text ' +
+            "to paste where your teacher asked.</p>" +
+          '<label class="dx-label" for="dx-name">Your name</label>' +
+          '<input class="dx-input" id="dx-name" type="text" autocomplete="name" ' +
+            'placeholder="First and last name">' +
+          '<div class="dx-actions">' +
+            '<button class="dx-btn primary" type="button" id="dx-pdf">Save as PDF</button>' +
+            '<button class="dx-btn" type="button" id="dx-copy">Copy as text</button>' +
+          "</div>" +
+          '<div id="dx-textwrap" style="display:none;">' +
+            '<label class="dx-label" for="dx-textbox">Your work as text — copy all of this</label>' +
+            '<textarea class="dx-text" id="dx-textbox" readonly rows="9"></textarea>' +
+          "</div>" +
+        "</div>";
+      document.body.appendChild(panel);
+
+      panel.querySelector(".dx-close").onclick = close;
+      panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+      panel.querySelector("#dx-pdf").onclick = doPrint;
+      panel.querySelector("#dx-copy").onclick = function () { doCopy(this); };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && panel.classList.contains("show")) close();
+      });
+    }
+    const nameField = panel.querySelector("#dx-name");
+    nameField.value = studentName();
+    const wrap = panel.querySelector("#dx-textwrap");
+    if (wrap) wrap.style.display = "none";
+    panel.classList.add("show");
+    setTimeout(() => nameField.focus(), 40);
+  }
+
+  function close() {
+    const panel = document.getElementById("dx-panel");
+    if (panel) panel.classList.remove("show");
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DavisExport = {
+    init(cfg) {
+      config = cfg;
+      // Delegated, so a button rendered later still works, and so a
+      // page served with a policy that forbids inline script is not
+      // left with a button that looks live and does nothing.
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest) return;
+        if (e.target.closest("[data-davis-export]")) open();
+      });
+      return DavisExport;
+    },
+    open: open,
+    close: close,
+    asText() { return asText(gather()); },
+    buttonHTML(label, extraClass) {
+      return '<button type="button" data-davis-export class="davis-export-btn ' +
+        (extraClass || "") + '" title="Save or copy your answers">' +
+        "⬇︎ " + (label || "Export my work") + "</button>";
+    },
+  };
+
+  global.DavisExport = DavisExport;
+})(window);
+
+</script>
+<script>
+DavisAudio.init({"root":207.65,"scale":[0,2,4,5,7,9,11],"chord":[0,7,16],"progression":[0,0,-5,0],"bpm":44,"drone":true,"padWave":"sine","padVol":0.095,"motifWave":"sine","motifVol":0.08,"motifDecay":3.6,"motifChance":0.22,"perc":null,"reverb":3.6,"wetness":0.6});
+document.write(DavisAudio.buttonHTML());
+</script>
+
+
+<div class="app">
+
+  <!-- ============================================
+       HEADER + NAVIGATION + PROGRESS
+       ============================================ -->
+  <div class="header" id="game-header" style="display:none;">
+    <div class="header-top">
+      <div class="header-left">
+        <a class="home-btn hub-link" href="../index.html" title="All nine modules" aria-label="All nine modules">&#9776;</a>
+        <button class="home-btn" type="button" onclick="goToTitle()" title="Back to the start" aria-label="Back to the start">&#8962;</button>
+        <div class="header-title">DAVIS <span class="accent">&amp;</span> <span id="header-name"></span></div>
+        <button class="lang-toggle" id="lang-toggle" type="button" onclick="toggleSpanish()"
+                aria-label="Show Spanish translations" title="Show Spanish translations">
+          &#127760; <span id="lang-toggle-label">ES</span>
+        </button>
+        <!-- Independent of the Spanish button, so a student can show either
+             language, both, or neither. -->
+        <button class="lang-toggle" id="dari-toggle" type="button" onclick="toggleDari()"
+                aria-label="Show Dari translations" title="Show Dari translations · نمایش ترجمه دری">
+          &#127760; <span id="dari-toggle-label" lang="fa">دری</span>
+        </button>
+      </div>
+      <div class="progress-stamps" id="progress-stamps"></div>
+    </div>
+    <div class="stop-nav" id="stop-nav"></div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT — screens injected here
+       ============================================ -->
+  <div id="screen-container"></div>
+
+</div>
+
+<script>
+/* ================================================
+   RELIGION DATA
+   All content for this game lives in this one object.
+   A teacher can edit any string here without touching
+   the engine code below it.
+   ================================================ */
+const DATA = {
+  id: "retirement",
+  title: "Davis and the Forty-Year Head Start",
+  headerName: "THE HEAD START",
+  name: "Retirement",
+  tagline: "Two savers. Same $200 a month. One starts ten years earlier and ends up with $281,000 more.",
+  standard: "Virginia SOL · EPF.17c, 17d",
+  figuresAsOf: "August 2026",
+  color: "#8C5A8C",
+  colorSoft: "rgba(140, 90, 140, 0.10)",
+  metaDesc: "An interactive introduction to retirement saving for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.17c and EPF.17d.",
+
+  essentialQuestion: "Why is the money you save at twenty-five worth so much more than the same money saved at thirty-five?",
+
+  respect:
+    "This module explains how retirement accounts work. It is not financial advice, and nobody here knows your situation. " +
+    "Every number has a date on it, and the contribution limits change every January. " +
+    "The projection in Stop Two is a model, not a promise. The goal is that you can read the form your employer hands you.",
+
+  arrival: {
+    davis:
+      "HR gave me a form on my second day. It asked what percent of my pay I wanted to put into a retirement account. " +
+      "I am eighteen. Retirement is fifty years away and I nearly wrote zero and moved on. " +
+      "Then someone told me what the company adds if I do not write zero. So I went and found out what this form actually is.",
+    davisEs:
+      "<p>Recursos Humanos me dio un formulario en mi segundo día. Preguntaba qué porcentaje de mi pago quería poner en una cuenta de jubilación. " +
+      "Tengo dieciocho años. La jubilación está a cincuenta años de distancia y casi escribo cero y sigo adelante. " +
+      "Luego alguien me dijo lo que la empresa añade si no escribo cero. Así que fui a averiguar qué es este formulario en realidad.</p>",
+    davisDari:
+      "<p>در روز دوم کارم، بخش منابع بشری یک فورم به من داد. می‌پرسید چند فیصد معاشم را می‌خواهم در یک حساب تقاعد بگذارم. " +
+      "هجده ساله هستم. تقاعد پنجاه سال دورتر است و نزدیک بود صفر بنویسم و رد شوم. " +
+      "بعد کسی به من گفت که اگر صفر ننویسم، شرکت چه چیزی علاوه می‌کند. پس رفتم بفهمم این فورم واقعاً چیست.</p>"
+  },
+
+  stops: [
+    {
+      short: "How it works",
+      label: "Stop One · How it works",
+      title: "Three layers, not one plan",
+      davis:
+        "I thought retirement money was one thing the government handed you at the end. " +
+        "It is three separate things, stacked, and two of them are mine to set up. " +
+        "The part that surprised me is that my employer will pay me extra for using one of them.",
+      davisEs:
+        "<p>Yo pensaba que el dinero de la jubilación era una sola cosa que el gobierno te daba al final. " +
+        "Son tres cosas separadas, apiladas, y dos de ellas me toca a mí armarlas. " +
+        "Lo que me sorprendió es que mi empleador me paga de más por usar una de ellas.</p>",
+      davisDari:
+        "<p>فکر می‌کردم پول تقاعد یک چیز است که دولت در آخر به تو می‌دهد. " +
+        "سه چیز جداگانه است، روی هم، و دو تای آن را باید خودم آماده کنم. " +
+        "چیزی که مرا حیران کرد این است که کارفرمایم برای استفاده از یکی از آن‌ها پول اضافی به من می‌دهد.</p>",
+      facts: [
+        { k: "Layer one", v: "Social Security — paid for by the FICA tax on every paycheck" },
+        { k: "Layer two", v: "An employer plan, usually a 401(k), often with a match" },
+        { k: "Layer three", v: "A personal IRA — traditional or Roth, opened by you" },
+        { k: "The match", v: "Commonly 50% of what you put in, up to 6% of your salary" }
+      ],
+      dispatch: {
+        label: "Field Notes · How it works",
+        timestamp: "Day 1",
+        title: "The three layers, and the one that pays you twice",
+        body:
+          "Retirement money usually comes from three places, not one.<br><br>" +
+          "The first layer is <strong>Social Security</strong>. It is paid for by the FICA tax already coming out of " +
+          "every paycheck. The average retired-worker benefit is $2,071 a month, and <strong>full retirement age</strong> " +
+          "is 67 for anyone born in 1960 or later — which is every student reading this. That is one layer of three. " +
+          "It is not a whole plan, and it is not gone.<br><br>" +
+          "The second layer is an employer plan, usually a <strong>401(k)</strong>. Money comes out of your pay before " +
+          "you ever see it. Many employers add an <strong>employer match</strong>. A common structure is 50 cents for " +
+          "every dollar you contribute, up to 6% of your salary. On a $40,000 salary that means you put in $2,400 and " +
+          "the employer adds $1,200.<br><br>" +
+          "That match is the most useful fact in this module. It is an immediate 50% to 100% return on that money, " +
+          "on the day it lands. Nothing else in this whole course does that. One catch: <strong>vesting</strong>. " +
+          "Match money can take a few years to become fully yours if you leave the job early. What you contribute " +
+          "yourself is yours from day one.<br><br>" +
+          "The third layer is a personal account — an <strong>IRA</strong>, which you open yourself and keep no matter " +
+          "who you work for. A traditional IRA and a <strong>Roth IRA</strong> differ on one question: pay tax now or " +
+          "pay tax later. Traditional skips the tax now and taxes the money when you take it out. Roth is taxed now and " +
+          "comes out tax-free later. An eighteen-year-old in a first job is in the lowest tax bracket they will ever be " +
+          "in, which is the honest argument for paying the tax now. That is reasoning, not a recommendation.",
+        titleEs: "Las tres capas, y la que te paga dos veces",
+        bodyEs:
+          "<p>El dinero para la jubilación suele venir de tres lugares, no de uno.</p>" +
+          "<p>La primera capa es el <strong>Seguro Social</strong> (Social Security). Se paga con el impuesto FICA que ya " +
+          "sale de cada cheque. El beneficio promedio de un trabajador jubilado es de $2,071 al mes, y la " +
+          "<strong>edad plena de jubilación</strong> es 67 años para cualquiera nacido en 1960 o después — o sea, todos " +
+          "los que leen esto. Es una capa de tres. No es un plan completo, y tampoco ha desaparecido.</p>" +
+          "<p>La segunda capa es un plan del empleador, normalmente un <strong>401(k)</strong>. El dinero sale de tu pago " +
+          "antes de que lo veas. Muchos empleadores añaden una <strong>aportación equivalente del empleador</strong>. " +
+          "Una forma común es 50 centavos por cada dólar que aportas, hasta el 6% de tu salario. Con un salario de " +
+          "$40,000, tú pones $2,400 y el empleador añade $1,200.</p>" +
+          "<p>Esa aportación es el dato más útil de este módulo. Es un rendimiento inmediato de 50% a 100% sobre ese " +
+          "dinero, el día que entra. Nada más en todo este curso hace eso. Un detalle: la " +
+          "<strong>adquisición de derechos</strong> (vesting). El dinero del empleador puede tardar unos años en ser " +
+          "totalmente tuyo si dejas el trabajo pronto. Lo que aportas tú es tuyo desde el primer día.</p>" +
+          "<p>La tercera capa es una cuenta personal — una <strong>IRA</strong>, que abres tú y conservas sin importar " +
+          "para quién trabajes. Una IRA tradicional y una <strong>Roth IRA</strong> se diferencian en una pregunta: pagar " +
+          "impuestos ahora o pagarlos después. La tradicional no cobra impuestos ahora y sí cuando sacas el dinero. La " +
+          "Roth cobra ahora y sale libre de impuestos después. Alguien de dieciocho años en su primer trabajo está en la " +
+          "categoría de impuestos más baja que tendrá en su vida, y ese es el argumento honesto para pagar ahora. Es un " +
+          "razonamiento, no una recomendación.</p>",
+        titleDari: "سه طبقه، و آن یکی که دو بار به تو می‌پردازد",
+        bodyDari:
+          "<p>پول تقاعد معمولاً از سه جا می‌آید، نه از یک جا.</p>" +
+          "<p>طبقه اول <strong>تأمینات اجتماعی</strong> (Social Security) است. از مالیه FICA پرداخته می‌شود، همان که " +
+          "از هر معاش کم می‌شود. اوسط مستمری یک کارگر متقاعد ۲۰۷۱ دالر در ماه است، و <strong>سن کامل تقاعد</strong> " +
+          "برای هر کسی که در سال ۱۹۶۰ یا پس از آن تولد شده ۶۷ سال است — یعنی هر شاگردی که این را می‌خواند. " +
+          "این یکی از سه طبقه است. یک برنامه کامل نیست، و از بین هم نرفته است.</p>" +
+          "<p>طبقه دوم برنامه کارفرما است، معمولاً یک <strong>401(k)</strong>. پول پیش از آنکه آن را ببینی از معاش تو " +
+          "کم می‌شود. بسیاری از کارفرمایان یک <strong>سهم برابر کارفرما</strong> هم علاوه می‌کنند. یک شکل رایج این است: " +
+          "در برابر هر دالر تو ۵۰ سنت، تا ۶ فیصد معاشت. با معاش ۴۰،۰۰۰ دالر یعنی تو ۲،۴۰۰ دالر می‌گذاری و کارفرما " +
+          "۱،۲۰۰ دالر علاوه می‌کند.</p>" +
+          "<p>این سهم مهم‌ترین نکته این درس است. همان روزی که می‌رسد، یک بازده فوری ۵۰ تا ۱۰۰ فیصدی روی آن پول است. " +
+          "هیچ چیز دیگری در تمام این مضمون چنین کاری نمی‌کند. یک شرط دارد: <strong>واجد شرایط شدن</strong> (vesting). " +
+          "اگر زود از کار بیرون شوی، ممکن است پول سهم کارفرما چند سال طول بکشد تا کاملاً از تو شود. آنچه خودت " +
+          "می‌گذاری از روز اول از خودت است.</p>" +
+          "<p>طبقه سوم یک حساب شخصی است — یک <strong>IRA</strong>، که خودت باز می‌کنی و هر جا که کار کنی نزد تو " +
+          "می‌ماند. یک IRA عادی و یک <strong>Roth IRA</strong> در یک سوال فرق دارند: مالیه را حالا بده یا بعداً. " +
+          "نوع عادی حالا مالیه نمی‌گیرد و هنگام برداشت پول مالیه می‌گیرد. Roth حالا مالیه می‌گیرد و بعداً بدون مالیه " +
+          "بیرون می‌آید. یک جوان هجده ساله در اولین کارش در پایین‌ترین دسته مالیاتی تمام عمرش قرار دارد، و همین " +
+          "دلیل صادقانه برای پرداخت مالیه در همین حالا است. این یک استدلال است، نه یک سفارش.</p>"
+      },
+      gate: {
+        question: "Your plan matches 50% of what you contribute, up to 6% of your salary. What is that match worth on the money you put in?",
+        options: [
+          "A small bonus, usually a few dollars a month",
+          "An immediate 50% return on that money, on the day it lands",
+          "Nothing until you actually retire",
+          "It replaces your contribution, so you can put in less"
+        ],
+        correctIndex: 1,
+        hint:
+          "Compare it to the 7% a year that investing averages over the long run. " +
+          "This one happens all at once, before any growing has taken place.",
+        pass:
+          "Right. You put in a dollar, the employer adds fifty cents, and it happens immediately. " +
+          "No investment offers a return like that. The one catch is vesting — match money may take a few years to become fully yours."
+      }
+    },
+
+    {
+      short: "Run the numbers",
+      label: "Stop Two · Run the numbers",
+      title: "Ten years, $281,000",
+      davis:
+        "This is the part that made me stop arguing. Two people save exactly the same amount every month. " +
+        "One starts at twenty-five and one starts at thirty-five, and they both stop at sixty-five. " +
+        "I expected a difference. I did not expect the difference to be bigger than everything either of them put in.",
+      davisEs:
+        "<p>Esta es la parte que me hizo dejar de discutir. Dos personas ahorran exactamente lo mismo cada mes. " +
+        "Una empieza a los veinticinco y la otra a los treinta y cinco, y las dos paran a los sesenta y cinco. " +
+        "Esperaba una diferencia. No esperaba que la diferencia fuera mayor que todo lo que cualquiera de las dos puso.</p>",
+      davisDari:
+        "<p>این همان بخشی است که مرا از بحث کردن باز داشت. دو نفر هر ماه دقیقاً به یک اندازه پس‌انداز می‌کنند. " +
+        "یکی در بیست و پنج سالگی شروع می‌کند و دیگری در سی و پنج سالگی، و هر دو در شصت و پنج سالگی بس می‌کنند. " +
+        "انتظار یک تفاوت را داشتم. انتظار نداشتم که تفاوت از تمام آنچه هر دو گذاشته‌اند بزرگ‌تر باشد.</p>",
+      facts: [
+        { k: "Start at 25", v: "$200/month until 65 → $96,000 contributed → $524,963" },
+        { k: "Start at 35", v: "Same $200/month → $72,000 contributed → $243,994" },
+        { k: "The gap", v: "$24,000 more contributed, about $281,000 more at the end" },
+        { k: "Assumptions", v: "7% real return, monthly compounding, no match, no fees, today's dollars" }
+      ],
+      dispatch: {
+        label: "Field Notes · Run the numbers",
+        timestamp: "Day 2",
+        title: "What ten years is actually worth",
+        body:
+          "Same person, same $200 a month, same 7% return, both stop at 65. The only thing that changes is the start date.<br><br>" +
+          "<strong>Start at 25.</strong> That is 40 years of $200 a month. Total contributed: $96,000. " +
+          "Ending value: <strong>$524,963</strong>.<br>" +
+          "<strong>Start at 35.</strong> That is 30 years of the same $200 a month. Total contributed: $72,000. " +
+          "Ending value: <strong>$243,994</strong>.<br><br>" +
+          "The early starter contributed $24,000 more and finished with about $281,000 more. That works out to roughly " +
+          "$11.70 of ending value for every extra dollar contributed. The extra dollars are not doing that work. " +
+          "The extra time is.<br><br>" +
+          "Here are the assumptions, all of them, because a projection without its assumptions is just a number someone " +
+          "wants you to believe. A 7% real return. Monthly compounding. No <strong>employer match</strong> anywhere in " +
+          "the model. No fees. No raises and no increase in the $200. And the answer is in today's dollars, so inflation " +
+          "is already taken out. Change any one of those and the number changes.<br><br>" +
+          "This is a model, not a promise. Nothing pays exactly 7% every year. Real returns arrive uneven — good years, " +
+          "bad years, and long flat stretches that feel like nothing is happening. What the model shows is the shape of " +
+          "<strong>compound interest</strong> across decades, and the shape is the point. It does not predict your balance.",
+        titleEs: "Cuánto valen diez años en realidad",
+        bodyEs:
+          "<p>La misma persona, los mismos $200 al mes, el mismo 7% de rendimiento, las dos paran a los 65. " +
+          "Lo único que cambia es la fecha de inicio.</p>" +
+          "<p><strong>Empezar a los 25.</strong> Son 40 años de $200 al mes. Total aportado: $96,000. " +
+          "Valor final: <strong>$524,963</strong>.<br>" +
+          "<strong>Empezar a los 35.</strong> Son 30 años de los mismos $200 al mes. Total aportado: $72,000. " +
+          "Valor final: <strong>$243,994</strong>.</p>" +
+          "<p>Quien empezó antes aportó $24,000 más y terminó con unos $281,000 más. Eso son unos $11.70 de valor final " +
+          "por cada dólar extra aportado. Los dólares extra no están haciendo ese trabajo. Lo hace el tiempo extra.</p>" +
+          "<p>Aquí están todos los supuestos, porque una proyección sin sus supuestos es solo un número que alguien " +
+          "quiere que creas. Un rendimiento real del 7%. Interés compuesto mensual. Ninguna " +
+          "<strong>aportación equivalente del empleador</strong> en el modelo. Sin comisiones. Sin aumentos de sueldo y " +
+          "sin subir los $200. Y la respuesta está en dólares de hoy, así que la inflación ya está descontada. " +
+          "Cambia cualquiera de esos y el número cambia.</p>" +
+          "<p>Esto es un modelo, no una promesa. Nada paga exactamente 7% todos los años. Los rendimientos reales llegan " +
+          "desiguales — años buenos, años malos, y tramos largos y planos en los que parece que no pasa nada. Lo que " +
+          "muestra el modelo es la forma del <strong>interés compuesto</strong> a lo largo de décadas, y esa forma es el " +
+          "punto. No predice tu saldo.</p>",
+        titleDari: "ده سال واقعاً چقدر می‌ارزد",
+        bodyDari:
+          "<p>همان شخص، همان ۲۰۰ دالر در ماه، همان بازده ۷ فیصد، هر دو در ۶۵ سالگی بس می‌کنند. " +
+          "تنها چیزی که فرق می‌کند تاریخ شروع است.</p>" +
+          "<p><strong>شروع در ۲۵ سالگی.</strong> یعنی ۴۰ سال، ماهانه ۲۰۰ دالر. مجموع گذاشته‌شده: ۹۶،۰۰۰ دالر. " +
+          "ارزش نهایی: <strong>۵۲۴،۹۶۳ دالر</strong>.<br>" +
+          "<strong>شروع در ۳۵ سالگی.</strong> یعنی ۳۰ سال، ماهانه همان ۲۰۰ دالر. مجموع گذاشته‌شده: ۷۲،۰۰۰ دالر. " +
+          "ارزش نهایی: <strong>۲۴۳،۹۹۴ دالر</strong>.</p>" +
+          "<p>کسی که زودتر شروع کرد ۲۴،۰۰۰ دالر بیشتر گذاشت و با حدود ۲۸۱،۰۰۰ دالر بیشتر تمام کرد. یعنی تقریباً " +
+          "۱۱.۷۰ دالر ارزش نهایی در برابر هر یک دالر اضافی. آن دالرهای اضافی این کار را نمی‌کنند. " +
+          "آن سال‌های اضافی این کار را می‌کنند.</p>" +
+          "<p>این هم تمام فرض‌ها، چون یک پیش‌بینی بدون فرض‌هایش فقط عددی است که کسی می‌خواهد باورش کنی. " +
+          "بازده واقعی ۷ فیصد. سود مرکب ماهانه. هیچ <strong>سهم برابر کارفرما</strong> در این مودل نیست. بدون فیس. " +
+          "بدون بلند رفتن معاش و بدون زیاد شدن آن ۲۰۰ دالر. و جواب به دالر امروز است، پس تورم از قبل کم شده است. " +
+          "هر کدام از این‌ها را تغییر بدهی، عدد هم تغییر می‌کند.</p>" +
+          "<p>این یک مودل است، نه یک وعده. هیچ چیزی هر سال دقیقاً ۷ فیصد نمی‌پردازد. بازده واقعی ناهموار می‌آید — " +
+          "سال‌های خوب، سال‌های بد، و دوره‌های دراز و هموار که به نظر می‌رسد هیچ اتفاقی نمی‌افتد. آنچه مودل نشان " +
+          "می‌دهد شکل <strong>سود مرکب</strong> در طول دهه‌ها است، و همین شکل هدف است. بیلانس تو را پیشگویی نمی‌کند.</p>"
+      },
+      gate: {
+        question: "The early starter contributed $24,000 more and ended with about $281,000 more. Where did the other $257,000 come from?",
+        options: [
+          "A higher rate of return on the money that went in early",
+          "The extra ten years those early dollars spent growing",
+          "Employer match money added to the account",
+          "Inflation pushing the number up"
+        ],
+        correctIndex: 1,
+        hint:
+          "Both savers used the same 7% and the same $200 a month, and the model has no match in it at all. " +
+          "So only one thing is actually different between them.",
+        pass:
+          "Yes. Same rate, same monthly amount, no match anywhere in the model. The first saver's earliest dollars simply had " +
+          "forty years to grow instead of thirty — and the final years are the ones where compounding is largest, because the balance is largest."
+      }
+    },
+
+    {
+      short: "The trap",
+      label: "Stop Three · The trap",
+      title: "Three ways the head start disappears",
+      davis:
+        "There are three ways to lose this, and I have heard adults describe all three as reasonable at the time. " +
+        "None of them feel like a mistake in the moment. That is what makes them work. " +
+        "Two of them cost you money you already earned, and the third one costs you the years.",
+      davisEs:
+        "<p>Hay tres maneras de perder esto, y he oído a adultos describir las tres como razonables en su momento. " +
+        "Ninguna se siente como un error cuando pasa. Por eso funcionan. " +
+        "Dos de ellas te cuestan dinero que ya ganaste, y la tercera te cuesta los años.</p>",
+      davisDari:
+        "<p>سه راه برای از دست دادن این وجود دارد، و شنیده‌ام که بزرگسالان هر سه را در همان وقت منطقی می‌خواندند. " +
+        "هیچ‌کدام در همان لحظه به نظر اشتباه نمی‌آید. همین است که آن‌ها را کارگر می‌سازد. " +
+        "دو تای آن‌ها پولی را از تو می‌گیرند که قبلاً کار کرده‌ای، و سومی سال‌ها را از تو می‌گیرد.</p>",
+      facts: [
+        { k: "Trap one", v: "Waiting — you lose the compounding, not just the contributions" },
+        { k: "Trap two", v: "Skipping the match — that is declining part of your pay" },
+        { k: "Trap three", v: "Cashing out at a job change — it resets the clock" },
+        { k: "2026 limits", v: "401(k) $24,500 · IRA $7,500 — both reset every January" }
+      ],
+      dispatch: {
+        label: "Field Notes · The trap",
+        timestamp: "Day 3",
+        title: "Three ordinary decisions that cost the most",
+        body:
+          "Three traps, and the first one is the whole module.<br><br>" +
+          "<strong>Waiting.</strong> The cost of a ten-year delay is not ten years of contributions. Ten years of $200 a " +
+          "month is $24,000. The gap in Stop Two was about $281,000. The rest of it — roughly $257,000 — is the growing " +
+          "those early dollars would have done, the decades they would have spent compounding while you were busy with " +
+          "other things. That is why the gap is $281,000 and not $24,000. Years cannot be bought back later by " +
+          "contributing more.<br><br>" +
+          "<strong>Leaving the match on the table.</strong> If a plan matches 50% up to 6% of salary and you contribute " +
+          "2%, you collect the match on 2% and leave the rest behind. That is not a vague missed opportunity. The " +
+          "<strong>employer match</strong> is part of what the job pays. Not contributing enough to get all of it is " +
+          "declining part of your own pay. The plan document says exactly what the formula is, and it is worth reading " +
+          "once.<br><br>" +
+          "<strong>Cashing out when you change jobs.</strong> People change jobs often, especially early on. The balance " +
+          "in an old <strong>401(k)</strong> is usually small, the cash is right there, and rent is due. Taking it is " +
+          "common and completely understandable. It is also expensive: income tax on the whole amount, usually an " +
+          "early-withdrawal penalty on top, and the loss of every year that money would have grown. It resets the clock " +
+          "this whole module depends on. The balance can normally be moved into the next employer's plan or into an " +
+          "<strong>IRA</strong> instead, and it keeps growing.<br><br>" +
+          "Two numbers with an expiry date. For 2026, the <strong>contribution limit</strong> is $24,500 for a 401(k) " +
+          "and $7,500 for an IRA. These reset every January. If you are reading a printed sheet in a later year, the " +
+          "numbers on it are already wrong — look them up rather than trusting the paper.",
+        titleEs: "Tres decisiones normales que cuestan más que ninguna",
+        bodyEs:
+          "<p>Tres trampas, y la primera es el módulo entero.</p>" +
+          "<p><strong>Esperar.</strong> El costo de un retraso de diez años no son diez años de aportaciones. Diez años " +
+          "de $200 al mes son $24,000. La diferencia en la Parada Dos era de unos $281,000. El resto — unos $257,000 — " +
+          "es el crecimiento que esos dólares tempranos habrían tenido, las décadas que habrían pasado creciendo " +
+          "mientras tú estabas ocupado con otras cosas. Por eso la diferencia es $281,000 y no $24,000. Los años no se " +
+          "recuperan después aportando más.</p>" +
+          "<p><strong>Dejar la aportación del empleador sobre la mesa.</strong> Si un plan iguala el 50% hasta el 6% del " +
+          "salario y tú aportas el 2%, cobras la aportación sobre ese 2% y dejas el resto. Eso no es una oportunidad " +
+          "perdida en abstracto. La <strong>aportación equivalente del empleador</strong> es parte de lo que paga el " +
+          "trabajo. No aportar lo suficiente para recibirla toda es rechazar parte de tu propio pago. El documento del " +
+          "plan dice exactamente cuál es la fórmula, y vale la pena leerlo una vez.</p>" +
+          "<p><strong>Sacar el dinero al cambiar de trabajo.</strong> La gente cambia de trabajo con frecuencia, sobre " +
+          "todo al principio. El saldo de un <strong>401(k)</strong> viejo suele ser pequeño, el efectivo está ahí " +
+          "mismo, y hay que pagar la renta. Sacarlo es común y totalmente comprensible. También es caro: impuestos sobre " +
+          "todo el monto, normalmente una multa por retiro anticipado encima, y la pérdida de todos los años que ese " +
+          "dinero habría crecido. Reinicia el reloj del que depende todo este módulo. Normalmente el saldo se puede " +
+          "mover al plan del siguiente empleador o a una <strong>IRA</strong>, y sigue creciendo.</p>" +
+          "<p>Dos números con fecha de vencimiento. Para 2026, el <strong>límite de aportación</strong> es $24,500 para " +
+          "un 401(k) y $7,500 para una IRA. Se reinician cada enero. Si lees una hoja impresa en un año posterior, los " +
+          "números ya están mal — búscalos en vez de confiar en el papel.</p>",
+        titleDari: "سه تصمیم عادی که بیشترین قیمت را دارند",
+        bodyDari:
+          "<p>سه دام، و اولی همان تمام این درس است.</p>" +
+          "<p><strong>صبر کردن.</strong> قیمت ده سال تأخیر، ده سال پول گذاشتن نیست. ده سال ماهانه ۲۰۰ دالر برابر است با " +
+          "۲۴،۰۰۰ دالر. فرق در ایستگاه دوم حدود ۲۸۱،۰۰۰ دالر بود. باقی آن — تقریباً ۲۵۷،۰۰۰ دالر — همان رشدی است که " +
+          "آن دالرهای اول می‌کردند، همان دهه‌هایی که در حال بزرگ شدن می‌بودند در حالی که تو مصروف چیزهای دیگر بودی. " +
+          "به همین دلیل فرق ۲۸۱،۰۰۰ دالر است و نه ۲۴،۰۰۰ دالر. سال‌ها را بعداً با گذاشتن پول بیشتر پس گرفته " +
+          "نمی‌توانی.</p>" +
+          "<p><strong>روی میز گذاشتن سهم کارفرما.</strong> اگر یک برنامه ۵۰ فیصد را تا ۶ فیصد معاش برابر کند و تو " +
+          "۲ فیصد بگذاری، سهم را روی همان ۲ فیصد می‌گیری و باقی را رها می‌کنی. این یک فرصت از دست رفته مبهم نیست. " +
+          "<strong>سهم برابر کارفرما</strong> بخشی از آن چیزی است که آن کار می‌پردازد. اگر آن‌قدر نگذاری که همه آن را " +
+          "بگیری، بخشی از معاش خودت را رد کرده‌ای. سند برنامه دقیقاً می‌گوید که فورمول چیست، و ارزش دارد یک بار خوانده " +
+          "شود.</p>" +
+          "<p><strong>نقد کردن پول هنگام تبدیل کار.</strong> مردم زیاد کار تبدیل می‌کنند، به خصوص در آغاز. بیلانس یک " +
+          "<strong>401(k)</strong> کهنه معمولاً کوچک است، پول نقد همان‌جا است، و کرایه هم باید پرداخته شود. گرفتن آن " +
+          "کار رایج و کاملاً قابل فهم است. گران هم است: مالیه بالای تمام مبلغ، معمولاً یک جریمه برداشت زودهنگام بالای " +
+          "آن، و از دست دادن هر سالی که آن پول رشد می‌کرد. ساعتی را که تمام این درس بالای آن استوار است از نو شروع " +
+          "می‌کند. معمولاً می‌توان بیلانس را به برنامه کارفرمای بعدی یا به یک <strong>IRA</strong> انتقال داد، و رشد " +
+          "خود را ادامه می‌دهد.</p>" +
+          "<p>دو عدد که تاریخ ختم دارند. برای سال ۲۰۲۶، <strong>حد مجاز سهم سالانه</strong> برای یک 401(k) برابر " +
+          "۲۴،۵۰۰ دالر و برای یک IRA برابر ۷،۵۰۰ دالر است. این‌ها هر جنوری از نو تعیین می‌شوند. اگر در سال‌های بعد یک " +
+          "ورق چاپ‌شده را می‌خوانی، اعداد آن از قبل غلط شده‌اند — آن‌ها را جستجو کن و به کاغذ اعتماد نکن.</p>"
+      },
+      gate: {
+        question: "Why is cashing out a small 401(k) balance when you change jobs expensive, even if the balance is only a few thousand dollars?",
+        options: [
+          "The employer can take back your own contributions",
+          "You owe tax and usually a penalty, and you lose every year that money would have grown",
+          "It lowers your credit score",
+          "You are not allowed to join a retirement plan again"
+        ],
+        correctIndex: 1,
+        hint:
+          "Look back at Stop Two. What did ten years of growing time turn out to be worth on a small monthly amount?",
+        pass:
+          "Correct. The tax and the penalty are the visible cost. The bigger cost is invisible — those dollars stop compounding, " +
+          "and Stop Two showed what a decade of compounding is worth. Moving the balance into the next plan or an IRA keeps the clock running."
+      }
+    }
+  ],
+
+  closing: {
+    title: "What I put on the form",
+    davis:
+      "I wrote 6%, because that is the whole match and turning down pay stopped making sense once I saw the number. " +
+      "I picked the Roth option, since I am in the lowest tax bracket I will ever be in and paying the tax now costs me the least. " +
+      "The account will sit there for about forty years doing something I do not have to watch. " +
+      "It took nine minutes and it is the single biggest number in this entire course.",
+    davisEs:
+      "<p>Escribí 6%, porque esa es toda la aportación del empleador y rechazar pago dejó de tener sentido en cuanto vi el número. " +
+      "Elegí la opción Roth, porque estoy en la categoría de impuestos más baja que tendré en la vida y pagar ahora es lo que menos me cuesta. " +
+      "La cuenta va a quedarse ahí unos cuarenta años haciendo algo que no tengo que vigilar. " +
+      "Tardé nueve minutos y es el número más grande de todo este curso.</p>",
+    davisDari:
+      "<p>۶ فیصد نوشتم، چون همان تمام سهم کارفرما است و رد کردن معاش دیگر معنا نداشت وقتی آن عدد را دیدم. " +
+      "گزینه Roth را انتخاب کردم، چون در پایین‌ترین دسته مالیاتی عمرم هستم و پرداخت مالیه در همین حالا کمترین قیمت را برایم دارد. " +
+      "این حساب حدود چهل سال همان‌جا می‌ماند و کاری می‌کند که لازم نیست تماشایش کنم. " +
+      "نه دقیقه وقت گرفت و بزرگ‌ترین عدد تمام این مضمون است.</p>"
+  },
+
+  oneness: {
+    label: "What Davis is doing",
+    title: "The four lines from my notebook",
+    body:
+      "<strong>Do:</strong> take the whole <strong>employer match</strong> first. It is an immediate 50% to 100% return, " +
+      "and it is money the job already agreed to pay.<br><br>" +
+      "<strong>Do:</strong> start now, even small. Stop Two was not about $200 — it was about ten years, and years only run one direction.<br><br>" +
+      "<strong>Watch:</strong> cashing out at a job change, and <strong>vesting</strong> schedules that make match money " +
+      "yours only after a few years. Read the plan document before you quit, not after.<br><br>" +
+      "<strong>Know the limit:</strong> 7% is a long-run average, not a payment. Some years are bad. " +
+      "The projection is a model, it assumes nothing goes wrong, and it does not know anything about your life.",
+    titleEs: "Las cuatro líneas de mi cuaderno",
+    bodyEs:
+      "<p><strong>Haz:</strong> toma primero toda la <strong>aportación equivalente del empleador</strong>. Es un rendimiento " +
+      "inmediato de 50% a 100%, y es dinero que el trabajo ya aceptó pagar.</p>" +
+      "<p><strong>Haz:</strong> empieza ahora, aunque sea poco. La Parada Dos no era sobre $200 — era sobre diez años, y los años van en una sola dirección.</p>" +
+      "<p><strong>Cuidado:</strong> sacar el dinero al cambiar de trabajo, y los plazos de <strong>adquisición de derechos</strong> " +
+      "que hacen tuyo el dinero del empleador solo después de unos años. Lee el documento del plan antes de renunciar, no después.</p>" +
+      "<p><strong>Conoce el límite:</strong> 7% es un promedio de largo plazo, no un pago. Hay años malos. " +
+      "La proyección es un modelo, supone que nada sale mal, y no sabe nada de tu vida.</p>",
+    titleDari: "چهار سطر از کتابچه‌ام",
+    bodyDari:
+      "<p><strong>بکن:</strong> اول تمام <strong>سهم برابر کارفرما</strong> را بگیر. یک بازده فوری ۵۰ تا ۱۰۰ فیصدی است، " +
+      "و پولی است که آن کار از قبل قبول کرده بپردازد.</p>" +
+      "<p><strong>بکن:</strong> همین حالا شروع کن، حتی کوچک. ایستگاه دوم درباره ۲۰۰ دالر نبود — درباره ده سال بود، و سال‌ها فقط به یک طرف می‌روند.</p>" +
+      "<p><strong>مواظب باش:</strong> نقد کردن پول هنگام تبدیل کار، و جدول‌های <strong>واجد شرایط شدن</strong> که پول " +
+      "کارفرما را تنها پس از چند سال از تو می‌سازند. سند برنامه را پیش از ترک کار بخوان، نه بعد از آن.</p>" +
+      "<p><strong>حد آن را بدان:</strong> ۷ فیصد یک اوسط دراز مدت است، نه یک پرداخت. بعضی سال‌ها بد است. " +
+      "این پیش‌بینی یک مودل است، فرض می‌کند هیچ چیزی خراب نمی‌شود، و هیچ چیزی از زندگی تو نمی‌داند.</p>"
+  },
+
+  terms: {
+    "401(k)": {
+      kind: "Employer plan",
+      title: "401(k)",
+      def: "A retirement account offered through a job. Money leaves your pay before you see it, and the employer may add a match.",
+      defEs: "Una cuenta de jubilación que ofrece un trabajo. El dinero sale de tu pago antes de que lo veas, y el empleador puede añadir una aportación.",
+      defDari: "یک حساب تقاعد که از طریق کار پیشکش می‌شود. پول پیش از آنکه آن را ببینی از معاش کم می‌شود، و کارفرما ممکن است سهمی علاوه کند."
+    },
+    "IRA": {
+      kind: "Personal account",
+      title: "IRA",
+      def: "An individual retirement account. You open it yourself and keep it no matter who you work for.",
+      defEs: "Una cuenta individual de jubilación. La abres tú y la conservas sin importar para quién trabajes.",
+      defDari: "یک حساب تقاعد شخصی. خودت آن را باز می‌کنی و هر جا که کار کنی نزد تو می‌ماند."
+    },
+    "Roth IRA": {
+      kind: "Tax now or later",
+      title: "Roth IRA",
+      def: "An IRA funded with money that has already been taxed. It grows and comes out tax-free later. A traditional IRA does the opposite.",
+      defEs: "Una IRA que se llena con dinero que ya pagó impuestos. Crece y sale libre de impuestos después. La IRA tradicional hace lo contrario.",
+      defDari: "یک IRA که با پولی پر می‌شود که مالیه‌اش قبلاً پرداخته شده. رشد می‌کند و بعداً بدون مالیه بیرون می‌آید. IRA عادی برعکس آن است."
+    },
+    "employer match": {
+      kind: "The best deal here",
+      title: "Employer match",
+      def: "Money your employer adds when you contribute. Commonly 50% of what you put in, up to 6% of salary — an immediate 50% to 100% return.",
+      defEs: "Dinero que tu empleador añade cuando tú aportas. Comúnmente el 50% de lo que pones, hasta el 6% del salario — un rendimiento inmediato de 50% a 100%.",
+      defDari: "پولی که کارفرما هنگام سهم گذاشتن تو علاوه می‌کند. معمولاً ۵۰ فیصد آنچه می‌گذاری، تا ۶ فیصد معاش — یک بازده فوری ۵۰ تا ۱۰۰ فیصدی."
+    },
+    "vesting": {
+      kind: "The fine print",
+      title: "Vesting",
+      def: "The waiting period before employer match money is fully yours. What you contribute yourself is yours from day one.",
+      defEs: "El periodo de espera antes de que el dinero del empleador sea totalmente tuyo. Lo que aportas tú es tuyo desde el primer día.",
+      defDari: "دوره انتظار پیش از آنکه پول سهم کارفرما کاملاً از تو شود. آنچه خودت می‌گذاری از روز اول از خودت است."
+    },
+    "Social Security": {
+      kind: "Layer one",
+      title: "Social Security",
+      def: "A federal benefit paid for by the FICA tax. The average retired worker receives $2,071 a month. One layer of three, not a whole plan.",
+      defEs: "Un beneficio federal financiado con el impuesto FICA. El trabajador jubilado promedio recibe $2,071 al mes. Una capa de tres, no un plan completo.",
+      defDari: "یک مستمری فدرال که از مالیه FICA پرداخته می‌شود. یک کارگر متقاعد به طور اوسط ۲۰۷۱ دالر در ماه می‌گیرد. یکی از سه طبقه است، نه یک برنامه کامل."
+    },
+    "compound interest": {
+      kind: "The engine",
+      title: "Compound interest",
+      def: "Growth that earns its own growth. Over forty years it does far more work than the money you actually put in.",
+      defEs: "Crecimiento que genera su propio crecimiento. En cuarenta años hace mucho más trabajo que el dinero que realmente pusiste.",
+      defDari: "رشدی که خودش رشد می‌آورد. در طول چهل سال بسیار بیشتر از پولی که واقعاً گذاشته‌ای کار می‌کند."
+    },
+    "contribution limit": {
+      kind: "The ceiling",
+      title: "Contribution limit",
+      def: "The most you may put in during one year. For 2026: $24,500 in a 401(k), $7,500 in an IRA. Both reset every January.",
+      defEs: "Lo máximo que puedes aportar en un año. Para 2026: $24,500 en un 401(k), $7,500 en una IRA. Los dos se reinician cada enero.",
+      defDari: "بیشترین مقداری که در یک سال گذاشته می‌توانی. برای ۲۰۲۶: ۲۴،۵۰۰ دالر در یک 401(k) و ۷،۵۰۰ دالر در یک IRA. هر دو هر جنوری از نو تعیین می‌شوند."
+    },
+    "full retirement age": {
+      kind: "The date",
+      title: "Full retirement age",
+      def: "The age at which you can claim your whole Social Security benefit. It is 67 for anyone born in 1960 or later.",
+      defEs: "La edad a la que puedes reclamar todo tu beneficio del Seguro Social. Son 67 años para cualquiera nacido en 1960 o después.",
+      defDari: "سنی که در آن می‌توانی تمام مستمری تأمینات اجتماعی خود را بگیری. برای هر کسی که در ۱۹۶۰ یا پس از آن تولد شده ۶۷ سال است."
+    }
+  },
+
+  quiz: [
+    {
+      q: "You were born after 1960. What is your full retirement age for Social Security?",
+      options: ["62", "65", "67", "70"],
+      correct: 2,
+      why: "Full retirement age is 67 for anyone born in 1960 or later, which includes every student in this class. Older materials often say 65, because that used to be true. The average retired-worker benefit is $2,071 a month — one layer of a retirement plan, not the whole thing."
+    },
+    {
+      q: "Your employer matches 50% of what you contribute, up to 6% of your salary. What does that match give you?",
+      options: [
+        "A tax deduction at the end of the year",
+        "An immediate 50% return on that money",
+        "A guaranteed 7% return every year",
+        "Extra Social Security credits"
+      ],
+      correct: 1,
+      why: "You put in a dollar and the employer adds fifty cents, right away, before any growing happens. That is an immediate 50% to 100% return depending on the formula, and nothing else in this course does that. The catch is vesting — the match may take a few years to become fully yours if you leave early."
+    },
+    {
+      q: "Saving $200 a month from 25 to 65 ends at $524,963. Starting at 35 instead ends at $243,994. The early starter contributed only $24,000 more. Why is the gap about $281,000?",
+      options: [
+        "The early starter got a better interest rate",
+        "The early dollars had ten more years to compound, and the last years grow the most",
+        "The later starter paid more in fees",
+        "Inflation was added to the first number"
+      ],
+      correct: 1,
+      why: "Both savers use the same 7% and the same $200 a month, with no match and no fees in the model. The only difference is time. Compounding grows the account by a percentage of the balance, so the largest gains happen in the final years when the balance is biggest — and only the early starter gets those extra years."
+    },
+    {
+      q: "What is the actual difference between a traditional IRA and a Roth IRA?",
+      options: [
+        "Traditional is for employees; Roth is for business owners",
+        "Traditional is taxed when you take the money out; Roth is taxed now and comes out tax-free",
+        "Roth is insured and traditional is not",
+        "Traditional grows faster"
+      ],
+      correct: 1,
+      why: "It is one question: pay tax now or pay tax later. The reason Roth comes up for an eighteen-year-old is that a first-job earner is in the lowest tax bracket they will ever be in, so paying the tax now costs the least. That is reasoning about tax brackets, not a recommendation — which one fits depends on a person's situation."
+    },
+    {
+      q: "A worksheet says the 401(k) contribution limit is $24,500 and the IRA limit is $7,500. What should you check before using those numbers?",
+      options: [
+        "Whether your bank offers those accounts",
+        "The year — the limits are reset every January",
+        "Your credit score",
+        "Nothing; the limits are set permanently by law"
+      ],
+      correct: 1,
+      why: "Those are the 2026 figures, and the IRS resets contribution limits every January. Any printed sheet of retirement numbers has an expiry date on it. The same is true of the Social Security average benefit, which changes with the annual cost-of-living adjustment."
+    }
+  ]
+};
+DATA.reflection = {"prompt":"Starting at 25 instead of 35 meant putting in $24,000 more and ending with about $281,000 more. Explain to a friend why time does that.","starter":"Time does that because","promptEs":"Empezar a los 25 en vez de a los 35 significó poner $24,000 más y terminar con unos $281,000 más. Explícale a un amigo por qué el tiempo hace eso.","starterEs":"El tiempo hace eso porque","promptDari":"شروع کردن در سن ۲۵ سالگی به جای ۳۵ سالگی، یعنی ۲۴۰۰۰ دالر بیشتر گذاشتن و در آخر تقریباً ۲۸۱۰۰۰ دالر بیشتر داشتن. برای یک دوست توضیح بده که چرا زمان این کار را می‌کند.","starterDari":"زمان این کار را می‌کند چون"};
+
+/* ================================================
+   ILLUSTRATIONS
+   Filenames are fixed by convention and sit beside
+   this file. To swap an image, replace the .jpg and
+   keep the name. To change a caption, edit it here —
+   the caption is also the alt text a screen reader
+   announces, so keep it descriptive.
+   ================================================ */
+const IMAGES = {
+  hero: null,
+  stops: [
+    null,
+    null,
+    null
+  ]
+};
+
+/* ================================================
+   STATE + SAVE SYSTEM
+   ================================================ */
+const SAVE_KEY = "davis-lite-" + DATA.id;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return Object.assign(freshState(), parsed);
+    }
+  } catch (e) { /* storage blocked — run without saving */ }
+  return freshState();
+}
+function freshState() {
+  return { currentStop: -1, completed: [], spanishOn: false, dariOn: false,
+           quizAnswers: {}, gateAttempts: {}, reflection: "" };
+}
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (e) { /* storage blocked — keep playing in memory */ }
+}
+let state = loadState();
+
+/* ================================================
+   GLOSSARY — auto-highlight + popup definition card
+   ================================================ */
+const TERM_KEYS = Object.keys(DATA.terms)
+  .sort((a, b) => b.length - a.length); // longest first so multi-word terms win
+
+function markDefinitions(text) {
+  if (!text || typeof text !== "string") return text || "";
+  if (text.indexOf("def-term") !== -1) return text; // already marked
+  let working = text;
+  const placeholders = [];
+  TERM_KEYS.forEach((key) => {
+    const isConcept = /^[a-z]/.test(key);
+    const flags = isConcept ? "gi" : "g";
+    const escaped = key.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+    // Word boundaries only work next to word characters. A term like
+    // "401(k)" ends in a parenthesis, so a trailing \b can never match and
+    // the term would silently never highlight. Add each boundary only
+    // where the key's own edge is a word character.
+    const lead = /^\w/.test(key) ? "\\b" : "";
+    const tail = /\w$/.test(key) ? "\\b" : "";
+    const re = new RegExp(lead + "(" + escaped + ")" + tail, flags);
+    working = working.replace(re, (match) => {
+      const token = "~~DT" + placeholders.length + "~~";
+      placeholders.push('<span class="def-term" data-term="' + key + '">' + match + "</span>");
+      return token;
+    });
+  });
+  placeholders.forEach((html, i) => { working = working.replace("~~DT" + i + "~~", html); });
+  return working;
+}
+
+function closeDefCards() {
+  document.querySelectorAll(".def-card").forEach((c) => c.remove());
+}
+
+function showDefCard(termEl) {
+  DavisAudio.sfx.ui();
+  closeDefCards();
+  const entry = DATA.terms[termEl.dataset.term];
+  if (!entry) return;
+  const card = document.createElement("div");
+  card.className = "def-card";
+  card.innerHTML =
+    '<button class="def-card-close" type="button" aria-label="Close">&times;</button>' +
+    '<div class="def-card-kind">' + entry.kind + "</div>" +
+    '<div class="def-card-title">' + entry.title + "</div>" +
+    '<div class="def-card-def">' + entry.def + "</div>" +
+    (entry.defEs ? '<div class="def-card-es">' + entry.defEs + "</div>" : "") +
+    (entry.defDari ? '<div class="def-card-fa" lang="fa" dir="rtl">' + entry.defDari + "</div>" : "");
+  document.body.appendChild(card);
+
+  const rect = termEl.getBoundingClientRect();
+  const cardW = card.offsetWidth;
+  let left = rect.left + window.scrollX + rect.width / 2 - cardW / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+  let top = rect.bottom + window.scrollY + 8;
+  if (rect.bottom + card.offsetHeight + 20 > window.innerHeight) {
+    top = rect.top + window.scrollY - card.offsetHeight - 8;
+  }
+  card.style.left = left + "px";
+  card.style.top = Math.max(8, top) + "px";
+  card.querySelector(".def-card-close").onclick = closeDefCards;
+}
+
+document.addEventListener("click", (e) => {
+  const term = e.target.closest(".def-term");
+  if (term) { showDefCard(term); return; }
+  if (!e.target.closest(".def-card")) closeDefCards();
+});
+
+/* ================================================
+   SPANISH TOGGLE
+   Flips a body class; every .es-translation block
+   in the page becomes visible at once.
+   ================================================ */
+function toggleSpanish() {
+  DavisAudio.sfx.toggle(!state.spanishOn);
+  state.spanishOn = !state.spanishOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+function toggleDari() {
+  DavisAudio.sfx.toggle(!state.dariOn);
+  state.dariOn = !state.dariOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+// One function drives both, so the two buttons can never disagree
+// with what is actually on screen.
+function applyLanguageClasses() {
+  document.body.classList.toggle("spanish-on", !!state.spanishOn);
+  document.body.classList.toggle("dari-on", !!state.dariOn);
+  const es = document.getElementById("lang-toggle-label");
+  if (es) es.textContent = state.spanishOn ? "ES \u2713" : "ES";
+  const fa = document.getElementById("dari-toggle-label");
+  if (fa) fa.textContent = state.dariOn ? "\u062F\u0631\u06CC \u2713" : "\u062F\u0631\u06CC";
+}
+
+// Kept so any older call site still works
+function applySpanishClass() { applyLanguageClasses(); }
+
+/* ================================================
+   RENDER HELPERS
+   ================================================ */
+// Illustration figure. `onerror` removes the whole figure if the image
+// file is not there, so a missing or not-yet-generated picture leaves no
+// broken-image icon and no empty frame behind.
+function figure(img, extraClass) {
+  if (!img || !img.src) return "";
+  return '<figure class="game-figure' + (extraClass ? " " + extraClass : "") + '">' +
+    '<img src="' + img.src + '" alt="' + img.alt + '" loading="lazy" ' +
+    'onerror="this.closest(\'.game-figure\').remove()">' +
+    '<figcaption>' + img.alt + "</figcaption>" +
+  "</figure>";
+}
+
+function davisVoice(text, textEs, textDari) {
+  return '<div class="davis-voice">' + markDefinitions(text) +
+         renderEsBlock(null, textEs) + renderDariBlock(null, textDari) + "</div>";
+}
+
+function renderEsBlock(titleEs, bodyEs) {
+  if (!bodyEs && !titleEs) return "";
+  const titleHtml = titleEs
+    ? '<span class="es-title"><span class="es-flag">\u{1F1EA}\u{1F1F8}</span>' + titleEs + "</span>"
+    : '<span class="es-flag" aria-hidden="true">\u{1F1EA}\u{1F1F8}</span>';
+  return '<div class="es-translation" lang="es" aria-label="Traducción al español">' +
+         titleHtml + (bodyEs || "") + "</div>";
+}
+
+// Dari translation block. Pass raw HTML, same as the Spanish helper.
+function renderDariBlock(titleDari, bodyDari) {
+  if (!bodyDari && !titleDari) return "";
+  const titleHtml = titleDari
+    ? '<span class="fa-title"><span class="fa-flag">\u062F\u0631\u06CC</span>' + titleDari + "</span>"
+    : '<span class="fa-flag">\u062F\u0631\u06CC</span>';
+  return '<div class="fa-translation" lang="fa" dir="rtl" aria-label="\u062A\u0631\u062C\u0645\u0647 \u062F\u0631\u06CC">' +
+         titleHtml + (bodyDari || "") + "</div>";
+}
+
+function dispatch(opts) {
+  return '<div class="dispatch">' +
+    '<div class="dispatch-header">' +
+      '<div class="dispatch-label">' + opts.label + "</div>" +
+      '<div class="dispatch-timestamp">' + opts.timestamp + "</div>" +
+    "</div>" +
+    '<div class="dispatch-title">' + opts.title + "</div>" +
+    '<div class="dispatch-body">' + markDefinitions(opts.body) + "</div>" +
+    renderEsBlock(opts.titleEs, opts.bodyEs) +
+    renderDariBlock(opts.titleDari, opts.bodyDari) +
+  "</div>";
+}
+
+function factStrip(facts) {
+  if (!facts || !facts.length) return "";
+  return '<div class="facts">' + facts.map((f) =>
+    '<div class="fact"><div class="fact-k">' + f.k + '</div><div class="fact-v">' +
+    markDefinitions(f.v) + "</div></div>"
+  ).join("") + "</div>";
+}
+
+function onenessCard(o) {
+  if (!o) return "";
+  return '<div class="oneness">' +
+    '<div class="oneness-label">\u25B8 ' + (o.label || 'What Davis is doing') + '</div>' +
+    '<div class="oneness-title">' + o.title + "</div>" +
+    '<div class="oneness-body">' + markDefinitions(o.body) + "</div>" +
+    renderEsBlock(o.titleEs, o.bodyEs) +
+    renderDariBlock(o.titleDari, o.bodyDari) +
+  "</div>";
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   One question between the reading and the next stop.
+   A wrong answer teaches instead of punishing: the
+   hint explains the idea and the student tries again.
+   ================================================ */
+function wireGate(rootEl, gateData, onPass, stopIndex) {
+  const optsWrap = rootEl.querySelector(".gate-options");
+  const feedback = rootEl.querySelector(".gate-feedback");
+  let passed = false;
+
+  gateData.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-option";
+    btn.textContent = optText;
+    btn.onclick = () => {
+      if (passed) return;
+      // Kept so the export can show which way a student went first.
+      if (!state.gateAttempts[stopIndex]) state.gateAttempts[stopIndex] = [];
+      state.gateAttempts[stopIndex].push(i);
+      saveState();
+      if (i === gateData.correctIndex) {
+        DavisAudio.sfx.correct();
+        passed = true;
+        btn.classList.add("correct");
+        optsWrap.querySelectorAll(".gate-option").forEach((b) => (b.disabled = true));
+        feedback.className = "gate-feedback pass";
+        feedback.innerHTML = markDefinitions(gateData.pass);
+        feedback.style.display = "block";
+        onPass();
+      } else {
+        DavisAudio.sfx.wrong();
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedback.className = "gate-feedback hint";
+        feedback.innerHTML = markDefinitions(gateData.hint);
+        feedback.style.display = "block";
+      }
+    };
+    optsWrap.appendChild(btn);
+  });
+}
+
+/* ================================================
+   SCREEN: TITLE
+   ================================================ */
+function goToTitle() {
+  state.currentStop = -1;
+  saveState();
+  document.getElementById("game-header").style.display = "none";
+  const c = document.getElementById("screen-container");
+
+  const vocabHtml = Object.keys(DATA.terms).slice(0, 6).map((k) => {
+    const t = DATA.terms[k];
+    return '<div class="vocab-chip"><div class="vocab-chip-term">' + t.title +
+           '</div><div class="vocab-chip-def">' + t.def + "</div></div>";
+  }).join("");
+
+  c.innerHTML =
+    '<div class="screen">' +
+      figure(IMAGES.hero, "hero") +
+      '<div class="title-hero">' +
+        '<div class="title-kicker">First Paycheck · Economics &amp; Personal Finance</div>' +
+        '<h1 class="title-main">' + DATA.title + "</h1>" +
+        '<p class="title-sub">' + DATA.tagline + "</p>" +
+        '<div class="title-standard">' + DATA.standard + "</div>" +
+        (DATA.figuresAsOf
+          ? '<div class="figures-note">Figures in this module are from ' + DATA.figuresAsOf +
+            '. Money numbers change — check the date before you trust one.</div>'
+          : "") +
+      "</div>" +
+
+      '<div class="card accent">' +
+        '<div class="section-label">The Question</div>' +
+        '<div class="section-title">' + DATA.essentialQuestion + "</div>" +
+        davisVoice(DATA.arrival.davis, DATA.arrival.davisEs, DATA.arrival.davisDari) +
+      "</div>" +
+
+      '<div class="respect">' +
+        "<strong>Before you start.</strong> " + DATA.respect +
+      "</div>" +
+
+      '<div class="card">' +
+        '<div class="section-label">Words to carry with you</div>' +
+        '<div class="section-title">Six words you will meet</div>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">Tap any ' +
+        '<span class="def-term" data-term="' + TERM_KEYS[0] + '">highlighted word</span>' +
+        " anywhere in this journey to see what it means.</p>" +
+        '<div class="vocab-grid">' + vocabHtml + "</div>" +
+      "</div>" +
+
+      '<div class="btn-row">' +
+        '<button class="btn" type="button" onclick="goToStop(0)">Begin the journey &rarr;</button>' +
+        '<a class="btn ghost hub-link" href="../index.html">&larr; All nine modules</a>' +
+        (state.completed.length
+          ? '<button class="btn ghost" type="button" onclick="resetProgress()">Start over</button>'
+          : "") +
+      "</div>" +
+    "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: A STOP (Location / Beliefs / Figures)
+   ================================================ */
+function goToStop(i) {
+  const stop = DATA.stops[i];
+  if (!stop) return;
+  DavisAudio.sfx.arrive();
+  state.currentStop = i;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  const alreadyDone = state.completed.indexOf(i) !== -1;
+
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">' + stop.label + "</div>" +
+        '<h2 class="section-title">' + stop.title + "</h2>" +
+        davisVoice(stop.davis, stop.davisEs, stop.davisDari) +
+      "</div>" +
+      figure(IMAGES.stops[i]) +
+      factStrip(stop.facts) +
+      dispatch(stop.dispatch) +
+      (stop.oneness ? onenessCard(stop.oneness) : "") +
+      '<div class="gate" id="gate">' +
+        '<div class="gate-header">✓ Before Davis moves on</div>' +
+        '<div class="gate-question">' + markDefinitions(stop.gate.question) + "</div>" +
+        '<div class="gate-options"></div>' +
+        '<div class="gate-feedback"></div>' +
+      "</div>" +
+      '<div class="btn-row" id="advance-row"></div>' +
+    "</div>";
+
+  const advanceRow = document.getElementById("advance-row");
+  const isLast = i === DATA.stops.length - 1;
+  const nextLabel = isLast ? "Finish the journey →" : "Next stop →";
+
+  function unlockNext() {
+    const firstTime = state.completed.indexOf(i) === -1;
+    if (firstTime) state.completed.push(i);
+    if (firstTime) DavisAudio.sfx.unlock();
+    saveState();
+    renderHeader();
+    if (advanceRow.children.length) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = nextLabel;
+    btn.onclick = () => (isLast ? goToClosing() : goToStop(i + 1));
+    advanceRow.appendChild(btn);
+    btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  wireGate(document.getElementById("gate"), stop.gate, unlockNext, i);
+  if (alreadyDone) unlockNext();
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: CLOSING + REVIEW QUIZ
+   ================================================ */
+function goToClosing() {
+  DavisAudio.sfx.arrive();
+  state.currentStop = DATA.stops.length;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">Davis closes the notebook</div>' +
+        '<h2 class="section-title">' + DATA.closing.title + "</h2>" +
+        davisVoice(DATA.closing.davis, DATA.closing.davisEs, DATA.closing.davisDari) +
+      "</div>" +
+      onenessCard(DATA.oneness) +
+      reflectionCard() +
+      '<div class="card">' +
+        '<div class="section-label">Show what you know</div>' +
+        '<h2 class="section-title">Five questions</h2>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">' +
+        "Answer all five. Every answer explains itself, right or wrong.</p>" +
+      "</div>" +
+      '<div id="quiz-wrap"></div>' +
+      '<div id="score-wrap"></div>' +
+    "</div>";
+
+  renderQuiz();
+  wireReflection();
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quiz-wrap");
+  wrap.innerHTML = "";
+  DATA.quiz.forEach((q, qi) => {
+    const el = document.createElement("div");
+    el.className = "quiz-q";
+    el.innerHTML =
+      '<div class="quiz-num">Question ' + (qi + 1) + " of " + DATA.quiz.length + "</div>" +
+      '<div class="quiz-text">' + markDefinitions(q.q) + "</div>" +
+      '<div class="gate-options"></div>' +
+      '<div class="quiz-why"></div>';
+    const optsWrap = el.querySelector(".gate-options");
+    const why = el.querySelector(".quiz-why");
+
+    q.options.forEach((optText, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-option";
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (state.quizAnswers[qi] !== undefined) return;
+        if (oi === q.correct) DavisAudio.sfx.correct(); else DavisAudio.sfx.wrong();
+        state.quizAnswers[qi] = oi;
+        saveState();
+        optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.correct) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        why.innerHTML = markDefinitions(q.why);
+        why.style.display = "block";
+        updateScore();
+      };
+      optsWrap.appendChild(btn);
+    });
+
+    // Restore a previously answered question
+    const prev = state.quizAnswers[qi];
+    if (prev !== undefined) {
+      optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === q.correct) b.classList.add("correct");
+        else if (bi === prev) b.classList.add("wrong");
+      });
+      why.innerHTML = markDefinitions(q.why);
+      why.style.display = "block";
+    }
+    wrap.appendChild(el);
+  });
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(state.quizAnswers).length;
+  const scoreWrap = document.getElementById("score-wrap");
+  if (!scoreWrap) return;
+  if (answered < DATA.quiz.length) { scoreWrap.innerHTML = ""; return; }
+
+  let correct = 0;
+  DATA.quiz.forEach((q, qi) => { if (state.quizAnswers[qi] === q.correct) correct++; });
+
+  if (!updateScore.celebrated) { updateScore.celebrated = true; DavisAudio.sfx.complete(); }
+
+  let msg;
+  if (correct === DATA.quiz.length) msg = "Every one. You listened carefully.";
+  else if (correct >= 3) msg = "Solid work. Scroll up and read the answers you missed — they explain themselves.";
+  else msg = "Worth another walk through. Scroll up, read the explanations, then try the stops again.";
+
+  scoreWrap.innerHTML =
+    '<div class="card score-box">' +
+      '<div class="score-num">' + correct + " / " + DATA.quiz.length + "</div>" +
+      '<div class="score-label">Questions correct</div>' +
+      '<div class="score-msg">' + msg + "</div>" +
+      '<div class="btn-row" style="justify-content:center;">' +
+        DavisExport.buttonHTML("Export my work", "inline") +
+        '<button class="btn ghost" type="button" onclick="retryQuiz()">Try the questions again</button>' +
+        '<button class="btn ghost" type="button" onclick="goToTitle()">Back to the start</button>' +
+      "</div>" +
+    "</div>";
+}
+
+function retryQuiz() {
+  updateScore.celebrated = false;
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function resetProgress() {
+  if (state.reflection && state.reflection.trim() &&
+      !confirm("Starting over will erase what you wrote. Export it first if you need it.\\n\\nStart over anyway?")) return;
+  state = freshState();
+  saveState();
+  applySpanishClass();
+  goToTitle();
+}
+
+/* ================================================
+   HEADER RENDER (stamps + stop nav)
+   ================================================ */
+function renderHeader() {
+  const header = document.getElementById("game-header");
+  header.style.display = "block";
+  document.getElementById("header-name").textContent = DATA.headerName;
+
+  const stamps = document.getElementById("progress-stamps");
+  stamps.innerHTML = DATA.stops.map((s, i) => {
+    let cls = "stamp";
+    if (state.completed.indexOf(i) !== -1) cls += " completed";
+    else if (state.currentStop === i) cls += " current";
+    return '<div class="' + cls + '" title="' + s.short + '">' + (i + 1) + "</div>";
+  }).join("");
+
+  const nav = document.getElementById("stop-nav");
+  nav.innerHTML = "";
+  DATA.stops.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "nav-stop";
+    if (state.currentStop === i) cls += " current";
+    else if (state.completed.indexOf(i) !== -1) cls += " completed";
+    btn.className = cls;
+    btn.textContent = (i + 1) + ". " + s.short;
+    // A stop opens once it is reached or already finished — no dead ends,
+    // but no skipping ahead past reading the student hasn't seen.
+    const unlocked = i === 0 || state.completed.indexOf(i - 1) !== -1 || state.completed.indexOf(i) !== -1;
+    btn.disabled = !unlocked;
+    btn.onclick = () => goToStop(i);
+    nav.appendChild(btn);
+  });
+
+  const finishBtn = document.createElement("button");
+  finishBtn.type = "button";
+  let fcls = "nav-stop";
+  if (state.currentStop === DATA.stops.length) fcls += " current";
+  finishBtn.className = fcls;
+  finishBtn.textContent = "★ Review";
+  finishBtn.disabled = state.completed.length < DATA.stops.length;
+  finishBtn.onclick = goToClosing;
+  nav.appendChild(finishBtn);
+}
+
+/* ================================================
+   BOOT
+   ================================================ */
+
+/* ================================================
+   BUTTON SOUND
+   One listener for the whole page. Buttons that already play
+   something specific are listed here so they do not double up.
+   ================================================ */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const own = ["gate-option", "davis-sound-btn", "lang-toggle", "def-card-close"];
+  if (own.some((c) => btn.classList.contains(c))) return;
+  // The big moves get a whoosh; small controls get a tap.
+  if (btn.classList.contains("btn") && !btn.classList.contains("ghost")) {
+    DavisAudio.sfx.whoosh();
+  } else {
+    DavisAudio.sfx.tap();
+  }
+}, true);
+
+
+/* ================================================
+   REFLECTION
+   Saved as the student types. There is no submit
+   button on purpose — a lost paragraph because
+   somebody forgot to press Save is the kind of
+   thing that stops a class trusting the tool.
+   ================================================ */
+function reflectionCard() {
+  if (!DATA.reflection) return "";
+  const r = DATA.reflection;
+  return '<div class="card reflect-card">' +
+    '<div class="section-label">In your own words</div>' +
+    '<h2 class="section-title">One question before you go</h2>' +
+    '<p style="margin-top:8px;font-size:15.5px;line-height:1.7;">' + r.prompt + "</p>" +
+    renderEsBlock("", r.promptEs) +
+    renderDariBlock("", r.promptDari) +
+    '<div class="reflect-starter">' + r.starter + " ...</div>" +
+    '<textarea id="reflect-box" rows="5" aria-label="Your answer" ' +
+      'placeholder="Write a few sentences."></textarea>' +
+    '<div class="reflect-saved" id="reflect-saved"></div>' +
+  "</div>";
+}
+
+function wireReflection() {
+  const box = document.getElementById("reflect-box");
+  if (!box) return;
+  box.value = state.reflection || "";
+  const note = document.getElementById("reflect-saved");
+  let t = null;
+  box.addEventListener("input", () => {
+    state.reflection = box.value;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      saveState();
+      if (note) {
+        note.textContent = box.value.trim() ? "Saved on this device." : "";
+      }
+    }, 400);
+  });
+  if (box.value.trim() && note) note.textContent = "Saved on this device.";
+}
+
+/* ================================================
+   EXPORT REPORT
+   Turns saved state back into readable work.
+   ================================================ */
+function buildReportSections() {
+  // In the all-in-one file the hub screen has no game loaded, so an
+  // export from there has nothing to report. Say so plainly rather
+  // than throwing on DATA.quiz.
+  if (!DATA) {
+    return [{
+      heading: "Nothing to export yet",
+      text: "Open one of the modules from this page and work through it. " +
+            "The export button inside a module will have your answers in it.",
+    }];
+  }
+  const secs = [];
+  const done = (state.completed || []).length;
+  const answered = Object.keys(state.quizAnswers || {}).length;
+  let correct = 0;
+  DATA.quiz.forEach((q, i) => { if (state.quizAnswers[i] === q.correct) correct++; });
+
+  secs.push({
+    heading: "Progress",
+    lines: [
+      { label: "Module", value: DATA.title },
+      { label: "Standard", value: DATA.standard },
+      { label: "Stops finished", value: done + " of " + DATA.stops.length },
+      { label: "Review quiz", value: answered
+          ? correct + " of " + DATA.quiz.length + " correct"
+          : "not started" },
+    ],
+  });
+
+  // One check question per stop, with the wrong turns kept in.
+  const gateRows = [];
+  DATA.stops.forEach((stop, i) => {
+    const tries = (state.gateAttempts && state.gateAttempts[i]) || [];
+    if (!tries.length) return;
+    const last = tries[tries.length - 1];
+    gateRows.push({
+      q: stop.short + " — " + stop.gate.question,
+      answer: stop.gate.options[last],
+      right: last === stop.gate.correctIndex,
+      correct: stop.gate.options[stop.gate.correctIndex],
+      attempts: tries,
+    });
+  });
+  if (gateRows.length) {
+    secs.push({ heading: "Check questions, one per stop", rows: gateRows });
+  }
+
+  if (answered) {
+    secs.push({
+      heading: "Review quiz",
+      rows: DATA.quiz.map((q) => {
+        const pick = state.quizAnswers[DATA.quiz.indexOf(q)];
+        return {
+          q: q.q,
+          answer: pick === undefined ? "" : q.options[pick],
+          right: pick === undefined ? null : pick === q.correct,
+          correct: q.options[q.correct],
+          why: q.why,
+        };
+      }),
+    });
+  }
+
+  if (DATA.reflection) {
+    secs.push({
+      heading: "In your own words",
+      prompt: DATA.reflection.prompt,
+      text: state.reflection || "",
+    });
+  }
+  return secs;
+}
+
+DavisExport.init({
+  title: () => (DATA ? DATA.title : "First Paycheck"),
+  subtitle: () => "First Paycheck" + (DATA ? " · " + DATA.standard : ""),
+  collect: buildReportSections,
+});
+document.write(DavisExport.buttonHTML());
+
+document.title = DATA.title + " — First Paycheck";
+applyLanguageClasses();
+if (state.currentStop === -1) goToTitle();
+else if (state.currentStop >= DATA.stops.length) goToClosing();
+else goToStop(state.currentStop);
+</script>
+</body>
+</html>

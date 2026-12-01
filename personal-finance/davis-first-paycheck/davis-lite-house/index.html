@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Davis and the Long Loan — First Paycheck</title>
+<meta name="description" content="An interactive introduction to renting and buying a home for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.11c, 11d, 11e and 11f.">
+<meta name="theme-color" content="#0f1419">
+<style>
+/* ================================================
+   RESET + BASE
+   ================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f1419;
+  color: #e8e8ec;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:root { --accent: #2E7DA8; --accent-soft: rgba(46, 125, 168, 0.10); }
+
+/* ================================================
+   LAYOUT
+   ================================================ */
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top:    calc(16px + env(safe-area-inset-top, 0px));
+  padding-right:  calc(16px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left:   calc(16px + env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+}
+
+/* ================================================
+   HEADER / NAVIGATION / PROGRESS
+   ================================================ */
+.header {
+  padding: 12px 8px;
+  border-bottom: 1px solid #2a2f38;
+  margin-bottom: 20px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.header-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a8290;
+  font-weight: 600;
+}
+.header-title .accent { color: var(--accent); }
+
+.home-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid #2a2f38; background: #1a1e25; color: #7a8290;
+  font-size: 16px; cursor: pointer; line-height: 1; flex-shrink: 0;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+
+.lang-toggle {
+  background: #1a1e25; color: #e4e7ec; border: 1px solid #3a3f48;
+  padding: 7px 13px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  border-radius: 20px; cursor: pointer; transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  font-family: inherit;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress-stamps { display: flex; gap: 6px; flex-wrap: wrap; }
+.stamp {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #3a3f48; background: #1a1e25; color: #5a6170;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; transition: all .3s;
+}
+.stamp.completed { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stamp.current {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stop-nav {
+  width: 100%; display: flex; gap: 6px; overflow-x: auto;
+  padding: 10px 0 4px 0; border-top: 1px solid #2a2f38; margin-top: 10px;
+  scrollbar-width: thin;
+}
+.stop-nav::-webkit-scrollbar { height: 6px; }
+.stop-nav::-webkit-scrollbar-thumb { background: #3a3f48; border-radius: 3px; }
+.nav-stop {
+  flex: 0 0 auto; background: #1a1e25; color: #8a929d;
+  border: 1px solid #2a2f38; padding: 7px 13px; font-size: 12px;
+  font-weight: 600; border-radius: 16px; cursor: pointer; transition: all .2s;
+  white-space: nowrap; font-family: inherit; min-height: 34px;
+}
+.nav-stop:hover:not(:disabled) { border-color: var(--accent); color: #e4e7ec; }
+.nav-stop.completed { border-color: #3a5c4d; color: #c9ded3; }
+.nav-stop.current {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.nav-stop:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ================================================
+   SCREEN SYSTEM
+   ================================================ */
+.screen { animation: fadeIn .45s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================
+   CARDS
+   ================================================ */
+.card {
+  background: #1a1e25; border: 1px solid #2a2f38;
+  border-radius: 12px; padding: 24px; margin-bottom: 18px;
+}
+.card.accent { border-left: 4px solid var(--accent); }
+
+.title-hero {
+  text-align: center; padding: 40px 24px;
+  background: linear-gradient(160deg, #171c24 0%, #0f1419 100%);
+  border: 1px solid #2a2f38; border-radius: 16px; margin-bottom: 20px;
+}
+.title-kicker {
+  font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 14px;
+}
+.title-main { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.title-sub { font-size: 16px; color: #9aa3b0; max-width: 560px; margin: 0 auto; }
+.figures-note {
+  margin: 14px auto 0; max-width: 480px;
+  font-size: 12.5px; line-height: 1.55; color: #7a8290; font-style: italic;
+}
+.title-standard {
+  display: inline-block; margin-top: 18px; padding: 6px 14px;
+  border: 1px solid #3a3f48; border-radius: 20px;
+  font-size: 11px; letter-spacing: 1.5px; color: #7a8290; text-transform: uppercase;
+}
+
+/* ================================================
+   ILLUSTRATIONS
+   Images are optional. If a file is missing, the whole
+   figure removes itself so the activity still works.
+   ================================================ */
+.game-figure {
+  margin: 0 0 18px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a2f38;
+  background: #15181e;
+}
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keeps a tall illustration from pushing the reading off screen */
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+.game-figure figcaption {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8a929d;
+  font-style: italic;
+  border-top: 1px solid #2a2f38;
+}
+.game-figure.hero { margin-bottom: 20px; }
+.game-figure.hero img { max-height: 360px; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+
+/* ================================================
+   DAVIS'S VOICE
+   ================================================ */
+.davis-voice {
+  font-style: italic; color: #b4c1d1;
+  padding: 16px 20px 16px 48px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0; margin: 16px 0; position: relative;
+}
+.davis-voice::before {
+  content: "\270E"; position: absolute; left: 18px; top: 15px;
+  font-size: 20px; color: var(--accent); font-style: normal;
+}
+
+/* ================================================
+   DISPATCH (FIELD NOTES) CARD
+   ================================================ */
+.dispatch {
+  background: #f5f1e8; color: #2a2419; border-radius: 8px;
+  padding: 24px; margin: 20px 0; position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.dispatch::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+  border-radius: 8px 8px 0 0;
+}
+.dispatch-header {
+  border-bottom: 1px solid #c9bfa8; padding-bottom: 12px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.dispatch-label {
+  font-size: 11px; letter-spacing: 3px; font-weight: 700;
+  color: var(--accent); text-transform: uppercase;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+.dispatch-timestamp { font-size: 12px; color: #6b6356; font-family: "Courier New", monospace; }
+.dispatch-title { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.dispatch-body { font-size: 16px; line-height: 1.75; color: #3a3327; overflow-wrap: break-word; }
+.dispatch-body p { margin-bottom: 12px; }
+.dispatch-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   GLOSSARY TERMS + POPUP CARD
+   ================================================ */
+.def-term {
+  font-weight: 700; color: #8a5a12; cursor: pointer;
+  border-bottom: 2px dotted #c19a4b; padding: 0 1px;
+}
+.def-term:hover { background: rgba(193,154,75,.18); border-radius: 3px; }
+.davis-voice .def-term, .card .def-term, .oneness .def-term {
+  color: var(--accent); border-bottom-color: var(--accent);
+}
+.def-card {
+  position: absolute; z-index: 9999; width: 320px; max-width: calc(100vw - 24px);
+  background: #15181e; border: 2px solid var(--accent); border-radius: 12px;
+  padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.65); color: #e8e8ec;
+}
+.def-card-close {
+  position: absolute; top: 8px; right: 10px; background: none; border: none;
+  color: #7a8290; font-size: 20px; cursor: pointer; line-height: 1;
+}
+.def-card-kind {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 6px;
+}
+.def-card-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.def-card-def { font-size: 14px; color: #c9d1dc; margin-bottom: 10px; line-height: 1.55; }
+.def-card-es {
+  font-size: 13px; color: #a8b8c8; font-style: italic;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+}
+
+/* ================================================
+   FACT STRIP
+   ================================================ */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+.fact {
+  background: #15181e; border: 1px solid #2a2f38;
+  border-radius: 10px; padding: 14px 16px;
+}
+.fact-k {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 5px;
+}
+.fact-v { font-size: 15px; color: #dfe4ea; line-height: 1.5; }
+
+/* ================================================
+   SPANISH TRANSLATION BLOCKS
+   ================================================ */
+.es-translation {
+  display: none; margin-top: 14px; padding: 12px 14px;
+  background: rgba(184,136,67,.10); border-left: 3px solid var(--accent);
+  border-radius: 6px; font-style: italic; color: #3a2f1f;
+}
+.davis-voice .es-translation, .card .es-translation, .oneness .es-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.es-translation .es-flag { display: inline-block; font-style: normal; margin-right: 6px; font-size: 14px; }
+.es-translation .es-title {
+  display: block; font-size: 15px; font-weight: 700; font-style: normal;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .es-translation .es-title,
+.card .es-translation .es-title,
+.oneness .es-translation .es-title { color: var(--accent); }
+.es-translation p { margin: 0 0 8px 0; line-height: 1.55; }
+.es-translation p:last-child { margin-bottom: 0; }
+body.spanish-on .es-translation { display: block; }
+body.spanish-on #lang-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+/* ================================================
+   DARI TRANSLATION BLOCKS
+   Dari is written right to left in Perso-Arabic
+   script. The font stack is deliberately all
+   system fonts so the games still work offline:
+   Windows has Tahoma and Segoe UI, macOS and iOS
+   have Geeza Pro, ChromeOS and Android have the
+   Noto Arabic faces.
+   ================================================ */
+.fa-translation {
+  display: none; margin-top: 14px; padding: 12px 16px;
+  background: rgba(184,136,67,.10); border-right: 3px solid var(--accent);
+  border-radius: 6px; color: #3a2f1f;
+  direction: rtl; text-align: right;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+  font-size: 16px; line-height: 1.9;
+  /* Davis's voice is italic; Perso-Arabic script should not be slanted,
+     so this block opts out of whatever it is nested inside. */
+  font-style: normal;
+}
+.davis-voice .fa-translation, .card .fa-translation, .oneness .fa-translation {
+  background: var(--accent-soft); color: #b8c4d2;
+}
+.fa-translation .fa-flag {
+  display: inline-block; margin-left: 8px; font-size: 11px;
+  font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 10px;
+  background: rgba(0,0,0,.10); color: inherit; opacity: .75;
+  vertical-align: middle;
+}
+.fa-translation .fa-title {
+  display: block; font-size: 16px; font-weight: 700;
+  margin-bottom: 8px; color: #5a3a0e;
+}
+.davis-voice .fa-translation .fa-title,
+.card .fa-translation .fa-title,
+.oneness .fa-translation .fa-title { color: var(--accent); }
+.fa-translation p { margin: 0 0 9px 0; line-height: 1.9; }
+.fa-translation p:last-child { margin-bottom: 0; }
+/* Terms bolded in the English keep their emphasis in the Dari */
+.fa-translation strong { font-weight: 700; }
+body.dari-on .fa-translation { display: block; }
+body.dari-on #dari-toggle {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.def-card-fa {
+  font-size: 15px; color: #a8b8c8;
+  padding-top: 10px; border-top: 1px solid #2a2f38;
+  direction: rtl; text-align: right; line-height: 1.85;
+  font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+               "Geeza Pro", "Arial Unicode MS", sans-serif;
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   ================================================ */
+.gate {
+  background: #15181e; border: 2px dashed var(--accent);
+  border-radius: 12px; padding: 22px; margin: 22px 0;
+}
+.gate-header {
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.gate-question { font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+.gate-options { display: flex; flex-direction: column; gap: 10px; }
+.gate-option {
+  background: #1f242d; border: 1.5px solid #3a3f48; color: #e8e8ec;
+  padding: 14px 18px; border-radius: 8px; text-align: left; font-size: 15px;
+  cursor: pointer; transition: all .2s; font-family: inherit; line-height: 1.5;
+  min-height: 46px; display: flex; align-items: center;
+}
+.gate-option:hover:not(:disabled) { border-color: var(--accent); background: #262b35; }
+.gate-option.wrong { border-color: #c06060; background: rgba(192,96,96,.10); animation: shake .4s; }
+.gate-option.correct { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.gate-feedback {
+  margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+  font-size: 14.5px; line-height: 1.6; display: none;
+}
+.gate-feedback.hint { background: rgba(192,96,96,.10); color: #e8a8a8; border-left: 3px solid #c06060; }
+.gate-feedback.pass { background: var(--accent-soft); color: #b8dccc; border-left: 3px solid var(--accent); }
+
+/* ================================================
+   ONENESS / WE ARE ONE CARD
+   ================================================ */
+.oneness {
+  background: linear-gradient(135deg, #15181e 0%, #1f242d 100%);
+  border: 1px solid var(--accent); border-radius: 12px;
+  padding: 26px; margin: 22px 0;
+}
+.oneness-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.oneness-title { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+.oneness-body { font-size: 15.5px; color: #c9d1dc; line-height: 1.75; }
+.oneness-body p { margin-bottom: 10px; }
+.oneness-body p:last-child { margin-bottom: 0; }
+
+/* ================================================
+   RESPECT NOTE
+   ================================================ */
+.respect {
+  background: #15181e; border: 1px solid #2a2f38; border-left: 4px solid #c19a4b;
+  border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 18px 0;
+  font-size: 14.5px; color: #b8c0cb; line-height: 1.65;
+}
+.respect strong { color: #d9b76a; }
+
+/* ================================================
+   VOCAB PREVIEW
+   ================================================ */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.vocab-chip {
+  background: #15181e; border: 1px solid #2a2f38; border-radius: 10px;
+  padding: 12px 14px;
+}
+.vocab-chip-term { font-weight: 700; color: var(--accent); font-size: 15px; margin-bottom: 3px; }
+.vocab-chip-def { font-size: 13.5px; color: #a8b0bc; line-height: 1.5; }
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+.btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .2s;
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; border: 1.5px solid #3a3f48; color: #c9d1dc; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ================================================
+   FINAL REVIEW QUIZ
+   ================================================ */
+.quiz-q { background: #15181e; border: 1px solid #2a2f38; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.quiz-num {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.quiz-text { font-size: 16.5px; font-weight: 600; margin-bottom: 14px; }
+.quiz-why {
+  margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+  background: var(--accent-soft); color: #b8dccc; font-size: 14.5px;
+  line-height: 1.6; display: none; border-left: 3px solid var(--accent);
+}
+.score-box { text-align: center; padding: 32px 24px; }
+.score-num { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+.score-label { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a8290; margin-top: 8px; }
+.score-msg { font-size: 16px; color: #c9d1dc; margin-top: 16px; }
+
+/* ================================================
+   MOBILE RESPONSIVE
+   ================================================ */
+@media (max-width: 640px) {
+  .app { padding-left: 12px; padding-right: 12px; }
+  .title-main { font-size: 26px; }
+  .title-hero { padding: 30px 18px; }
+  .card, .dispatch, .oneness { padding: 18px; }
+  .section-title { font-size: 20px; }
+  .dispatch-title { font-size: 19px; }
+  .dispatch-body { font-size: 15.5px; }
+  .facts { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .btn-row { flex-direction: column; }
+  .lang-toggle { padding: 6px 9px; font-size: 11px; }
+  .fa-translation { padding: 10px 13px; font-size: 15px; }
+  .header-title { font-size: 11px; letter-spacing: 1.5px; }
+  .es-translation { padding: 10px 12px; font-size: 14px; }
+  .score-num { font-size: 42px; }
+  /* Let illustrations show more of themselves on a narrow screen
+     rather than cropping hard to a fixed height */
+  .game-figure img, .game-figure.hero img { max-height: 240px; }
+  .game-figure figcaption { padding: 9px 13px; font-size: 12.5px; }
+}
+
+/* ================================================
+   SOUND CONTROL
+   ================================================ */
+.davis-sound-btn {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s, opacity .18s;
+}
+.davis-sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-sound-btn .ds-icon { font-size: 15px; line-height: 1; }
+.davis-sound-btn.fx-only { color: #b9c0cc; }
+.davis-sound-btn.muted { opacity: .62; color: #8b93a1; }
+
+/* Keep the button clear of the last button on the page. */
+.app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 560px) {
+  .davis-sound-btn { padding: 8px 13px; font-size: 11px; }
+  .davis-sound-btn .ds-text { display: none; }  /* icon only on phones */
+}
+
+/* ================================================
+   EXPORT + REFLECTION
+   ================================================ */
+.davis-export-btn {
+  position: fixed;
+  left: calc(14px + env(safe-area-inset-left, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 22px;
+  border: 1px solid #3a3f48;
+  background: rgba(24, 28, 35, 0.94);
+  color: #e4e7ec;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color .18s, color .18s;
+}
+.davis-export-btn:hover { border-color: var(--accent); color: var(--accent); }
+.davis-export-btn.inline {
+  position: static;
+  box-shadow: none;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #10141a;
+  font-size: 14px;
+  padding: 13px 22px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+/* -- the reflection box -- */
+.reflect-card textarea {
+  width: 100%;
+  min-height: 130px;
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a3f48;
+  background: #14181e;
+  color: #e8e8ec;
+  font-family: inherit;
+  font-size: 15.5px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.reflect-card textarea:focus { outline: none; border-color: var(--accent); }
+.reflect-starter {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--accent);
+  font-style: italic;
+}
+.reflect-saved {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7a8290;
+  min-height: 17px;
+}
+
+/* -- the panel -- */
+.dx-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(8, 10, 14, 0.72);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.dx-overlay.show { display: flex; }
+.dx-modal {
+  position: relative;
+  width: 100%; max-width: 520px;
+  max-height: 88vh; overflow-y: auto;
+  background: #171b22;
+  border: 1px solid #2a2f38;
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.dx-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 32px; height: 32px;
+  background: none; border: none; color: #7a8290;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.dx-close:hover { color: var(--accent); }
+.dx-title { font-size: 21px; font-weight: 800; color: #f2f4f8; }
+.dx-sub { margin-top: 7px; font-size: 14.5px; color: #9aa3b0; line-height: 1.6; }
+.dx-label {
+  display: block; margin-top: 18px; margin-bottom: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #8a93a2;
+}
+.dx-input, .dx-text {
+  width: 100%; padding: 11px 13px;
+  border-radius: 9px; border: 1px solid #3a3f48;
+  background: #10141a; color: #e8e8ec;
+  font-family: inherit; font-size: 15px;
+}
+.dx-text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+.dx-input:focus, .dx-text:focus { outline: none; border-color: var(--accent); }
+.dx-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.dx-btn {
+  flex: 1 1 160px;
+  padding: 13px 16px; min-height: 46px;
+  border-radius: 10px; border: 1px solid #3a3f48;
+  background: #1d222a; color: #e8e8ec;
+  font-family: inherit; font-size: 14.5px; font-weight: 700;
+  cursor: pointer;
+}
+.dx-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dx-btn.primary { background: var(--accent); border-color: var(--accent); color: #10141a; }
+.dx-btn.primary:hover { color: #10141a; filter: brightness(1.08); }
+
+/* -- the printed sheet -- */
+#dx-print { display: none; }
+@media print {
+  /* The games are dark-themed, and html keeps its own background
+     past the end of the body — which prints as a black bar down
+     the rest of the sheet. Nobody wants that on paper. */
+  html { background: #fff !important; }
+  body.dx-printing > *:not(#dx-print) { display: none !important; }
+  body.dx-printing #dx-print { display: block !important; }
+  body.dx-printing {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0 !important;
+  }
+  .dx-sheet { font-family: Georgia, "Times New Roman", serif; color: #111; max-width: 100%; }
+  .dx-head { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 16px; }
+  .dx-kicker { font-size: 9pt; letter-spacing: 1.4px; text-transform: uppercase; color: #555; }
+  .dx-sheet h1 { font-size: 19pt; margin: 4px 0 6px; }
+  .dx-meta { font-size: 11pt; color: #333; }
+  .dx-h2 {
+    font-size: 10pt; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #444; margin: 18px 0 8px; padding-bottom: 4px;
+    border-bottom: 1px solid #bbb;
+  }
+  .dx-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 4px; }
+  .dx-fact { font-size: 11pt; }
+  .dx-fact span { color: #555; }
+  .dx-fact strong { margin-left: 6px; }
+  .dx-q { margin: 0 0 11px; padding-left: 10px; border-left: 3px solid #ccc; page-break-inside: avoid; }
+  .dx-q.ok { border-left-color: #2e7d4f; }
+  .dx-q.no { border-left-color: #a33; }
+  .dx-qt { font-size: 11.5pt; font-weight: bold; }
+  .dx-n { display: inline-block; min-width: 20px; color: #777; font-weight: normal; }
+  .dx-a, .dx-c { font-size: 11pt; margin-top: 3px; }
+  .dx-c { color: #a33; }
+  .dx-why { font-size: 10pt; color: #555; margin-top: 3px; font-style: italic; }
+  .dx-tag { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; }
+  .dx-tag.ok { color: #2e7d4f; }
+  .dx-tag.no { color: #a33; }
+  .dx-prompt { font-size: 11pt; font-style: italic; color: #444; margin-bottom: 6px; }
+  .dx-written {
+    font-size: 11.5pt; line-height: 1.6;
+    border: 1px solid #ccc; padding: 10px 12px; min-height: 70px;
+  }
+  .dx-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 9pt; color: #666; }
+}
+
+@media (max-width: 560px) {
+  .davis-export-btn { padding: 8px 12px; font-size: 11px; }
+}
+
+/* The hub link borrows the home button's shape so the header keeps
+   one visual language. */
+a.home-btn { text-decoration: none; }
+a.home-btn:hover { background: #22272f; color: var(--accent); border-color: var(--accent); }
+a.btn.ghost { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- Sound: synthesised in the browser, no audio files. -->
+<script>
+/* ================================================================
+   DAVIS SOUND ENGINE
+   One shared audio system for every Davis game.
+
+   Everything here is synthesised in the browser with the Web Audio
+   API. There are no .mp3 files, no downloads, and no network calls,
+   which is the only way this survives a school laptop with no
+   speaker permission, an offline Chromebook, and a Canvas iframe all
+   at once. The whole engine is about 15 KB of text.
+
+   HOW SOUND IS ALLOWED TO START
+   Browsers refuse to play audio until the user has interacted with
+   the page. That is not a bug we can code around, so the engine arms
+   itself on the first click, tap, or keypress and starts the music
+   then. Before that first touch the page is silent no matter what
+   the settings say.
+
+   THE THREE MODES
+   The speaker button cycles: everything -> effects only -> silent.
+   In a room with thirty laptops, "effects only" is the setting a
+   teacher actually reaches for, so it gets its own stop on the dial
+   rather than being buried in a menu.
+
+   TWO SEPARATE PATHS
+   The music and the sound effects run through their own buses, their
+   own reverbs, and their own lists of sounding notes. They are kept
+   apart on purpose: sharing any of the three lets a fanfare change
+   the volume of the music, or lets a music fade cut a fanfare in
+   half. Both of those happened while this was being built.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  /* ---- Volume. Deliberately low; laptop speakers are harsh. ---- */
+  const MASTER_VOL = 0.75;   // everything, after the mode gate
+  const BED_VOL    = 0.34;   // the looping music underneath
+  const FX_VOL     = 0.90;   // clicks, chimes, stings
+
+  const MODES = ["all", "fx", "off"];
+  const STORE_KEY = "davis-sound-mode";
+
+  /* ================================================================
+     STATE
+     ================================================================ */
+  let ctx = null;
+  let ctxFailed = false;  // give up quietly rather than throw per note
+  let master = null;
+  let bedBus = null;      // music only
+  let fxBus = null;       // effects only
+  const verbs = {};       // convolvers cached by tail length
+  let mode = readMode();
+  let armed = false;      // has a user gesture unlocked the context?
+  let hidden = false;     // is the tab in the background?
+  let inited = false;
+  let palette = null;
+  let bedTimer = null;
+  let bedStep = 0;
+  let nextNoteTime = 0;
+  let bedWet = null;      // the bed's reverb send, built once per bed
+  let droneOsc = null;    // one continuous oscillator, not one per bar
+  let droneGain = null;
+  let stopTimer = null;
+  // Two lists, never one. Stopping the music must not stop a chime
+  // that happens to be ringing at the same moment.
+  const liveBed = new Set();
+  const liveFx = new Set();
+
+  function readMode() {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (MODES.indexOf(saved) !== -1) return saved;
+    } catch (e) { /* storage blocked — fall through to the default */ }
+    return "all";
+  }
+  function writeMode() {
+    try { localStorage.setItem(STORE_KEY, mode); } catch (e) { /* fine */ }
+  }
+
+  /* ================================================================
+     GRAPH
+     ================================================================ */
+  function getCtx() {
+    if (ctxFailed) return null;
+    if (!ctx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) { ctxFailed = true; return null; }
+      try {
+        ctx = new AC();
+      } catch (e) {
+        // Chrome throws past the per-document context limit. A page
+        // with no sound is fine; a page that throws on every note is
+        // not, so stop trying.
+        ctxFailed = true;
+        return null;
+      }
+
+      master = ctx.createGain();
+      master.gain.value = MASTER_VOL;
+
+      // Nothing in these palettes is meant to be felt rather than
+      // heard. Rolling off the bottom keeps sub-bass out of the
+      // limiter, where it would duck the parts students can actually
+      // hear on a Chromebook speaker.
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 72;
+
+      // A gentle ceiling. Students wear cheap headphones and a
+      // stacked chord plus a chime can otherwise clip into a crackle.
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 12;
+      limiter.ratio.value = 6;
+      limiter.attack.value = 0.004;
+      limiter.release.value = 0.18;
+
+      master.connect(hp);
+      hp.connect(limiter);
+      limiter.connect(ctx.destination);
+
+      bedBus = ctx.createGain();
+      bedBus.gain.value = mode === "all" ? BED_VOL : 0;
+      bedBus.connect(master);
+
+      fxBus = ctx.createGain();
+      fxBus.gain.value = mode === "off" ? 0 : FX_VOL;
+      fxBus.connect(master);
+    }
+    return ctx;
+  }
+
+  function resume() {
+    if (!ctx || hidden) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && r.catch) r.catch(() => { /* nothing useful to do */ });
+    }
+  }
+
+  /* One convolver per distinct tail length, built once and reused.
+     Building an impulse response per note is what makes browser audio
+     stutter, and a single shared one made every palette's `reverb`
+     setting meaningless. */
+  function verb(secs) {
+    const c = getCtx();
+    if (!c) return null;
+    const key = Math.round((secs || 2.6) * 2) / 2;   // half-second buckets
+    if (!verbs[key]) {
+      const conv = c.createConvolver();
+      const len = Math.floor(c.sampleRate * key);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      conv.buffer = buf;
+      verbs[key] = conv;
+    }
+    return verbs[key];
+  }
+
+  function track(node, bed) {
+    const set = bed ? liveBed : liveFx;
+    set.add(node);
+    node.onended = () => set.delete(node);
+  }
+
+  /* ================================================================
+     VOICES
+     `bed` marks a note as part of the music, so that stopping the
+     music does not also stop sound effects.
+     ================================================================ */
+  function tone(out, freq, at, dur, vol, wave, detune, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "sine";
+    osc.frequency.value = freq;
+    osc.detune.value = detune || 0;
+    const peak = Math.max(0.0001, vol);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.35);
+    g.gain.setValueAtTime(peak, at + dur * 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + dur + 0.05);
+    track(osc, bed);
+  }
+
+  function pluck(out, freq, at, decay, vol, wave, bed) {
+    const c = getCtx(); if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = wave || "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    osc.connect(g); g.connect(out);
+    osc.start(at); osc.stop(at + decay + 0.05);
+    track(osc, bed);
+  }
+
+  /* Noise beds for percussion, built once. A fresh AudioBuffer per
+     drum hit is thousands of allocations over a class period, on the
+     exact hardware this engine exists to be kind to. */
+  const noiseCache = {};
+  function noiseBuffer(curve) {
+    const c = getCtx();
+    const key = String(curve);
+    if (!noiseCache[key]) {
+      const len = Math.ceil(c.sampleRate);          // one second, reused
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      noiseCache[key] = buf;
+    }
+    return noiseCache[key];
+  }
+
+  // "noise" for skin and shaker, "pitched" for drums with a tuned
+  // body, "wood" for clave and block.
+  function hit(out, freq, at, decay, vol, kind, bed) {
+    const c = getCtx(); if (!c) return;
+    if (kind === "pitched") {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq * 2.2, at);
+      osc.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+      g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+      osc.connect(g); g.connect(out);
+      osc.start(at); osc.stop(at + decay + 0.05);
+      track(osc, bed);
+      return;
+    }
+    const src = c.createBufferSource();
+    const filt = c.createBiquadFilter();
+    const g = c.createGain();
+    src.buffer = noiseBuffer(kind === "wood" ? 4 : 1.8);
+    filt.type = "bandpass";
+    filt.frequency.value = freq;
+    filt.Q.value = kind === "wood" ? 4 : 2.2;
+    g.gain.setValueAtTime(Math.max(0.0001, vol), at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    src.connect(filt); filt.connect(g); g.connect(out);
+    src.start(at, 0, decay * 1.4);
+    track(src, bed);
+  }
+
+  /* ================================================================
+     THE AMBIENT BED
+     A lookahead scheduler. A timer wakes every 120 ms and schedules
+     any notes falling inside the next 400 ms, handing exact start
+     times to the audio clock. Scheduling straight from setInterval
+     instead would put every note on the JavaScript clock, which
+     drifts and stutters the moment the page does layout work.
+     ================================================================ */
+  const LOOKAHEAD_MS = 120;
+  const SCHEDULE_AHEAD = 0.4;
+  const MAX_STEPS_PER_TICK = 32;   // a stalled tab must not burst
+
+  function midiToHz(root, semis) {
+    return root * Math.pow(2, semis / 12);
+  }
+
+  function bedSend() {
+    const c = getCtx();
+    if (!bedWet) {
+      bedWet = c.createGain();
+      const rev = verb(palette.reverb);
+      bedWet.connect(rev);
+      rev.connect(bedBus);
+    }
+    bedWet.gain.value = palette.wetness == null ? 0.5 : palette.wetness;
+    return bedWet;
+  }
+
+  // One step of the pattern. Steps are eighth notes.
+  function scheduleStep(step, at) {
+    const p = palette;
+    if (!p) return;
+    const wet = bedSend();
+
+    const bar = 8;                       // eighth notes per bar
+    const inBar = step % bar;
+    const barNo = Math.floor(step / bar);
+
+    /* -- Pad: one slow chord per bar, changing every four bars -- */
+    if (inBar === 0) {
+      const prog = p.progression || [0];
+      const degree = prog[barNo % prog.length];
+      const dur = (60 / p.bpm) * 4 * 1.05;
+      (p.chord || [0, 7, 12]).forEach((iv, i) => {
+        const f = midiToHz(p.root, degree + iv);
+        // Two slightly detuned voices per note read as one warm
+        // instrument rather than two thin ones.
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7), p.padWave, -4, true);
+        tone(wet, f, at, dur, p.padVol * (i === 0 ? 1 : 0.7) * 0.8, p.padWave, +5, true);
+      });
+    }
+
+    /* -- Motif: sparse, probabilistic, always in the scale.
+          The even-step test comes first so that `motifChance` means
+          what the palette file says it means; testing it after the
+          random draw silently halved every stated rate. -- */
+    if (inBar % 2 === 0 && p.motifChance && Math.random() < p.motifChance) {
+      const scale = p.scale;
+      const deg = scale[Math.floor(Math.random() * scale.length)];
+      const oct = 12 * (Math.random() < 0.35 ? 2 : 1);
+      pluck(wet, midiToHz(p.root, deg + oct), at, p.motifDecay, p.motifVol, p.motifWave, true);
+    }
+
+    /* -- Percussion: a fixed pattern, mixed well under the pad -- */
+    if (p.perc) {
+      const v = p.perc[inBar];
+      if (v) hit(bedBus, p.percFreq, at, p.percDecay, p.percVol * v, p.percKind, true);
+    }
+  }
+
+  /* A drone should be one unbroken note. Retriggering it every bar
+     gave it an envelope, and two copies at the same pitch overlapping
+     by a tenth of a bar phase-cancelled into an audible wow. */
+  function startDrone() {
+    const c = getCtx();
+    if (!palette.drone || droneOsc || !c) return;
+    droneGain = c.createGain();
+    droneGain.gain.setValueAtTime(0.0001, c.currentTime);
+    droneGain.gain.exponentialRampToValueAtTime(
+      Math.max(0.0001, palette.padVol * 0.9), c.currentTime + 3);
+    droneGain.connect(bedBus);
+    droneOsc = c.createOscillator();
+    droneOsc.type = "sine";
+    droneOsc.frequency.value = midiToHz(palette.root, -12);
+    droneOsc.connect(droneGain);
+    droneOsc.start();
+  }
+
+  function stopDrone(fade) {
+    if (!droneOsc || !ctx) return;
+    const osc = droneOsc, g = droneGain, now = ctx.currentTime;
+    droneOsc = null; droneGain = null;
+    try {
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + fade);
+      osc.stop(now + fade + 0.1);
+    } catch (e) { try { osc.stop(); } catch (e2) { /* already stopped */ } }
+  }
+
+  function scheduler() {
+    const c = getCtx(); if (!c || hidden) return;
+    // Clamped so that a hand-edited palette cannot produce a zero or
+    // negative step and spin this loop forever.
+    const bpm = Math.min(200, Math.max(20, palette.bpm || 60));
+    const spb = 60 / bpm / 2;
+    let n = 0;
+    while (nextNoteTime < c.currentTime + SCHEDULE_AHEAD && n < MAX_STEPS_PER_TICK) {
+      scheduleStep(bedStep, nextNoteTime);
+      bedStep++;
+      nextNoteTime += spb;
+      n++;
+    }
+    // If the page stalled long enough to fall behind, skip forward
+    // rather than trying to play the notes it missed.
+    if (nextNoteTime < c.currentTime) nextNoteTime = c.currentTime + 0.05;
+  }
+
+  function startBed() {
+    if (bedTimer || !palette || mode !== "all" || !armed || hidden) return;
+    const c = getCtx(); if (!c) return;
+    // A restart must cancel any cleanup still pending from the last
+    // stop, or that timer fires a moment later and silences the notes
+    // this call just scheduled.
+    if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+    bedStep = 0;
+    nextNoteTime = c.currentTime + 0.12;
+    bedBus.gain.cancelScheduledValues(c.currentTime);
+    bedBus.gain.setValueAtTime(0.0001, c.currentTime);
+    bedBus.gain.exponentialRampToValueAtTime(BED_VOL, c.currentTime + 2.2);
+    startDrone();
+    scheduler();
+    bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+  }
+
+  function stopBed(fadeSecs) {
+    if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+    if (!ctx || !bedBus) return;
+    const f = fadeSecs == null ? 1.1 : fadeSecs;
+    const now = ctx.currentTime;
+    bedBus.gain.cancelScheduledValues(now);
+    bedBus.gain.setValueAtTime(Math.max(0.0001, bedBus.gain.value), now);
+    bedBus.gain.exponentialRampToValueAtTime(0.0001, now + f);
+    stopDrone(f);
+    // Let scheduled notes ring out under the fade rather than cutting
+    // them, which clicks. Only the music's notes — an effect that is
+    // sounding right now is none of this function's business.
+    if (stopTimer) clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      liveBed.forEach((n) => { try { n.stop(); } catch (e) { /* done */ } });
+      liveBed.clear();
+      if (bedWet) { try { bedWet.disconnect(); } catch (e) { /* fine */ } bedWet = null; }
+    }, (f + 0.3) * 1000);
+  }
+
+  /* ================================================================
+     SOUND EFFECTS
+     Short, tuned to the current palette where it costs nothing, so a
+     correct answer in the Shinto module and a correct answer in the
+     credit card module do not sound identical.
+
+     The effects have their own reverb send. Sharing the music's send
+     wired one convolver into both buses, and from the first fanfare
+     onward the music played twice, the second time much louder.
+     ================================================================ */
+  let fxWet = null;
+  function fxOut() { getCtx(); return fxBus; }
+  function fxReverb() {
+    const c = getCtx(); if (!c) return fxBus;
+    if (!fxWet) {
+      fxWet = c.createGain();
+      fxWet.gain.value = 0.6;
+      const rev = verb(2.5);
+      fxWet.connect(rev);
+      rev.connect(fxBus);
+    }
+    return fxWet;
+  }
+  function canPlay() { return mode !== "off" && armed && !hidden && getCtx(); }
+  function tuned(semis) {
+    const r = palette ? palette.root : 220;
+    return midiToHz(r, semis) * 2;
+  }
+
+  const sfx = {
+    // Small click for ordinary buttons.
+    tap() {
+      if (!canPlay()) return;
+      const now = ctx.currentTime;
+      hit(fxOut(), 1800, now, 0.03, 0.16, "wood", false);
+      pluck(fxOut(), 720, now, 0.06, 0.07, "sine", false);
+    },
+
+    // Bigger movement — Begin, Next stop, Continue.
+    whoosh() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime, dur = 0.3;
+      const src = c.createBufferSource();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      src.buffer = noiseBuffer(1.5);
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(3400, now);
+      filt.frequency.exponentialRampToValueAtTime(420, now + dur);
+      g.gain.setValueAtTime(0.20, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filt); filt.connect(g); g.connect(fxOut());
+      src.start(now, 0, dur);
+      track(src, false);
+    },
+
+    // Correct: a rising third out of the game's own scale.
+    correct() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      const a = sc[0], b = sc[Math.min(2, sc.length - 1)];
+      [a, b, 12].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.075, 0.42, 0.20, "triangle", false);
+      });
+    },
+
+    // Wrong: soft, low, short. It marks the moment without scolding —
+    // these students get enough of that from other software.
+    wrong() {
+      if (!canPlay()) return;
+      const c = ctx, now = c.currentTime;
+      const osc = c.createOscillator();
+      const filt = c.createBiquadFilter();
+      const g = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(196, now + 0.22);
+      filt.type = "lowpass"; filt.frequency.value = 500;
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      osc.connect(filt); filt.connect(g); g.connect(fxOut());
+      osc.start(now); osc.stop(now + 0.45);
+      track(osc, false);
+    },
+
+    // A stop unlocks.
+    unlock() {
+      if (!canPlay()) return;
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [sc[0], sc[Math.min(3, sc.length - 1)], 12, 19].forEach((s, i) => {
+        pluck(fxOut(), tuned(s), ctx.currentTime + i * 0.09, 0.7, 0.17, "sine", false);
+      });
+    },
+
+    // Arriving somewhere new.
+    arrive() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 4, 7];
+      [0, sc[Math.min(2, sc.length - 1)], 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + i * 0.14, 1.5, 0.13,
+             palette ? palette.padWave : "sine", i * 3, false);
+      });
+    },
+
+    // Finishing the whole module. The only sound allowed to feel big.
+    complete() {
+      if (!canPlay()) return;
+      const out = fxReverb();
+      const sc = palette ? palette.scale : [0, 2, 4, 7, 9];
+      const run = [sc[0], sc[Math.min(1, sc.length - 1)], sc[Math.min(2, sc.length - 1)],
+                   sc[Math.min(4, sc.length - 1)], 12, 12 + sc[Math.min(2, sc.length - 1)], 19];
+      run.forEach((s, i) => {
+        pluck(out, tuned(s), ctx.currentTime + i * 0.085, 0.9, 0.19, "triangle", false);
+      });
+      [0, 7, 12].forEach((s, i) => {
+        tone(out, tuned(s) / 2, ctx.currentTime + 0.5, 2.2, 0.10, "sine", i * 4, false);
+      });
+    },
+
+    // Opening a definition card or a panel.
+    ui() {
+      if (!canPlay()) return;
+      pluck(fxOut(), 640, ctx.currentTime, 0.09, 0.075, "sine", false);
+    },
+
+    // A language toggle flips. Two languages, two directions.
+    toggle(on) {
+      if (!canPlay()) return;
+      const a = on ? 520 : 660, b = on ? 780 : 440;
+      pluck(fxOut(), a, ctx.currentTime, 0.12, 0.10, "sine", false);
+      pluck(fxOut(), b, ctx.currentTime + 0.07, 0.16, 0.09, "sine", false);
+    },
+  };
+
+  /* ================================================================
+     MODE CONTROL
+     ================================================================ */
+  function applyMode() {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    fxBus.gain.setTargetAtTime(mode === "off" ? 0 : FX_VOL, now, 0.06);
+    if (mode === "all") {
+      if (!bedTimer) startBed();
+      else bedBus.gain.setTargetAtTime(BED_VOL, now, 0.3);
+    } else {
+      stopBed(0.5);
+    }
+  }
+
+  function setMode(next) {
+    if (MODES.indexOf(next) === -1) return;
+    mode = next;
+    writeMode();
+    applyMode();
+    paintButtons();
+  }
+
+  function cycleMode() {
+    // The button is also a gesture, so this is a legitimate place to
+    // unlock audio for a student who arrived with sound turned off.
+    arm();
+    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    // Confirm the new setting audibly — silence is confusing feedback.
+    if (mode !== "off") sfx.ui();
+  }
+
+  const LABELS = {
+    all: { icon: "🔊", text: "Sound", title: "Music and effects on — click for effects only" },
+    fx:  { icon: "🔉", text: "Effects", title: "Effects only, music off — click to silence" },
+    off: { icon: "🔇", text: "Silent", title: "All sound off — click to turn everything on" },
+  };
+
+  function paintButtons() {
+    const l = LABELS[mode];
+    document.querySelectorAll("[data-davis-sound]").forEach((btn) => {
+      const icon = btn.querySelector(".ds-icon");
+      const text = btn.querySelector(".ds-text");
+      if (icon) icon.textContent = l.icon; else btn.textContent = l.icon;
+      if (text) text.textContent = l.text;
+      btn.title = l.title;
+      btn.setAttribute("aria-label", l.title);
+      btn.classList.toggle("muted", mode === "off");
+      btn.classList.toggle("fx-only", mode === "fx");
+    });
+  }
+
+  /* ================================================================
+     ARMING
+     Nothing may make a sound until the student has touched the page.
+     ================================================================ */
+  function arm() {
+    if (armed) return;
+    armed = true;
+    getCtx();
+    resume();
+    if (mode === "all") startBed();
+  }
+
+  function bindArm() {
+    const once = () => {
+      arm();
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+        document.removeEventListener(ev, once, true));
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+      document.addEventListener(ev, once, true));
+  }
+
+  /* The button is wired by delegation rather than by an inline
+     onclick, because a Canvas page served with a content policy that
+     forbids inline script would otherwise render a button that looks
+     live and does nothing. */
+  function bindButton() {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest("[data-davis-sound]")) cycleMode();
+    });
+  }
+
+  /* ================================================================
+     TAB VISIBILITY
+     Music from a tab a student switched away from is the fastest way
+     to get a whole class to mute their laptops permanently.
+     ================================================================ */
+  function bindVisibility() {
+    document.addEventListener("visibilitychange", () => {
+      hidden = !!document.hidden;
+      if (!ctx) return;
+      if (hidden) {
+        if (bedTimer) { clearInterval(bedTimer); bedTimer = null; }
+        const s = ctx.suspend();
+        if (s && s.catch) s.catch(() => {});
+      } else if (mode !== "off") {
+        resume();
+        if (mode === "all" && armed && !bedTimer) {
+          // The audio clock froze while suspended, so the time
+          // already scheduled is still in the future. Rewinding it
+          // here re-scheduled notes on top of queued ones and made
+          // the drums flam every time a student came back to the tab.
+          nextNoteTime = Math.max(nextNoteTime, ctx.currentTime + 0.12);
+          bedTimer = setInterval(scheduler, LOOKAHEAD_MS);
+        }
+      }
+    });
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DEFAULTS = {
+    root: 220, scale: [0, 2, 4, 5, 7, 9, 11], bpm: 60,
+    chord: [0, 7, 12], progression: [0], drone: false,
+    padWave: "sine", padVol: 0.09,
+    motifWave: "triangle", motifVol: 0.10, motifDecay: 1.8, motifChance: 0.28,
+    perc: null, percFreq: 200, percVol: 0.10, percDecay: 0.18, percKind: "noise",
+    reverb: 2.6, wetness: 0.5,
+  };
+  function withDefaults(pal) {
+    return Object.assign({}, DEFAULTS, pal || {});
+  }
+
+  const DavisAudio = {
+    sfx: sfx,
+
+    /* Call once, with this game's palette. Safe to call again — the
+       all-in-one file has been known to. */
+    init(pal) {
+      palette = withDefaults(pal);
+      if (!inited) {
+        inited = true;
+        bindArm();
+        bindVisibility();
+        bindButton();
+      }
+      paintButtons();
+      // Games that place their button in the markup have not been
+      // parsed this far yet, so paint again once the document is up.
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", paintButtons);
+      } else {
+        setTimeout(paintButtons, 0);
+      }
+      return DavisAudio;
+    },
+
+    /* Swap the palette — used by the all-in-one file, where one page
+       holds nine games. Rebuilt from the defaults rather than merged
+       onto the outgoing palette, so a game with no percussion never
+       inherits a drum pattern from the game before it. */
+    setPalette(pal) {
+      const wasPlaying = !!bedTimer;
+      stopBed(0.6);
+      palette = withDefaults(pal);
+      // Restart just after the old bed's cleanup, which releases the
+      // reverb send so the new palette can build its own.
+      if (wasPlaying) setTimeout(startBed, 950);
+    },
+
+    cycleMode: cycleMode,
+    setMode: setMode,
+    getMode() { return mode; },
+    stopBed: stopBed,
+    startBed: startBed,
+
+    /* The markup for the speaker button. Kept here so all the games
+       get the identical control without pasting HTML into each.
+
+       It renders the *current* mode, not a hardcoded speaker icon,
+       because a student who set this to Silent last lesson opens the
+       page with mode already restored from storage, and a button
+       reading "Sound" over a silent page is a bug they would report
+       as "the sound is broken." */
+    buttonHTML(extraClass) {
+      const l = LABELS[mode];
+      const cls = "davis-sound-btn " + (extraClass || "") +
+        (mode === "off" ? " muted" : mode === "fx" ? " fx-only" : "");
+      return '<button type="button" data-davis-sound class="' + cls + '" ' +
+        'title="' + l.title + '" aria-label="' + l.title + '">' +
+        '<span class="ds-icon">' + l.icon + '</span>' +
+        '<span class="ds-text">' + l.text + '</span></button>';
+    },
+  };
+
+  global.DavisAudio = DavisAudio;
+})(window);
+
+</script>
+<script>
+/* ================================================================
+   DAVIS EXPORT
+   One "Export my work" panel for every Davis game.
+
+   Two ways out, because school networks break in different ways:
+
+     Save as PDF   builds a clean printable sheet inside this same
+                   page and calls print(). The browser's own print
+                   dialog offers "Save as PDF" on every platform we
+                   care about. No popup window, so nothing for a
+                   popup blocker to eat, and no library to load.
+
+     Copy as text  puts a plain-text transcript on the clipboard for
+                   pasting into a Canvas submission box, a Google
+                   Doc, or an email. If the clipboard API is blocked
+                   — which it often is inside an LMS iframe — the
+                   text is shown in a selected textarea instead, so
+                   Ctrl+C still works. There is always a way out.
+
+   The game supplies a collect() function returning sections. This
+   module knows nothing about religions, governments, money or
+   geography; it only knows how to lay out what it is handed.
+   ================================================================ */
+(function (global) {
+  "use strict";
+
+  const NAME_KEY = "davis-student-name";
+  let config = null;
+
+  function studentName() {
+    try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* fine */ }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Strip the glossary markup and any other tags out of a string that
+  // was written for the screen, so the printed sheet reads as prose.
+  function plain(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&#8217;|&rsquo;/g, "’")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function today() {
+    const d = new Date();
+    return d.toLocaleDateString(undefined,
+      { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  /* ================================================================
+     THE REPORT
+     collect() returns an array of sections:
+       { heading, rows:  [ {q, answer, correct, right, why} ] }
+       { heading, lines: [ {label, value} ] }
+       { heading, text:  "free writing", prompt: "the question" }
+     ================================================================ */
+  function gather() {
+    const name = (document.getElementById("dx-name") || {}).value;
+    if (name != null) saveName(name.trim());
+    return {
+      name: (name || studentName() || "").trim(),
+      title: config.title(),
+      subtitle: config.subtitle ? config.subtitle() : "",
+      date: today(),
+      sections: config.collect() || [],
+    };
+  }
+
+  /* -- Plain text, for pasting -------------------------------- */
+  function asText(r) {
+    const L = [];
+    const rule = (c) => c.repeat(58);
+    L.push(r.title.toUpperCase());
+    if (r.subtitle) L.push(r.subtitle);
+    L.push(rule("="));
+    L.push("Student: " + (r.name || "(no name given)"));
+    L.push("Date: " + r.date);
+    L.push("");
+
+    r.sections.forEach((sec) => {
+      L.push(rule("-"));
+      L.push(sec.heading.toUpperCase());
+      L.push(rule("-"));
+
+      if (sec.lines) {
+        sec.lines.forEach((ln) => L.push("  " + ln.label + ": " + plain(ln.value)));
+        L.push("");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          L.push((i + 1) + ". " + plain(row.q));
+          const mark = row.right === true ? "  [correct]"
+                     : row.right === false ? "  [incorrect]" : "";
+          L.push("   Your answer: " + (plain(row.answer) || "(not answered)") + mark);
+          if (row.right === false && row.correct) {
+            L.push("   Correct answer: " + plain(row.correct));
+          }
+          if (row.why) L.push("   Why: " + plain(row.why));
+          if (row.attempts && row.attempts.length > 1) {
+            L.push("   Tries before getting it: " + row.attempts.length);
+          }
+          L.push("");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) L.push(plain(sec.prompt));
+        L.push("");
+        L.push(plain(sec.text) || "(left blank)");
+        L.push("");
+      }
+    });
+    L.push(rule("="));
+    L.push("Exported from " + r.title + " on " + r.date + ".");
+    return L.join("\n");
+  }
+
+  /* -- Print sheet -------------------------------------------- */
+  function asPrintHTML(r) {
+    const h = [];
+    h.push('<div class="dx-sheet">');
+    h.push('<div class="dx-head">');
+    h.push('<div class="dx-kicker">' + esc(r.subtitle) + "</div>");
+    h.push("<h1>" + esc(r.title) + "</h1>");
+    h.push('<div class="dx-meta"><strong>' +
+      esc(r.name || "(no name given)") + "</strong> &nbsp;·&nbsp; " + esc(r.date) + "</div>");
+    h.push("</div>");
+
+    r.sections.forEach((sec) => {
+      h.push('<h2 class="dx-h2">' + esc(sec.heading) + "</h2>");
+
+      if (sec.lines) {
+        h.push('<div class="dx-facts">');
+        sec.lines.forEach((ln) => {
+          h.push('<div class="dx-fact"><span>' + esc(ln.label) + "</span><strong>" +
+            esc(plain(ln.value)) + "</strong></div>");
+        });
+        h.push("</div>");
+      }
+
+      if (sec.rows) {
+        sec.rows.forEach((row, i) => {
+          const cls = row.right === true ? "ok" : row.right === false ? "no" : "un";
+          h.push('<div class="dx-q ' + cls + '">');
+          h.push('<div class="dx-qt"><span class="dx-n">' + (i + 1) + "</span>" +
+            esc(plain(row.q)) + "</div>");
+          h.push('<div class="dx-a">Your answer: <strong>' +
+            esc(plain(row.answer) || "(not answered)") + "</strong>" +
+            (row.right === true ? ' <span class="dx-tag ok">correct</span>' :
+             row.right === false ? ' <span class="dx-tag no">incorrect</span>' : "") +
+            "</div>");
+          if (row.right === false && row.correct) {
+            h.push('<div class="dx-c">Correct answer: <strong>' +
+              esc(plain(row.correct)) + "</strong></div>");
+          }
+          if (row.why) h.push('<div class="dx-why">' + esc(plain(row.why)) + "</div>");
+          if (row.attempts && row.attempts.length > 1) {
+            h.push('<div class="dx-why">Tries before getting it: ' +
+              row.attempts.length + "</div>");
+          }
+          h.push("</div>");
+        });
+      }
+
+      if (sec.text != null) {
+        if (sec.prompt) h.push('<div class="dx-prompt">' + esc(plain(sec.prompt)) + "</div>");
+        const body = plain(sec.text);
+        h.push('<div class="dx-written">' +
+          (body ? esc(body).replace(/\n/g, "<br>") : "<em>(left blank)</em>") + "</div>");
+      }
+    });
+
+    h.push('<div class="dx-foot">Exported from ' + esc(r.title) + " on " + esc(r.date) + ".</div>");
+    h.push("</div>");
+    return h.join("");
+  }
+
+  /* ================================================================
+     ACTIONS
+     ================================================================ */
+  function doPrint() {
+    const r = gather();
+    let host = document.getElementById("dx-print");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dx-print";
+      document.body.appendChild(host);
+    }
+    host.innerHTML = asPrintHTML(r);
+    document.body.classList.add("dx-printing");
+    // Give the browser a frame to lay the sheet out before the print
+    // dialog freezes the page.
+    setTimeout(() => {
+      try { global.print(); } catch (e) { /* nothing sensible to do */ }
+      setTimeout(() => document.body.classList.remove("dx-printing"), 400);
+    }, 60);
+  }
+
+  function doCopy(btn) {
+    const r = gather();
+    const text = asText(r);
+    const box = document.getElementById("dx-textbox");
+    if (box) { box.value = text; }
+
+    const done = (msg) => {
+      if (!btn) return;
+      const old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = msg;
+      setTimeout(() => { btn.textContent = old; }, 2200);
+    };
+
+    // The clipboard API needs a secure context and is often refused
+    // inside an LMS iframe, so the textarea is not a fallback so much
+    // as the reliable path with a shortcut in front of it.
+    if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done("Copied"),
+        () => { revealBox(); done("Select and copy"); }
+      );
+    } else {
+      revealBox();
+      done("Select and copy");
+    }
+  }
+
+  function revealBox() {
+    const wrap = document.getElementById("dx-textwrap");
+    const box = document.getElementById("dx-textbox");
+    if (wrap) wrap.style.display = "block";
+    if (box) { box.focus(); box.select(); }
+  }
+
+  /* ================================================================
+     PANEL
+     ================================================================ */
+  function open() {
+    let panel = document.getElementById("dx-panel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "dx-panel";
+      panel.className = "dx-overlay";
+      panel.innerHTML =
+        '<div class="dx-modal" role="dialog" aria-modal="true" aria-labelledby="dx-title">' +
+          '<button class="dx-close" type="button" aria-label="Close">&times;</button>' +
+          '<div class="dx-title" id="dx-title">Export my work</div>' +
+          '<p class="dx-sub">Put your name on it, then save it as a PDF or copy it as text ' +
+            "to paste where your teacher asked.</p>" +
+          '<label class="dx-label" for="dx-name">Your name</label>' +
+          '<input class="dx-input" id="dx-name" type="text" autocomplete="name" ' +
+            'placeholder="First and last name">' +
+          '<div class="dx-actions">' +
+            '<button class="dx-btn primary" type="button" id="dx-pdf">Save as PDF</button>' +
+            '<button class="dx-btn" type="button" id="dx-copy">Copy as text</button>' +
+          "</div>" +
+          '<div id="dx-textwrap" style="display:none;">' +
+            '<label class="dx-label" for="dx-textbox">Your work as text — copy all of this</label>' +
+            '<textarea class="dx-text" id="dx-textbox" readonly rows="9"></textarea>' +
+          "</div>" +
+        "</div>";
+      document.body.appendChild(panel);
+
+      panel.querySelector(".dx-close").onclick = close;
+      panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+      panel.querySelector("#dx-pdf").onclick = doPrint;
+      panel.querySelector("#dx-copy").onclick = function () { doCopy(this); };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && panel.classList.contains("show")) close();
+      });
+    }
+    const nameField = panel.querySelector("#dx-name");
+    nameField.value = studentName();
+    const wrap = panel.querySelector("#dx-textwrap");
+    if (wrap) wrap.style.display = "none";
+    panel.classList.add("show");
+    setTimeout(() => nameField.focus(), 40);
+  }
+
+  function close() {
+    const panel = document.getElementById("dx-panel");
+    if (panel) panel.classList.remove("show");
+  }
+
+  /* ================================================================
+     PUBLIC API
+     ================================================================ */
+  const DavisExport = {
+    init(cfg) {
+      config = cfg;
+      // Delegated, so a button rendered later still works, and so a
+      // page served with a policy that forbids inline script is not
+      // left with a button that looks live and does nothing.
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest) return;
+        if (e.target.closest("[data-davis-export]")) open();
+      });
+      return DavisExport;
+    },
+    open: open,
+    close: close,
+    asText() { return asText(gather()); },
+    buttonHTML(label, extraClass) {
+      return '<button type="button" data-davis-export class="davis-export-btn ' +
+        (extraClass || "") + '" title="Save or copy your answers">' +
+        "⬇︎ " + (label || "Export my work") + "</button>";
+    },
+  };
+
+  global.DavisExport = DavisExport;
+})(window);
+
+</script>
+<script>
+DavisAudio.init({"root":130.81,"scale":[0,2,4,5,7,9,11],"chord":[0,7,19],"progression":[0,0,5,5],"bpm":46,"drone":true,"padWave":"sine","padVol":0.1,"motifWave":"sine","motifVol":0.08,"motifDecay":3.2,"motifChance":0.24,"perc":null,"reverb":3.4,"wetness":0.56});
+document.write(DavisAudio.buttonHTML());
+</script>
+
+
+<div class="app">
+
+  <!-- ============================================
+       HEADER + NAVIGATION + PROGRESS
+       ============================================ -->
+  <div class="header" id="game-header" style="display:none;">
+    <div class="header-top">
+      <div class="header-left">
+        <a class="home-btn hub-link" href="../index.html" title="All nine modules" aria-label="All nine modules">&#9776;</a>
+        <button class="home-btn" type="button" onclick="goToTitle()" title="Back to the start" aria-label="Back to the start">&#8962;</button>
+        <div class="header-title">DAVIS <span class="accent">&amp;</span> <span id="header-name"></span></div>
+        <button class="lang-toggle" id="lang-toggle" type="button" onclick="toggleSpanish()"
+                aria-label="Show Spanish translations" title="Show Spanish translations">
+          &#127760; <span id="lang-toggle-label">ES</span>
+        </button>
+        <!-- Independent of the Spanish button, so a student can show either
+             language, both, or neither. -->
+        <button class="lang-toggle" id="dari-toggle" type="button" onclick="toggleDari()"
+                aria-label="Show Dari translations" title="Show Dari translations · نمایش ترجمه دری">
+          &#127760; <span id="dari-toggle-label" lang="fa">دری</span>
+        </button>
+      </div>
+      <div class="progress-stamps" id="progress-stamps"></div>
+    </div>
+    <div class="stop-nav" id="stop-nav"></div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT — screens injected here
+       ============================================ -->
+  <div id="screen-container"></div>
+
+</div>
+
+<script>
+/* ================================================
+   RELIGION DATA
+   All content for this game lives in this one object.
+   A teacher can edit any string here without touching
+   the engine code below it.
+   ================================================ */
+const DATA = {
+  id: "house",
+  title: "Davis and the Long Loan",
+  headerName: "THE LONG LOAN",
+  name: "Buying a Home",
+  tagline: "The loan is $347,280. The interest is $455,310. Same house.",
+  standard: "Virginia SOL · EPF.11c, 11d, 11e, 11f",
+  figuresAsOf: "August 2026",
+  color: "#2E7DA8",
+  colorSoft: "rgba(46, 125, 168, 0.10)",
+  metaDesc: "An interactive introduction to renting and buying a home for high school Economics and Personal Finance students. Aligned to Virginia SOL EPF.11c, 11d, 11e and 11f.",
+
+  essentialQuestion: "Renting or buying — is one of them really throwing money away?",
+
+  respect:
+    "This module explains how renting and buying a home work. It is not financial advice, and nobody here knows your situation. " +
+    "Every number has a date on it, because prices, rates and local tax rates change. " +
+    "The goal is that you can read a lease or a loan estimate yourself and ask better questions.",
+
+  arrival: {
+    davis:
+      "I am looking at apartments. My uncle keeps saying rent is throwing money away and I should buy something instead. " +
+      "I am eighteen with one paycheck, so buying is not happening this year. " +
+      "But I wanted to know whether he was right, so I went and looked at both.",
+    davisEs:
+      "<p>Estoy buscando apartamentos. Mi tío repite que la renta es tirar el dinero y que mejor debería comprar algo. " +
+      "Tengo dieciocho años y un solo cheque de pago, así que comprar no va a pasar este año. " +
+      "Pero quería saber si tenía razón, así que fui a mirar las dos cosas.</p>",
+    davisDari:
+      "<p>دنبال آپارتمان می‌گردم. کاکایم مدام می‌گوید کرایه دادن یعنی دور انداختن پول و بهتر است خانه بخرم. " +
+      "من هجده ساله هستم و یک معاش گرفته‌ام، پس خریدن امسال شدنی نیست. " +
+      "اما می‌خواستم بدانم که آیا حق با اوست، پس رفتم هر دو را دیدم.</p>"
+  },
+
+  stops: [
+    {
+      short: "How it works",
+      label: "Stop One · How it works",
+      title: "A contract for a year, or a loan for thirty",
+      davis:
+        "Renting and buying are not two versions of the same thing. " +
+        "Renting is a contract with the person who owns the building. Buying is a loan against a house you do not own yet. " +
+        "The paperwork is different, the risk is different, and getting out is very different.",
+      davisEs:
+        "<p>Rentar y comprar no son dos versiones de lo mismo. " +
+        "Rentar es un contrato con la persona dueña del edificio. Comprar es un préstamo sobre una casa que todavía no es tuya. " +
+        "Los papeles son distintos, el riesgo es distinto, y salirse es muy distinto.</p>",
+      davisDari:
+        "<p>کرایه کردن و خریدن دو شکل از یک چیز نیستند. " +
+        "کرایه یک قرارداد با کسی است که صاحب ساختمان است. خریدن یک قرضه بالای خانه‌ای است که هنوز از تو نیست. " +
+        "کاغذها فرق دارد، خطر فرق دارد، و بیرون شدن بسیار فرق دارد.</p>",
+      facts: [
+        { k: "Renting", v: "A lease — a contract that fixes your rent, your term, and the rules" },
+        { k: "Paid before the keys", v: "First month's rent plus a security deposit, which is held, not spent" },
+        { k: "Buying", v: "A down payment in cash, then a mortgage for the rest" },
+        { k: "What buying builds", v: "Equity — the share of the house that is actually yours" }
+      ],
+      dispatch: {
+        label: "Field Notes · How it works",
+        timestamp: "Day 1",
+        title: "The lease first, because that comes first",
+        body:
+          "Almost nobody buys first. A <strong>lease</strong> is a contract between a tenant and a landlord. " +
+          "It sets the rent, the length of the term, and the rules — pets, guests, who may live there, how notice is given. " +
+          "It is legally binding on both sides, and that cuts both ways.<br><br>" +
+          "Before the keys change hands there is usually first month's rent plus a <strong>security deposit</strong>. " +
+          "That deposit is your money being held, not rent being paid. It comes back after move-out, minus real damage. " +
+          "Ordinary wear from living somewhere is not damage. Dated photographs taken at move-in are how those arguments get settled.<br><br>" +
+          "The landlord owns the building, so the landlord maintains the building — roof, heat, plumbing, the appliances that came with it. " +
+          "The tenant is responsible for their own things and for damage they cause. " +
+          "A landlord's insurance covers the structure, not a tenant's laptop or clothes. " +
+          "That gap is what renters insurance fills, and it runs $153 to $276 a year — less than a week of the median US rent of $1,962 a month.<br><br>" +
+          "Buying works differently. You pay a <strong>down payment</strong> in cash and borrow the rest with a <strong>mortgage</strong>. " +
+          "A mortgage is a loan secured by the house itself. If the payments stop, the lender can take the house. " +
+          "That is what secured means, and it is why a mortgage rate is far below a credit card rate.<br><br>" +
+          "Each monthly payment splits in two. <strong>Principal</strong> reduces what is owed. Interest is the fee for borrowing. " +
+          "In the early years almost the whole payment is interest. The share of the house that is genuinely yours is called " +
+          "<strong>equity</strong>, and at the start there is very little of it.<br><br>" +
+          "Buying is not automatically better. It works out when the stay is long, because getting in and getting out both cost " +
+          "thousands of dollars, and those costs are paid twice — once at purchase and again at sale. " +
+          "Two years, and they land on two years. Fifteen years, and they spread thin. " +
+          "How long a person plans to stay is the question that decides it, not whether rent feels wasted.",
+        titleEs: "Primero el contrato, porque eso viene primero",
+        bodyEs:
+          "<p>Casi nadie compra primero. Un <strong>contrato de arrendamiento</strong> es un acuerdo entre un inquilino y un arrendador. " +
+          "Fija la renta, la duración del plazo y las reglas — mascotas, visitas, quién puede vivir ahí, cómo se avisa. " +
+          "Obliga legalmente a las dos partes, y eso corta en los dos sentidos.</p>" +
+          "<p>Antes de recibir las llaves normalmente se paga el primer mes más un <strong>depósito de garantía</strong>. " +
+          "Ese depósito es tu dinero guardado, no renta pagada. Regresa después de mudarte, menos el daño real. " +
+          "El desgaste normal de vivir en un lugar no es daño. Fotos con fecha del día de la mudanza son lo que resuelve esos pleitos.</p>" +
+          "<p>El arrendador es dueño del edificio, así que el arrendador lo mantiene — techo, calefacción, plomería, los aparatos que venían con el lugar. " +
+          "El inquilino responde por sus propias cosas y por el daño que cause. " +
+          "El seguro del arrendador cubre la estructura, no la computadora ni la ropa del inquilino. " +
+          "Ese hueco lo llena el seguro de inquilino, que cuesta entre $153 y $276 al año — menos de una semana de la renta media de $1,962 al mes en el país.</p>" +
+          "<p>Comprar funciona distinto. Pagas un <strong>pago inicial</strong> en efectivo y pides prestado el resto con una <strong>hipoteca</strong>. " +
+          "Una hipoteca es un préstamo garantizado por la casa misma. Si los pagos se detienen, el prestamista puede quedarse con la casa. " +
+          "Eso significa garantizado, y por eso la tasa de una hipoteca es mucho menor que la de una tarjeta de crédito.</p>" +
+          "<p>Cada pago mensual se parte en dos. El <strong>capital</strong> baja lo que debes. El interés es la cuota por pedir prestado. " +
+          "En los primeros años casi todo el pago es interés. La parte de la casa que de verdad es tuya se llama " +
+          "<strong>plusvalía</strong>, y al principio hay muy poca.</p>" +
+          "<p>Comprar no es automáticamente mejor. Conviene cuando te quedas mucho tiempo, porque entrar y salir cuestan " +
+          "miles de dólares, y esos costos se pagan dos veces — una al comprar y otra al vender. " +
+          "Dos años, y caen sobre dos años. Quince años, y se reparten. " +
+          "Cuánto tiempo piensa quedarse una persona es la pregunta que decide, no si la renta se siente desperdiciada.</p>",
+        titleDari: "اول قرارداد کرایه، چون همان اول می‌آید",
+        bodyDari:
+          "<p>تقریباً هیچ‌کس اول خانه نمی‌خرد. <strong>قرارداد کرایه</strong> یک پیمان میان کرایه‌نشین و صاحب‌خانه است. " +
+          "اندازه کرایه، مدت آن، و قواعد را تعیین می‌کند — حیوانات خانگی، مهمان‌ها، اینکه چه کسی می‌تواند آنجا زندگی کند، و اینکه اطلاع چگونه داده شود. " +
+          "برای هر دو طرف الزام‌آور است، و این تیغ دو دم است.</p>" +
+          "<p>پیش از گرفتن کلید، معمولاً کرایه ماه اول به علاوه <strong>پول تضمین</strong> پرداخته می‌شود. " +
+          "آن پول از تو است و فقط نگه داشته می‌شود، کرایه نیست. پس از بیرون شدن پس می‌آید، منهای خرابی واقعی. " +
+          "فرسودگی عادی زندگی خرابی شمرده نمی‌شود. عکس‌های تاریخ‌دار از روز اسباب‌کشی همان چیزی است که این دعواها را حل می‌کند.</p>" +
+          "<p>ساختمان از صاحب‌خانه است، پس صاحب‌خانه ساختمان را نگه می‌دارد — بام، سیستم گرمی، پایپ‌ها، و وسایلی که با خانه آمده‌اند. " +
+          "کرایه‌نشین مسئول چیزهای خودش است و مسئول خرابی‌ای که خودش ایجاد کند. " +
+          "بیمه صاحب‌خانه ساختمان را پوشش می‌دهد، نه لپ‌تاپ و لباس کرایه‌نشین را. " +
+          "این خلا را بیمه کرایه‌نشین پُر می‌کند، و سالانه ۱۵۳ تا ۲۷۶ دالر تمام می‌شود — کمتر از یک هفته کرایه میانه ۱،۹۶۲ دالر در ماه.</p>" +
+          "<p>خریدن فرق می‌کند. یک <strong>پیش‌پرداخت</strong> نقد می‌دهی و باقی را با <strong>قرضه خانه</strong> قرض می‌گیری. " +
+          "قرضه خانه با خود خانه تضمین می‌شود. اگر پرداخت‌ها قطع شود، قرض‌دهنده می‌تواند خانه را بگیرد. " +
+          "معنای تضمین‌شده همین است، و به همین دلیل نرخ قرضه خانه بسیار پایین‌تر از نرخ کارت اعتباری است.</p>" +
+          "<p>هر پرداخت ماهانه به دو بخش تقسیم می‌شود. <strong>اصل قرضه</strong> از مقدار بدهی کم می‌کند. سود فیس قرض گرفتن است. " +
+          "در سال‌های اول تقریباً تمام پرداخت سود است. بخشی از خانه که واقعاً از توست " +
+          "<strong>سهم مالکیت</strong> نام دارد، و در آغاز بسیار کم است.</p>" +
+          "<p>خریدن به خودی خود بهتر نیست. وقتی به صرفه می‌شود که مدت طولانی بمانی، چون هم داخل شدن و هم بیرون شدن " +
+          "هزاران دالر مصرف دارد، و این مصرف دو بار پرداخته می‌شود — یک بار هنگام خرید و یک بار هنگام فروش. " +
+          "دو سال، و همه‌اش بالای دو سال می‌افتد. پانزده سال، و پخش می‌شود. " +
+          "اینکه یک نفر چند سال می‌ماند همان سوالی است که جواب را تعیین می‌کند، نه اینکه کرایه دادن حس هدر رفتن بدهد.</p>"
+      },
+      gate: {
+        question: "The heat stops working in the apartment Davis rents. Who is responsible for fixing it?",
+        options: [
+          "Davis, because he is the one living there",
+          "The landlord, who owns the building and its systems",
+          "Nobody — a broken system ends the lease automatically",
+          "The security deposit pays for it"
+        ],
+        correctIndex: 1,
+        hint:
+          "Ask who owns the thing that broke. A lease splits responsibility by ownership, not by who is standing nearby.",
+        pass:
+          "Right. The landlord owns the structure and its systems, so the landlord maintains them. " +
+          "A tenant is responsible for their own belongings and for damage they cause — which is why renters insurance exists, " +
+          "and why the security deposit is not a repair fund."
+      }
+    },
+
+    {
+      short: "Run the numbers",
+      label: "Stop Two · Run the numbers",
+      title: "Three down payments, one house",
+      davis:
+        "I ran the same house three ways: three and a half percent down, ten percent, twenty percent. " +
+        "The monthly payments were different, which I expected. " +
+        "Then I added up the interest over thirty years and had to check the arithmetic twice.",
+      davisEs:
+        "<p>Corrí la misma casa de tres maneras: tres y medio por ciento de inicial, diez por ciento, veinte por ciento. " +
+        "Los pagos mensuales salieron distintos, eso ya lo esperaba. " +
+        "Luego sumé el interés de treinta años y tuve que revisar la cuenta dos veces.</p>",
+      davisDari:
+        "<p>همان یک خانه را به سه شکل حساب کردم: سه و نیم فیصد پیش‌پرداخت، ده فیصد، بیست فیصد. " +
+        "پرداخت‌های ماهانه فرق داشت، این را انتظار داشتم. " +
+        "بعد سود سی سال را جمع کردم و مجبور شدم حساب را دو بار کنترل کنم.</p>",
+      facts: [
+        { k: "US median price", v: "$434,100 for an existing home (NAR, July 2026)" },
+        { k: "Virginia median", v: "$448,000 — above the national figure (Virginia REALTORS, July 2026)" },
+        { k: "The rate", v: "6.65% on a 30-year fixed (Freddie Mac, week of 20 August 2026)" },
+        { k: "Typical down payment", v: "First-time buyers put 10% down at the median — not 20%" }
+      ],
+      dispatch: {
+        label: "Field Notes · Run the numbers",
+        timestamp: "Day 2",
+        title: "Same house, three ways",
+        body:
+          "Take the US median existing-home price of <strong>$434,100</strong> at the 30-year fixed rate of " +
+          "<strong>6.65%</strong>. Principal and interest only — taxes and insurance come later.<br><br>" +
+          "<strong>3.5% down.</strong> $15,194 in cash. Loan $418,906. Payment <strong>$2,689 a month</strong>. " +
+          "Interest over thirty years: $549,217.<br>" +
+          "<strong>10% down.</strong> $43,410 in cash. Loan $390,690. Payment <strong>$2,508 a month</strong>. " +
+          "Interest over thirty years: $512,223.<br>" +
+          "<strong>20% down.</strong> $86,820 in cash. Loan $347,280. Payment <strong>$2,229 a month</strong>. " +
+          "Interest over thirty years: $455,310.<br><br>" +
+          "Read the last line again. The best of the three still pays <strong>$455,310 in interest on a $347,280 loan</strong>. " +
+          "The interest costs $108,030 more than the loan did. Counting the down payment, that borrower hands over " +
+          "$889,410 in total for a $434,100 house.<br><br>" +
+          "Nothing is hidden there. It is simply what 360 monthly payments at 6.65% cost. " +
+          "Interest is charged each month on the balance that is left, and at the start the balance is nearly the whole loan, " +
+          "so the <strong>principal</strong> barely moves for years.<br><br>" +
+          "Two things about the <strong>down payment</strong>. Everyone repeats twenty percent, but the median for first-time " +
+          "buyers is <strong>10%</strong>. An FHA-backed <strong>mortgage</strong> allows <strong>3.5% down with a credit score " +
+          "of 580 or above</strong>. Less cash at the start means a larger loan, a larger payment and more interest. " +
+          "The money does not disappear — it moves to the other end.<br><br>" +
+          "And Virginia is not the national number. The <strong>median sale price in Virginia is $448,000</strong>, " +
+          "above the US median of $434,100. Every figure above would be larger here.",
+        titleEs: "La misma casa, de tres maneras",
+        bodyEs:
+          "<p>Toma el precio medio nacional de una casa usada, <strong>$434,100</strong>, a la tasa fija de 30 años de " +
+          "<strong>6.65%</strong>. Solo capital e interés — los impuestos y el seguro vienen después.</p>" +
+          "<p><strong>3.5% de inicial.</strong> $15,194 en efectivo. Préstamo de $418,906. Pago de <strong>$2,689 al mes</strong>. " +
+          "Interés en treinta años: $549,217.<br>" +
+          "<strong>10% de inicial.</strong> $43,410 en efectivo. Préstamo de $390,690. Pago de <strong>$2,508 al mes</strong>. " +
+          "Interés en treinta años: $512,223.<br>" +
+          "<strong>20% de inicial.</strong> $86,820 en efectivo. Préstamo de $347,280. Pago de <strong>$2,229 al mes</strong>. " +
+          "Interés en treinta años: $455,310.</p>" +
+          "<p>Lee otra vez la última línea. La mejor de las tres todavía paga <strong>$455,310 de interés sobre un préstamo de $347,280</strong>. " +
+          "El interés cuesta $108,030 más que el préstamo. Contando el pago inicial, esa persona entrega " +
+          "$889,410 en total por una casa de $434,100.</p>" +
+          "<p>Ahí no hay nada escondido. Es simplemente lo que cuestan 360 pagos mensuales al 6.65%. " +
+          "El interés se cobra cada mes sobre el saldo que queda, y al principio el saldo es casi todo el préstamo, " +
+          "así que el <strong>capital</strong> casi no se mueve durante años.</p>" +
+          "<p>Dos cosas sobre el <strong>pago inicial</strong>. Todo el mundo repite veinte por ciento, pero la mediana de los " +
+          "compradores primerizos es <strong>10%</strong>. Una <strong>hipoteca</strong> respaldada por la FHA permite " +
+          "<strong>3.5% de inicial con un puntaje de crédito de 580 o más</strong>. Menos efectivo al principio significa " +
+          "un préstamo mayor, un pago mayor y más interés. El dinero no desaparece — se mueve al otro extremo.</p>" +
+          "<p>Y Virginia no es el número nacional. El <strong>precio medio de venta en Virginia es $448,000</strong>, " +
+          "por encima de la mediana nacional de $434,100. Cada cifra de arriba sería mayor aquí.</p>",
+        titleDari: "همان یک خانه، به سه شکل",
+        bodyDari:
+          "<p>قیمت میانه خانه‌های موجود در امریکا <strong>۴۳۴،۱۰۰ دالر</strong> است، با نرخ ثابت سی ساله " +
+          "<strong>۶.۶۵ فیصد</strong>. فقط اصل قرضه و سود — مالیه و بیمه بعداً می‌آید.</p>" +
+          "<p><strong>۳.۵ فیصد پیش‌پرداخت.</strong> ۱۵،۱۹۴ دالر نقد. قرضه ۴۱۸،۹۰۶ دالر. پرداخت <strong>۲،۶۸۹ دالر در ماه</strong>. " +
+          "سود در سی سال: ۵۴۹،۲۱۷ دالر.<br>" +
+          "<strong>۱۰ فیصد پیش‌پرداخت.</strong> ۴۳،۴۱۰ دالر نقد. قرضه ۳۹۰،۶۹۰ دالر. پرداخت <strong>۲،۵۰۸ دالر در ماه</strong>. " +
+          "سود در سی سال: ۵۱۲،۲۲۳ دالر.<br>" +
+          "<strong>۲۰ فیصد پیش‌پرداخت.</strong> ۸۶،۸۲۰ دالر نقد. قرضه ۳۴۷،۲۸۰ دالر. پرداخت <strong>۲،۲۲۹ دالر در ماه</strong>. " +
+          "سود در سی سال: ۴۵۵،۳۱۰ دالر.</p>" +
+          "<p>سطر آخر را دوباره بخوان. بهترین حالت از این سه هم <strong>۴۵۵،۳۱۰ دالر سود بالای یک قرضه ۳۴۷،۲۸۰ دالری</strong> می‌پردازد. " +
+          "سود ۱۰۸،۰۳۰ دالر بیشتر از خود قرضه تمام می‌شود. با حساب پیش‌پرداخت، آن شخص در مجموع " +
+          "۸۸۹،۴۱۰ دالر برای خانه‌ای به قیمت ۴۳۴،۱۰۰ دالر می‌دهد.</p>" +
+          "<p>هیچ چیزی در اینجا پنهان نیست. این فقط قیمت ۳۶۰ پرداخت ماهانه با نرخ ۶.۶۵ فیصد است. " +
+          "سود هر ماه بالای بیلانس باقی‌مانده حساب می‌شود، و در آغاز بیلانس تقریباً تمام قرضه است، " +
+          "پس <strong>اصل قرضه</strong> سال‌ها به سختی تکان می‌خورد.</p>" +
+          "<p>دو نکته درباره <strong>پیش‌پرداخت</strong>. همه بیست فیصد را تکرار می‌کنند، اما میانه برای خریداران بار اول " +
+          "<strong>۱۰ فیصد</strong> است. یک <strong>قرضه خانه</strong> زیر پوشش FHA اجازه می‌دهد با " +
+          "<strong>۳.۵ فیصد پیش‌پرداخت و نمره اعتباری ۵۸۰ یا بالاتر</strong> خانه بخری. پول نقد کمتر در آغاز یعنی " +
+          "قرضه بزرگ‌تر، پرداخت بزرگ‌تر و سود بیشتر. پول از بین نمی‌رود — به آن طرف دیگر منتقل می‌شود.</p>" +
+          "<p>و ویرجینیا همان عدد ملی نیست. <strong>قیمت میانه فروش در ویرجینیا ۴۴۸،۰۰۰ دالر</strong> است، " +
+          "بالاتر از میانه ملی ۴۳۴،۱۰۰ دالر. هر عددی که در بالا آمد، اینجا بزرگ‌تر می‌شود.</p>"
+      },
+      gate: {
+        question: "With 20% down the loan is $347,280, and the interest over thirty years is $455,310. Why is the interest larger than the loan?",
+        options: [
+          "The lender made an error in the paperwork",
+          "Interest is charged on the remaining balance every month for 360 months, and for years that balance is nearly the whole loan",
+          "The rate doubles after ten years",
+          "Property tax and insurance are included in that number"
+        ],
+        correctIndex: 1,
+        hint:
+          "Nothing here is hidden. Count the payments, then ask what the balance looks like during the first ten years.",
+        pass:
+          "Yes. At 6.65%, thirty years of interest on a balance that shrinks slowly adds up to more than the balance itself. " +
+          "That figure is principal and interest only — taxes and insurance are not in it, which makes the real total higher still."
+      }
+    },
+
+    {
+      short: "The trap",
+      label: "Stop Three · The trap",
+      title: "The payment is not the cost",
+      davis:
+        "I found the monthly payment and thought I had the number. I did not. " +
+        "There is tax, there is insurance, there are repairs, and there is a fee for having a small down payment. " +
+        "Then there is a bill at the beginning and another one at the end.",
+      davisEs:
+        "<p>Encontré el pago mensual y pensé que ya tenía el número. No lo tenía. " +
+        "Hay impuesto, hay seguro, hay reparaciones, y hay una cuota por dar poco de inicial. " +
+        "Y además hay una cuenta al principio y otra al final.</p>",
+      davisDari:
+        "<p>پرداخت ماهانه را پیدا کردم و فکر کردم عدد را دارم. نداشتم. " +
+        "مالیه هست، بیمه هست، ترمیم هست، و برای پیش‌پرداخت کم یک فیس جداگانه هست. " +
+        "و بعد یک بل در آغاز و یک بل دیگر در پایان.</p>",
+      facts: [
+        { k: "On top of the payment", v: "Property tax, homeowners insurance, and maintenance" },
+        { k: "Fairfax County, FY2026", v: "$1.1225 per $100 of assessed value — roughly double the state average" },
+        { k: "Under 20% down", v: "PMI. It ends at 78% LTV on a conventional loan" },
+        { k: "Closing costs", v: "2% to 5% of the price — charged at purchase and again at sale" }
+      ],
+      dispatch: {
+        label: "Field Notes · The trap",
+        timestamp: "Day 3",
+        title: "Three things the monthly payment leaves out",
+        body:
+          "<strong>One. The payment is not the cost.</strong> <strong>Property tax</strong>, homeowners insurance and " +
+          "maintenance sit on top of principal and interest. In Virginia the tax rate is set locally, not by the state. " +
+          "Fairfax County charges <strong>$1.1225 per $100</strong> of assessed value for FY2026 — roughly double the state average. " +
+          "On a home at Virginia's median price of $448,000 that is <strong>$5,029 a year</strong>, about $419 a month, " +
+          "before insurance and before a single repair. Lenders usually collect it monthly into an <strong>escrow</strong> account " +
+          "and pay the bill for you, which is why the payment you were quoted and the payment you make are different numbers.<br><br>" +
+          "<strong>Two. PMI.</strong> Put less than 20% down on a conventional loan and there is private mortgage insurance — " +
+          "<strong>PMI</strong> — at roughly 0.2% to 2.0% of the loan a year. It protects the lender, not the borrower. " +
+          "By federal law it ends automatically at <strong>78% loan-to-value</strong> of the original value, and cancellation " +
+          "may be requested at 80%. On a $434,100 house, 78% means the balance has to come down to $338,598.<br><br>" +
+          "An FHA loan is not the same, and this is the part almost nobody knows. FHA charges 1.75% up front plus about " +
+          "0.55% a year, and with less than 10% down that annual charge lasts the <strong>life of the loan</strong>. " +
+          "Same house, same rate, but one insurance charge switches itself off and the other never does. " +
+          "Across thirty years that difference is worth tens of thousands of dollars.<br><br>" +
+          "<strong>Three. Closing costs.</strong> <strong>Closing costs</strong> run roughly <strong>2% to 5% of the purchase " +
+          "price</strong>. It is a range, not a number — what lands inside it depends on the locality, the lender and what gets " +
+          "negotiated. On a $448,000 home that is somewhere between $8,960 and $22,400. Then it happens again at the other end, " +
+          "because selling a house carries its own set of costs, paid out of the sale price.<br><br>" +
+          "Which is why 'renting is throwing money away' is too simple. Rent buys a place to live and nothing else, " +
+          "and that is a real cost. But buying and selling within a few years can cost more than the <strong>equity</strong> " +
+          "gained in that time, and someone who moves for a job after two years may come out behind. " +
+          "The length of the stay decides it.",
+        titleEs: "Tres cosas que el pago mensual deja fuera",
+        bodyEs:
+          "<p><strong>Uno. El pago no es el costo.</strong> El <strong>impuesto sobre la propiedad</strong>, el seguro de casa y " +
+          "el mantenimiento van encima del capital y el interés. En Virginia la tasa la fija el condado o la ciudad, no el estado. " +
+          "El condado de Fairfax cobra <strong>$1.1225 por cada $100</strong> del valor tasado en el año fiscal 2026 — casi el doble del promedio estatal. " +
+          "En una casa al precio medio de Virginia de $448,000 eso son <strong>$5,029 al año</strong>, unos $419 al mes, " +
+          "antes del seguro y antes de una sola reparación. Los prestamistas suelen cobrarlo cada mes en una cuenta de " +
+          "<strong>depósito en garantía</strong> y pagar la cuenta por ti, y por eso el pago que te cotizaron y el pago que haces son números distintos.</p>" +
+          "<p><strong>Dos. El PMI.</strong> Si das menos del 20% de inicial en un préstamo convencional, hay seguro hipotecario privado — " +
+          "<strong>PMI</strong> — de más o menos 0.2% a 2.0% del préstamo al año. Protege al prestamista, no a ti. " +
+          "Por ley federal termina solo al llegar al <strong>78% de valor del préstamo sobre el valor original</strong>, y se " +
+          "puede pedir la cancelación al 80%. En una casa de $434,100, el 78% significa que el saldo tiene que bajar a $338,598.</p>" +
+          "<p>Un préstamo FHA no es igual, y esta es la parte que casi nadie sabe. La FHA cobra 1.75% por adelantado más cerca de " +
+          "0.55% al año, y con menos del 10% de inicial ese cargo anual dura <strong>toda la vida del préstamo</strong>. " +
+          "La misma casa, la misma tasa, pero un cargo se apaga solo y el otro nunca. " +
+          "En treinta años esa diferencia vale decenas de miles de dólares.</p>" +
+          "<p><strong>Tres. Los costos de cierre.</strong> Los <strong>costos de cierre</strong> andan entre el <strong>2% y el 5% del " +
+          "precio de compra</strong>. Es un rango, no un número — lo que cae dentro depende del lugar, del prestamista y de lo que se negocie. " +
+          "En una casa de $448,000 eso está entre $8,960 y $22,400. Y vuelve a pasar al otro extremo, " +
+          "porque vender una casa trae sus propios costos, pagados del precio de venta.</p>" +
+          "<p>Por eso «rentar es tirar el dinero» es demasiado simple. La renta compra un lugar donde vivir y nada más, " +
+          "y ese es un costo real. Pero comprar y vender en pocos años puede costar más que la <strong>plusvalía</strong> " +
+          "ganada en ese tiempo, y alguien que se muda por trabajo a los dos años puede salir perdiendo. " +
+          "El tiempo que te quedas es lo que decide.</p>",
+        titleDari: "سه چیزی که پرداخت ماهانه در بر نمی‌گیرد",
+        bodyDari:
+          "<p><strong>یک. پرداخت همان مصرف نیست.</strong> <strong>مالیه جایداد</strong>، بیمه خانه و " +
+          "ترمیم و نگهداری بالای اصل قرضه و سود اضافه می‌شوند. در ویرجینیا نرخ مالیه را ولسوالی یا شهر تعیین می‌کند، نه ایالت. " +
+          "ولسوالی فیرفکس در سال مالی ۲۰۲۶ <strong>۱.۱۲۲۵ دالر در هر ۱۰۰ دالر</strong> ارزش تعیین‌شده می‌گیرد — تقریباً دو برابر اوسط ایالت. " +
+          "بالای خانه‌ای به قیمت میانه ویرجینیا یعنی ۴۴۸،۰۰۰ دالر، این می‌شود <strong>۵،۰۲۹ دالر در سال</strong>، حدود ۴۱۹ دالر در ماه، " +
+          "پیش از بیمه و پیش از یک ترمیم. قرض‌دهنده‌ها معمولاً این پول را ماهانه در یک <strong>حساب امانی</strong> جمع می‌کنند " +
+          "و بل را از طرف تو می‌پردازند، و به همین دلیل پرداختی که به تو گفته شده با پرداختی که می‌کنی دو عدد جداگانه است.</p>" +
+          "<p><strong>دو. PMI.</strong> اگر در یک قرضه معمولی کمتر از ۲۰ فیصد پیش‌پرداخت بدهی، بیمه خصوصی قرضه خانه — " +
+          "<strong>PMI</strong> — وجود دارد، حدود ۰.۲ تا ۲.۰ فیصد قرضه در سال. این بیمه از قرض‌دهنده محافظت می‌کند، نه از تو. " +
+          "بر اساس قانون فدرال وقتی قرضه به <strong>۷۸ فیصد ارزش اولیه</strong> برسد خودکار ختم می‌شود، و در ۸۰ فیصد " +
+          "می‌توانی درخواست لغو بدهی. بالای خانه ۴۳۴،۱۰۰ دالری، ۷۸ فیصد یعنی بیلانس باید به ۳۳۸،۵۹۸ دالر پایین بیاید.</p>" +
+          "<p>قرضه FHA فرق دارد، و همین بخشی است که تقریباً هیچ‌کس نمی‌داند. FHA در آغاز ۱.۷۵ فیصد می‌گیرد به علاوه حدود " +
+          "۰.۵۵ فیصد در سال، و با پیش‌پرداخت کمتر از ۱۰ فیصد آن فیس سالانه تا <strong>پایان عمر قرضه</strong> ادامه می‌یابد. " +
+          "همان خانه، همان نرخ، اما یک فیس بیمه خودش خاموش می‌شود و دیگری هیچ‌وقت. " +
+          "در طول سی سال این تفاوت ده‌ها هزار دالر می‌ارزد.</p>" +
+          "<p><strong>سه. مصارف بستن معامله.</strong> <strong>مصارف بستن معامله</strong> حدود <strong>۲ تا ۵ فیصد قیمت خرید</strong> است. " +
+          "این یک حدود است، نه یک عدد ثابت — اینکه کجای آن قرار می‌گیری به محل، به قرض‌دهنده و به گفت‌وگو بستگی دارد. " +
+          "بالای خانه ۴۴۸،۰۰۰ دالری این می‌شود جایی میان ۸،۹۶۰ و ۲۲،۴۰۰ دالر. و بعد در طرف دیگر باز هم تکرار می‌شود، " +
+          "چون فروختن خانه مصارف خود را دارد که از قیمت فروش پرداخته می‌شود.</p>" +
+          "<p>به همین دلیل این جمله که «کرایه دادن یعنی دور انداختن پول» بسیار ساده‌انگارانه است. کرایه یک جای زندگی می‌خرد و بس، " +
+          "و این یک مصرف واقعی است. اما خریدن و فروختن در طول چند سال می‌تواند بیشتر از <strong>سهم مالکیت</strong> " +
+          "به دست آمده در همان مدت تمام شود، و کسی که پس از دو سال به خاطر کار جابه‌جا می‌شود ممکن است عقب بیفتد. " +
+          "مدت ماندن است که تصمیم می‌گیرد.</p>"
+      },
+      gate: {
+        question: "Two buyers each put 5% down on the same house. One takes a conventional loan, the other an FHA loan. How does their mortgage insurance differ?",
+        options: [
+          "There is no difference — both end at 78% loan-to-value",
+          "The conventional PMI ends automatically at 78% LTV; the FHA annual charge lasts the life of the loan",
+          "FHA loans do not carry mortgage insurance",
+          "Conventional loans never require mortgage insurance"
+        ],
+        correctIndex: 1,
+        hint:
+          "One of these switches off by federal law once enough of the loan is paid down. " +
+          "The other is a program rule, and with a small down payment it does not switch off at all.",
+        pass:
+          "Correct. Conventional PMI cancels automatically at 78% loan-to-value of the original value. " +
+          "The FHA annual charge, with less than 10% down, runs for the life of the loan. " +
+          "Two loans on the same house, and one of them keeps charging for thirty years."
+      }
+    }
+  ],
+
+  closing: {
+    title: "What I decided, for now",
+    davis:
+      "I am renting. I read the lease twice and asked what the security deposit covers before I signed anything. " +
+      "Renters insurance came to a few dollars a week, which surprised me for covering everything I own. " +
+      "Buying is not off the table. It is just a much bigger question than my uncle made it sound, " +
+      "and the answer turns on how long I stay.",
+    davisEs:
+      "<p>Voy a rentar. Leí el contrato dos veces y pregunté qué cubre el depósito de garantía antes de firmar nada. " +
+      "El seguro de inquilino salió en unos pocos dólares por semana, lo que me sorprendió para cubrir todo lo que tengo. " +
+      "Comprar no está descartado. Solo es una pregunta mucho más grande de lo que mi tío la hacía sonar, " +
+      "y la respuesta depende de cuánto tiempo me quede.</p>",
+    davisDari:
+      "<p>فعلاً کرایه می‌کنم. قرارداد کرایه را دو بار خواندم و پیش از امضا پرسیدم که پول تضمین چه چیزی را پوشش می‌دهد. " +
+      "بیمه کرایه‌نشین چند دالر در هفته شد، که برای پوشش تمام چیزهایم مرا حیران کرد. " +
+      "خریدن از میان نرفته است. فقط سوال بسیار بزرگ‌تری است از آنچه کاکایم نشان می‌داد، " +
+      "و جواب آن به این بستگی دارد که چند سال می‌مانم.</p>"
+  },
+
+  oneness: {
+    label: "What Davis is doing",
+    title: "The four lines from my notebook",
+    body:
+      "<strong>Do:</strong> read the whole <strong>lease</strong> before signing — the term, the notice rules, the repairs, " +
+      "and exactly what the <strong>security deposit</strong> can be kept for. It binds both sides.<br><br>" +
+      "<strong>Do:</strong> price the whole cost, not the payment. <strong>Property tax</strong>, insurance and repairs are " +
+      "separate from principal and interest, and the <strong>escrow</strong> line is where two of them hide.<br><br>" +
+      "<strong>Watch:</strong> <strong>PMI</strong> and <strong>closing costs</strong>. One ends at 78% on a conventional loan " +
+      "and never ends on a small-down FHA loan. The other is charged at both ends of the deal.<br><br>" +
+      "<strong>Know the limit:</strong> buying is not automatically better than renting. It turns on how long you stay, " +
+      "and I do not know yet where I will be in five years.",
+    titleEs: "Las cuatro líneas de mi cuaderno",
+    bodyEs:
+      "<p><strong>Haz:</strong> lee todo el <strong>contrato de arrendamiento</strong> antes de firmar — el plazo, las reglas de aviso, " +
+      "las reparaciones, y exactamente por qué cosas se puede quedar el <strong>depósito de garantía</strong>. Obliga a las dos partes.</p>" +
+      "<p><strong>Haz:</strong> calcula el costo completo, no el pago. El <strong>impuesto sobre la propiedad</strong>, el seguro y " +
+      "las reparaciones van aparte del capital y el interés, y la cuenta de <strong>depósito en garantía</strong> es donde se esconden dos de ellos.</p>" +
+      "<p><strong>Cuidado:</strong> el <strong>PMI</strong> y los <strong>costos de cierre</strong>. Uno termina al 78% en un préstamo " +
+      "convencional y nunca termina en un préstamo FHA con poco inicial. El otro se cobra en los dos extremos del trato.</p>" +
+      "<p><strong>Conoce el límite:</strong> comprar no es automáticamente mejor que rentar. Depende de cuánto tiempo te quedes, " +
+      "y yo todavía no sé dónde voy a estar en cinco años.</p>",
+    titleDari: "چهار سطر از کتابچه‌ام",
+    bodyDari:
+      "<p><strong>بکن:</strong> تمام <strong>قرارداد کرایه</strong> را پیش از امضا بخوان — مدت، قواعد اطلاع دادن، ترمیم‌ها، " +
+      "و اینکه دقیقاً برای چه چیزهایی می‌توانند <strong>پول تضمین</strong> را نگه دارند. برای هر دو طرف الزام‌آور است.</p>" +
+      "<p><strong>بکن:</strong> تمام مصرف را حساب کن، نه فقط پرداخت را. <strong>مالیه جایداد</strong>، بیمه و ترمیم " +
+      "از اصل قرضه و سود جدا هستند، و <strong>حساب امانی</strong> جایی است که دوتای آن‌ها پنهان می‌شوند.</p>" +
+      "<p><strong>مواظب باش:</strong> <strong>PMI</strong> و <strong>مصارف بستن معامله</strong>. یکی در ۷۸ فیصد قرضه معمولی ختم می‌شود " +
+      "و در قرضه FHA با پیش‌پرداخت کم هیچ‌وقت ختم نمی‌شود. دیگری در هر دو سر معامله گرفته می‌شود.</p>" +
+      "<p><strong>حد آن را بدان:</strong> خریدن به خودی خود بهتر از کرایه کردن نیست. به این بستگی دارد که چند سال می‌مانی، " +
+      "و من هنوز نمی‌دانم پنج سال بعد کجا خواهم بود.</p>"
+  },
+
+  terms: {
+    "lease": {
+      kind: "Renting",
+      title: "Lease",
+      def: "The contract between a tenant and a landlord. It sets the rent, the length of the term, and the rules, and it binds both sides.",
+      defEs: "El contrato entre un inquilino y un arrendador. Fija la renta, la duración del plazo y las reglas, y obliga a las dos partes.",
+      defDari: "قرارداد میان کرایه‌نشین و صاحب‌خانه. اندازه کرایه، مدت و قواعد را تعیین می‌کند، و برای هر دو طرف الزام‌آور است."
+    },
+    "security deposit": {
+      kind: "Renting",
+      title: "Security deposit",
+      def: "Money the landlord holds while you rent. It is not rent. It comes back after move-out, minus real damage — ordinary wear does not count.",
+      defEs: "Dinero que el arrendador guarda mientras rentas. No es renta. Regresa después de mudarte, menos el daño real — el desgaste normal no cuenta.",
+      defDari: "پولی که صاحب‌خانه در مدت کرایه نگه می‌دارد. کرایه نیست. پس از بیرون شدن پس می‌آید، منهای خرابی واقعی — فرسودگی عادی حساب نمی‌شود."
+    },
+    "mortgage": {
+      kind: "Buying",
+      title: "Mortgage",
+      def: "A loan used to buy a home, secured by the home itself. If the payments stop, the lender can take the house.",
+      defEs: "Un préstamo para comprar una casa, garantizado por la casa misma. Si los pagos se detienen, el prestamista puede quedarse con la casa.",
+      defDari: "قرضه‌ای که برای خریدن خانه گرفته می‌شود و با خود خانه تضمین شده است. اگر پرداخت‌ها قطع شود، قرض‌دهنده می‌تواند خانه را بگیرد."
+    },
+    "down payment": {
+      kind: "Buying",
+      title: "Down payment",
+      def: "The cash you pay up front. The median for first-time buyers is 10%, not the 20% everyone repeats. FHA allows 3.5% with a 580+ score.",
+      defEs: "El efectivo que pagas al principio. La mediana de los compradores primerizos es 10%, no el 20% que todos repiten. La FHA permite 3.5% con puntaje de 580 o más.",
+      defDari: "پول نقدی که در آغاز می‌پردازی. میانه برای خریداران بار اول ۱۰ فیصد است، نه ۲۰ فیصدی که همه تکرار می‌کنند. FHA با نمره ۵۸۰ یا بالاتر ۳.۵ فیصد را اجازه می‌دهد."
+    },
+    "principal": {
+      kind: "The loan",
+      title: "Principal",
+      def: "The amount actually borrowed, and the part of each payment that reduces it. Early payments are almost all interest instead.",
+      defEs: "La cantidad realmente prestada, y la parte de cada pago que la reduce. Los primeros pagos son casi todo interés.",
+      defDari: "مقداری که واقعاً قرض گرفته شده، و آن بخش از هر پرداخت که آن را کم می‌کند. پرداخت‌های اول تقریباً همه سود هستند."
+    },
+    "equity": {
+      kind: "The loan",
+      title: "Equity",
+      def: "The share of the home that is actually yours — value minus what you still owe. It starts near zero and grows slowly.",
+      defEs: "La parte de la casa que de verdad es tuya — el valor menos lo que todavía debes. Empieza cerca de cero y crece despacio.",
+      defDari: "بخشی از خانه که واقعاً از توست — ارزش خانه منهای آنچه هنوز بدهکار هستی. از نزدیک صفر شروع می‌شود و آهسته بزرگ می‌شود."
+    },
+    "PMI": {
+      kind: "Watch for",
+      title: "PMI",
+      def: "Private mortgage insurance, paid when the down payment is under 20%. It protects the lender. Conventional PMI ends at 78% LTV; an FHA charge with under 10% down lasts the life of the loan.",
+      defEs: "Seguro hipotecario privado, que se paga cuando el pago inicial es menor al 20%. Protege al prestamista. El PMI convencional termina al 78%; el cargo FHA con menos del 10% de inicial dura toda la vida del préstamo.",
+      defDari: "بیمه خصوصی قرضه خانه، وقتی پیش‌پرداخت کمتر از ۲۰ فیصد باشد پرداخته می‌شود. از قرض‌دهنده محافظت می‌کند. PMI معمولی در ۷۸ فیصد ختم می‌شود؛ فیس FHA با پیش‌پرداخت کمتر از ۱۰ فیصد تا پایان عمر قرضه ادامه دارد."
+    },
+    "escrow": {
+      kind: "The monthly bill",
+      title: "Escrow",
+      def: "An account the lender uses to collect property tax and insurance monthly and pay those bills for you. It is why the quoted payment and the real payment differ.",
+      defEs: "Una cuenta de depósito en garantía que el prestamista usa para cobrar el impuesto y el seguro cada mes y pagar esas cuentas por ti. Por eso el pago cotizado y el real son distintos.",
+      defDari: "حسابی که قرض‌دهنده از آن استفاده می‌کند تا مالیه جایداد و بیمه را ماهانه جمع کند و آن بل‌ها را از طرف تو بپردازد. به همین دلیل پرداخت گفته‌شده با پرداخت واقعی فرق دارد."
+    },
+    "property tax": {
+      kind: "The monthly bill",
+      title: "Property tax",
+      def: "A yearly tax on the assessed value of a home, set locally in Virginia. Fairfax County charges $1.1225 per $100 for FY2026 — about double the state average.",
+      defEs: "Un impuesto anual sobre el valor tasado de una casa, fijado localmente en Virginia. El condado de Fairfax cobra $1.1225 por cada $100 en el año fiscal 2026 — casi el doble del promedio estatal.",
+      defDari: "مالیه سالانه بالای ارزش تعیین‌شده خانه، که در ویرجینیا به شکل محلی تعیین می‌شود. ولسوالی فیرفکس در سال مالی ۲۰۲۶ ۱.۱۲۲۵ دالر در هر ۱۰۰ دالر می‌گیرد — تقریباً دو برابر اوسط ایالت."
+    },
+    "closing costs": {
+      kind: "Watch for",
+      title: "Closing costs",
+      def: "The fees paid to complete a home sale — roughly 2% to 5% of the price. They are charged when you buy, and again when you sell.",
+      defEs: "Las cuotas que se pagan para cerrar la venta de una casa — más o menos 2% a 5% del precio. Se cobran al comprar, y otra vez al vender.",
+      defDari: "فیس‌هایی که برای تکمیل معامله خانه پرداخته می‌شود — تقریباً ۲ تا ۵ فیصد قیمت. هنگام خریدن گرفته می‌شود، و بار دیگر هنگام فروختن."
+    }
+  },
+
+  quiz: [
+    {
+      q: "What is a security deposit?",
+      options: [
+        "The first month's rent, paid early",
+        "Your money, held by the landlord and returned after move-out minus real damage",
+        "A fee the landlord keeps no matter what",
+        "Insurance on your belongings"
+      ],
+      correct: 1,
+      why: "A deposit is held, not spent. It comes back after move-out, minus damage the tenant caused. Ordinary wear from living in a place is not damage. It is also not a repair fund for the landlord's own systems — the roof, heat and plumbing belong to the landlord to maintain."
+    },
+    {
+      q: "A landlord's insurance policy covers the building. What covers a renter's own belongings?",
+      options: [
+        "The security deposit",
+        "The landlord's policy covers those too",
+        "Renters insurance — $153 to $276 a year",
+        "Nothing can cover them"
+      ],
+      correct: 2,
+      why: "The landlord insures the structure. A tenant's laptop, clothes and furniture are not on that policy. Renters insurance fills the gap at $153 to $276 a year, with the price driven mainly by the coverage limit — less than a week of the $1,962 median US rent."
+    },
+    {
+      q: "$434,100 house, 20% down, 6.65% for 30 years. The loan is $347,280 and the interest is $455,310. What does that show?",
+      options: [
+        "The lender is charging an illegal rate",
+        "Over thirty years the interest can cost more than the loan itself",
+        "The 20% down payment was a mistake",
+        "Interest is capped at the loan amount"
+      ],
+      correct: 1,
+      why: "The interest is $108,030 more than the loan. Interest is charged monthly on the remaining balance across 360 payments, and for years that balance stays near the full loan. Counting the $86,820 down payment, the total handed over is $889,410 for a $434,100 house — and that is before tax, insurance and repairs."
+    },
+    {
+      q: "Which statement about mortgage insurance is accurate?",
+      options: [
+        "Conventional PMI and the FHA charge both end at 78% LTV",
+        "Conventional PMI ends automatically at 78% LTV, but an FHA charge with under 10% down lasts the life of the loan",
+        "Mortgage insurance protects the borrower if they lose their job",
+        "Any loan under 20% down has no mortgage insurance"
+      ],
+      correct: 1,
+      why: "Federal law cancels conventional PMI automatically at 78% loan-to-value of the original value, and the borrower may request it at 80%. FHA is a separate program: 1.75% up front plus about 0.55% a year, and under 10% down it runs for the whole loan. Either way, the insurance protects the lender, not the borrower."
+    },
+    {
+      q: "What decides whether buying beats renting?",
+      options: [
+        "Buying always wins, because rent is wasted money",
+        "Renting always wins, because there is no maintenance",
+        "Mostly how long you stay, because closing costs of 2% to 5% are paid at purchase and again at sale",
+        "Whichever has the lower monthly number"
+      ],
+      correct: 2,
+      why: "Closing costs run roughly 2% to 5% of the price at each end of the deal — on a $448,000 Virginia home, somewhere between $8,960 and $22,400 just to buy. Spread over fifteen years that is small. Spread over two years it can outweigh the equity gained. The monthly number is also not the cost, since property tax, insurance and maintenance sit on top of it."
+    }
+  ]
+};
+DATA.reflection = {"prompt":"People say that renting is throwing money away. After working through this module, what would you say back to them?","starter":"I would say that renting","promptEs":"La gente dice que rentar es tirar el dinero. Después de trabajar en este módulo, ¿qué les responderías?","starterEs":"Yo diría que rentar","promptDari":"مردم می‌گویند که کرایه‌نشینی یعنی دور انداختن پول. حالا که این بخش را تمام کردی، در جواب آن‌ها چه می‌گویی؟","starterDari":"من می‌گویم که کرایه‌نشینی"};
+
+/* ================================================
+   ILLUSTRATIONS
+   Filenames are fixed by convention and sit beside
+   this file. To swap an image, replace the .jpg and
+   keep the name. To change a caption, edit it here —
+   the caption is also the alt text a screen reader
+   announces, so keep it descriptive.
+   ================================================ */
+const IMAGES = {
+  hero: null,
+  stops: [
+    null,
+    null,
+    null
+  ]
+};
+
+/* ================================================
+   STATE + SAVE SYSTEM
+   ================================================ */
+const SAVE_KEY = "davis-lite-" + DATA.id;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return Object.assign(freshState(), parsed);
+    }
+  } catch (e) { /* storage blocked — run without saving */ }
+  return freshState();
+}
+function freshState() {
+  return { currentStop: -1, completed: [], spanishOn: false, dariOn: false,
+           quizAnswers: {}, gateAttempts: {}, reflection: "" };
+}
+function saveState() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (e) { /* storage blocked — keep playing in memory */ }
+}
+let state = loadState();
+
+/* ================================================
+   GLOSSARY — auto-highlight + popup definition card
+   ================================================ */
+const TERM_KEYS = Object.keys(DATA.terms)
+  .sort((a, b) => b.length - a.length); // longest first so multi-word terms win
+
+function markDefinitions(text) {
+  if (!text || typeof text !== "string") return text || "";
+  if (text.indexOf("def-term") !== -1) return text; // already marked
+  let working = text;
+  const placeholders = [];
+  TERM_KEYS.forEach((key) => {
+    const isConcept = /^[a-z]/.test(key);
+    const flags = isConcept ? "gi" : "g";
+    const escaped = key.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+    // Word boundaries only work next to word characters. A term like
+    // "401(k)" ends in a parenthesis, so a trailing \b can never match and
+    // the term would silently never highlight. Add each boundary only
+    // where the key's own edge is a word character.
+    const lead = /^\w/.test(key) ? "\\b" : "";
+    const tail = /\w$/.test(key) ? "\\b" : "";
+    const re = new RegExp(lead + "(" + escaped + ")" + tail, flags);
+    working = working.replace(re, (match) => {
+      const token = "~~DT" + placeholders.length + "~~";
+      placeholders.push('<span class="def-term" data-term="' + key + '">' + match + "</span>");
+      return token;
+    });
+  });
+  placeholders.forEach((html, i) => { working = working.replace("~~DT" + i + "~~", html); });
+  return working;
+}
+
+function closeDefCards() {
+  document.querySelectorAll(".def-card").forEach((c) => c.remove());
+}
+
+function showDefCard(termEl) {
+  DavisAudio.sfx.ui();
+  closeDefCards();
+  const entry = DATA.terms[termEl.dataset.term];
+  if (!entry) return;
+  const card = document.createElement("div");
+  card.className = "def-card";
+  card.innerHTML =
+    '<button class="def-card-close" type="button" aria-label="Close">&times;</button>' +
+    '<div class="def-card-kind">' + entry.kind + "</div>" +
+    '<div class="def-card-title">' + entry.title + "</div>" +
+    '<div class="def-card-def">' + entry.def + "</div>" +
+    (entry.defEs ? '<div class="def-card-es">' + entry.defEs + "</div>" : "") +
+    (entry.defDari ? '<div class="def-card-fa" lang="fa" dir="rtl">' + entry.defDari + "</div>" : "");
+  document.body.appendChild(card);
+
+  const rect = termEl.getBoundingClientRect();
+  const cardW = card.offsetWidth;
+  let left = rect.left + window.scrollX + rect.width / 2 - cardW / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+  let top = rect.bottom + window.scrollY + 8;
+  if (rect.bottom + card.offsetHeight + 20 > window.innerHeight) {
+    top = rect.top + window.scrollY - card.offsetHeight - 8;
+  }
+  card.style.left = left + "px";
+  card.style.top = Math.max(8, top) + "px";
+  card.querySelector(".def-card-close").onclick = closeDefCards;
+}
+
+document.addEventListener("click", (e) => {
+  const term = e.target.closest(".def-term");
+  if (term) { showDefCard(term); return; }
+  if (!e.target.closest(".def-card")) closeDefCards();
+});
+
+/* ================================================
+   SPANISH TOGGLE
+   Flips a body class; every .es-translation block
+   in the page becomes visible at once.
+   ================================================ */
+function toggleSpanish() {
+  DavisAudio.sfx.toggle(!state.spanishOn);
+  state.spanishOn = !state.spanishOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+function toggleDari() {
+  DavisAudio.sfx.toggle(!state.dariOn);
+  state.dariOn = !state.dariOn;
+  applyLanguageClasses();
+  saveState();
+}
+
+// One function drives both, so the two buttons can never disagree
+// with what is actually on screen.
+function applyLanguageClasses() {
+  document.body.classList.toggle("spanish-on", !!state.spanishOn);
+  document.body.classList.toggle("dari-on", !!state.dariOn);
+  const es = document.getElementById("lang-toggle-label");
+  if (es) es.textContent = state.spanishOn ? "ES \u2713" : "ES";
+  const fa = document.getElementById("dari-toggle-label");
+  if (fa) fa.textContent = state.dariOn ? "\u062F\u0631\u06CC \u2713" : "\u062F\u0631\u06CC";
+}
+
+// Kept so any older call site still works
+function applySpanishClass() { applyLanguageClasses(); }
+
+/* ================================================
+   RENDER HELPERS
+   ================================================ */
+// Illustration figure. `onerror` removes the whole figure if the image
+// file is not there, so a missing or not-yet-generated picture leaves no
+// broken-image icon and no empty frame behind.
+function figure(img, extraClass) {
+  if (!img || !img.src) return "";
+  return '<figure class="game-figure' + (extraClass ? " " + extraClass : "") + '">' +
+    '<img src="' + img.src + '" alt="' + img.alt + '" loading="lazy" ' +
+    'onerror="this.closest(\'.game-figure\').remove()">' +
+    '<figcaption>' + img.alt + "</figcaption>" +
+  "</figure>";
+}
+
+function davisVoice(text, textEs, textDari) {
+  return '<div class="davis-voice">' + markDefinitions(text) +
+         renderEsBlock(null, textEs) + renderDariBlock(null, textDari) + "</div>";
+}
+
+function renderEsBlock(titleEs, bodyEs) {
+  if (!bodyEs && !titleEs) return "";
+  const titleHtml = titleEs
+    ? '<span class="es-title"><span class="es-flag">\u{1F1EA}\u{1F1F8}</span>' + titleEs + "</span>"
+    : '<span class="es-flag" aria-hidden="true">\u{1F1EA}\u{1F1F8}</span>';
+  return '<div class="es-translation" lang="es" aria-label="Traducción al español">' +
+         titleHtml + (bodyEs || "") + "</div>";
+}
+
+// Dari translation block. Pass raw HTML, same as the Spanish helper.
+function renderDariBlock(titleDari, bodyDari) {
+  if (!bodyDari && !titleDari) return "";
+  const titleHtml = titleDari
+    ? '<span class="fa-title"><span class="fa-flag">\u062F\u0631\u06CC</span>' + titleDari + "</span>"
+    : '<span class="fa-flag">\u062F\u0631\u06CC</span>';
+  return '<div class="fa-translation" lang="fa" dir="rtl" aria-label="\u062A\u0631\u062C\u0645\u0647 \u062F\u0631\u06CC">' +
+         titleHtml + (bodyDari || "") + "</div>";
+}
+
+function dispatch(opts) {
+  return '<div class="dispatch">' +
+    '<div class="dispatch-header">' +
+      '<div class="dispatch-label">' + opts.label + "</div>" +
+      '<div class="dispatch-timestamp">' + opts.timestamp + "</div>" +
+    "</div>" +
+    '<div class="dispatch-title">' + opts.title + "</div>" +
+    '<div class="dispatch-body">' + markDefinitions(opts.body) + "</div>" +
+    renderEsBlock(opts.titleEs, opts.bodyEs) +
+    renderDariBlock(opts.titleDari, opts.bodyDari) +
+  "</div>";
+}
+
+function factStrip(facts) {
+  if (!facts || !facts.length) return "";
+  return '<div class="facts">' + facts.map((f) =>
+    '<div class="fact"><div class="fact-k">' + f.k + '</div><div class="fact-v">' +
+    markDefinitions(f.v) + "</div></div>"
+  ).join("") + "</div>";
+}
+
+function onenessCard(o) {
+  if (!o) return "";
+  return '<div class="oneness">' +
+    '<div class="oneness-label">\u25B8 ' + (o.label || 'What Davis is doing') + '</div>' +
+    '<div class="oneness-title">' + o.title + "</div>" +
+    '<div class="oneness-body">' + markDefinitions(o.body) + "</div>" +
+    renderEsBlock(o.titleEs, o.bodyEs) +
+    renderDariBlock(o.titleDari, o.bodyDari) +
+  "</div>";
+}
+
+/* ================================================
+   COMPREHENSION GATE
+   One question between the reading and the next stop.
+   A wrong answer teaches instead of punishing: the
+   hint explains the idea and the student tries again.
+   ================================================ */
+function wireGate(rootEl, gateData, onPass, stopIndex) {
+  const optsWrap = rootEl.querySelector(".gate-options");
+  const feedback = rootEl.querySelector(".gate-feedback");
+  let passed = false;
+
+  gateData.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gate-option";
+    btn.textContent = optText;
+    btn.onclick = () => {
+      if (passed) return;
+      // Kept so the export can show which way a student went first.
+      if (!state.gateAttempts[stopIndex]) state.gateAttempts[stopIndex] = [];
+      state.gateAttempts[stopIndex].push(i);
+      saveState();
+      if (i === gateData.correctIndex) {
+        DavisAudio.sfx.correct();
+        passed = true;
+        btn.classList.add("correct");
+        optsWrap.querySelectorAll(".gate-option").forEach((b) => (b.disabled = true));
+        feedback.className = "gate-feedback pass";
+        feedback.innerHTML = markDefinitions(gateData.pass);
+        feedback.style.display = "block";
+        onPass();
+      } else {
+        DavisAudio.sfx.wrong();
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        feedback.className = "gate-feedback hint";
+        feedback.innerHTML = markDefinitions(gateData.hint);
+        feedback.style.display = "block";
+      }
+    };
+    optsWrap.appendChild(btn);
+  });
+}
+
+/* ================================================
+   SCREEN: TITLE
+   ================================================ */
+function goToTitle() {
+  state.currentStop = -1;
+  saveState();
+  document.getElementById("game-header").style.display = "none";
+  const c = document.getElementById("screen-container");
+
+  const vocabHtml = Object.keys(DATA.terms).slice(0, 6).map((k) => {
+    const t = DATA.terms[k];
+    return '<div class="vocab-chip"><div class="vocab-chip-term">' + t.title +
+           '</div><div class="vocab-chip-def">' + t.def + "</div></div>";
+  }).join("");
+
+  c.innerHTML =
+    '<div class="screen">' +
+      figure(IMAGES.hero, "hero") +
+      '<div class="title-hero">' +
+        '<div class="title-kicker">First Paycheck · Economics &amp; Personal Finance</div>' +
+        '<h1 class="title-main">' + DATA.title + "</h1>" +
+        '<p class="title-sub">' + DATA.tagline + "</p>" +
+        '<div class="title-standard">' + DATA.standard + "</div>" +
+        (DATA.figuresAsOf
+          ? '<div class="figures-note">Figures in this module are from ' + DATA.figuresAsOf +
+            '. Money numbers change — check the date before you trust one.</div>'
+          : "") +
+      "</div>" +
+
+      '<div class="card accent">' +
+        '<div class="section-label">The Question</div>' +
+        '<div class="section-title">' + DATA.essentialQuestion + "</div>" +
+        davisVoice(DATA.arrival.davis, DATA.arrival.davisEs, DATA.arrival.davisDari) +
+      "</div>" +
+
+      '<div class="respect">' +
+        "<strong>Before you start.</strong> " + DATA.respect +
+      "</div>" +
+
+      '<div class="card">' +
+        '<div class="section-label">Words to carry with you</div>' +
+        '<div class="section-title">Six words you will meet</div>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">Tap any ' +
+        '<span class="def-term" data-term="' + TERM_KEYS[0] + '">highlighted word</span>' +
+        " anywhere in this journey to see what it means.</p>" +
+        '<div class="vocab-grid">' + vocabHtml + "</div>" +
+      "</div>" +
+
+      '<div class="btn-row">' +
+        '<button class="btn" type="button" onclick="goToStop(0)">Begin the journey &rarr;</button>' +
+        '<a class="btn ghost hub-link" href="../index.html">&larr; All nine modules</a>' +
+        (state.completed.length
+          ? '<button class="btn ghost" type="button" onclick="resetProgress()">Start over</button>'
+          : "") +
+      "</div>" +
+    "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: A STOP (Location / Beliefs / Figures)
+   ================================================ */
+function goToStop(i) {
+  const stop = DATA.stops[i];
+  if (!stop) return;
+  DavisAudio.sfx.arrive();
+  state.currentStop = i;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  const alreadyDone = state.completed.indexOf(i) !== -1;
+
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">' + stop.label + "</div>" +
+        '<h2 class="section-title">' + stop.title + "</h2>" +
+        davisVoice(stop.davis, stop.davisEs, stop.davisDari) +
+      "</div>" +
+      figure(IMAGES.stops[i]) +
+      factStrip(stop.facts) +
+      dispatch(stop.dispatch) +
+      (stop.oneness ? onenessCard(stop.oneness) : "") +
+      '<div class="gate" id="gate">' +
+        '<div class="gate-header">✓ Before Davis moves on</div>' +
+        '<div class="gate-question">' + markDefinitions(stop.gate.question) + "</div>" +
+        '<div class="gate-options"></div>' +
+        '<div class="gate-feedback"></div>' +
+      "</div>" +
+      '<div class="btn-row" id="advance-row"></div>' +
+    "</div>";
+
+  const advanceRow = document.getElementById("advance-row");
+  const isLast = i === DATA.stops.length - 1;
+  const nextLabel = isLast ? "Finish the journey →" : "Next stop →";
+
+  function unlockNext() {
+    const firstTime = state.completed.indexOf(i) === -1;
+    if (firstTime) state.completed.push(i);
+    if (firstTime) DavisAudio.sfx.unlock();
+    saveState();
+    renderHeader();
+    if (advanceRow.children.length) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = nextLabel;
+    btn.onclick = () => (isLast ? goToClosing() : goToStop(i + 1));
+    advanceRow.appendChild(btn);
+    btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  wireGate(document.getElementById("gate"), stop.gate, unlockNext, i);
+  if (alreadyDone) unlockNext();
+  window.scrollTo(0, 0);
+}
+
+/* ================================================
+   SCREEN: CLOSING + REVIEW QUIZ
+   ================================================ */
+function goToClosing() {
+  DavisAudio.sfx.arrive();
+  state.currentStop = DATA.stops.length;
+  saveState();
+  renderHeader();
+
+  const c = document.getElementById("screen-container");
+  c.innerHTML =
+    '<div class="screen">' +
+      '<div class="card accent">' +
+        '<div class="section-label">Davis closes the notebook</div>' +
+        '<h2 class="section-title">' + DATA.closing.title + "</h2>" +
+        davisVoice(DATA.closing.davis, DATA.closing.davisEs, DATA.closing.davisDari) +
+      "</div>" +
+      onenessCard(DATA.oneness) +
+      reflectionCard() +
+      '<div class="card">' +
+        '<div class="section-label">Show what you know</div>' +
+        '<h2 class="section-title">Five questions</h2>' +
+        '<p style="color:#9aa3b0;font-size:14.5px;margin-top:6px;">' +
+        "Answer all five. Every answer explains itself, right or wrong.</p>" +
+      "</div>" +
+      '<div id="quiz-wrap"></div>' +
+      '<div id="score-wrap"></div>' +
+    "</div>";
+
+  renderQuiz();
+  wireReflection();
+  window.scrollTo(0, 0);
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quiz-wrap");
+  wrap.innerHTML = "";
+  DATA.quiz.forEach((q, qi) => {
+    const el = document.createElement("div");
+    el.className = "quiz-q";
+    el.innerHTML =
+      '<div class="quiz-num">Question ' + (qi + 1) + " of " + DATA.quiz.length + "</div>" +
+      '<div class="quiz-text">' + markDefinitions(q.q) + "</div>" +
+      '<div class="gate-options"></div>' +
+      '<div class="quiz-why"></div>';
+    const optsWrap = el.querySelector(".gate-options");
+    const why = el.querySelector(".quiz-why");
+
+    q.options.forEach((optText, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-option";
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (state.quizAnswers[qi] !== undefined) return;
+        if (oi === q.correct) DavisAudio.sfx.correct(); else DavisAudio.sfx.wrong();
+        state.quizAnswers[qi] = oi;
+        saveState();
+        optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.correct) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        why.innerHTML = markDefinitions(q.why);
+        why.style.display = "block";
+        updateScore();
+      };
+      optsWrap.appendChild(btn);
+    });
+
+    // Restore a previously answered question
+    const prev = state.quizAnswers[qi];
+    if (prev !== undefined) {
+      optsWrap.querySelectorAll(".gate-option").forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === q.correct) b.classList.add("correct");
+        else if (bi === prev) b.classList.add("wrong");
+      });
+      why.innerHTML = markDefinitions(q.why);
+      why.style.display = "block";
+    }
+    wrap.appendChild(el);
+  });
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(state.quizAnswers).length;
+  const scoreWrap = document.getElementById("score-wrap");
+  if (!scoreWrap) return;
+  if (answered < DATA.quiz.length) { scoreWrap.innerHTML = ""; return; }
+
+  let correct = 0;
+  DATA.quiz.forEach((q, qi) => { if (state.quizAnswers[qi] === q.correct) correct++; });
+
+  if (!updateScore.celebrated) { updateScore.celebrated = true; DavisAudio.sfx.complete(); }
+
+  let msg;
+  if (correct === DATA.quiz.length) msg = "Every one. You listened carefully.";
+  else if (correct >= 3) msg = "Solid work. Scroll up and read the answers you missed — they explain themselves.";
+  else msg = "Worth another walk through. Scroll up, read the explanations, then try the stops again.";
+
+  scoreWrap.innerHTML =
+    '<div class="card score-box">' +
+      '<div class="score-num">' + correct + " / " + DATA.quiz.length + "</div>" +
+      '<div class="score-label">Questions correct</div>' +
+      '<div class="score-msg">' + msg + "</div>" +
+      '<div class="btn-row" style="justify-content:center;">' +
+        DavisExport.buttonHTML("Export my work", "inline") +
+        '<button class="btn ghost" type="button" onclick="retryQuiz()">Try the questions again</button>' +
+        '<button class="btn ghost" type="button" onclick="goToTitle()">Back to the start</button>' +
+      "</div>" +
+    "</div>";
+}
+
+function retryQuiz() {
+  updateScore.celebrated = false;
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function resetProgress() {
+  if (state.reflection && state.reflection.trim() &&
+      !confirm("Starting over will erase what you wrote. Export it first if you need it.\\n\\nStart over anyway?")) return;
+  state = freshState();
+  saveState();
+  applySpanishClass();
+  goToTitle();
+}
+
+/* ================================================
+   HEADER RENDER (stamps + stop nav)
+   ================================================ */
+function renderHeader() {
+  const header = document.getElementById("game-header");
+  header.style.display = "block";
+  document.getElementById("header-name").textContent = DATA.headerName;
+
+  const stamps = document.getElementById("progress-stamps");
+  stamps.innerHTML = DATA.stops.map((s, i) => {
+    let cls = "stamp";
+    if (state.completed.indexOf(i) !== -1) cls += " completed";
+    else if (state.currentStop === i) cls += " current";
+    return '<div class="' + cls + '" title="' + s.short + '">' + (i + 1) + "</div>";
+  }).join("");
+
+  const nav = document.getElementById("stop-nav");
+  nav.innerHTML = "";
+  DATA.stops.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "nav-stop";
+    if (state.currentStop === i) cls += " current";
+    else if (state.completed.indexOf(i) !== -1) cls += " completed";
+    btn.className = cls;
+    btn.textContent = (i + 1) + ". " + s.short;
+    // A stop opens once it is reached or already finished — no dead ends,
+    // but no skipping ahead past reading the student hasn't seen.
+    const unlocked = i === 0 || state.completed.indexOf(i - 1) !== -1 || state.completed.indexOf(i) !== -1;
+    btn.disabled = !unlocked;
+    btn.onclick = () => goToStop(i);
+    nav.appendChild(btn);
+  });
+
+  const finishBtn = document.createElement("button");
+  finishBtn.type = "button";
+  let fcls = "nav-stop";
+  if (state.currentStop === DATA.stops.length) fcls += " current";
+  finishBtn.className = fcls;
+  finishBtn.textContent = "★ Review";
+  finishBtn.disabled = state.completed.length < DATA.stops.length;
+  finishBtn.onclick = goToClosing;
+  nav.appendChild(finishBtn);
+}
+
+/* ================================================
+   BOOT
+   ================================================ */
+
+/* ================================================
+   BUTTON SOUND
+   One listener for the whole page. Buttons that already play
+   something specific are listed here so they do not double up.
+   ================================================ */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const own = ["gate-option", "davis-sound-btn", "lang-toggle", "def-card-close"];
+  if (own.some((c) => btn.classList.contains(c))) return;
+  // The big moves get a whoosh; small controls get a tap.
+  if (btn.classList.contains("btn") && !btn.classList.contains("ghost")) {
+    DavisAudio.sfx.whoosh();
+  } else {
+    DavisAudio.sfx.tap();
+  }
+}, true);
+
+
+/* ================================================
+   REFLECTION
+   Saved as the student types. There is no submit
+   button on purpose — a lost paragraph because
+   somebody forgot to press Save is the kind of
+   thing that stops a class trusting the tool.
+   ================================================ */
+function reflectionCard() {
+  if (!DATA.reflection) return "";
+  const r = DATA.reflection;
+  return '<div class="card reflect-card">' +
+    '<div class="section-label">In your own words</div>' +
+    '<h2 class="section-title">One question before you go</h2>' +
+    '<p style="margin-top:8px;font-size:15.5px;line-height:1.7;">' + r.prompt + "</p>" +
+    renderEsBlock("", r.promptEs) +
+    renderDariBlock("", r.promptDari) +
+    '<div class="reflect-starter">' + r.starter + " ...</div>" +
+    '<textarea id="reflect-box" rows="5" aria-label="Your answer" ' +
+      'placeholder="Write a few sentences."></textarea>' +
+    '<div class="reflect-saved" id="reflect-saved"></div>' +
+  "</div>";
+}
+
+function wireReflection() {
+  const box = document.getElementById("reflect-box");
+  if (!box) return;
+  box.value = state.reflection || "";
+  const note = document.getElementById("reflect-saved");
+  let t = null;
+  box.addEventListener("input", () => {
+    state.reflection = box.value;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      saveState();
+      if (note) {
+        note.textContent = box.value.trim() ? "Saved on this device." : "";
+      }
+    }, 400);
+  });
+  if (box.value.trim() && note) note.textContent = "Saved on this device.";
+}
+
+/* ================================================
+   EXPORT REPORT
+   Turns saved state back into readable work.
+   ================================================ */
+function buildReportSections() {
+  // In the all-in-one file the hub screen has no game loaded, so an
+  // export from there has nothing to report. Say so plainly rather
+  // than throwing on DATA.quiz.
+  if (!DATA) {
+    return [{
+      heading: "Nothing to export yet",
+      text: "Open one of the modules from this page and work through it. " +
+            "The export button inside a module will have your answers in it.",
+    }];
+  }
+  const secs = [];
+  const done = (state.completed || []).length;
+  const answered = Object.keys(state.quizAnswers || {}).length;
+  let correct = 0;
+  DATA.quiz.forEach((q, i) => { if (state.quizAnswers[i] === q.correct) correct++; });
+
+  secs.push({
+    heading: "Progress",
+    lines: [
+      { label: "Module", value: DATA.title },
+      { label: "Standard", value: DATA.standard },
+      { label: "Stops finished", value: done + " of " + DATA.stops.length },
+      { label: "Review quiz", value: answered
+          ? correct + " of " + DATA.quiz.length + " correct"
+          : "not started" },
+    ],
+  });
+
+  // One check question per stop, with the wrong turns kept in.
+  const gateRows = [];
+  DATA.stops.forEach((stop, i) => {
+    const tries = (state.gateAttempts && state.gateAttempts[i]) || [];
+    if (!tries.length) return;
+    const last = tries[tries.length - 1];
+    gateRows.push({
+      q: stop.short + " — " + stop.gate.question,
+      answer: stop.gate.options[last],
+      right: last === stop.gate.correctIndex,
+      correct: stop.gate.options[stop.gate.correctIndex],
+      attempts: tries,
+    });
+  });
+  if (gateRows.length) {
+    secs.push({ heading: "Check questions, one per stop", rows: gateRows });
+  }
+
+  if (answered) {
+    secs.push({
+      heading: "Review quiz",
+      rows: DATA.quiz.map((q) => {
+        const pick = state.quizAnswers[DATA.quiz.indexOf(q)];
+        return {
+          q: q.q,
+          answer: pick === undefined ? "" : q.options[pick],
+          right: pick === undefined ? null : pick === q.correct,
+          correct: q.options[q.correct],
+          why: q.why,
+        };
+      }),
+    });
+  }
+
+  if (DATA.reflection) {
+    secs.push({
+      heading: "In your own words",
+      prompt: DATA.reflection.prompt,
+      text: state.reflection || "",
+    });
+  }
+  return secs;
+}
+
+DavisExport.init({
+  title: () => (DATA ? DATA.title : "First Paycheck"),
+  subtitle: () => "First Paycheck" + (DATA ? " · " + DATA.standard : ""),
+  collect: buildReportSections,
+});
+document.write(DavisExport.buttonHTML());
+
+document.title = DATA.title + " — First Paycheck";
+applyLanguageClasses();
+if (state.currentStop === -1) goToTitle();
+else if (state.currentStop >= DATA.stops.length) goToClosing();
+else goToStop(state.currentStop);
+</script>
+</body>
+</html>
