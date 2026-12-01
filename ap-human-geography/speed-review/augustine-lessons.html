@@ -1,0 +1,4964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🦉 Augustine's AP HUG — Quest</title>
+<style>
+/* ================================================================
+   DUOLINGO-STYLE THEME — signature green, 3D buttons, rounded
+   ================================================================ */
+:root {
+  --duo-green: #58CC02;
+  --duo-green-dark: #58A700;
+  --duo-green-light: #89E219;
+  --duo-green-bg: #D7FFB8;
+  --duo-blue: #1CB0F6;
+  --duo-blue-dark: #1899D6;
+  --duo-purple: #CE82FF;
+  --duo-gold: #FFC800;
+  --duo-orange: #FF9600;
+  --duo-red: #FF4B4B;
+  --duo-red-dark: #EA2B2B;
+  --duo-gray: #AFAFAF;
+  --duo-gray-light: #E5E5E5;
+  --duo-gray-lighter: #F7F7F7;
+  --duo-dark: #3C3C3C;
+  --duo-bg: #FFF;
+  --font: -apple-system, BlinkMacSystemFont, "Nunito", "Segoe UI Rounded", "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-btn: 0 4px 0;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--duo-bg);
+  color: var(--duo-dark);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; padding: 0; }
+
+/* ================================================================
+   TOP BAR — hearts, gems, streak, xp, level
+   ================================================================ */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--duo-bg);
+  border-bottom: 2px solid var(--duo-gray-light);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tb-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.tb-hearts { color: var(--duo-red); }
+.tb-gems { color: var(--duo-blue); }
+.tb-streak { color: var(--duo-orange); }
+.tb-xp { color: var(--duo-green); }
+.tb-stat .emoji { font-size: 1.3rem; }
+.tb-menu-btn {
+  background: var(--duo-gray-lighter);
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* ================================================================
+   VIEWS — show/hide
+   ================================================================ */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ================================================================
+   PATH / HOME VIEW — vertical skill path
+   ================================================================ */
+.path-view {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 80px;
+}
+.path-hero {
+  background: linear-gradient(135deg, var(--duo-green) 0%, var(--duo-green-light) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 6px 0 var(--duo-green-dark);
+}
+.path-hero h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+.path-hero p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+.path-hero-mascot {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.unit-section {
+  margin: 36px 0 20px;
+}
+.unit-header {
+  background: var(--duo-dark);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 0 #2A2A2A;
+  margin-bottom: 26px;
+}
+.unit-header-icon {
+  font-size: 2rem;
+  background: rgba(255,255,255,0.15);
+  width: 54px; height: 54px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.unit-header-info { flex: 1; min-width: 0; }
+.unit-header-sub {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  font-weight: 700;
+}
+.unit-header-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.unit-header-progress {
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: var(--duo-green);
+  color: var(--duo-dark);
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+}
+
+/* Zigzag path of skills */
+.skill-path {
+  position: relative;
+  padding: 20px 0;
+}
+.skill-node {
+  position: relative;
+  width: 88px; height: 88px;
+  margin: 18px auto;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.skill-node:active { transform: translateY(3px); }
+.skill-node:nth-child(odd)  { transform: translateX(-90px); }
+.skill-node:nth-child(even) { transform: translateX(90px); }
+.skill-node:nth-child(3n)   { transform: translateX(40px); }
+.skill-node:nth-child(5n)   { transform: translateX(-40px); }
+.skill-node:active:nth-child(odd)  { transform: translateX(-90px) translateY(3px); }
+.skill-node:active:nth-child(even) { transform: translateX(90px) translateY(3px); }
+.skill-node:active:nth-child(3n)   { transform: translateX(40px) translateY(3px); }
+.skill-node:active:nth-child(5n)   { transform: translateX(-40px) translateY(3px); }
+
+.skill-bubble {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  position: relative;
+  background: var(--duo-green);
+  box-shadow: 0 6px 0 var(--duo-green-dark);
+  transition: transform 0.1s;
+}
+.skill-node.locked .skill-bubble {
+  background: var(--duo-gray-light);
+  box-shadow: 0 6px 0 var(--duo-gray);
+  filter: grayscale(0.7);
+  opacity: 0.6;
+}
+.skill-node.current .skill-bubble {
+  animation: bounce 1s infinite;
+  box-shadow: 0 6px 0 var(--duo-green-dark), 0 0 0 4px #fff, 0 0 0 6px var(--duo-green);
+}
+.skill-node.mastered .skill-bubble {
+  background: var(--duo-gold);
+  box-shadow: 0 6px 0 #D6A400;
+}
+.skill-node.mastered::after {
+  content: "⭐";
+  position: absolute;
+  top: -4px; right: -4px;
+  font-size: 1.2rem;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.skill-label {
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--duo-dark);
+  font-weight: 800;
+  margin-top: 8px;
+  opacity: 0.8;
+  letter-spacing: 0.3px;
+  /* Ensure the inherited color from the button element doesn't shadow the variable */
+  display: block;
+  line-height: 1.25;
+  max-width: 100px;
+  word-wrap: break-word;
+  margin-left: auto;
+  margin-right: auto;
+}
+.skill-node.locked .skill-label { opacity: 0.45; }
+
+/* Mascot hover tooltip when current */
+.skill-node.current::after {
+  content: "START";
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--duo-green);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+  pointer-events: none;
+}
+
+/* ================================================================
+   LESSON VIEW
+   ================================================================ */
+.lesson-view {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.lesson-top {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--duo-gray-light);
+  background: #fff;
+  position: sticky; top: 0; z-index: 10;
+}
+.lesson-close {
+  font-size: 1.6rem;
+  color: var(--duo-gray);
+  padding: 6px;
+  border-radius: 8px;
+}
+.lesson-close:hover { background: var(--duo-gray-lighter); }
+.lesson-progress-outer {
+  flex: 1;
+  background: var(--duo-gray-light);
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lesson-progress-inner {
+  height: 100%;
+  background: var(--duo-green);
+  width: 0%;
+  border-radius: 8px;
+  transition: width 0.4s;
+  position: relative;
+}
+.lesson-progress-inner::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px; right: 3px;
+  height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 4px;
+}
+.lesson-hearts {
+  color: var(--duo-red);
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1rem;
+}
+
+.lesson-body {
+  flex: 1;
+  padding: 24px 20px 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+.lesson-prompt-label {
+  font-size: 0.9rem;
+  color: var(--duo-gray);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+.lesson-prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.lesson-mascot {
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  font-size: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lesson-bubble {
+  flex: 1;
+  background: var(--duo-gray-lighter);
+  border: 2px solid var(--duo-gray-light);
+  border-radius: 16px;
+  padding: 14px 18px;
+  position: relative;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.lesson-bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 18px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 10px solid var(--duo-gray-light);
+}
+.lesson-target-word {
+  font-size: 1.6rem;
+  color: var(--duo-blue);
+  font-weight: 900;
+  text-align: center;
+  margin: 10px 0 20px;
+  background: var(--duo-gray-lighter);
+  border: 2px solid var(--duo-gray-light);
+  border-radius: 16px;
+  padding: 18px;
+}
+.lesson-cloze {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  background: var(--duo-gray-lighter);
+  border: 2px solid var(--duo-gray-light);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.lesson-cloze .blank {
+  display: inline-block;
+  min-width: 80px;
+  border-bottom: 3px solid var(--duo-blue);
+  color: var(--duo-blue);
+  font-weight: 900;
+  padding: 0 8px;
+}
+
+/* Answer options */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  background: #fff;
+  border: 2px solid var(--duo-gray-light);
+  border-bottom: 4px solid var(--duo-gray-light);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--duo-dark);
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 0.1s;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  line-height: 1.3;
+}
+.option-btn:hover { border-color: var(--duo-blue); }
+.option-btn.selected {
+  border-color: var(--duo-blue);
+  background: #DDF4FF;
+  color: var(--duo-blue-dark);
+}
+.option-btn.correct {
+  border-color: var(--duo-green);
+  background: var(--duo-green-bg);
+  color: var(--duo-green-dark);
+}
+.option-btn.wrong {
+  border-color: var(--duo-red);
+  background: #FFDFE0;
+  color: var(--duo-red-dark);
+}
+.option-btn:disabled { cursor: not-allowed; }
+
+/* Match pairs */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.match-tile {
+  background: #fff;
+  border: 2px solid var(--duo-gray-light);
+  border-bottom: 4px solid var(--duo-gray-light);
+  border-radius: 12px;
+  padding: 12px 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+  font-family: inherit;
+  color: var(--duo-dark);
+}
+.match-tile.selected {
+  border-color: var(--duo-blue);
+  background: #DDF4FF;
+  color: var(--duo-blue-dark);
+}
+.match-tile.matched {
+  background: var(--duo-green-bg);
+  border-color: var(--duo-green);
+  color: var(--duo-green-dark);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.match-tile.wrong-flash {
+  background: #FFDFE0;
+  border-color: var(--duo-red);
+  animation: shake 0.35s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Typed answer */
+.typed-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1.1rem;
+  border: 2px solid var(--duo-gray-light);
+  border-radius: 14px;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--duo-dark);
+  background: var(--duo-gray-lighter);
+  outline: none;
+}
+.typed-input:focus {
+  border-color: var(--duo-blue);
+  background: #fff;
+}
+
+/* Bottom action bar (Check button, feedback) */
+.lesson-bottom {
+  background: #fff;
+  border-top: 2px solid var(--duo-gray-light);
+  padding: 14px 16px;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+.lesson-bottom.correct { background: var(--duo-green-bg); border-top-color: var(--duo-green); }
+.lesson-bottom.wrong   { background: #FFDFE0; border-top-color: var(--duo-red); }
+.feedback-msg {
+  max-width: 640px; margin: 0 auto 10px;
+  font-weight: 900;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.feedback-msg.correct { color: var(--duo-green-dark); }
+.feedback-msg.wrong { color: var(--duo-red-dark); }
+.feedback-correct-answer {
+  max-width: 640px; margin: 0 auto 12px;
+  font-size: 0.9rem;
+  color: var(--duo-red-dark);
+  font-weight: 700;
+}
+.feedback-correct-answer strong { color: var(--duo-green-dark); }
+
+/* 3D Button (core Duolingo style) */
+.duo-btn {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  background: var(--duo-green);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--duo-green-dark);
+  transition: all 0.08s;
+  font-family: inherit;
+  min-height: 54px;
+}
+.duo-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--duo-green-dark); }
+.duo-btn:disabled {
+  background: var(--duo-gray-light);
+  color: var(--duo-gray);
+  box-shadow: 0 4px 0 #D0D0D0;
+  cursor: not-allowed;
+}
+.duo-btn.secondary {
+  background: var(--duo-blue);
+  box-shadow: 0 4px 0 var(--duo-blue-dark);
+}
+.duo-btn.secondary:active { box-shadow: 0 2px 0 var(--duo-blue-dark); }
+.duo-btn.outline {
+  background: #fff;
+  color: var(--duo-blue);
+  border: 2px solid var(--duo-gray-light);
+  box-shadow: 0 4px 0 var(--duo-gray-light);
+}
+.duo-btn.outline:active { box-shadow: 0 2px 0 var(--duo-gray-light); }
+.duo-btn.danger {
+  background: var(--duo-red);
+  box-shadow: 0 4px 0 var(--duo-red-dark);
+}
+
+/* ================================================================
+   RESULTS VIEW — end-of-lesson celebration
+   ================================================================ */
+.results-view {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--duo-green) 0%, var(--duo-green-light) 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px 20px;
+  text-align: center;
+}
+.results-mascot {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  animation: wiggle 1.2s ease-in-out;
+}
+@keyframes wiggle {
+  0% { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+  50% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.results-view h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.results-stars {
+  display: flex; gap: 6px;
+  margin-bottom: 18px;
+}
+.results-star {
+  font-size: 2rem;
+  filter: grayscale(1) brightness(1.5);
+  opacity: 0.5;
+  transition: all 0.4s;
+}
+.results-star.earned {
+  filter: none;
+  opacity: 1;
+  animation: starpop 0.6s ease-out;
+}
+@keyframes starpop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.results-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 0 24px;
+  width: 100%;
+}
+.results-stat {
+  background: rgba(255,255,255,0.18);
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+.results-stat-label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+.results-stat-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-top: 4px;
+}
+.results-view .duo-btn {
+  background: #fff;
+  color: var(--duo-green-dark);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+}
+
+/* ================================================================
+   OUT OF HEARTS SCREEN
+   ================================================================ */
+.out-of-hearts {
+  padding: 30px 20px;
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: center;
+}
+.out-hearts-icon {
+  font-size: 5rem;
+  margin: 20px 0;
+  animation: heartbreak 0.8s ease-out;
+}
+@keyframes heartbreak {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15) rotate(-10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.out-of-hearts h2 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--duo-red);
+  margin: 8px 0;
+}
+.out-of-hearts p {
+  color: var(--duo-gray);
+  font-weight: 600;
+  font-size: 0.96rem;
+  margin: 0 0 20px;
+}
+.out-hearts-actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ================================================================
+   SHOP
+   ================================================================ */
+.shop-view {
+  padding: 20px 16px 80px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.shop-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.shop-header .back { font-size: 1.4rem; color: var(--duo-gray); }
+.shop-header h2 { margin: 0; font-size: 1.2rem; font-weight: 900; }
+.shop-gems-display {
+  margin-left: auto;
+  background: var(--duo-blue);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 1rem;
+  box-shadow: 0 3px 0 var(--duo-blue-dark);
+}
+.shop-item {
+  background: #fff;
+  border: 2px solid var(--duo-gray-light);
+  border-bottom: 4px solid var(--duo-gray-light);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.shop-item-icon {
+  font-size: 2.2rem;
+  width: 60px; height: 60px;
+  background: var(--duo-gray-lighter);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.shop-item-info { flex: 1; min-width: 0; }
+.shop-item-title { font-weight: 900; font-size: 1rem; margin-bottom: 2px; }
+.shop-item-desc { font-size: 0.84rem; color: var(--duo-gray); line-height: 1.4; }
+.shop-buy-btn {
+  background: var(--duo-blue);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--duo-blue-dark);
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+.shop-buy-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--duo-blue-dark); }
+.shop-buy-btn:disabled {
+  background: var(--duo-gray-light);
+  color: var(--duo-gray);
+  box-shadow: 0 3px 0 #D0D0D0;
+}
+.shop-buy-btn.green {
+  background: var(--duo-green);
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+}
+.shop-buy-btn.green:active { box-shadow: 0 1px 0 var(--duo-green-dark); }
+
+/* ================================================================
+   PROFILE
+   ================================================================ */
+.profile-view {
+  padding: 20px 16px 80px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.profile-card {
+  background: linear-gradient(135deg, var(--duo-green) 0%, var(--duo-green-light) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 6px 0 var(--duo-green-dark);
+  margin-bottom: 20px;
+}
+.profile-mascot { font-size: 4rem; display: block; margin-bottom: 8px; }
+.profile-name { font-size: 1.3rem; font-weight: 900; margin-bottom: 2px; }
+.profile-level {
+  background: rgba(0,0,0,0.2);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.profile-stat {
+  background: #fff;
+  border: 2px solid var(--duo-gray-light);
+  border-bottom: 4px solid var(--duo-gray-light);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+.profile-stat-label { font-size: 0.72rem; color: var(--duo-gray); font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+.profile-stat-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-top: 4px;
+}
+.profile-stat-value.green { color: var(--duo-green); }
+.profile-stat-value.orange { color: var(--duo-orange); }
+.profile-stat-value.blue { color: var(--duo-blue); }
+.profile-stat-value.red { color: var(--duo-red); }
+
+/* XP bar inside profile card */
+.xp-bar-outer {
+  background: rgba(0,0,0,0.2);
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.xp-bar-inner {
+  height: 100%;
+  background: var(--duo-gold);
+  width: 0%;
+  border-radius: 8px;
+  transition: width 0.5s;
+}
+.xp-label {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+/* ================================================================
+   MODAL (generic)
+   ================================================================ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; animation: fadein 0.2s; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 22px 22px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+.modal-card .emoji { font-size: 3.5rem; }
+.modal-card h2 { margin: 8px 0; font-size: 1.3rem; font-weight: 900; }
+.modal-card p { color: var(--duo-gray); margin: 0 0 16px; font-weight: 600; }
+
+/* ================================================================
+   BOTTOM NAV (Path / Shop / Profile)
+   ================================================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 2px solid var(--duo-gray-light);
+  display: flex;
+  z-index: 40;
+}
+.bottom-nav.hidden { display: none; }
+.bnav-btn {
+  flex: 1;
+  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--duo-gray);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-family: inherit;
+  min-height: 58px;
+}
+.bnav-btn .bnav-icon { font-size: 1.4rem; }
+.bnav-btn.active { color: var(--duo-green); }
+
+/* ================================================================
+   FLOATING XP GAIN
+   ================================================================ */
+.xp-pop {
+  position: fixed;
+  pointer-events: none;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--duo-green);
+  animation: xp-pop 1.1s ease-out forwards;
+  z-index: 200;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+@keyframes xp-pop {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60px); }
+}
+
+/* Ensure room for bottom nav */
+.view.active.has-nav { padding-bottom: 80px; }
+
+/* =================================================================
+   DARK MODE — every surface gets an explicit override so there's no
+   accidental "background: var(--duo-dark)" → light issue.
+   ================================================================= */
+body.dark-mode {
+  /* Re-define the base palette */
+  --duo-bg: #131F24;
+  --duo-dark: #F7F7F7;
+  --duo-gray: #8795A1;
+  --duo-gray-light: #37464F;
+  --duo-gray-lighter: #1F2A30;
+  --duo-green-bg: rgba(88, 204, 2, 0.22);
+  --duo-blue-dark: #1282B2;
+  --duo-green-dark: #388700;
+  --duo-red-dark: #C43232;
+  background: #131F24;
+  color: #F7F7F7;
+}
+
+/* Top bar */
+body.dark-mode .topbar {
+  background: #131F24;
+  border-bottom-color: #37464F;
+}
+body.dark-mode .tb-menu-btn { background: #1F2A30; color: #F7F7F7; }
+
+/* Path hero stays green-gradient — works in both modes */
+
+/* UNIT HEADER — this was the big bug (background: var(--duo-dark) flipped light) */
+body.dark-mode .unit-header {
+  background: #1F2A30 !important;
+  color: #F7F7F7 !important;
+  box-shadow: 0 4px 0 #0C1418;
+  border: 1px solid #37464F;
+}
+body.dark-mode .unit-header-icon {
+  background: rgba(255,255,255,0.1);
+  color: #F7F7F7;
+}
+body.dark-mode .unit-header-sub { color: #8795A1; }
+body.dark-mode .unit-header-title { color: #F7F7F7; }
+
+/* Skill path */
+body.dark-mode .skill-node { color: #F7F7F7; }
+body.dark-mode .skill-label { color: #F7F7F7 !important; opacity: 0.9; }
+body.dark-mode .skill-node.locked .skill-label { color: #93A0AA !important; opacity: 0.7; }
+body.dark-mode .skill-node.locked .skill-bubble {
+  background: #2A3740;
+  box-shadow: 0 6px 0 #1C262C;
+  filter: none;
+}
+body.dark-mode .free-mode .skill-node.locked .skill-bubble {
+  background: #CE82FF;
+  box-shadow: 0 6px 0 #9C5BDB;
+}
+
+/* Lesson */
+body.dark-mode .lesson-top { background: #131F24; border-bottom-color: #37464F; }
+body.dark-mode .lesson-close { color: #8795A1; }
+body.dark-mode .lesson-close:hover { background: #1F2A30; }
+body.dark-mode .lesson-progress-outer { background: #37464F; }
+body.dark-mode .lesson-prompt-label { color: #8795A1; }
+body.dark-mode .lesson-bubble,
+body.dark-mode .lesson-target-word,
+body.dark-mode .lesson-cloze {
+  background: #1F2A30;
+  border-color: #37464F;
+  color: #F7F7F7;
+}
+body.dark-mode .lesson-target-word { color: #1CB0F6; }
+body.dark-mode .lesson-bubble::before { border-right-color: #37464F; }
+body.dark-mode .lesson-cloze .blank { color: #1CB0F6; }
+body.dark-mode .option-btn,
+body.dark-mode .match-tile {
+  background: #1F2A30;
+  border-color: #37464F;
+  border-bottom-color: #37464F;
+  color: #F7F7F7;
+}
+body.dark-mode .option-btn:hover,
+body.dark-mode .match-tile:hover { border-color: #1CB0F6; }
+body.dark-mode .option-btn.selected,
+body.dark-mode .match-tile.selected {
+  background: rgba(28, 176, 246, 0.25);
+  color: #90D7FA;
+  border-color: #1CB0F6;
+}
+body.dark-mode .option-btn.correct,
+body.dark-mode .match-tile.matched {
+  background: rgba(88, 204, 2, 0.25);
+  color: #A5E86A;
+  border-color: #58CC02;
+}
+body.dark-mode .option-btn.wrong {
+  background: rgba(255, 75, 75, 0.25);
+  color: #FF9A9A;
+  border-color: #FF4B4B;
+}
+body.dark-mode .typed-input {
+  background: #1F2A30;
+  border-color: #37464F;
+  color: #F7F7F7;
+}
+body.dark-mode .lesson-bottom { background: #131F24; border-top-color: #37464F; }
+body.dark-mode .lesson-bottom.correct { background: rgba(88, 204, 2, 0.14); border-top-color: #58CC02; }
+body.dark-mode .lesson-bottom.wrong { background: rgba(255, 75, 75, 0.14); border-top-color: #FF4B4B; }
+body.dark-mode .feedback-msg.correct { color: #A5E86A; }
+body.dark-mode .feedback-msg.wrong { color: #FF9A9A; }
+body.dark-mode .feedback-correct-answer { color: #FF9A9A; }
+body.dark-mode .feedback-correct-answer strong { color: #A5E86A; }
+
+/* Duo buttons — green/blue/red are readable in both modes; only outline needs help */
+body.dark-mode .duo-btn.outline {
+  background: #1F2A30;
+  color: #F7F7F7;
+  border-color: #37464F;
+  box-shadow: 0 4px 0 #37464F;
+}
+body.dark-mode .duo-btn:disabled {
+  background: #37464F;
+  color: #8795A1;
+  box-shadow: 0 4px 0 #2A3740;
+}
+
+/* Out-of-hearts */
+body.dark-mode .out-of-hearts h2 { color: #FF8585; }
+body.dark-mode .out-of-hearts p { color: #8795A1; }
+
+/* Results view stays green — works in both modes, only button adjust */
+body.dark-mode .results-view { color: #fff; }
+body.dark-mode .results-view .duo-btn {
+  background: #F7F7F7;
+  color: #388700;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+
+/* Shop */
+body.dark-mode .shop-item {
+  background: #1F2A30;
+  border-color: #37464F;
+  border-bottom-color: #37464F;
+}
+body.dark-mode .shop-item-icon { background: #2A3740; }
+body.dark-mode .shop-item-title { color: #F7F7F7; }
+body.dark-mode .shop-item-desc { color: #8795A1; }
+body.dark-mode .shop-header h2 { color: #F7F7F7; }
+body.dark-mode .shop-header .back { color: #8795A1; }
+
+/* Profile — keep hero card green gradient; fix stat cards */
+body.dark-mode .profile-stat {
+  background: #1F2A30;
+  border-color: #37464F;
+  border-bottom-color: #37464F;
+}
+body.dark-mode .profile-stat-label { color: #8795A1; }
+
+/* Bottom nav */
+body.dark-mode .bottom-nav { background: #131F24; border-top-color: #37464F; }
+body.dark-mode .bnav-btn { color: #8795A1; }
+body.dark-mode .bnav-btn.active { color: #58CC02; }
+
+/* Modals */
+body.dark-mode .modal-card {
+  background: #1F2A30;
+  color: #F7F7F7;
+}
+body.dark-mode .modal-card h2 { color: #F7F7F7; }
+body.dark-mode .modal-card p { color: #8795A1; }
+
+/* Mode toggle */
+body.dark-mode .mode-toggle-wrap {
+  background: #1F2A30;
+  border-color: #37464F;
+}
+body.dark-mode .mode-toggle-btn { color: #8795A1; }
+body.dark-mode .mode-toggle-btn:hover:not(.active) { color: #F7F7F7; }
+body.dark-mode .mode-toggle-btn.active { color: #fff; }
+body.dark-mode .mode-toggle-hint { color: #8795A1; }
+body.dark-mode .mode-toggle-hint strong { color: #1CB0F6; }
+
+
+
+/* Mode toggle — Quest vs Free Practice */
+.mode-toggle-wrap {
+  max-width: 460px;
+  margin: 0 auto 10px;
+  background: var(--duo-gray-lighter);
+  border-radius: 999px;
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+  position: relative;
+  border: 2px solid var(--duo-gray-light);
+}
+.mode-toggle-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--duo-gray);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+}
+.mode-toggle-btn.active {
+  background: var(--duo-green);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--duo-green-dark);
+}
+.mode-toggle-btn.active.free {
+  background: var(--duo-blue);
+  box-shadow: 0 3px 0 var(--duo-blue-dark);
+}
+.mode-toggle-btn:hover:not(.active) { color: var(--duo-dark); }
+.mode-toggle-hint {
+  text-align: center;
+  color: var(--duo-gray);
+  font-size: 0.78rem;
+  margin: 0 auto 18px;
+  font-weight: 600;
+  max-width: 460px;
+  padding: 0 14px;
+}
+.mode-toggle-hint strong { color: var(--duo-blue); }
+
+/* Free-Mode styling on the path — locked skills get a purple look */
+.free-mode .skill-node.locked .skill-bubble {
+  background: var(--duo-purple);
+  box-shadow: 0 6px 0 #9C5BDB;
+  filter: none;
+  opacity: 1;
+}
+.free-mode .skill-node.locked { pointer-events: auto; }
+.free-mode .skill-node.locked .skill-label { opacity: 0.85; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .skill-node:nth-child(odd)  { transform: translateX(-60px); }
+  .skill-node:nth-child(even) { transform: translateX(60px); }
+  .skill-node:nth-child(3n)   { transform: translateX(25px); }
+  .skill-node:nth-child(5n)   { transform: translateX(-25px); }
+  .skill-node:active:nth-child(odd)  { transform: translateX(-60px) translateY(3px); }
+  .skill-node:active:nth-child(even) { transform: translateX(60px) translateY(3px); }
+  .options-grid { grid-template-columns: 1fr; }
+  .match-grid { grid-template-columns: 1fr; }
+  .lesson-prompt { flex-direction: column; align-items: center; text-align: center; }
+  .lesson-bubble::before { display: none; }
+  .tb-stat { font-size: 0.92rem; padding: 3px 6px; gap: 3px; }
+  .tb-stat .emoji { font-size: 1.1rem; }
+}
+
+/* ====================================================
+   AUGUSTINE'S AP HUG — UNIFIED DESIGN TOKENS
+   Pure Duolingo palette + Nunito typography.
+   Overrides any earlier theme variables.
+   ==================================================== */
+:root {
+  --aug-green:       #58CC02;
+  --aug-green-dark:  #58A700;
+  --aug-green-bg:    #D7FFB8;
+  --aug-blue:        #1CB0F6;
+  --aug-blue-dark:   #0E7CC1;
+  --aug-blue-bg:     #DDF4FF;
+  --aug-red:         #FF4B4B;
+  --aug-red-bg:      #FFDFE0;
+  --aug-yellow:      #FFC800;
+  --aug-purple:      #CE82FF;
+  --aug-gray-light:  #E5E5E5;
+  --aug-gray-mid:    #AFAFAF;
+  --aug-gray-dim:    #777777;
+  --aug-dark:        #3C3C3C;
+  --aug-bg:          #FFFFFF;
+  --aug-bg-soft:     #F7F7F7;
+
+  /* Override any pre-existing theme variables in the same names so
+     Speed Review (parchment) and Lab (cobalt) inherit Duolingo styles
+     without rewriting selectors. */
+  --bg:           var(--aug-bg);
+  --bg-alt:       var(--aug-bg-soft);
+  --panel:        var(--aug-bg);
+  --panel-alt:    var(--aug-bg-soft);
+  --border:       var(--aug-gray-light);
+  --border-light: var(--aug-gray-light);
+  --accent:       var(--aug-green);
+  --accent2:      var(--aug-green-dark);
+  --navy:         var(--aug-blue);
+  --navy-light:   var(--aug-blue-dark);
+  --text:         var(--aug-dark);
+  --textmid:      var(--aug-gray-dim);
+  --textdim:      var(--aug-gray-mid);
+  --correct:      var(--aug-green-dark);
+  --correct-bg:   var(--aug-green-bg);
+  --wrong:        var(--aug-red);
+  --wrong-bg:     var(--aug-red-bg);
+  --gold:         var(--aug-yellow);
+  --serif:        'Nunito', 'Helvetica Neue', system-ui, sans-serif;
+  --sans:         'Nunito', 'Helvetica Neue', system-ui, sans-serif;
+}
+body {
+  font-family: 'Nunito', 'Helvetica Neue', system-ui, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Nunito', 'Helvetica Neue', system-ui, sans-serif !important;
+  font-weight: 900;
+}
+
+/* ====================================================
+   PERSISTENT CROSS-APP HEADER
+   ==================================================== */
+.aug-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--aug-bg);
+  border-bottom: 2px solid var(--aug-gray-light);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  font-family: 'Nunito', 'Helvetica Neue', system-ui, sans-serif;
+}
+.aug-brand {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: 900;
+  color: var(--aug-dark);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.aug-brand .aug-mascot { font-size: 22px; }
+.aug-tabs {
+  display: flex; gap: 6px;
+  flex: 1;
+  margin-left: 10px;
+  flex-wrap: wrap;
+}
+.aug-tab {
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--aug-gray-dim);
+  padding: 6px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.aug-tab:hover { background: var(--aug-bg-soft); color: var(--aug-dark); }
+.aug-tab.active {
+  background: var(--aug-green-bg);
+  color: var(--aug-green-dark);
+  border-color: var(--aug-green);
+}
+.aug-controls {
+  display: flex; gap: 4px;
+}
+.aug-chip {
+  background: var(--aug-bg-soft);
+  border: 1px solid var(--aug-gray-light);
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--aug-dark);
+  cursor: pointer;
+  font-family: inherit;
+}
+.aug-chip:hover { background: var(--aug-gray-light); }
+@media (max-width: 540px) {
+  .aug-brand-text { display: none; }
+  .aug-tab { padding: 6px 8px; font-size: 12px; }
+}
+
+/* Confetti canvas overlay */
+.aug-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ====================================================
+   AUGUSTINE'S AP HUG — UNIFIED DARK MODE
+   ==================================================== */
+body.dark-mode {
+  --aug-bg:          #1B1F23;
+  --aug-bg-soft:     #232830;
+  --aug-gray-light:  #2E3540;
+  --aug-gray-mid:    #6B7480;
+  --aug-gray-dim:    #9BA4AF;
+  --aug-dark:        #F0F4F8;
+  --aug-green-bg:    rgba(88, 204, 2, 0.18);
+  --aug-blue-bg:     rgba(28, 176, 246, 0.18);
+  --aug-red-bg:      rgba(255, 75, 75, 0.18);
+  /* Re-derive theme aliases for components that read them */
+  --bg:           var(--aug-bg);
+  --bg-alt:       var(--aug-bg-soft);
+  --panel:        var(--aug-bg-soft);
+  --panel-alt:    var(--aug-bg);
+  --border:       var(--aug-gray-light);
+  --border-light: var(--aug-gray-light);
+  --text:         var(--aug-dark);
+  --textmid:      var(--aug-gray-dim);
+  --textdim:      var(--aug-gray-mid);
+  --correct-bg:   var(--aug-green-bg);
+  --wrong-bg:     var(--aug-red-bg);
+  background: var(--aug-bg);
+  color: var(--aug-dark);
+}
+body.dark-mode .aug-topbar {
+  background: var(--aug-bg-soft);
+  border-bottom-color: var(--aug-gray-light);
+}
+body.dark-mode .aug-brand { color: var(--aug-dark); }
+body.dark-mode .aug-tab { color: var(--aug-gray-dim); }
+body.dark-mode .aug-tab:hover { background: var(--aug-bg); color: var(--aug-dark); }
+body.dark-mode .aug-tab.active {
+  background: var(--aug-green-bg);
+  color: var(--aug-green);
+  border-color: var(--aug-green-dark);
+}
+body.dark-mode .aug-chip {
+  background: var(--aug-bg);
+  border-color: var(--aug-gray-light);
+  color: var(--aug-dark);
+}
+
+/* Generic component dark-mode polish for the LAB (which had no dark theme).
+   These selectors are intentionally broad and only style core lab elements. */
+body.dark-mode .module-card,
+body.dark-mode .topic-page,
+body.dark-mode .lab-card,
+body.dark-mode .read-section,
+body.dark-mode .respond-section,
+body.dark-mode .frq-card,
+body.dark-mode .check-question,
+body.dark-mode .module-content,
+body.dark-mode .nav-tab,
+body.dark-mode .page-pill {
+  background: var(--aug-bg-soft) !important;
+  color: var(--aug-dark) !important;
+  border-color: var(--aug-gray-light) !important;
+}
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: var(--aug-bg) !important;
+  color: var(--aug-dark) !important;
+  border-color: var(--aug-gray-light) !important;
+}
+body.dark-mode a { color: var(--aug-blue); }
+body.dark-mode a:hover { color: var(--aug-green); }
+body.dark-mode pre, body.dark-mode code {
+  background: var(--aug-bg) !important;
+  color: var(--aug-dark) !important;
+}
+body.dark-mode .vocab-popup-card,
+body.dark-mode .modal,
+body.dark-mode .lab-modal {
+  background: var(--aug-bg-soft) !important;
+  color: var(--aug-dark) !important;
+  border-color: var(--aug-gray-light) !important;
+}
+
+/* ====================================================
+   AUGUSTINE'S AP HUG — UNIVERSAL MOBILE OPTIMIZATION
+   Targets phones first, scales up. Tap targets ≥44px,
+   prevents horizontal scroll, stacks side-by-side layouts.
+   ==================================================== */
+html, body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+* { box-sizing: border-box; }
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+button, .btn, .duo-btn, .arc-opt, .act-opt, .option-btn,
+.match-tile, .arc-match-tile, .nav-tab, .module-card,
+.aug-tab, .aug-chip, a.button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+input, textarea, select {
+  min-height: 44px;
+  font-size: 16px !important;       /* prevents iOS zoom on focus */
+}
+
+@media (max-width: 820px) {
+  /* Tighter page padding */
+  .hub-wrap, .test-wrap, .arcade-wrap, main, .module-content,
+  .read-section, .respond-section { padding-left: 12px !important; padding-right: 12px !important; }
+  /* Stack hub grids and side-by-side layouts to single column */
+  .hub-grid, .read-respond, .module-grid, .modules-grid,
+  .frq-grid, .lab-two-col { grid-template-columns: 1fr !important; }
+  /* Header: collapse padding */
+  .aug-topbar { padding: 8px 10px; gap: 6px; }
+  /* Hero cards smaller */
+  .hub-hero h1, .arcade-overworld h2 { font-size: 22px !important; }
+  /* Body type comfort */
+  .topic-body, .read-section, .module-content { font-size: 16px; line-height: 1.55; }
+  /* Long titles wrap */
+  h1, h2, h3 { word-wrap: break-word; }
+  /* Sticky elements that should stay reachable on phones */
+  .gheader, .lessons-topbar, .topbar { padding-left: 10px; padding-right: 10px; }
+}
+
+@media (max-width: 540px) {
+  /* Even tighter on small phones */
+  .hub-wrap, .test-wrap, .arcade-wrap, main { padding-left: 10px !important; padding-right: 10px !important; }
+  .hub-stats { gap: 6px !important; }
+  .hub-stat { font-size: 11px !important; padding: 4px 8px !important; }
+  .arcade-status { gap: 6px !important; }
+  .ast-cell { padding: 8px 6px !important; }
+  .ast-cell .val { font-size: 18px !important; }
+  /* Powerups don't overflow */
+  .powerups { gap: 4px !important; }
+  .pu-btn { font-size: 11px !important; padding: 4px 8px !important; }
+  /* Match grid → single column */
+  .match-grid, .arc-match, .match-list { grid-template-columns: 1fr !important; }
+  /* Options grid → 1 column to avoid cramped buttons */
+  .options-grid, .arc-options.grid-2 { grid-template-columns: 1fr !important; }
+  /* Tabs row scrolls if too many */
+  .aug-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+  .aug-tab { flex: 0 0 auto; }
+  /* Drop persistent header brand text on tiny screens (already in tokens) */
+}
+
+/* Safe-area insets for notch phones */
+@supports (padding: max(0px)) {
+  .aug-topbar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Prevent iOS overscroll bounce showing wrong color */
+html { background: var(--aug-bg, #FFFFFF); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<script>
+/* Storage key migration: aphug_vocab_duo_v1 -> augustine_lessons_v1 */
+(function() {
+  try {
+    if (localStorage.getItem("augustine_lessons_v1") == null) {
+      const old = localStorage.getItem("augustine_lessons_v1");
+      if (old != null) localStorage.setItem("augustine_lessons_v1", old);
+    }
+  } catch (e) {}
+})();
+</script>
+<nav class="aug-topbar" id="augTopbar">
+  <div class="aug-brand">
+    <span class="aug-mascot">🦉</span>
+    <span class="aug-brand-text">Augustine's AP HUG</span>
+  </div>
+  <div class="aug-tabs">
+    <a class='aug-tab active' href='augustine-lessons.html'>Quest</a>
+    <a class='aug-tab ' href='index.html'>Speed Review</a>
+    <a class='aug-tab ' href='augustine-lab.html'>Lab</a>
+  </div>
+  <div class="aug-controls">
+    <button class="aug-chip" onclick="augToggleAudio()" id="augAudioBtn">🔊</button>
+  </div>
+</nav>
+<canvas class="aug-confetti" id="augConfettiCanvas"></canvas>
+
+<script>
+  // Pre-paint theme to avoid flash of wrong theme — DEFAULT DARK
+  try {
+    const saved = localStorage.getItem("aphug_vocab_duo_v1_theme");
+    if (saved !== "light") document.body.classList.add("dark-mode");
+  } catch (e) { document.body.classList.add("dark-mode"); }
+</script>
+
+<!-- ================================================================
+     TOP BAR (always visible except in lesson)
+     ================================================================ -->
+<div class="topbar" id="topbar">
+  <div class="tb-stat tb-hearts" onclick="showHeartsModal()">
+    <span class="emoji">❤️</span><span id="tbHearts">5</span>
+  </div>
+  <div class="tb-stat tb-gems" onclick="showView('shop')">
+    <span class="emoji">💎</span><span id="tbGems">0</span>
+  </div>
+  <div class="tb-stat tb-streak">
+    <span class="emoji">🔥</span><span id="tbStreak">0</span>
+  </div>
+  <div class="tb-stat tb-xp">
+    <span class="emoji">⚡</span><span id="tbXP">0</span>
+  </div>
+  <button class="tb-menu-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Light / Dark mode" style="margin-left:auto;">🌙</button>
+  <button class="tb-menu-btn" id="soundToggleBtn" onclick="toggleSound()" title="Sound on/off" style="margin-left:0;">🔊</button>
+</div>
+
+<!-- ================================================================
+     PATH VIEW (home)
+     ================================================================ -->
+<section class="view active has-nav" id="pathView">
+  <div class="path-view">
+    <div class="path-hero">
+      <span class="path-hero-mascot">🦉</span>
+      <h1>Augustine's AP HUG — Quest</h1>
+      <p>Learn AP Human Geography vocabulary with <strong>NAME_PLACEHOLDER</strong>. Complete lessons to earn XP, build a streak, and master every era.</p>
+    </div>
+    <div class="mode-toggle-wrap" role="tablist" aria-label="Mode">
+      <button class="mode-toggle-btn active" id="modeQuestBtn" onclick="setFreeMode(false)">🗺️ Quest</button>
+      <button class="mode-toggle-btn free" id="modeFreeBtn" onclick="setFreeMode(true)">🎯 Free Practice</button>
+    </div>
+    <div class="mode-toggle-hint" id="modeHint">Quest Mode — complete each lesson to unlock the next.</div>
+
+    <div id="unitsContainer"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     LESSON VIEW
+     ================================================================ -->
+<section class="view" id="lessonView">
+  <div class="lesson-view">
+    <div class="lesson-top">
+      <button class="lesson-close" onclick="exitLessonConfirm()">✕</button>
+      <div class="lesson-progress-outer"><div class="lesson-progress-inner" id="lessonProgress"></div></div>
+      <div class="lesson-hearts"><span>❤️</span><span id="lessonHearts">5</span></div>
+    </div>
+    <div class="lesson-body" id="lessonBody"></div>
+    <div class="lesson-bottom" id="lessonBottom">
+      <button class="duo-btn" id="lessonBtn" onclick="handleLessonBtn()" disabled>Check</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     RESULTS VIEW
+     ================================================================ -->
+<section class="view" id="resultsView">
+  <div class="results-view" id="resultsContent"></div>
+</section>
+
+<!-- ================================================================
+     OUT OF HEARTS VIEW
+     ================================================================ -->
+<section class="view" id="noHeartsView">
+  <div class="out-of-hearts">
+    <div class="out-hearts-icon">💔</div>
+    <h2>You're out of hearts!</h2>
+    <p id="noHeartsMsg">Hearts regenerate every 15 minutes. Or spend gems to refill instantly.</p>
+    <div class="out-hearts-actions">
+      <button class="duo-btn secondary" onclick="buyHeartRefill()">💎 Refill for 350</button>
+      <button class="duo-btn outline" onclick="showView('pathView')">Back to Path</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SHOP
+     ================================================================ -->
+<section class="view has-nav" id="shopView">
+  <div class="shop-view">
+    <div class="shop-header">
+      <button class="back" onclick="showView('pathView')">←</button>
+      <h2>Shop</h2>
+      <div class="shop-gems-display"><span>💎</span> <span id="shopGems">0</span></div>
+    </div>
+    <div class="shop-item">
+      <div class="shop-item-icon">❤️</div>
+      <div class="shop-item-info">
+        <div class="shop-item-title">Refill Hearts</div>
+        <div class="shop-item-desc">Instantly fill all 5 hearts so you can keep practicing.</div>
+      </div>
+      <button class="shop-buy-btn" id="buyHeartsBtn" onclick="buyHeartRefill()">350 💎</button>
+    </div>
+    <div class="shop-item">
+      <div class="shop-item-icon">⚡</div>
+      <div class="shop-item-info">
+        <div class="shop-item-title">2× XP Boost</div>
+        <div class="shop-item-desc">Double the XP you earn on your next lesson.</div>
+      </div>
+      <button class="shop-buy-btn green" id="buyBoostBtn" onclick="buyXpBoost()">200 💎</button>
+    </div>
+    <div class="shop-item">
+      <div class="shop-item-icon">🛡️</div>
+      <div class="shop-item-info">
+        <div class="shop-item-title">Streak Freeze</div>
+        <div class="shop-item-desc">Protects your streak for one missed day.</div>
+      </div>
+      <button class="shop-buy-btn green" id="buyFreezeBtn" onclick="buyStreakFreeze()">100 💎</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PROFILE
+     ================================================================ -->
+<section class="view has-nav" id="profileView">
+  <div class="profile-view">
+    <div class="profile-card">
+      <span class="profile-mascot">🦉</span>
+      <div class="profile-name" id="profileName">Apprentice Historian</div>
+      <div class="profile-level">LEVEL <span id="profileLevel">1</span></div>
+      <div class="xp-bar-outer"><div class="xp-bar-inner" id="profileXpBar"></div></div>
+      <div class="xp-label" id="profileXpLabel">0 / 100 XP</div>
+    </div>
+    <div class="profile-stats-grid">
+      <div class="profile-stat">
+        <div class="profile-stat-label">Total XP</div>
+        <div class="profile-stat-value green" id="statTotalXP">0</div>
+      </div>
+      <div class="profile-stat">
+        <div class="profile-stat-label">Day Streak</div>
+        <div class="profile-stat-value orange" id="statStreak">0</div>
+      </div>
+      <div class="profile-stat">
+        <div class="profile-stat-label">Words Learned</div>
+        <div class="profile-stat-value blue" id="statWords">0</div>
+      </div>
+      <div class="profile-stat">
+        <div class="profile-stat-label">Lessons Done</div>
+        <div class="profile-stat-value" id="statLessons">0</div>
+      </div>
+    </div>
+    <button class="duo-btn outline" onclick="confirmReset()">Reset all progress</button>
+  </div>
+</section>
+
+<!-- ================================================================
+     BOTTOM NAV
+     ================================================================ -->
+<div class="bottom-nav" id="bottomNav">
+  <button class="bnav-btn active" data-target="pathView" onclick="navTo('pathView')">
+    <span class="bnav-icon">🗺️</span><span>Learn</span>
+  </button>
+  <button class="bnav-btn" data-target="shopView" onclick="navTo('shopView')">
+    <span class="bnav-icon">🛒</span><span>Shop</span>
+  </button>
+  <button class="bnav-btn" data-target="profileView" onclick="navTo('profileView')">
+    <span class="bnav-icon">👤</span><span>Profile</span>
+  </button>
+</div>
+
+<!-- Hearts modal -->
+<div class="modal" id="heartsModal">
+  <div class="modal-card">
+    <div class="emoji">❤️</div>
+    <h2 id="heartsModalTitle">5 Hearts</h2>
+    <p id="heartsModalMsg">You have 5 hearts. Lose one per wrong answer. They regenerate over time.</p>
+    <button class="duo-btn" onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<!-- Name entry modal (first-run) -->
+<div class="modal" id="nameModal">
+  <div class="modal-card">
+    <div class="emoji">🦉</div>
+    <h2>Welcome, Apprentice!</h2>
+    <p>Augustine the AP Human Geography Owl will guide you. What should we call you?</p>
+    <input type="text" id="nameInput" class="typed-input" placeholder="Your name" maxlength="20" style="margin-bottom: 14px;">
+    <button class="duo-btn" onclick="saveName()">Let's Go</button>
+  </div>
+</div>
+
+<!-- Reset confirm modal -->
+<div class="modal" id="resetModal">
+  <div class="modal-card">
+    <div class="emoji">⚠️</div>
+    <h2>Reset everything?</h2>
+    <p>This will clear all your XP, streak, gems, and lesson progress. This can't be undone.</p>
+    <div style="display: flex; gap: 10px;">
+      <button class="duo-btn outline" style="flex: 1;" onclick="closeModal()">Cancel</button>
+      <button class="duo-btn danger" style="flex: 1;" onclick="doReset()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   VOCAB DATA (embedded)
+   ======================================================================= */
+const UNITS = {
+  1: {
+    title: "Thinking Geographically",
+    icon: "🧭",
+    vocab: {
+      "Absolute location": {
+        es: "",
+        def: "The exact position of a place on Earth, expressed using latitude and longitude coordinates.",
+        defEs: "",
+        example: "Tokyo's absolute location is 35.6895° N, 139.6917° E."
+      },
+      "Relative location": {
+        es: "",
+        def: "A place's position described in relation to other landmarks, regions, or features.",
+        defEs: "",
+        example: "Mexico City's relative location is south of the United States and east of the Pacific Ocean."
+      },
+      "Site": {
+        es: "",
+        def: "The internal physical and human characteristics of a place, such as terrain, soil, climate, and resources.",
+        defEs: "",
+        example: "Manhattan's site features bedrock strong enough to support skyscrapers."
+      },
+      "Situation": {
+        es: "",
+        def: "A place's position relative to its surroundings, including connections to trade routes and other regions.",
+        defEs: "",
+        example: "Singapore's situation along the Strait of Malacca makes it a global shipping hub."
+      },
+      "Distance decay": {
+        es: "",
+        def: "The principle that the influence of a place or phenomenon weakens as distance from it increases.",
+        defEs: "",
+        example: "Distance decay explains why a Texas radio station is heard clearly nearby but fades hours away."
+      },
+      "Time-space compression": {
+        es: "",
+        def: "The shrinking sense of distance between places caused by faster transportation and instant communication.",
+        defEs: "",
+        example: "Video calls illustrate time-space compression — a meeting in Lagos and Berlin happens in real time."
+      },
+      "Map projection": {
+        es: "",
+        def: "A mathematical method used to represent the curved surface of Earth on a flat map, always involving distortion.",
+        defEs: "",
+        example: "The Mercator projection preserves direction but distorts the size of polar regions."
+      },
+      "Choropleth map": {
+        es: "",
+        def: "A thematic map that uses shading or color to show the value of a variable across defined regions.",
+        defEs: "",
+        example: "A choropleth map of U.S. states shaded by population density is a common AP exam stimulus."
+      },
+      "GIS": {
+        es: "",
+        def: "Geographic Information System — software that layers spatial data so analysts can visualize and study patterns.",
+        defEs: "",
+        example: "City planners use GIS to overlay flood zones with neighborhood demographics."
+      },
+      "Remote sensing": {
+        es: "",
+        def: "The collection of geographic data from aircraft, satellites, or drones rather than ground-level observation.",
+        defEs: "",
+        example: "Remote sensing satellites tracked deforestation in the Amazon over decades."
+      },
+      "Formal region": {
+        es: "",
+        def: "An area defined by a measurable, shared characteristic such as language, climate, or political boundary.",
+        defEs: "",
+        example: "The European Union is a formal region defined by member-state political agreements."
+      },
+      "Functional region": {
+        es: "",
+        def: "An area organized around a central node, where activity decreases the farther one moves from the core.",
+        defEs: "",
+        example: "A pizza-delivery zone is a functional region — the shop is the node."
+      },
+      "Perceptual region": {
+        es: "",
+        def: "A region defined by people's shared cultural identity or feelings rather than measurable data; also called a vernacular region.",
+        defEs: "",
+        example: "'The South' in the United States is a perceptual region whose borders shift depending on who is asked."
+      },
+      "Cartography": {
+        es: "",
+        def: "The science and practice of designing and producing maps.",
+        defEs: "",
+        example: "Modern cartography uses GIS layers instead of hand-drawn ink."
+      },
+      "Scale": {
+        es: "",
+        def: "The ratio of distance on a map to the actual distance on the ground; also refers to the level of analysis (local, regional, global).",
+        defEs: "",
+        example: "A 1:24,000 scale map shows fine local detail; a 1:5,000,000 scale shows whole continents."
+      },
+      "Cartogram": {
+        es: "",
+        def: "A map that distorts the size of regions to display a variable, like population or GDP.",
+        defEs: "",
+        example: "A cartogram of the U.S. by population shows California ballooning while Wyoming shrinks."
+      },
+      "Reference map": {
+        es: "",
+        def: "A general-purpose map that shows the location of features such as cities, roads, and borders.",
+        defEs: "",
+        example: "A road atlas is a reference map."
+      },
+      "Thematic map": {
+        es: "",
+        def: "A map that displays a single theme or attribute, such as climate, language, or election results.",
+        defEs: "",
+        example: "An election map shaded by county is a thematic map."
+      },
+      "Isoline map": {
+        es: "",
+        def: "A thematic map using lines (isolines) to connect points of equal value, like elevation or temperature.",
+        defEs: "",
+        example: "A weather map of high-temperature isotherms is an isoline map."
+      },
+      "Dot density map": {
+        es: "",
+        def: "A thematic map using dots, each representing a fixed quantity, to show distribution patterns.",
+        defEs: "",
+        example: "A dot density map of U.S. dairy farms reveals heavy clustering in Wisconsin."
+      },
+      "Cartographic scale": {
+        es: "",
+        def: "The ratio of map distance to ground distance — a property of the map itself, distinct from scale of analysis.",
+        defEs: "",
+        example: "A 1:24,000 USGS topo map has a much larger cartographic scale than a 1:1,000,000 wall map."
+      },
+      "GPS": {
+        es: "",
+        def: "Global Positioning System — a satellite-based system that calculates absolute location through signal triangulation.",
+        defEs: "",
+        example: "Smartphones use GPS to plot turn-by-turn directions."
+      },
+      "Five Themes of Geography": {
+        es: "",
+        def: "A framework for organizing geographic inquiry: location, place, region, movement, and human-environment interaction.",
+        defEs: "",
+        example: "Teachers often use the Five Themes to introduce AP HUG."
+      },
+      "Possibilism": {
+        es: "",
+        def: "The view that the physical environment sets limits but humans can choose among many possible responses.",
+        defEs: "",
+        example: "Possibilism explains how Amsterdam thrives below sea level using engineered dikes."
+      },
+      "Environmental determinism": {
+        es: "",
+        def: "The discredited view that physical environment dictates human cultural and economic outcomes.",
+        defEs: "",
+        example: "19th-century environmental determinism wrongly claimed climate explained which countries prospered."
+      },
+      "Sequent occupance": {
+        es: "",
+        def: "The layered cultural traces left by successive groups occupying the same place.",
+        defEs: "",
+        example: "Mexico City's Zócalo shows sequent occupance — Aztec, colonial Spanish, and modern Mexican layers."
+      },
+      "Cultural landscape": {
+        es: "",
+        def: "The visible imprint of human activity on a place — buildings, fields, signs, roads.",
+        defEs: "",
+        example: "A New England town's white-steeple churches and stone walls form a distinctive cultural landscape."
+      },
+      "Friction of distance": {
+        es: "",
+        def: "The cost or difficulty that distance imposes on movement and interaction.",
+        defEs: "",
+        example: "Friction of distance is why a Texas town interacts more with Dallas than with New York."
+      },
+      "Gravity model": {
+        es: "",
+        def: "A model predicting interaction between two places based on their populations and distance — bigger and closer means more interaction.",
+        defEs: "",
+        example: "Retailers use gravity-model math to predict store catchment areas."
+      },
+      "Mental map": {
+        es: "",
+        def: "A person's internal mental image of a place, including features and spatial relationships.",
+        defEs: "",
+        example: "A student's hand-drawn mental map of campus reveals which buildings feel central."
+      },
+      "Toponym": {
+        es: "",
+        def: "The name given to a place, often revealing cultural or historical influences.",
+        defEs: "",
+        example: "The toponym 'Los Angeles' reflects Spanish colonial heritage in California."
+      },
+      "Hearth": {
+        es: "",
+        def: "The origin point of an innovation, idea, or cultural trait that then diffuses outward.",
+        defEs: "",
+        example: "The Fertile Crescent is a hearth of agriculture; Memphis is a hearth of rock 'n' roll."
+      },
+      "Sense of place": {
+        es: "",
+        def: "The emotional attachment and meaning people associate with a particular location.",
+        defEs: "",
+        example: "Many New Yorkers describe a strong sense of place tied to their neighborhood."
+      },
+      "Built environment": {
+        es: "",
+        def: "All human-made structures and spaces — buildings, roads, parks, infrastructure.",
+        defEs: "",
+        example: "Suburban Phoenix shows a built environment shaped almost entirely by the automobile."
+      },
+      "Spatial association": {
+        es: "",
+        def: "A relationship between two phenomena that share similar geographic distributions.",
+        defEs: "",
+        example: "Cancer rates and pollution levels show strong spatial association in some regions."
+      },
+      "Pattern": {
+        es: "",
+        def: "How features are arranged in space — clustered, dispersed, linear, or random.",
+        defEs: "",
+        example: "Walmart's distribution centers form a clustered pattern in the Midwest."
+      },
+      "Density": {
+        es: "",
+        def: "The frequency with which something occurs in a given area; a measure of spatial concentration.",
+        defEs: "",
+        example: "Manhattan's residential density is among the highest in the United States."
+      }
+    }
+  },
+  2: {
+    title: "Population & Migration",
+    icon: "👥",
+    vocab: {
+      "Demography": {
+        es: "",
+        def: "The statistical study of human populations, including size, structure, distribution, and change.",
+        defEs: "",
+        example: "Demography explains why Japan is shrinking while Niger is growing rapidly."
+      },
+      "Population pyramid": {
+        es: "",
+        def: "A graph that shows the age and sex distribution of a population, revealing growth trends and dependency.",
+        defEs: "",
+        example: "A population pyramid with a wide base indicates rapid growth and many young dependents."
+      },
+      "Dependency ratio": {
+        es: "",
+        def: "The ratio of non-working age people (under 15 and over 64) to working-age adults.",
+        defEs: "",
+        example: "Italy's high dependency ratio strains its pension and healthcare systems."
+      },
+      "Total fertility rate": {
+        es: "",
+        def: "The average number of children a woman is expected to have in her lifetime, given current birth rates.",
+        defEs: "",
+        example: "South Korea's total fertility rate fell below 1.0, the lowest in the world."
+      },
+      "Crude birth rate": {
+        es: "",
+        def: "The number of live births per 1,000 people in a population during one year.",
+        defEs: "",
+        example: "Niger's crude birth rate is among the highest globally at over 45."
+      },
+      "Crude death rate": {
+        es: "",
+        def: "The number of deaths per 1,000 people in a population during one year.",
+        defEs: "",
+        example: "A high crude death rate combined with a low birth rate signals an aging population."
+      },
+      "Natural increase rate": {
+        es: "",
+        def: "The percentage by which a population grows in a year, calculated by subtracting the death rate from the birth rate.",
+        defEs: "",
+        example: "If the birth rate is 22 and the death rate is 8, the natural increase rate is 1.4%."
+      },
+      "Demographic transition model": {
+        es: "",
+        def: "A four- or five-stage model showing how populations change as countries industrialize and modernize.",
+        defEs: "",
+        example: "Most developed countries have moved into Stage 4 of the demographic transition model."
+      },
+      "Malthusian theory": {
+        es: "",
+        def: "The argument that population grows exponentially while food supply grows arithmetically, leading to crisis.",
+        defEs: "",
+        example: "Critics say Malthusian theory underestimates technological gains like the Green Revolution."
+      },
+      "Push factor": {
+        es: "",
+        def: "A negative condition that drives people to leave their home region, such as war, famine, or unemployment.",
+        defEs: "",
+        example: "Civil war was a major push factor for Syrian migrants after 2011."
+      },
+      "Pull factor": {
+        es: "",
+        def: "A positive condition that attracts people to a new region, such as jobs, safety, or family reunification.",
+        defEs: "",
+        example: "Higher wages were a pull factor drawing Polish workers to the United Kingdom after EU expansion."
+      },
+      "Forced migration": {
+        es: "",
+        def: "Movement of people compelled by external pressures such as conflict, persecution, or environmental disaster.",
+        defEs: "",
+        example: "The transatlantic slave trade is the largest example of forced migration in history."
+      },
+      "Voluntary migration": {
+        es: "",
+        def: "Movement chosen freely by migrants seeking better opportunities or living conditions.",
+        defEs: "",
+        example: "A software engineer relocating from India to Canada for a tech job is voluntary migration."
+      },
+      "Refugee": {
+        es: "",
+        def: "A person who has been forced to flee their country to escape war, violence, or persecution.",
+        defEs: "",
+        example: "The UN recognized millions of Ukrainian refugees following Russia's 2022 invasion."
+      },
+      "Brain drain": {
+        es: "",
+        def: "The emigration of highly educated or skilled workers from a country, weakening its workforce.",
+        defEs: "",
+        example: "Many Caribbean nations experience brain drain when nurses leave for U.S. hospitals."
+      },
+      "Remittance": {
+        es: "",
+        def: "Money that migrants send back to family members in their country of origin.",
+        defEs: "",
+        example: "Remittances make up nearly a quarter of the Philippines' national income."
+      },
+      "Carrying capacity": {
+        es: "",
+        def: "The maximum population an environment can sustainably support given resources and technology.",
+        defEs: "",
+        example: "Malthus argued food supply sets the carrying capacity of human populations."
+      },
+      "Arithmetic density": {
+        es: "",
+        def: "Total population divided by total land area — the simplest measure of how crowded a country is.",
+        defEs: "",
+        example: "Bangladesh has one of the world's highest arithmetic densities at over 1,200 people per square kilometer."
+      },
+      "Physiological density": {
+        es: "",
+        def: "Population divided by arable (farmable) land — a measure of food-supply pressure.",
+        defEs: "",
+        example: "Egypt's physiological density is extremely high because most of the country is desert."
+      },
+      "Agricultural density": {
+        es: "",
+        def: "Number of farmers per unit of arable land — a measure of farming efficiency.",
+        defEs: "",
+        example: "Low agricultural density in the U.S. signals highly mechanized commercial farming."
+      },
+      "Doubling time": {
+        es: "",
+        def: "The number of years it takes a population to double at its current growth rate.",
+        defEs: "",
+        example: "A natural increase rate of 1.4% gives a doubling time of about 50 years."
+      },
+      "Replacement-level fertility": {
+        es: "",
+        def: "The TFR (about 2.1) at which a population exactly replaces itself over time.",
+        defEs: "",
+        example: "Most of Western Europe has a TFR below replacement-level fertility."
+      },
+      "Life expectancy": {
+        es: "",
+        def: "The average number of years a newborn can expect to live given current mortality rates.",
+        defEs: "",
+        example: "Japan's life expectancy of about 84 years is among the highest in the world."
+      },
+      "Infant mortality rate": {
+        es: "",
+        def: "The number of children under one year old who die per 1,000 live births annually.",
+        defEs: "",
+        example: "A high infant mortality rate often signals poor healthcare and sanitation."
+      },
+      "Boserup theory": {
+        es: "",
+        def: "The argument that population pressure drives agricultural innovation, contradicting Malthus.",
+        defEs: "",
+        example: "The Green Revolution is sometimes cited as a Boserupian success story."
+      },
+      "Epidemiological transition": {
+        es: "",
+        def: "The shift in leading causes of death from infectious to chronic diseases as countries develop.",
+        defEs: "",
+        example: "Stage 4 of the epidemiological transition features heart disease and cancer as top killers."
+      },
+      "Pro-natalist policy": {
+        es: "",
+        def: "A government policy that encourages families to have more children.",
+        defEs: "",
+        example: "France's tax breaks and parental leave are pro-natalist policies."
+      },
+      "Anti-natalist policy": {
+        es: "",
+        def: "A government policy that discourages high birth rates.",
+        defEs: "",
+        example: "China's one-child policy (1979–2015) was an extreme anti-natalist policy."
+      },
+      "Demographic momentum": {
+        es: "",
+        def: "The continued growth of a population after fertility rates have fallen, due to a young age structure.",
+        defEs: "",
+        example: "India's demographic momentum will keep its population growing for decades despite a falling TFR."
+      },
+      "Aging population": {
+        es: "",
+        def: "A population with a large and growing share of elderly residents, often straining pensions and healthcare.",
+        defEs: "",
+        example: "Italy and Japan are facing the strain of rapidly aging populations."
+      },
+      "Chain migration": {
+        es: "",
+        def: "Migration in which migrants follow earlier movers — typically family members — to the same destination.",
+        defEs: "",
+        example: "Chain migration explains Italian-American clusters in cities like Boston and Philadelphia."
+      },
+      "Step migration": {
+        es: "",
+        def: "A migration pattern in which migrants move in stages, often from village to town to large city.",
+        defEs: "",
+        example: "Many Latin American migrants move from rural areas to regional cities to capitals via step migration."
+      },
+      "Internal migration": {
+        es: "",
+        def: "Migration within the same country, such as moving from one state to another.",
+        defEs: "",
+        example: "Americans moving from the Rust Belt to the Sun Belt is internal migration."
+      },
+      "Intervening obstacle": {
+        es: "",
+        def: "A barrier — physical, political, or economic — that hinders migration.",
+        defEs: "",
+        example: "Strict border enforcement is an intervening obstacle for migrants."
+      },
+      "Intervening opportunity": {
+        es: "",
+        def: "An attractive opportunity nearer than the original destination, redirecting migration.",
+        defEs: "",
+        example: "A migrant heading to Chicago might stop in Memphis if a job opportunity appears there — an intervening opportunity."
+      },
+      "Ravenstein's laws": {
+        es: "",
+        def: "19th-century geographer E.G. Ravenstein's empirical patterns of migration, including step migration and counterstreams.",
+        defEs: "",
+        example: "Ravenstein's laws form the foundation of modern migration theory."
+      },
+      "Zelinsky's mobility transition": {
+        es: "",
+        def: "A model linking migration patterns to a country's stage of demographic transition.",
+        defEs: "",
+        example: "Stage 2 countries are large migrant senders; Stage 4 countries are migrant receivers — Zelinsky's pattern."
+      },
+      "Net migration": {
+        es: "",
+        def: "Immigration minus emigration — positive when more people enter than leave.",
+        defEs: "",
+        example: "Canada's net migration is strongly positive due to active immigration policy."
+      },
+      "IDP": {
+        es: "",
+        def: "Internally Displaced Person — someone forced from their home but still inside their own country.",
+        defEs: "",
+        example: "Sudan's civil war has created millions of IDPs."
+      },
+      "Asylum seeker": {
+        es: "",
+        def: "A migrant requesting protection in another country before being legally classified as a refugee.",
+        defEs: "",
+        example: "Asylum seekers from Venezuela have surged in U.S. immigration courts."
+      },
+      "Guest worker": {
+        es: "",
+        def: "A migrant laborer with temporary work authorization, often expected to return home.",
+        defEs: "",
+        example: "Germany's mid-20th-century guest worker program brought millions of Turkish workers."
+      },
+      "Counterurbanization": {
+        es: "",
+        def: "The movement of people from urban areas back to rural or smaller-town areas.",
+        defEs: "",
+        example: "Some U.S. workers practiced counterurbanization during the COVID-19 pandemic."
+      },
+      "Cohort": {
+        es: "",
+        def: "A group of people sharing a defining demographic event, like being born in the same year.",
+        defEs: "",
+        example: "The 1960 birth cohort retired in the early 2020s."
+      },
+      "Baby boom": {
+        es: "",
+        def: "A sharp, sustained rise in birth rates — most famously in the U.S. between 1946 and 1964.",
+        defEs: "",
+        example: "The post-WWII baby boom reshaped U.S. schools, suburbs, and now Social Security."
+      },
+      "Rural-to-urban migration": {
+        es: "",
+        def: "Movement of people from countryside to cities, a defining feature of industrializing economies.",
+        defEs: "",
+        example: "China's rural-to-urban migration since 1980 is the largest in human history."
+      }
+    }
+  },
+  3: {
+    title: "Cultural Patterns",
+    icon: "🎭",
+    vocab: {
+      "Culture": {
+        es: "",
+        def: "The shared beliefs, practices, language, and material objects that define a group of people.",
+        defEs: "",
+        example: "Culture is transmitted across generations through stories, food, and ritual."
+      },
+      "Cultural trait": {
+        es: "",
+        def: "A single attribute of a culture, such as a specific custom, food, or word.",
+        defEs: "",
+        example: "Eating with chopsticks is a cultural trait shared across much of East Asia."
+      },
+      "Folk culture": {
+        es: "",
+        def: "Traditional practices of small, often rural communities that change slowly and reinforce local identity.",
+        defEs: "",
+        example: "Amish quilting traditions are an example of folk culture in Pennsylvania."
+      },
+      "Popular culture": {
+        es: "",
+        def: "Widespread cultural practices spread rapidly through media and consumer markets across societies.",
+        defEs: "",
+        example: "K-pop is a popular culture phenomenon that spread globally through streaming platforms."
+      },
+      "Cultural diffusion": {
+        es: "",
+        def: "The spread of cultural ideas, practices, or innovations from their hearth to other regions.",
+        defEs: "",
+        example: "The cultural diffusion of yoga from India now reaches studios on every continent."
+      },
+      "Hierarchical diffusion": {
+        es: "",
+        def: "The spread of an idea from powerful or influential people, places, or institutions to others.",
+        defEs: "",
+        example: "Fashion trends often spread by hierarchical diffusion from celebrities to the public."
+      },
+      "Contagious diffusion": {
+        es: "",
+        def: "The rapid, widespread spread of an idea or trait through a population, like a virus.",
+        defEs: "",
+        example: "Viral TikTok dances are an example of contagious diffusion."
+      },
+      "Relocation diffusion": {
+        es: "",
+        def: "The spread of cultural traits through the physical movement of people from one place to another.",
+        defEs: "",
+        example: "Italian immigrants spread pizza through relocation diffusion when they settled in U.S. cities."
+      },
+      "Lingua franca": {
+        es: "",
+        def: "A common language adopted by speakers of different native languages to enable communication.",
+        defEs: "",
+        example: "English serves as the lingua franca of international air traffic control."
+      },
+      "Universalizing religion": {
+        es: "",
+        def: "A religion that actively seeks converts and claims global truth, such as Christianity, Islam, and Buddhism.",
+        defEs: "",
+        example: "Missionary work is a defining activity of universalizing religions."
+      },
+      "Ethnic religion": {
+        es: "",
+        def: "A religion closely tied to a particular ethnic group or geographic region and rarely seeking converts.",
+        defEs: "",
+        example: "Hinduism and Judaism are ethnic religions with deep ties to specific cultures."
+      },
+      "Syncretism": {
+        es: "",
+        def: "The blending of two or more cultural or religious traditions into a new combined form.",
+        defEs: "",
+        example: "Día de los Muertos shows syncretism between Indigenous Mexican rituals and Catholic All Saints' Day."
+      },
+      "Acculturation": {
+        es: "",
+        def: "The process by which a group adopts traits of another culture while keeping its own.",
+        defEs: "",
+        example: "First-generation immigrant teens often experience acculturation as they balance two identities."
+      },
+      "Assimilation": {
+        es: "",
+        def: "The process by which a minority group fully adopts the dominant culture, losing distinct traits.",
+        defEs: "",
+        example: "Some early 20th-century immigrants assimilated by changing surnames and abandoning native languages."
+      },
+      "Indigenous": {
+        es: "",
+        def: "Originating in or native to a particular region, often referring to peoples present before colonization.",
+        defEs: "",
+        example: "Indigenous communities of the Andes have farmed potatoes for thousands of years."
+      },
+      "Secularism": {
+        es: "",
+        def: "The principle of separating religion from political and public life.",
+        defEs: "",
+        example: "France's policy of laïcité is a strong example of secularism in education."
+      },
+      "Stimulus diffusion": {
+        es: "",
+        def: "Diffusion in which the underlying idea spreads but is changed in the new place.",
+        defEs: "",
+        example: "McDonald's selling a McAloo Tikki burger in India is stimulus diffusion."
+      },
+      "Expansion diffusion": {
+        es: "",
+        def: "The umbrella category covering hierarchical, contagious, and stimulus diffusion — spread without people relocating.",
+        defEs: "",
+        example: "A viral meme is expansion diffusion across a population."
+      },
+      "Cultural hearth": {
+        es: "",
+        def: "A region where a culture or innovation originated before spreading outward.",
+        defEs: "",
+        example: "The Indus Valley is a cultural hearth of Hindu traditions."
+      },
+      "Material culture": {
+        es: "",
+        def: "The physical objects produced and used by a culture — tools, clothing, food, architecture.",
+        defEs: "",
+        example: "Pottery shards are key evidence of ancient material culture."
+      },
+      "Nonmaterial culture": {
+        es: "",
+        def: "A culture's ideas, beliefs, values, language, and norms — anything not physical.",
+        defEs: "",
+        example: "Religious beliefs are a defining element of nonmaterial culture."
+      },
+      "Multiculturalism": {
+        es: "",
+        def: "A policy or social philosophy promoting the coexistence of multiple distinct cultural groups.",
+        defEs: "",
+        example: "Canada's multiculturalism policy formally recognizes diverse cultural identities."
+      },
+      "Ethnicity": {
+        es: "",
+        def: "Identity based on shared ancestry, culture, language, or national origin.",
+        defEs: "",
+        example: "The U.S. Census distinguishes Hispanic ethnicity from racial categories."
+      },
+      "Ethnocentrism": {
+        es: "",
+        def: "Judging another culture using the standards of one's own — typically negatively.",
+        defEs: "",
+        example: "Early colonial accounts of Indigenous societies were heavily ethnocentric."
+      },
+      "Cultural relativism": {
+        es: "",
+        def: "Evaluating a culture by its own standards rather than by outsiders' standards.",
+        defEs: "",
+        example: "Anthropologists practice cultural relativism when studying religious rituals."
+      },
+      "Branch": {
+        es: "",
+        def: "A large division of a religion, such as Sunni and Shia within Islam.",
+        defEs: "",
+        example: "Christianity's three major branches are Catholic, Protestant, and Orthodox."
+      },
+      "Denomination": {
+        es: "",
+        def: "A subdivision of a religious branch, like Baptist or Methodist within Protestant Christianity.",
+        defEs: "",
+        example: "U.S. Christianity includes hundreds of Protestant denominations."
+      },
+      "Christianity": {
+        es: "",
+        def: "The world's largest universalizing religion, centered on Jesus Christ; about 2.4 billion adherents.",
+        defEs: "",
+        example: "Christianity's three branches — Catholic, Protestant, Orthodox — diffused globally through colonialism."
+      },
+      "Islam": {
+        es: "",
+        def: "The world's second-largest universalizing religion, founded by Muhammad in 7th-century Arabia; about 1.9 billion adherents.",
+        defEs: "",
+        example: "Islam diffused rapidly along trade routes from Arabia to West Africa, South Asia, and Southeast Asia."
+      },
+      "Buddhism": {
+        es: "",
+        def: "A universalizing religion originating in 5th-century BCE India, focused on liberation from suffering.",
+        defEs: "",
+        example: "Buddhism spread along the Silk Road into China, Japan, and Southeast Asia."
+      },
+      "Hinduism": {
+        es: "",
+        def: "The world's largest ethnic religion, rooted in the Indian subcontinent; about 1.2 billion adherents.",
+        defEs: "",
+        example: "Hinduism's deep ties to India make it a textbook ethnic religion."
+      },
+      "Judaism": {
+        es: "",
+        def: "An ethnic religion originating in the ancient Near East; the foundational tradition of Jewish identity.",
+        defEs: "",
+        example: "Judaism's diaspora spread Jewish communities across Europe, the Americas, and beyond."
+      },
+      "Animism": {
+        es: "",
+        def: "The belief that natural objects, places, and creatures possess a spiritual essence.",
+        defEs: "",
+        example: "Many Indigenous African and Native American religions include animist beliefs."
+      },
+      "Diaspora": {
+        es: "",
+        def: "The dispersion of a people from their original homeland to many parts of the world.",
+        defEs: "",
+        example: "The Jewish diaspora and the African diaspora are two of the most studied."
+      },
+      "Pidgin": {
+        es: "",
+        def: "A simplified language that develops to enable communication between speakers of different languages.",
+        defEs: "",
+        example: "Trade pidgins emerged on West African coasts during the colonial era."
+      },
+      "Creole": {
+        es: "",
+        def: "A pidgin that becomes the native language of a new generation, gaining full grammar.",
+        defEs: "",
+        example: "Haitian Creole evolved from a French-based pidgin into a fully developed creole."
+      },
+      "Dialect": {
+        es: "",
+        def: "A regional or social variety of a language, distinguished by vocabulary, grammar, or pronunciation.",
+        defEs: "",
+        example: "Appalachian English is a dialect of American English."
+      },
+      "Standard language": {
+        es: "",
+        def: "The form of a language a country adopts as official for government, education, and media.",
+        defEs: "",
+        example: "Mandarin Putonghua is the standard language of mainland China."
+      },
+      "Isogloss": {
+        es: "",
+        def: "A boundary line on a map separating different linguistic features, like dialect borders.",
+        defEs: "",
+        example: "Isoglosses across the U.S. mark words like 'soda,' 'pop,' and 'coke.'"
+      },
+      "Fundamentalism": {
+        es: "",
+        def: "A movement that returns to strict, literal interpretations of religious texts and traditions.",
+        defEs: "",
+        example: "Religious fundamentalist movements have shaped politics in many regions."
+      },
+      "Sacred space": {
+        es: "",
+        def: "A place that holds special religious significance and may attract pilgrims or rituals.",
+        defEs: "",
+        example: "Mecca is the sacred space at the heart of Islam."
+      },
+      "Pilgrimage": {
+        es: "",
+        def: "A religious journey to a sacred site as an act of devotion.",
+        defEs: "",
+        example: "The Hajj to Mecca is one of Islam's Five Pillars and the largest annual pilgrimage."
+      },
+      "Folkways": {
+        es: "",
+        def: "Mild, informal cultural norms governing everyday behavior.",
+        defEs: "",
+        example: "Standing facing the door in an elevator is a folkway, not a law."
+      },
+      "Mores": {
+        es: "",
+        def: "Strong cultural norms whose violation triggers serious social disapproval.",
+        defEs: "",
+        example: "Public drunkenness violates mores in many religious communities."
+      },
+      "Taboo": {
+        es: "",
+        def: "A cultural prohibition against a behavior, food, or topic.",
+        defEs: "",
+        example: "Eating beef is taboo in Hindu culture."
+      },
+      "Cultural appropriation": {
+        es: "",
+        def: "The adoption of elements of one culture by members of another, often controversially when power is unequal.",
+        defEs: "",
+        example: "Disputes over cultural appropriation arise around fashion, music, and language."
+      },
+      "Cultural imperialism": {
+        es: "",
+        def: "The promotion of a dominant culture's values and goods over local cultures, often through media.",
+        defEs: "",
+        example: "Critics see Hollywood's global dominance as cultural imperialism."
+      }
+    }
+  },
+  4: {
+    title: "Political Patterns",
+    icon: "🏛️",
+    vocab: {
+      "Sovereignty": {
+        es: "",
+        def: "A government's recognized authority to control its territory and make laws without outside interference.",
+        defEs: "",
+        example: "International law treats sovereignty as the foundation of statehood."
+      },
+      "State": {
+        es: "",
+        def: "A politically organized territory with permanent population, defined borders, and recognized sovereignty.",
+        defEs: "",
+        example: "Brazil is a state; California is not, though it is sometimes called one informally."
+      },
+      "Nation": {
+        es: "",
+        def: "A group of people with shared culture, language, history, or identity, regardless of political borders.",
+        defEs: "",
+        example: "The Kurds are a nation spread across Turkey, Iraq, Iran, and Syria."
+      },
+      "Nation-state": {
+        es: "",
+        def: "A state whose borders closely match those of a single dominant nation or cultural group.",
+        defEs: "",
+        example: "Japan is often cited as a near-perfect example of a nation-state."
+      },
+      "Multi-state nation": {
+        es: "",
+        def: "A single nation whose people live across multiple states.",
+        defEs: "",
+        example: "The Korean nation forms a multi-state nation across North Korea and South Korea."
+      },
+      "Stateless nation": {
+        es: "",
+        def: "A nation that has no internationally recognized sovereign territory of its own.",
+        defEs: "",
+        example: "The Palestinians are often described as a stateless nation."
+      },
+      "Unitary state": {
+        es: "",
+        def: "A state where most political power rests with the central government rather than regional units.",
+        defEs: "",
+        example: "France operates as a unitary state, with key decisions made in Paris."
+      },
+      "Federal state": {
+        es: "",
+        def: "A state where political power is shared between a national government and regional units like states or provinces.",
+        defEs: "",
+        example: "Germany is a federal state where Länder hold significant powers."
+      },
+      "Devolution": {
+        es: "",
+        def: "The transfer of political authority from a central government to regional or local governments.",
+        defEs: "",
+        example: "Scotland gained tax and education powers through devolution from the United Kingdom."
+      },
+      "Supranationalism": {
+        es: "",
+        def: "Cooperation among states through a larger organization that exercises authority over members.",
+        defEs: "",
+        example: "The European Union is a leading example of supranationalism."
+      },
+      "Gerrymandering": {
+        es: "",
+        def: "The redrawing of voting district boundaries to favor a particular political party or group.",
+        defEs: "",
+        example: "Gerrymandering can produce oddly shaped districts that ignore communities of interest."
+      },
+      "Centripetal force": {
+        es: "",
+        def: "A factor that unifies a state, such as shared language, common enemy, or strong national identity.",
+        defEs: "",
+        example: "A common currency can act as a centripetal force in a federal union."
+      },
+      "Centrifugal force": {
+        es: "",
+        def: "A factor that divides a state, such as ethnic conflict, religious tension, or uneven development.",
+        defEs: "",
+        example: "Linguistic divisions act as centrifugal forces in Belgium between Flemish and Walloon regions."
+      },
+      "Balkanization": {
+        es: "",
+        def: "The fragmentation of a region into smaller, often hostile political units along ethnic or cultural lines.",
+        defEs: "",
+        example: "The breakup of Yugoslavia in the 1990s is the textbook case of balkanization."
+      },
+      "Irredentism": {
+        es: "",
+        def: "A political movement seeking to reclaim territory occupied by people who share an ethnic or cultural identity.",
+        defEs: "",
+        example: "Russia justified its 2014 annexation of Crimea using irredentist claims."
+      },
+      "EEZ": {
+        es: "",
+        def: "Exclusive Economic Zone — the area extending 200 nautical miles from a coastal state's shore where it controls marine resources.",
+        defEs: "",
+        example: "Disputes over fishing in the South China Sea center on overlapping EEZ claims."
+      },
+      "Compact state": {
+        es: "",
+        def: "A state with a roughly circular shape, minimizing internal distance and easing governance.",
+        defEs: "",
+        example: "Poland is a textbook compact state."
+      },
+      "Elongated state": {
+        es: "",
+        def: "A long, narrow state, often with communication and integration challenges.",
+        defEs: "",
+        example: "Chile, stretching over 2,600 miles, is the classic elongated state."
+      },
+      "Prorupted state": {
+        es: "",
+        def: "A state with a long extension protruding from its main body.",
+        defEs: "",
+        example: "Thailand is prorupted — a long peninsula extends south from its main territory."
+      },
+      "Perforated state": {
+        es: "",
+        def: "A state completely surrounding another sovereign state.",
+        defEs: "",
+        example: "South Africa, which surrounds Lesotho, is perforated."
+      },
+      "Fragmented state": {
+        es: "",
+        def: "A state divided into separate pieces by water or other countries.",
+        defEs: "",
+        example: "Indonesia, spread across thousands of islands, is fragmented."
+      },
+      "Landlocked state": {
+        es: "",
+        def: "A state with no direct access to a sea coast, making trade more dependent on neighbors.",
+        defEs: "",
+        example: "Bolivia and Switzerland are landlocked states."
+      },
+      "Antecedent boundary": {
+        es: "",
+        def: "A boundary drawn before the cultural landscape developed.",
+        defEs: "",
+        example: "Much of the U.S.-Canada border along the 49th parallel is antecedent."
+      },
+      "Subsequent boundary": {
+        es: "",
+        def: "A boundary drawn after a cultural landscape took shape, often along ethnic or linguistic lines.",
+        defEs: "",
+        example: "The border between Northern Ireland and Ireland is largely subsequent."
+      },
+      "Superimposed boundary": {
+        es: "",
+        def: "A boundary forced on a cultural landscape by an outside power, often ignoring local culture.",
+        defEs: "",
+        example: "Many African colonial borders are superimposed."
+      },
+      "Relict boundary": {
+        es: "",
+        def: "A former boundary that no longer functions politically but remains visible in the landscape.",
+        defEs: "",
+        example: "The line of the Berlin Wall is a relict boundary still traced through the city."
+      },
+      "Heartland Theory": {
+        es: "",
+        def: "Mackinder's 1904 theory: whoever controls the Eurasian heartland controls the world.",
+        defEs: "",
+        example: "Heartland Theory shaped early 20th-century strategic thinking about Russia."
+      },
+      "Rimland Theory": {
+        es: "",
+        def: "Spykman's 1944 theory: whoever controls the coastal arc of Eurasia (the rimland) controls global trade and power.",
+        defEs: "",
+        example: "U.S. Cold War containment policy followed Rimland Theory."
+      },
+      "Geopolitics": {
+        es: "",
+        def: "The study of how geography shapes political power and international relations.",
+        defEs: "",
+        example: "Geopolitics analyzes why the South China Sea is so contested."
+      },
+      "Enclave": {
+        es: "",
+        def: "A territory entirely surrounded by another state's territory.",
+        defEs: "",
+        example: "Vatican City is an enclave inside Rome."
+      },
+      "Exclave": {
+        es: "",
+        def: "A part of a state geographically separated from the main territory by other countries.",
+        defEs: "",
+        example: "Alaska is a U.S. exclave from the perspective of the lower 48."
+      },
+      "Colonialism": {
+        es: "",
+        def: "The practice of one state establishing settlements and control in another territory.",
+        defEs: "",
+        example: "European colonialism reshaped political maps from the 1500s through the 1900s."
+      },
+      "Imperialism": {
+        es: "",
+        def: "The broader policy of extending a state's power through diplomacy, military force, or economic control.",
+        defEs: "",
+        example: "British imperialism extended influence even where formal colonies did not exist."
+      },
+      "Decolonization": {
+        es: "",
+        def: "The process by which colonized peoples gain independence from colonial powers.",
+        defEs: "",
+        example: "Most African states achieved decolonization between 1957 and 1980."
+      },
+      "Self-determination": {
+        es: "",
+        def: "The principle that peoples have the right to determine their own political status.",
+        defEs: "",
+        example: "Self-determination guided the breakup of the Soviet Union into independent states."
+      },
+      "Choke point": {
+        es: "",
+        def: "A narrow strategic passage that controls movement, often by sea.",
+        defEs: "",
+        example: "The Strait of Hormuz is a choke point for global oil shipments."
+      },
+      "Buffer state": {
+        es: "",
+        def: "A small state lying between two rival powers, reducing direct conflict.",
+        defEs: "",
+        example: "Mongolia served as a buffer state between Russia and China during the Cold War."
+      },
+      "Berlin Conference": {
+        es: "",
+        def: "The 1884–85 meeting at which European powers divided Africa among themselves.",
+        defEs: "",
+        example: "The Berlin Conference drew superimposed borders that still cause conflict today."
+      },
+      "Frontier": {
+        es: "",
+        def: "A zone where political control is contested or weakly defined, in contrast to a clear-cut boundary.",
+        defEs: "",
+        example: "The U.S. western frontier in the 1800s was zone, not a line."
+      },
+      "Apartheid": {
+        es: "",
+        def: "South Africa's 1948–94 system of legalized racial segregation and political exclusion.",
+        defEs: "",
+        example: "Apartheid produced one of the world's starkest separations of urban and rural land use."
+      },
+      "Annexation": {
+        es: "",
+        def: "A state's incorporation of new territory.",
+        defEs: "",
+        example: "Russia's 2014 annexation of Crimea was internationally disputed."
+      },
+      "Ethnic cleansing": {
+        es: "",
+        def: "The forced removal of an ethnic group from a territory through expulsion, violence, or worse.",
+        defEs: "",
+        example: "Ethnic cleansing during the Yugoslav wars displaced hundreds of thousands."
+      },
+      "Genocide": {
+        es: "",
+        def: "The deliberate, systematic destruction of an ethnic, national, or religious group.",
+        defEs: "",
+        example: "The 1994 Rwandan genocide killed an estimated 800,000 people in 100 days."
+      },
+      "NATO": {
+        es: "",
+        def: "North Atlantic Treaty Organization — a 32-member political and military alliance.",
+        defEs: "",
+        example: "NATO expanded eastward after the Cold War, prompting Russian objections."
+      }
+    }
+  },
+  5: {
+    title: "Agriculture & Rural Land Use",
+    icon: "🌾",
+    vocab: {
+      "Subsistence agriculture": {
+        es: "",
+        def: "Farming intended primarily to feed the farmer's household rather than to sell products in markets.",
+        defEs: "",
+        example: "Many smallholder farms in sub-Saharan Africa practice subsistence agriculture."
+      },
+      "Commercial agriculture": {
+        es: "",
+        def: "Farming designed to produce crops or livestock for sale in markets, often on a large scale.",
+        defEs: "",
+        example: "U.S. corn production is overwhelmingly commercial agriculture sold to processors."
+      },
+      "Intensive agriculture": {
+        es: "",
+        def: "Farming that uses high inputs of labor, capital, or chemicals to maximize output on a small area of land.",
+        defEs: "",
+        example: "Rice paddies in Southeast Asia rely on intensive agriculture and skilled hand labor."
+      },
+      "Extensive agriculture": {
+        es: "",
+        def: "Farming that uses low inputs and large land areas, such as ranching or shifting cultivation.",
+        defEs: "",
+        example: "Cattle ranching across the Australian Outback is extensive agriculture."
+      },
+      "Agribusiness": {
+        es: "",
+        def: "The system of large-scale commercial farming, including production, processing, and distribution.",
+        defEs: "",
+        example: "Agribusiness firms like ADM and Cargill dominate global grain markets."
+      },
+      "Monoculture": {
+        es: "",
+        def: "The cultivation of a single crop on a large area of farmland year after year.",
+        defEs: "",
+        example: "Iowa's monoculture corn fields stretch to the horizon."
+      },
+      "Green Revolution": {
+        es: "",
+        def: "A mid-20th-century surge in crop yields driven by hybrid seeds, fertilizers, irrigation, and mechanization.",
+        defEs: "",
+        example: "Norman Borlaug's wheat varieties launched the Green Revolution in India and Mexico."
+      },
+      "GMO": {
+        es: "",
+        def: "Genetically Modified Organism — a plant or animal whose genetic material has been altered using biotechnology.",
+        defEs: "",
+        example: "Bt corn is a GMO engineered to resist insect pests."
+      },
+      "Slash-and-burn": {
+        es: "",
+        def: "An agricultural technique where vegetation is cut and burned to clear fields and add nutrients to the soil.",
+        defEs: "",
+        example: "Slash-and-burn farming in the Amazon rainforest contributes to deforestation."
+      },
+      "Transhumance": {
+        es: "",
+        def: "The seasonal movement of livestock between mountain pastures and lowland fields.",
+        defEs: "",
+        example: "Sheep herders in the Alps practice transhumance every summer."
+      },
+      "Von Thünen model": {
+        es: "",
+        def: "A model that predicts agricultural land use around a market based on transportation costs and product perishability.",
+        defEs: "",
+        example: "The Von Thünen model places dairy near the city and grain farther out."
+      },
+      "Agricultural hearth": {
+        es: "",
+        def: "A region where the domestication of plants and animals first occurred.",
+        defEs: "",
+        example: "The Fertile Crescent is one of the world's earliest agricultural hearths."
+      },
+      "Columbian Exchange": {
+        es: "",
+        def: "The transfer of plants, animals, people, and diseases between the Old and New Worlds after 1492.",
+        defEs: "",
+        example: "Potatoes traveled from the Andes to Europe during the Columbian Exchange."
+      },
+      "Second agricultural revolution": {
+        es: "",
+        def: "The 17th–19th-century shift to mechanization, crop rotation, and selective breeding that boosted yields in Europe.",
+        defEs: "",
+        example: "The seed drill was a key invention of the second agricultural revolution."
+      },
+      "Third agricultural revolution": {
+        es: "",
+        def: "Another name for the Green Revolution, emphasizing biotechnology, mechanization, and industrial inputs.",
+        defEs: "",
+        example: "Genetic engineering belongs to the third agricultural revolution."
+      },
+      "Food desert": {
+        es: "",
+        def: "An area, often urban, where residents lack convenient access to affordable, nutritious food.",
+        defEs: "",
+        example: "South Side Chicago has documented food deserts where corner stores replace supermarkets."
+      },
+      "First Agricultural Revolution": {
+        es: "",
+        def: "The Neolithic-era domestication of plants and animals beginning about 10,000 BCE — the origin of farming.",
+        defEs: "",
+        example: "The First Agricultural Revolution allowed permanent settlements to replace nomadic life."
+      },
+      "Neolithic Revolution": {
+        es: "",
+        def: "Another name for the First Agricultural Revolution, when humans domesticated crops and livestock.",
+        defEs: "",
+        example: "The Neolithic Revolution began independently in several global hearths."
+      },
+      "Pastoral nomadism": {
+        es: "",
+        def: "A subsistence form of agriculture in which herders move livestock seasonally for pasture.",
+        defEs: "",
+        example: "Mongolian herders practice pastoral nomadism on the Central Asian steppe."
+      },
+      "Shifting cultivation": {
+        es: "",
+        def: "Subsistence farming in which farmers clear and farm a plot, then move on as fertility declines.",
+        defEs: "",
+        example: "Slash-and-burn is a common form of shifting cultivation in tropical rainforests."
+      },
+      "Intensive subsistence agriculture": {
+        es: "",
+        def: "Subsistence farming using high labor inputs on small plots, common in densely populated regions.",
+        defEs: "",
+        example: "Wet-rice paddies in Vietnam are intensive subsistence agriculture."
+      },
+      "Plantation agriculture": {
+        es: "",
+        def: "Large-scale commercial farming of one cash crop, typically in the tropics, often a colonial legacy.",
+        defEs: "",
+        example: "Caribbean sugar plantations were the foundation of colonial economies."
+      },
+      "Mediterranean agriculture": {
+        es: "",
+        def: "Farming in regions with hot, dry summers and mild, wet winters — grapes, olives, citrus.",
+        defEs: "",
+        example: "California, southern Spain, and Greece all practice Mediterranean agriculture."
+      },
+      "Mixed crop and livestock": {
+        es: "",
+        def: "Commercial farming combining grain growing with livestock raising on the same land.",
+        defEs: "",
+        example: "Iowa farms practicing corn-and-hog operations are mixed crop and livestock."
+      },
+      "Grain farming": {
+        es: "",
+        def: "Commercial farming of cereal grains, typically wheat, on a large mechanized scale.",
+        defEs: "",
+        example: "The North American Great Plains is the world's largest commercial grain farming region."
+      },
+      "Livestock ranching": {
+        es: "",
+        def: "Extensive commercial grazing on large land areas, often arid.",
+        defEs: "",
+        example: "Argentina's Pampas hosts some of the world's largest cattle ranching operations."
+      },
+      "Truck farming": {
+        es: "",
+        def: "Commercial farming of fruits and vegetables for distant urban markets.",
+        defEs: "",
+        example: "Florida's truck farms ship winter strawberries and tomatoes to northern cities."
+      },
+      "Dairy farming": {
+        es: "",
+        def: "Commercial farming centered on milk production for fluid milk or processed products.",
+        defEs: "",
+        example: "Wisconsin's dairy farming supplies cheese to the U.S. and beyond."
+      },
+      "Bid-rent theory": {
+        es: "",
+        def: "The theory that land use is determined by what activity can pay the highest rent for each location.",
+        defEs: "",
+        example: "Bid-rent theory predicts perishable, high-value crops near markets — and skyscrapers downtown."
+      },
+      "Carl Sauer": {
+        es: "",
+        def: "U.C. Berkeley geographer who identified agricultural hearths and the role of cultural diffusion in farming.",
+        defEs: "",
+        example: "Carl Sauer's work shaped how AP HUG describes the spread of crops across continents."
+      },
+      "Cash crop": {
+        es: "",
+        def: "A crop grown primarily to be sold for profit rather than consumed by the farmer.",
+        defEs: "",
+        example: "Coffee, tea, and cocoa are major cash crops in tropical countries."
+      },
+      "Long-lot survey": {
+        es: "",
+        def: "A land division producing long, narrow strips of land that touch a river or road.",
+        defEs: "",
+        example: "French settlers along the Mississippi and St. Lawrence rivers used long-lot surveys."
+      },
+      "Township and range": {
+        es: "",
+        def: "A grid land survey dividing land into 6-mile-square townships and 1-mile-square sections.",
+        defEs: "",
+        example: "Township-and-range produces the perfect square grid visible across the U.S. Midwest from above."
+      },
+      "Metes and bounds": {
+        es: "",
+        def: "A land survey using physical features and fixed points to describe boundaries.",
+        defEs: "",
+        example: "Pre-1785 American colonies used metes-and-bounds surveys."
+      },
+      "Desertification": {
+        es: "",
+        def: "The gradual transformation of fertile land into desert, often due to drought, deforestation, or overuse.",
+        defEs: "",
+        example: "Sahel desertification has displaced millions of farmers in West Africa."
+      },
+      "Sustainable agriculture": {
+        es: "",
+        def: "Farming designed to meet present needs without depleting soil, water, or biodiversity.",
+        defEs: "",
+        example: "Crop rotation and cover cropping are common sustainable agriculture practices."
+      },
+      "Food security": {
+        es: "",
+        def: "Reliable access to enough nutritious food for an active, healthy life.",
+        defEs: "",
+        example: "The UN tracks global food security through hunger and undernourishment indicators."
+      },
+      "Aquaculture": {
+        es: "",
+        def: "The farming of fish, shellfish, and aquatic plants in controlled environments.",
+        defEs: "",
+        example: "Norwegian salmon aquaculture is a major industry."
+      },
+      "Suitcase farm": {
+        es: "",
+        def: "A commercial farm where the operator does not live on the land but visits seasonally.",
+        defEs: "",
+        example: "Many Great Plains wheat farms are suitcase farms."
+      },
+      "Crop rotation": {
+        es: "",
+        def: "Planting different crops in the same field across seasons to maintain soil fertility.",
+        defEs: "",
+        example: "Rotating corn with soybeans replenishes nitrogen in Iowa fields."
+      },
+      "Double cropping": {
+        es: "",
+        def: "Growing two crops on the same land in a single year.",
+        defEs: "",
+        example: "Double cropping is common in subtropical regions with long growing seasons."
+      },
+      "Vegetative planting": {
+        es: "",
+        def: "Plant reproduction by cuttings or division, rather than from seed.",
+        defEs: "",
+        example: "Sugarcane is propagated by vegetative planting."
+      },
+      "Local food movement": {
+        es: "",
+        def: "A push to consume food grown nearby to reduce transport emissions and support local farms.",
+        defEs: "",
+        example: "Farmers' markets are emblematic of the local food movement."
+      },
+      "Organic agriculture": {
+        es: "",
+        def: "Farming without synthetic pesticides, fertilizers, GMOs, or irradiation.",
+        defEs: "",
+        example: "USDA-certified organic agriculture follows strict input rules."
+      },
+      "Fair trade": {
+        es: "",
+        def: "A movement ensuring producers in developing countries receive fair prices and decent working conditions.",
+        defEs: "",
+        example: "Fair trade coffee guarantees a price floor to small Ethiopian growers."
+      },
+      "Subsidies": {
+        es: "",
+        def: "Government payments to farmers that support production, prices, or income.",
+        defEs: "",
+        example: "U.S. corn subsidies have shaped land-use decisions across the Midwest for decades."
+      }
+    }
+  },
+  6: {
+    title: "Cities & Urban Land Use",
+    icon: "🏙️",
+    vocab: {
+      "Urbanization": {
+        es: "",
+        def: "The increase in the proportion of people living in cities compared to rural areas.",
+        defEs: "",
+        example: "China's rapid urbanization moved hundreds of millions to coastal megacities since 1980."
+      },
+      "Megacity": {
+        es: "",
+        def: "A metropolitan area with more than 10 million inhabitants.",
+        defEs: "",
+        example: "Tokyo, Delhi, and Lagos are among the world's largest megacities."
+      },
+      "World city": {
+        es: "",
+        def: "A city that exerts global economic, political, and cultural influence beyond its national borders.",
+        defEs: "",
+        example: "New York, London, and Hong Kong are classic world cities in financial networks."
+      },
+      "Central place theory": {
+        es: "",
+        def: "Walter Christaller's model explaining how cities of different sizes are spaced and ranked across a region.",
+        defEs: "",
+        example: "Central place theory predicts a regular pattern of small, medium, and large settlements."
+      },
+      "Primate city": {
+        es: "",
+        def: "A country's largest city, disproportionately bigger than the next-largest and dominating the urban hierarchy.",
+        defEs: "",
+        example: "Bangkok is the primate city of Thailand, dwarfing every other Thai city combined."
+      },
+      "Rank-size rule": {
+        es: "",
+        def: "A pattern where the population of a city is inversely proportional to its rank in the urban hierarchy.",
+        defEs: "",
+        example: "If the largest U.S. city has 8 million, the rank-size rule predicts the second has roughly 4 million."
+      },
+      "Gentrification": {
+        es: "",
+        def: "The process by which higher-income residents move into a lower-income neighborhood, raising property values and often displacing original residents.",
+        defEs: "",
+        example: "Gentrification transformed Brooklyn's Williamsburg neighborhood over two decades."
+      },
+      "Suburbanization": {
+        es: "",
+        def: "The movement of people from city centers to surrounding suburbs, often facilitated by automobiles.",
+        defEs: "",
+        example: "Post-World War II suburbanization created the modern American suburb."
+      },
+      "Edge city": {
+        es: "",
+        def: "A node of office, retail, and commercial development on the outskirts of a traditional city.",
+        defEs: "",
+        example: "Tysons Corner outside Washington, D.C. is a textbook edge city."
+      },
+      "Urban sprawl": {
+        es: "",
+        def: "The unplanned outward spread of low-density development across a metropolitan area.",
+        defEs: "",
+        example: "Phoenix is often cited for severe urban sprawl into desert lands."
+      },
+      "Redlining": {
+        es: "",
+        def: "The discriminatory practice of denying loans or insurance to residents of certain neighborhoods, often based on race.",
+        defEs: "",
+        example: "Federal redlining maps in the 1930s shaped wealth gaps still visible in U.S. cities today."
+      },
+      "Blockbusting": {
+        es: "",
+        def: "A real estate tactic of inducing white homeowners to sell at low prices by suggesting minority families are moving in.",
+        defEs: "",
+        example: "Blockbusting accelerated rapid racial turnover in Chicago neighborhoods during the 1960s."
+      },
+      "Concentric zone model": {
+        es: "",
+        def: "Burgess's model of urban land use with rings of distinct activity radiating from the central business district.",
+        defEs: "",
+        example: "The concentric zone model places factories near downtown and suburbs at the edge."
+      },
+      "Sector model": {
+        es: "",
+        def: "Hoyt's model of urban land use organized into wedge-shaped sectors extending from the city center.",
+        defEs: "",
+        example: "The sector model better explains transportation corridors than the concentric zone model."
+      },
+      "Multiple nuclei model": {
+        es: "",
+        def: "Harris and Ullman's model where a city has several centers of activity rather than a single CBD.",
+        defEs: "",
+        example: "Los Angeles fits the multiple nuclei model with separate downtowns for entertainment, finance, and ports."
+      },
+      "Smart growth": {
+        es: "",
+        def: "Urban planning that emphasizes compact, mixed-use, transit-friendly development to limit sprawl.",
+        defEs: "",
+        example: "Portland, Oregon's urban growth boundary is a flagship smart growth policy."
+      },
+      "CBD": {
+        es: "",
+        def: "Central Business District — a city's downtown commercial core with the highest land values.",
+        defEs: "",
+        example: "Manhattan's Midtown and Financial District are textbook CBD examples."
+      },
+      "Bid-rent theory (urban)": {
+        es: "",
+        def: "Urban land-use theory predicting that activities that benefit most from accessibility outbid for downtown locations.",
+        defEs: "",
+        example: "Bid-rent theory explains why banks and major retailers, not warehouses, occupy the CBD."
+      },
+      "Threshold": {
+        es: "",
+        def: "In Central Place Theory, the minimum population needed to support a service.",
+        defEs: "",
+        example: "A specialty cancer hospital has a much higher threshold than a corner gas station."
+      },
+      "Range": {
+        es: "",
+        def: "In Central Place Theory, the maximum distance people will travel to obtain a good or service.",
+        defEs: "",
+        example: "The range for a specialty surgery is much larger than for groceries."
+      },
+      "Hinterland": {
+        es: "",
+        def: "The market area surrounding a city or service node from which it draws customers.",
+        defEs: "",
+        example: "Cleveland's hinterland reaches across northeast Ohio."
+      },
+      "Galactic city model": {
+        es: "",
+        def: "A model of post-WWII U.S. cities organized around multiple peripheral nodes connected by ring roads.",
+        defEs: "",
+        example: "Atlanta and Dallas exemplify the galactic city model."
+      },
+      "Latin American city model": {
+        es: "",
+        def: "Griffin-Ford's model of Latin American cities — a CBD plus an elite spine, with squatter rings on the periphery.",
+        defEs: "",
+        example: "Mexico City's structure roughly fits the Latin American city model."
+      },
+      "Sub-Saharan African city model": {
+        es: "",
+        def: "A city model with three CBDs: colonial, traditional, and market, reflecting layered colonial history.",
+        defEs: "",
+        example: "Lagos shows multiple commercial cores fitting the Sub-Saharan model."
+      },
+      "Southeast Asian city model": {
+        es: "",
+        def: "McGee's model centered on a port zone instead of a single CBD, reflecting trade-based growth.",
+        defEs: "",
+        example: "Manila's port-centered organization fits the Southeast Asian city model."
+      },
+      "Disamenity zone": {
+        es: "",
+        def: "A poor, often dangerous area within Latin American cities, occupied by squatter settlements.",
+        defEs: "",
+        example: "Many Rio favelas are in disamenity zones up steep hillsides."
+      },
+      "Squatter settlement": {
+        es: "",
+        def: "Informal housing built without legal claim to the land, common on the urban periphery in developing countries.",
+        defEs: "",
+        example: "Mumbai's Dharavi is one of the world's largest squatter settlements."
+      },
+      "Favela": {
+        es: "",
+        def: "A Brazilian Portuguese term for squatter settlements, especially around Rio de Janeiro.",
+        defEs: "",
+        example: "Favelas climb the hillsides surrounding Rio's wealthier coastal districts."
+      },
+      "Megalopolis": {
+        es: "",
+        def: "A continuous network of metropolitan areas, like the U.S. Northeast Corridor.",
+        defEs: "",
+        example: "BosWash — Boston to Washington — is a famous American megalopolis."
+      },
+      "Conurbation": {
+        es: "",
+        def: "A region where multiple cities have grown together into a single urbanized area.",
+        defEs: "",
+        example: "The Ruhr Valley in Germany is a conurbation of formerly distinct industrial cities."
+      },
+      "Urban hierarchy": {
+        es: "",
+        def: "The ranking of cities by size and economic, political, or cultural influence.",
+        defEs: "",
+        example: "World cities sit atop the global urban hierarchy."
+      },
+      "Urban renewal": {
+        es: "",
+        def: "Government-led demolition and rebuilding of declining urban areas.",
+        defEs: "",
+        example: "Mid-20th-century urban renewal in U.S. cities often displaced minority communities."
+      },
+      "Zoning": {
+        es: "",
+        def: "Local government rules dividing a city into districts with permitted land uses.",
+        defEs: "",
+        example: "Single-family zoning in many U.S. suburbs prevents apartment construction."
+      },
+      "New urbanism": {
+        es: "",
+        def: "A design movement promoting walkable, mixed-use, transit-friendly neighborhoods.",
+        defEs: "",
+        example: "Seaside, Florida is a flagship new urbanist development."
+      },
+      "Greenbelt": {
+        es: "",
+        def: "A protected ring of open land around a city to limit sprawl.",
+        defEs: "",
+        example: "London's greenbelt has shaped suburban development for nearly a century."
+      },
+      "Filtering": {
+        es: "",
+        def: "The process by which housing passes from higher-income to lower-income residents over time.",
+        defEs: "",
+        example: "Filtering can transform once-luxurious row houses into affordable rentals."
+      },
+      "Inner city": {
+        es: "",
+        def: "The central, often older area of a city, sometimes associated with poverty and decline before reinvestment.",
+        defEs: "",
+        example: "Many U.S. inner cities experienced disinvestment after WWII suburbanization."
+      },
+      "Exurb": {
+        es: "",
+        def: "A semi-rural area beyond the suburbs, often with long commutes into the city.",
+        defEs: "",
+        example: "Exurbs grew rapidly during the COVID-19 remote-work shift."
+      },
+      "Boomburb": {
+        es: "",
+        def: "A rapidly growing suburb, often suburban-style but reaching city-size populations.",
+        defEs: "",
+        example: "Mesa, Arizona is a boomburb outside Phoenix."
+      },
+      "Urban heat island": {
+        es: "",
+        def: "A metropolitan area significantly warmer than surrounding rural areas due to pavement and buildings.",
+        defEs: "",
+        example: "The urban heat island effect can raise downtown temperatures by 5°F or more."
+      },
+      "Census tract": {
+        es: "",
+        def: "A small statistical subdivision of a county used by the U.S. Census, typically 1,200–8,000 residents.",
+        defEs: "",
+        example: "Researchers compare income across census tracts to study segregation."
+      },
+      "Gateway city": {
+        es: "",
+        def: "A city through which immigrants enter and disperse into a country.",
+        defEs: "",
+        example: "Miami serves as a gateway city for migration from Latin America and the Caribbean."
+      },
+      "Informal economy": {
+        es: "",
+        def: "Economic activity outside official regulation and taxation.",
+        defEs: "",
+        example: "Street vendors and unregistered domestic workers are part of the informal economy."
+      },
+      "Slum": {
+        es: "",
+        def: "A densely populated, poorly built urban area, often lacking infrastructure.",
+        defEs: "",
+        example: "Many cities in low-income countries face challenges from rapidly growing slums."
+      }
+    }
+  },
+  7: {
+    title: "Industrial & Economic Development",
+    icon: "🏭",
+    vocab: {
+      "HDI": {
+        es: "",
+        def: "Human Development Index — a UN composite measure of life expectancy, education, and income per capita.",
+        defEs: "",
+        example: "Norway and Switzerland regularly post the highest HDI scores in the world."
+      },
+      "GDP": {
+        es: "",
+        def: "Gross Domestic Product — the total monetary value of all goods and services produced inside a country in a year.",
+        defEs: "",
+        example: "GDP is the most-cited yardstick for the size of a national economy."
+      },
+      "GNI": {
+        es: "",
+        def: "Gross National Income — the total income earned by a country's residents and businesses, including foreign earnings.",
+        defEs: "",
+        example: "GNI is often higher than GDP for countries whose firms operate heavily abroad."
+      },
+      "Rostow's stages": {
+        es: "",
+        def: "A five-stage model of economic growth from traditional society to high mass consumption.",
+        defEs: "",
+        example: "Rostow's stages remain a starting point for AP discussions of development paths."
+      },
+      "World systems theory": {
+        es: "",
+        def: "Wallerstein's framework dividing the global economy into interdependent core, semi-periphery, and periphery.",
+        defEs: "",
+        example: "World systems theory argues that core wealth depends on extracting from peripheral regions."
+      },
+      "Core": {
+        es: "",
+        def: "Wealthy, industrialized regions of the global economy that dominate trade and finance.",
+        defEs: "",
+        example: "Western Europe, North America, and Japan form the traditional economic core."
+      },
+      "Periphery": {
+        es: "",
+        def: "Less-developed regions that supply raw materials and cheap labor to the global economy.",
+        defEs: "",
+        example: "Many sub-Saharan African nations occupy the periphery in world systems theory."
+      },
+      "Semi-periphery": {
+        es: "",
+        def: "Regions with characteristics of both core and periphery, often industrializing rapidly.",
+        defEs: "",
+        example: "Brazil, India, and Mexico are commonly classified as semi-periphery economies."
+      },
+      "Dependency theory": {
+        es: "",
+        def: "The argument that poor countries remain underdeveloped because of exploitation by wealthy ones.",
+        defEs: "",
+        example: "Dependency theory critiques colonial trade patterns that still shape African economies."
+      },
+      "Fordism": {
+        es: "",
+        def: "A mass-production system based on assembly lines, standardized products, and high-wage industrial labor.",
+        defEs: "",
+        example: "Henry Ford's Detroit auto plants gave Fordism its name."
+      },
+      "Post-Fordism": {
+        es: "",
+        def: "A flexible production system relying on specialized goods, automation, and globally networked supply chains.",
+        defEs: "",
+        example: "Modern electronics manufacturing across East Asia exemplifies post-Fordism."
+      },
+      "Globalization": {
+        es: "",
+        def: "The increasing interconnection of economies, cultures, and people across national borders.",
+        defEs: "",
+        example: "Globalization allows a smartphone to be designed in California and assembled in Vietnam."
+      },
+      "Outsourcing": {
+        es: "",
+        def: "Contracting work to external firms, often abroad, to reduce costs.",
+        defEs: "",
+        example: "Many U.S. customer-service operations are outsourced to call centers in the Philippines."
+      },
+      "Special economic zone": {
+        es: "",
+        def: "A region with relaxed regulations and tax incentives designed to attract foreign investment.",
+        defEs: "",
+        example: "Shenzhen began as a special economic zone in 1980 and grew into a megacity."
+      },
+      "Microfinance": {
+        es: "",
+        def: "Small loans and financial services offered to entrepreneurs who lack access to traditional banks.",
+        defEs: "",
+        example: "Bangladesh's Grameen Bank pioneered microfinance for rural women."
+      },
+      "Sustainable development": {
+        es: "",
+        def: "Economic growth that meets present needs without compromising future generations' resources.",
+        defEs: "",
+        example: "Renewable energy investment is central to sustainable development goals."
+      },
+      "Gini coefficient": {
+        es: "",
+        def: "A statistical measure of income inequality where 0 means perfect equality and 1 means total inequality.",
+        defEs: "",
+        example: "South Africa has one of the world's highest Gini coefficients, reflecting deep inequality."
+      },
+      "Offshoring": {
+        es: "",
+        def: "Moving business operations to a foreign country, often to lower costs.",
+        defEs: "",
+        example: "Many U.S. firms offshored back-office work to India in the 2000s."
+      },
+      "NIC": {
+        es: "",
+        def: "Newly Industrialized Country — an economy moving rapidly from periphery toward semi-periphery or core status.",
+        defEs: "",
+        example: "South Korea, Taiwan, and Singapore were the original Asian NICs."
+      },
+      "Industrial Revolution": {
+        es: "",
+        def: "The 18th–19th-century shift from hand production to mechanized factory production, beginning in Britain.",
+        defEs: "",
+        example: "The Industrial Revolution remade the geography of global trade and labor."
+      },
+      "Weber's Least Cost Theory": {
+        es: "",
+        def: "Alfred Weber's theory that firms locate to minimize the sum of transport, labor, and agglomeration costs.",
+        defEs: "",
+        example: "Weber's Least Cost Theory still guides modern industrial location analysis."
+      },
+      "Bulk-reducing industry": {
+        es: "",
+        def: "An industry whose output weighs less than its inputs — locates near raw materials.",
+        defEs: "",
+        example: "Steel mills are bulk-reducing — they locate near iron ore and coal."
+      },
+      "Bulk-gaining industry": {
+        es: "",
+        def: "An industry whose output weighs more than its inputs — locates near markets.",
+        defEs: "",
+        example: "Beverage bottling is bulk-gaining; plants locate near consumers."
+      },
+      "Agglomeration": {
+        es: "",
+        def: "The clustering of related industries to share suppliers, labor, and ideas.",
+        defEs: "",
+        example: "Silicon Valley is a textbook tech-industry agglomeration."
+      },
+      "Deindustrialization": {
+        es: "",
+        def: "The decline of manufacturing employment and output, often in former industrial regions.",
+        defEs: "",
+        example: "U.S. Rust Belt cities like Detroit and Cleveland faced sharp deindustrialization after 1970."
+      },
+      "Site factors": {
+        es: "",
+        def: "Location features intrinsic to a specific place — labor, capital, and land — affecting industrial location.",
+        defEs: "",
+        example: "Cheap labor is a major site factor for textile manufacturing in Bangladesh."
+      },
+      "Situation factors": {
+        es: "",
+        def: "A place's connections to other places (transport, market access) that affect industrial location.",
+        defEs: "",
+        example: "Singapore's situation factors — central to Asian shipping — make it an industrial hub."
+      },
+      "Primary sector": {
+        es: "",
+        def: "Economic activities that extract or harvest from the earth — farming, mining, fishing, forestry.",
+        defEs: "",
+        example: "Primary sector employment is dominant in low-income economies."
+      },
+      "Secondary sector": {
+        es: "",
+        def: "Economic activities that manufacture finished goods from raw materials.",
+        defEs: "",
+        example: "Secondary sector jobs surged during the U.S. Industrial Revolution."
+      },
+      "Tertiary sector": {
+        es: "",
+        def: "Economic activities that provide services rather than physical goods.",
+        defEs: "",
+        example: "Retail, healthcare, and tourism are part of the tertiary sector."
+      },
+      "Quaternary sector": {
+        es: "",
+        def: "Knowledge-based services like research, finance, and information technology.",
+        defEs: "",
+        example: "Silicon Valley's quaternary sector dominates U.S. tech employment."
+      },
+      "Quinary sector": {
+        es: "",
+        def: "The highest level of decision-making — top executives, government, and research leadership.",
+        defEs: "",
+        example: "C-suite executives and major university administrators occupy the quinary sector."
+      },
+      "Comparative advantage": {
+        es: "",
+        def: "The ability to produce a good at a lower opportunity cost than another producer, driving trade.",
+        defEs: "",
+        example: "Vietnam's comparative advantage in apparel production attracts global garment brands."
+      },
+      "Maquiladora": {
+        es: "",
+        def: "Mexican factories near the U.S. border that assemble imported parts for export.",
+        defEs: "",
+        example: "NAFTA and now USMCA shaped maquiladora growth in cities like Tijuana and Juárez."
+      },
+      "Foreign direct investment": {
+        es: "",
+        def: "Investment by a firm in productive assets located in a foreign country.",
+        defEs: "",
+        example: "Chinese FDI in African infrastructure has grown rapidly since 2010."
+      },
+      "Tariff": {
+        es: "",
+        def: "A tax imposed on imported goods, usually to protect domestic industries.",
+        defEs: "",
+        example: "Tariffs on imported steel raise costs for U.S. car manufacturers."
+      },
+      "Free trade": {
+        es: "",
+        def: "Trade between countries with few or no tariffs, quotas, or other restrictions.",
+        defEs: "",
+        example: "The European Single Market is one of the world's largest free trade zones."
+      },
+      "Containerization": {
+        es: "",
+        def: "The standardized shipping container system that revolutionized global cargo transport.",
+        defEs: "",
+        example: "Containerization slashed shipping costs and enabled modern supply chains."
+      },
+      "Just-in-time delivery": {
+        es: "",
+        def: "A logistics system in which parts arrive at factories only as needed, minimizing inventory.",
+        defEs: "",
+        example: "COVID-19 supply-chain shocks exposed the fragility of just-in-time delivery."
+      },
+      "Footloose industry": {
+        es: "",
+        def: "An industry not tied to a specific location, free to locate where costs are lowest.",
+        defEs: "",
+        example: "Software development is a famously footloose industry."
+      },
+      "Break-of-bulk point": {
+        es: "",
+        def: "A location where cargo is transferred from one mode of transport to another, like ports.",
+        defEs: "",
+        example: "Rotterdam is one of the world's busiest break-of-bulk points."
+      },
+      "BPO": {
+        es: "",
+        def: "Business Process Outsourcing — contracting business functions like customer service to external firms abroad.",
+        defEs: "",
+        example: "The Philippines is the world's top destination for U.S. BPO call centers."
+      },
+      "Gender Inequality Index": {
+        es: "",
+        def: "A UN composite measure of women's reproductive health, empowerment, and labor-force participation.",
+        defEs: "",
+        example: "Norway and Denmark routinely post the lowest Gender Inequality Index scores."
+      },
+      "Reshoring": {
+        es: "",
+        def: "The return of previously offshored manufacturing or services to a firm's home country.",
+        defEs: "",
+        example: "Some U.S. firms began reshoring after pandemic supply-chain disruptions."
+      },
+      "BRICS": {
+        es: "",
+        def: "An economic grouping of Brazil, Russia, India, China, and South Africa, plus newer members.",
+        defEs: "",
+        example: "BRICS represents a rising bloc of semi-peripheral and emerging economies."
+      },
+      "IMF": {
+        es: "",
+        def: "International Monetary Fund — a global organization that lends to countries in financial trouble, often with reform conditions.",
+        defEs: "",
+        example: "Argentina has taken multiple IMF loans during economic crises."
+      },
+      "World Bank": {
+        es: "",
+        def: "An international organization providing loans and grants for development projects in low-income countries.",
+        defEs: "",
+        example: "World Bank funding supports infrastructure across Africa and South Asia."
+      },
+      "WTO": {
+        es: "",
+        def: "World Trade Organization — a body that sets and enforces rules for global trade.",
+        defEs: "",
+        example: "WTO disputes settle trade conflicts between member states."
+      },
+      "Neoliberalism": {
+        es: "",
+        def: "An economic ideology favoring deregulation, privatization, free markets, and reduced state spending.",
+        defEs: "",
+        example: "Neoliberal reforms swept Latin America in the 1980s and 1990s."
+      },
+      "Structural adjustment": {
+        es: "",
+        def: "IMF/World Bank-required reforms — austerity, privatization, deregulation — tied to loan packages.",
+        defEs: "",
+        example: "Structural adjustment policies in 1990s Africa drew heavy criticism."
+      },
+      "Cottage industry": {
+        es: "",
+        def: "Small-scale, home-based manufacturing — typical of pre-industrial production.",
+        defEs: "",
+        example: "Bangladesh's handicraft cottage industry employs many rural women."
+      },
+      "E-commerce": {
+        es: "",
+        def: "Buying and selling goods or services online.",
+        defEs: "",
+        example: "E-commerce is reshaping retail geography, draining business from traditional CBDs."
+      },
+      "Microloan": {
+        es: "",
+        def: "A small loan to entrepreneurs lacking access to traditional banks; the building block of microfinance.",
+        defEs: "",
+        example: "Grameen Bank's microloans helped launch the modern microfinance movement."
+      },
+      "UN Sustainable Development Goals": {
+        es: "",
+        def: "17 global goals adopted in 2015 to end poverty, protect the planet, and ensure prosperity by 2030.",
+        defEs: "",
+        example: "The UN SDGs frame much of today's development policy debate."
+      },
+      "Ecotourism": {
+        es: "",
+        def: "Travel to natural areas that aims to be low-impact and to support local conservation and communities.",
+        defEs: "",
+        example: "Costa Rica's rainforest reserves built a national identity around ecotourism."
+      },
+      "Triple bottom line": {
+        es: "",
+        def: "A sustainability framework that measures performance against people, planet, and profit — not just profit.",
+        defEs: "",
+        example: "Companies adopting the triple bottom line publish environmental and social reports alongside financials."
+      }
+    }
+  },
+};
+
+/* =======================================================================
+   STATE
+   ======================================================================= */
+const STORAGE_KEY = "augustine_lessons_v1";
+
+function freshState() {
+  return {
+    name: "Historian",
+    hearts: 5,
+    maxHearts: 5,
+    gems: 0,
+    xp: 0,
+    level: 1,
+    streak: 0,
+    lastDayActive: null,
+    lastHeartLoss: 0,
+    streakFreezes: 0,
+    xpBoost: null, // { expiresAt: timestamp }
+    unlocked: { "1-1": true },  // skillId → unlocked
+    completed: {},  // skillId → { stars: 1..3, attempts, xpEarned }
+    lessonsDone: 0,
+    freeMode: false // true = skip around freely
+  };
+}
+
+let STATE = freshState();
+let LESSON = null; // live lesson state
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) STATE = Object.assign(freshState(), JSON.parse(raw));
+    // Merge nested defaults
+    if (!STATE.unlocked) STATE.unlocked = { "1-1": true };
+    if (!STATE.completed) STATE.completed = {};
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+
+/* Heart regen — 1 heart per 15 min */
+const HEART_REGEN_MS = 15 * 60 * 1000;
+function refillHeartsIfDue() {
+  if (STATE.hearts >= STATE.maxHearts) return;
+  const now = Date.now();
+  const elapsed = now - (STATE.lastHeartLoss || 0);
+  const gained = Math.floor(elapsed / HEART_REGEN_MS);
+  if (gained > 0) {
+    STATE.hearts = Math.min(STATE.maxHearts, STATE.hearts + gained);
+    STATE.lastHeartLoss = (STATE.lastHeartLoss || 0) + gained * HEART_REGEN_MS;
+    save();
+  }
+}
+
+/* Daily streak */
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function updateStreakOnActivity() {
+  const today = todayStr();
+  if (STATE.lastDayActive === today) return;
+  if (STATE.lastDayActive) {
+    const last = new Date(STATE.lastDayActive);
+    const now = new Date(today);
+    const diff = Math.round((now - last) / 86400000);
+    if (diff === 1) STATE.streak += 1;
+    else if (diff === 2 && STATE.streakFreezes > 0) STATE.streakFreezes -= 1;
+    else STATE.streak = 1;
+  } else STATE.streak = 1;
+  STATE.lastDayActive = today;
+}
+
+/* =======================================================================
+   SKILL / PATH STRUCTURE
+   5 skills per unit, each tests ~vocab_count/5 words
+   skillId format: "unitNum-skillIdx"
+   ======================================================================= */
+function skillsForUnit(unitNum) {
+  const unit = UNITS[unitNum];
+  const terms = Object.keys(unit.vocab);
+  const nSkills = 5;
+  const chunks = [];
+  for (let i = 0; i < nSkills; i++) {
+    const start = Math.floor((i * terms.length) / nSkills);
+    const end = Math.floor(((i + 1) * terms.length) / nSkills);
+    chunks.push(terms.slice(start, end));
+  }
+  const SKILL_STAGES = [
+    { name: "Discover",  icon: "📜" },
+    { name: "Explore",   icon: "🏺" },
+    { name: "Navigate",  icon: "🧭" },
+    { name: "Understand", icon: "🏛️" },
+    { name: "Master",    icon: "⭐" }
+  ];
+  return chunks.map((words, idx) => ({
+    id: unitNum + "-" + (idx + 1),
+    index: idx,
+    unit: unitNum,
+    words,
+    name: SKILL_STAGES[idx].name,
+    icon: SKILL_STAGES[idx].icon
+  }));
+}
+
+function allSkills() {
+  const list = [];
+  for (let u = 1; u <= 7; u++) skillsForUnit(u).forEach(s => list.push(s));
+  return list;
+}
+
+function isSkillUnlocked(skillId) {
+  if (STATE.freeMode) return true;
+  return !!STATE.unlocked[skillId];
+}
+function isSkillMastered(skillId) {
+  const c = STATE.completed[skillId];
+  return c && c.stars >= 3;
+}
+function skillStars(skillId) {
+  return (STATE.completed[skillId] && STATE.completed[skillId].stars) || 0;
+}
+function setFreeMode(enabled) {
+  STATE.freeMode = !!enabled;
+  save();
+  renderPath();
+  if (typeof sfxTap === "function") sfxTap();
+}
+
+function nextSkillId(skillId) {
+  const [u, i] = skillId.split("-").map(Number);
+  const unitSkills = skillsForUnit(u);
+  if (i < unitSkills.length) return u + "-" + (i + 1);
+  // Move to next unit
+  if (u < 7) return (u + 1) + "-1";
+  return null;
+}
+function unlockNext(skillId) {
+  const next = nextSkillId(skillId);
+  if (next && !STATE.unlocked[next]) STATE.unlocked[next] = true;
+}
+
+/* =======================================================================
+   RENDER — Path view
+   ======================================================================= */
+function renderPath() {
+  const container = document.getElementById("unitsContainer");
+  container.innerHTML = "";
+  // Free-mode class on pathView so CSS can restyle locked nodes
+  const pathView = document.getElementById("pathView");
+  if (pathView) pathView.classList.toggle("free-mode", !!STATE.freeMode);
+  const qb = document.getElementById("modeQuestBtn");
+  const fb = document.getElementById("modeFreeBtn");
+  const hint = document.getElementById("modeHint");
+  if (qb) qb.classList.toggle("active", !STATE.freeMode);
+  if (fb) fb.classList.toggle("active", !!STATE.freeMode);
+  if (hint) {
+    hint.innerHTML = STATE.freeMode
+      ? "<strong>Free Practice</strong> — tap any skill in any unit. Hearts + XP still count."
+      : "Quest Mode — complete each lesson to unlock the next.";
+  }
+  for (let u = 1; u <= 7; u++) {
+    const unit = UNITS[u];
+    const skills = skillsForUnit(u);
+    const masteredCount = skills.filter(s => isSkillMastered(s.id)).length;
+    const totalSkills = skills.length;
+
+    const section = document.createElement("div");
+    section.className = "unit-section";
+    const header = document.createElement("div");
+    header.className = "unit-header";
+    header.innerHTML = `
+      <div class="unit-header-icon">${unit.icon}</div>
+      <div class="unit-header-info">
+        <div class="unit-header-sub">Unit ${u}</div>
+        <div class="unit-header-title">${unit.title}</div>
+      </div>
+      <div class="unit-header-progress">${masteredCount}/${totalSkills} ⭐</div>
+    `;
+    section.appendChild(header);
+
+    const pathEl = document.createElement("div");
+    pathEl.className = "skill-path";
+    skills.forEach((skill, idx) => {
+      const unlocked = isSkillUnlocked(skill.id);
+      const mastered = isSkillMastered(skill.id);
+      const stars = skillStars(skill.id);
+      const current = unlocked && !mastered && (idx === 0 || isSkillMastered(skills[idx - 1].id));
+      const node = document.createElement("button");
+      node.className = "skill-node" + (unlocked ? "" : " locked") + (mastered ? " mastered" : "") + (current && !mastered ? " current" : "");
+      node.disabled = !unlocked;
+      node.innerHTML = `
+        <div class="skill-bubble">${skill.icon}</div>
+        <div class="skill-label">${skill.name}${stars > 0 ? " ★".repeat(stars) : ""}</div>
+      `;
+      if (unlocked) node.onclick = () => startLesson(skill.id);
+      else if (STATE.freeMode) { node.disabled = false; node.onclick = () => startLesson(skill.id); }
+      pathEl.appendChild(node);
+    });
+    section.appendChild(pathEl);
+    container.appendChild(section);
+  }
+}
+
+/* =======================================================================
+   LESSON ENGINE
+   ======================================================================= */
+const LESSON_LENGTH = 10; // 10 exercises per lesson
+
+function startLesson(skillId) {
+  refillHeartsIfDue();
+  if (STATE.hearts <= 0) { showView("noHeartsView"); return; }
+  const [u, i] = skillId.split("-").map(Number);
+  const skill = skillsForUnit(u).find(s => s.id === skillId);
+  if (!skill) return;
+  const words = skill.words.slice();
+  // Build exercise list
+  const exercises = [];
+  for (let k = 0; k < LESSON_LENGTH; k++) {
+    const word = words[k % words.length];
+    exercises.push(buildExercise(word, u, k));
+  }
+  // Shuffle
+  for (let k = exercises.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [exercises[k], exercises[j]] = [exercises[j], exercises[k]];
+  }
+  LESSON = {
+    skillId,
+    unit: u,
+    exercises,
+    index: 0,
+    correct: 0,
+    wrong: 0,
+    heartsLost: 0,
+    xpEarned: 0,
+    startedHearts: STATE.hearts
+  };
+  showView("lessonView");
+  renderExercise();
+}
+
+function _stripAccents(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function _isProperNounMatch(term, es) { return _stripAccents(term) === _stripAccents(es); }
+
+function buildExercise(term, unitNum, seed) {
+  const v = UNITS[unitNum].vocab[term];
+  // Pick an exercise type — rotate for variety
+  const types = ["def2term", "term2def", "cloze"];
+  // Every 4th becomes a match-grid
+  if (seed > 0 && seed % 4 === 3) return buildMatchExercise(term, unitNum);
+  const type = types[seed % types.length];
+  const distractors = pickDistractors(term, unitNum, 3);
+  if (type === "enes") {
+    // Proper-noun fallback: if Spanish name matches English, use Spanish definition instead
+    if (_isProperNounMatch(term, v.es) && v.defEs) {
+      const defDistractors = distractors.map(dt => getTerm(dt).defEs || getTerm(dt).def).filter(x => x && x.length > 5);
+      return {
+        type: "mc",
+        kind: "esDef2term",
+        prompt: term,
+        promptLabel: " ¿Qué significa en ?",
+        correct: v.defEs,
+        options: shuffleWithCorrect(v.defEs, defDistractors.slice(0, 3)),
+        term, explanation: v.def
+      };
+    }
+    return {
+      type: "mc",
+      kind: "enes",
+      prompt: term,
+      promptLabel: "Translate to ",
+      correct: v.es,
+      options: shuffleWithCorrect(v.es, distractors.map(t => getTerm(t).es)),
+      term, explanation: v.def
+    };
+  }
+  if (type === "esen") {
+    // Proper-noun fallback: if Spanish matches English, use Spanish definition as prompt
+    if (_isProperNounMatch(term, v.es) && v.defEs) {
+      return {
+        type: "mc",
+        kind: "esDefEn",
+        prompt: v.defEs,
+        promptLabel: " ¿Qué palabra describe esto?",
+        correct: term,
+        options: shuffleWithCorrect(term, distractors),
+        term, explanation: v.def
+      };
+    }
+    return {
+      type: "mc",
+      kind: "esen",
+      prompt: v.es,
+      promptLabel: "What's this in English?",
+      correct: term,
+      options: shuffleWithCorrect(term, distractors),
+      term, explanation: v.def
+    };
+  }
+  if (type === "def2term") {
+    return {
+      type: "mc",
+      kind: "def2term",
+      prompt: v.def,
+      promptLabel: "Which term means this?",
+      correct: term,
+      options: shuffleWithCorrect(term, distractors),
+      term, explanation: v.def
+    };
+  }
+  if (type === "term2def") {
+    return {
+      type: "mc",
+      kind: "term2def",
+      prompt: term,
+      promptLabel: "What does this word mean?",
+      correct: v.def,
+      options: shuffleWithCorrect(v.def, distractors.map(t => getTerm(t).def)),
+      term, explanation: v.example || v.def
+    };
+  }
+  if (type === "cloze") {
+    let sentence = v.example || ("The word " + term + " is important.");
+    const re = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "s?\\b", "i");
+    let blanked = sentence.replace(re, '<span class="blank">&nbsp;</span>');
+    if (blanked === sentence) {
+      blanked = v.def + " — <span class=\"blank\">&nbsp;</span>";
+    }
+    return {
+      type: "cloze",
+      kind: "cloze",
+      prompt: blanked,
+      promptLabel: "Fill in the blank",
+      correct: term,
+      options: shuffleWithCorrect(term, distractors),
+      term, explanation: v.def
+    };
+  }
+  return null;
+}
+
+function buildMatchExercise(term, unitNum) {
+  const pool = pickDistractors(term, unitNum, 3);
+  const terms = [term, ...pool];
+  const pairs = terms.map(t => ({ term: t, def: getTerm(t).def }));
+  return {
+    type: "match",
+    kind: "match",
+    prompt: "Match each term with its definition",
+    promptLabel: "Tap to match",
+    pairs,
+    term
+  };
+}
+
+function shuffleWithCorrect(correct, distractors) {
+  const all = [correct, ...distractors];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return { items: all, correctIdx: all.indexOf(correct) };
+}
+
+function pickDistractors(target, unitNum, n) {
+  const unit = UNITS[unitNum];
+  const pool = Object.keys(unit.vocab).filter(t => t !== target);
+  if (pool.length < n) {
+    // add cross-unit
+    Object.values(UNITS).forEach(u => {
+      Object.keys(u.vocab).forEach(t => { if (t !== target && !pool.includes(t)) pool.push(t); });
+    });
+  }
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+
+function getTerm(term) {
+  for (const u of Object.values(UNITS)) {
+    if (u.vocab[term]) return u.vocab[term];
+  }
+  return { es: "", def: "", defEs: "", example: "" };
+}
+
+/* -------- Exercise rendering -------- */
+function renderExercise() {
+  const ex = LESSON.exercises[LESSON.index];
+  const body = document.getElementById("lessonBody");
+  document.getElementById("lessonProgress").style.width = ((LESSON.index / LESSON_LENGTH) * 100) + "%";
+  document.getElementById("lessonHearts").textContent = STATE.hearts;
+  // Reset bottom panel completely — clears any prior feedback text and the
+  // continue-mode button left behind by finishExercise.
+  const bottom = document.getElementById("lessonBottom");
+  bottom.className = "lesson-bottom";
+  bottom.innerHTML = '<button class="duo-btn" id="lessonBtn" onclick="handleLessonBtn()" disabled>Check</button>';
+  const btn = document.getElementById("lessonBtn");
+  btn.className = "duo-btn";
+  btn.textContent = "Check";
+  btn.disabled = true;
+
+  if (ex.type === "mc" || ex.type === "cloze") {
+    const isCloze = ex.type === "cloze";
+    body.innerHTML = `
+      <div class="lesson-prompt-label">${ex.promptLabel}</div>
+      ${isCloze ? `<div class="lesson-cloze">${ex.prompt}</div>` : `
+        <div class="lesson-prompt">
+          <div class="lesson-mascot">🦉</div>
+          <div class="lesson-bubble">${ex.kind === 'def2term' ? ex.prompt : ''}</div>
+        </div>
+        ${ex.kind !== 'def2term' ? `<div class="lesson-target-word">${ex.prompt}</div>` : ''}
+      `}
+      <div class="${ex.options.items.length <= 2 ? 'options-list' : 'options-grid'}" id="optionsContainer">
+        ${ex.options.items.map((opt, i) => `<button class="option-btn" data-idx="${i}" title="${attrEscape(opt)}" onclick="selectOption(${i})">${opt}</button>`).join("")}
+      </div>
+    `;
+    LESSON.selectedIdx = null;
+  } else if (ex.type === "match") {
+    LESSON.matchState = { selected: null, matched: 0, missed: 0 };
+    // Build tiles
+    const tiles = [];
+    ex.pairs.forEach((p, i) => {
+      tiles.push({ txt: p.term, pair: i, kind: "term", full: p.term });
+      tiles.push({ txt: p.def,  pair: i, kind: "def",  full: p.def  });
+    });
+    for (let k = tiles.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [tiles[k], tiles[j]] = [tiles[j], tiles[k]];
+    }
+    body.innerHTML = `
+      <div class="lesson-prompt-label">${ex.promptLabel}</div>
+      <div class="lesson-prompt">
+        <div class="lesson-mascot">🦉</div>
+        <div class="lesson-bubble">${ex.prompt}</div>
+      </div>
+      <div class="match-grid" id="matchGrid">
+        ${tiles.map((t, i) => `<button class="match-tile" data-idx="${i}" data-pair="${t.pair}" data-kind="${t.kind}" title="${attrEscape(t.full)}" onclick="matchTap(${i})">${t.txt}</button>`).join("")}
+      </div>
+    `;
+    // For match, check button is hidden (auto-completes)
+    btn.textContent = "Skip";
+    btn.disabled = false;
+  }
+}
+
+function trim(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function attrEscape(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function selectOption(idx) {
+  sfxSelect();
+  const ex = LESSON.exercises[LESSON.index];
+  if (!ex || (ex.type !== "mc" && ex.type !== "cloze")) return;
+  const container = document.getElementById("optionsContainer");
+  container.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+  container.querySelector(`[data-idx="${idx}"]`).classList.add("selected");
+  LESSON.selectedIdx = idx;
+  document.getElementById("lessonBtn").disabled = false;
+}
+
+function matchTap(idx) {
+  const ms = LESSON.matchState;
+  const grid = document.getElementById("matchGrid");
+  const tile = grid.querySelector(`[data-idx="${idx}"]`);
+  if (!tile || tile.classList.contains("matched")) return;
+  if (!ms.selected) {
+    ms.selected = { idx, pair: tile.dataset.pair, kind: tile.dataset.kind, el: tile };
+    tile.classList.add("selected");
+    sfxTap();
+    return;
+  }
+  if (ms.selected.idx === idx) {
+    ms.selected.el.classList.remove("selected");
+    ms.selected = null;
+    return;
+  }
+  if (ms.selected.pair === tile.dataset.pair && ms.selected.kind !== tile.dataset.kind) {
+    ms.selected.el.classList.remove("selected");
+    ms.selected.el.classList.add("matched");
+    tile.classList.add("matched");
+    ms.matched += 1;
+    ms.selected = null;
+    sfxCorrect();
+    if (ms.matched >= LESSON.exercises[LESSON.index].pairs.length) {
+      setTimeout(() => finishExercise(ms.missed <= 1), 300);
+    }
+  } else {
+    ms.selected.el.classList.add("wrong-flash");
+    tile.classList.add("wrong-flash");
+    ms.missed += 1;
+    sfxWrong();
+    setTimeout(() => {
+      ms.selected.el.classList.remove("wrong-flash", "selected");
+      tile.classList.remove("wrong-flash");
+      ms.selected = null;
+    }, 380);
+  }
+}
+
+function handleLessonBtn() {
+  const btn = document.getElementById("lessonBtn");
+  if (btn.dataset.mode === "continue") return continueLesson();
+  const ex = LESSON.exercises[LESSON.index];
+  if (ex.type === "match") {
+    // Skip equals giving up this exercise = wrong
+    finishExercise(false);
+    return;
+  }
+  // Grade MC/Cloze
+  const correct = LESSON.selectedIdx === ex.options.correctIdx;
+  // Mark options
+  const container = document.getElementById("optionsContainer");
+  container.querySelectorAll(".option-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === ex.options.correctIdx) b.classList.add("correct");
+    else if (i === LESSON.selectedIdx) b.classList.add("wrong");
+  });
+  finishExercise(correct);
+}
+
+function finishExercise(correct) {
+  const ex = LESSON.exercises[LESSON.index];
+  const bottom = document.getElementById("lessonBottom");
+  const btn = document.getElementById("lessonBtn");
+  if (correct) {
+    LESSON.correct += 1;
+    LESSON.xpEarned += 10;
+    sfxCorrect();
+    bottom.className = "lesson-bottom correct";
+    bottom.innerHTML = `
+      <div class="feedback-msg correct"><span>🎉</span><span>Nice work!</span></div>
+      <button class="duo-btn" id="lessonBtn" data-mode="continue" onclick="handleLessonBtn()">Continue</button>
+    `;
+  } else {
+    LESSON.wrong += 1;
+    loseHeart();
+    sfxWrong();
+    bottom.className = "lesson-bottom wrong";
+    const correctAnswer = (ex.type === "match")
+      ? "Too many misses — the answer will show next time."
+      : ex.options.items[ex.options.correctIdx];
+    bottom.innerHTML = `
+      <div class="feedback-msg wrong"><span>✗</span><span>Not quite.</span></div>
+      <div class="feedback-correct-answer">Correct answer: <strong>${correctAnswer}</strong>${ex.explanation ? "<br>" + ex.explanation : ""}</div>
+      <button class="duo-btn" id="lessonBtn" data-mode="continue" onclick="handleLessonBtn()">Got it</button>
+    `;
+  }
+  updateTopbar();
+}
+
+function continueLesson() {
+  LESSON.index += 1;
+  if (STATE.hearts <= 0) {
+    // Out of hearts mid-lesson
+    showView("noHeartsView");
+    return;
+  }
+  if (LESSON.index >= LESSON.exercises.length) {
+    finishLesson();
+    return;
+  }
+  renderExercise();
+}
+
+function loseHeart() {
+  if (STATE.hearts > 0) {
+    STATE.hearts -= 1;
+    LESSON.heartsLost += 1;
+    if (STATE.hearts === STATE.maxHearts - 1) STATE.lastHeartLoss = Date.now();
+    sfxHeartLoss();
+  }
+  save();
+}
+
+function finishLesson() {
+  const total = LESSON.correct + LESSON.wrong;
+  const acc = total > 0 ? LESSON.correct / total : 0;
+  let stars = 1;
+  if (acc >= 0.9) stars = 3;
+  else if (acc >= 0.7) stars = 2;
+  // Apply XP boost if active
+  let xp = LESSON.xpEarned;
+  if (STATE.xpBoost && STATE.xpBoost.expiresAt > Date.now()) xp *= 2;
+  const gems = 20 + (stars === 3 ? 30 : stars === 2 ? 10 : 0);
+  // Save progress
+  const prev = STATE.completed[LESSON.skillId] || { stars: 0, attempts: 0 };
+  STATE.completed[LESSON.skillId] = {
+    stars: Math.max(prev.stars, stars),
+    attempts: prev.attempts + 1,
+    xpEarned: (prev.xpEarned || 0) + xp
+  };
+  unlockNext(LESSON.skillId);
+  const prevLevel = STATE.level;
+  STATE.xp += xp;
+  STATE.gems += gems;
+  STATE.level = 1 + Math.floor(STATE.xp / 100);
+  STATE.lessonsDone += 1;
+  // Sound cues
+  setTimeout(() => sfxComplete(), 200);
+  if (STATE.level > prevLevel) setTimeout(() => sfxLevelUp(), 1200);
+  updateStreakOnActivity();
+  save();
+  renderResults(stars, xp, gems);
+  showView("resultsView");
+}
+
+function renderResults(stars, xp, gems) {
+  // Star pings as they animate in
+  for (let i = 0; i < stars; i++) setTimeout(() => sfxStar(), 200 + i * 250);
+  const el = document.getElementById("resultsContent");
+  const total = LESSON.correct + LESSON.wrong;
+  const acc = total > 0 ? Math.round((LESSON.correct / total) * 100) : 0;
+  el.innerHTML = `
+    <div class="results-mascot">🦉</div>
+    <h1>Lesson Complete!</h1>
+    <div class="results-stars">
+      <span class="results-star ${stars >= 1 ? 'earned' : ''}">⭐</span>
+      <span class="results-star ${stars >= 2 ? 'earned' : ''}">⭐</span>
+      <span class="results-star ${stars >= 3 ? 'earned' : ''}">⭐</span>
+    </div>
+    <div class="results-stats">
+      <div class="results-stat">
+        <div class="results-stat-label">XP</div>
+        <div class="results-stat-value">+${xp}</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-label">Gems</div>
+        <div class="results-stat-value">+${gems}</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-label">Accuracy</div>
+        <div class="results-stat-value">${acc}%</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-label">Streak</div>
+        <div class="results-stat-value">${STATE.streak} 🔥</div>
+      </div>
+    </div>
+    <button class="duo-btn" onclick="showView('pathView'); renderPath(); updateTopbar();">Continue</button>
+  `;
+}
+
+function exitLessonConfirm() {
+  if (!LESSON || LESSON.index === 0) {
+    showView("pathView"); renderPath(); updateTopbar();
+    return;
+  }
+  if (confirm("Exit lesson? Your progress in this lesson will be lost.")) {
+    LESSON = null;
+    showView("pathView"); renderPath(); updateTopbar();
+  }
+}
+
+/* =======================================================================
+   VIEWS / NAV
+   ======================================================================= */
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+  // Hide top bar + bottom nav during lesson
+  const hideBars = id === "lessonView";
+  document.getElementById("topbar").style.display = hideBars ? "none" : "";
+  document.getElementById("bottomNav").classList.toggle("hidden", hideBars || id === "resultsView");
+  window.scrollTo({ top: 0, behavior: "auto" });
+  // Update bottom nav active
+  document.querySelectorAll(".bnav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.target === id);
+  });
+  if (id === "profileView") renderProfile();
+  if (id === "shopView") renderShop();
+  if (id === "pathView") renderPath();
+  if (typeof updateMusicForView === "function") updateMusicForView(id);
+}
+
+function navTo(id) {
+  showView(id);
+}
+
+/* =======================================================================
+   TOP BAR / PROFILE / SHOP
+   ======================================================================= */
+function updateTopbar() {
+  refillHeartsIfDue();
+  document.getElementById("tbHearts").textContent = STATE.hearts;
+  document.getElementById("tbGems").textContent = STATE.gems;
+  document.getElementById("tbStreak").textContent = STATE.streak;
+  document.getElementById("tbXP").textContent = STATE.xp;
+}
+
+function renderProfile() {
+  document.getElementById("profileName").textContent = STATE.name;
+  document.getElementById("profileLevel").textContent = STATE.level;
+  const xpIntoLevel = STATE.xp % 100;
+  document.getElementById("profileXpBar").style.width = xpIntoLevel + "%";
+  document.getElementById("profileXpLabel").textContent = xpIntoLevel + " / 100 XP";
+  document.getElementById("statTotalXP").textContent = STATE.xp;
+  document.getElementById("statStreak").textContent = STATE.streak;
+  // Count unique words learned (terms that appear in any completed skill)
+  let learnedWords = 0;
+  Object.keys(STATE.completed).forEach(skillId => {
+    const [u, i] = skillId.split("-").map(Number);
+    const s = skillsForUnit(u).find(x => x.id === skillId);
+    if (s) learnedWords += s.words.length;
+  });
+  document.getElementById("statWords").textContent = learnedWords;
+  document.getElementById("statLessons").textContent = STATE.lessonsDone;
+}
+
+function renderShop() {
+  document.getElementById("shopGems").textContent = STATE.gems;
+  // Disable buttons if can't afford
+  document.getElementById("buyHeartsBtn").disabled = STATE.gems < 350 || STATE.hearts >= STATE.maxHearts;
+  document.getElementById("buyBoostBtn").disabled = STATE.gems < 200;
+  document.getElementById("buyFreezeBtn").disabled = STATE.gems < 100;
+}
+
+/* =======================================================================
+   SHOP ACTIONS
+   ======================================================================= */
+function buyHeartRefill() {
+  if (STATE.gems < 350) { alert("Not enough gems."); return; }
+  STATE.gems -= 350;
+  STATE.hearts = STATE.maxHearts;
+  sfxPurchase();
+  save();
+  updateTopbar();
+  renderShop();
+  showView("pathView");
+  renderPath();
+}
+function buyXpBoost() {
+  if (STATE.gems < 200) return;
+  STATE.gems -= 200;
+  STATE.xpBoost = { expiresAt: Date.now() + 15 * 60 * 1000 };
+  sfxPurchase();
+  save();
+  updateTopbar(); renderShop();
+}
+function buyStreakFreeze() {
+  if (STATE.gems < 100) return;
+  STATE.gems -= 100;
+  STATE.streakFreezes += 1;
+  sfxPurchase();
+  save();
+  updateTopbar(); renderShop();
+}
+
+/* =======================================================================
+   MODALS
+   ======================================================================= */
+function showHeartsModal() {
+  refillHeartsIfDue();
+  const mins = Math.max(0, Math.ceil(((STATE.lastHeartLoss + HEART_REGEN_MS) - Date.now()) / 60000));
+  document.getElementById("heartsModalTitle").textContent = STATE.hearts + " Hearts";
+  document.getElementById("heartsModalMsg").textContent =
+    STATE.hearts >= STATE.maxHearts
+      ? "You have all your hearts. Go do a lesson!"
+      : "Next heart in about " + mins + " minute" + (mins === 1 ? "" : "s") + ".";
+  document.getElementById("heartsModal").classList.add("open");
+}
+function closeModal() {
+  document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+}
+
+function saveName() {
+  const inp = document.getElementById("nameInput");
+  STATE.name = (inp.value.trim() || "Historian").slice(0, 20);
+  save();
+  closeModal();
+  // Update hero text
+  const hero = document.querySelector(".path-hero p");
+  if (hero) hero.innerHTML = hero.innerHTML.replace("NAME_PLACEHOLDER", STATE.name);
+}
+
+function confirmReset() { document.getElementById("resetModal").classList.add("open"); }
+function doReset() {
+  localStorage.removeItem(STORAGE_KEY);
+  STATE = freshState();
+  save();
+  closeModal();
+  updateTopbar();
+  renderPath();
+  showView("pathView");
+}
+
+
+/* =======================================================================
+   SOUND EFFECTS + PROCEDURAL MUSIC (Duolingo-cheerful)
+   Web Audio API, no external files, shared mute toggle.
+   ======================================================================= */
+let audioCtx = null;
+let soundEnabled = localStorage.getItem("aphug_vocab_duo_v1_sound") !== "0";
+let musicGainNode = null;
+
+function initAudioCtx() {
+  if (audioCtx) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (Ctx) audioCtx = new Ctx();
+}
+
+function toneTo(freq, duration, type, vol, delay) {
+  type = type || "sine"; vol = vol || 0.2; delay = delay || 0;
+  if (!soundEnabled) return;
+  initAudioCtx();
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + duration + 0.02);
+}
+
+function sweepTo(fStart, fEnd, duration, type, vol) {
+  type = type || "sine"; vol = vol || 0.18;
+  if (!soundEnabled) return;
+  initAudioCtx();
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const t0 = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(fStart, t0);
+  osc.frequency.exponentialRampToValueAtTime(fEnd, t0 + duration);
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + duration + 0.02);
+}
+
+/* SFX palette — tuned to feel Duolingo-ish (bright, major, playful) */
+function sfxCorrect() {       // cheerful two-note rise
+  duckMusic(0.35);
+  toneTo(659, 0.10, "sine", 0.22);     // E5
+  toneTo(988, 0.18, "sine", 0.22, 0.08); // B5
+}
+function sfxWrong() {         // soft descending "mnh"
+  duckMusic(0.5);
+  toneTo(330, 0.15, "triangle", 0.18);
+  toneTo(247, 0.25, "triangle", 0.15, 0.10);
+}
+function sfxTap() {           // tiny tick
+  duckMusic(0.06);
+  toneTo(1200, 0.03, "sine", 0.08);
+}
+function sfxSelect() {        // bright click
+  duckMusic(0.08);
+  toneTo(880, 0.05, "triangle", 0.15);
+}
+function sfxHeartLoss() {     // muted thud
+  duckMusic(0.35);
+  toneTo(180, 0.12, "sawtooth", 0.12);
+  toneTo(140, 0.18, "sawtooth", 0.10, 0.08);
+}
+function sfxStar() {          // sparkly ping (per star earned)
+  duckMusic(0.3);
+  toneTo(1568, 0.10, "sine", 0.18);    // G6
+  toneTo(2093, 0.14, "sine", 0.18, 0.06); // C7
+}
+function sfxComplete() {      // lesson done fanfare
+  duckMusic(0.9);
+  const notes = [523, 659, 784, 1047, 1319]; // C, E, G, C, E
+  notes.forEach((n, i) => toneTo(n, 0.15, "triangle", 0.22, i * 0.08));
+}
+function sfxLevelUp() {       // big happy sweep
+  duckMusic(1.2);
+  sweepTo(400, 1200, 0.35, "triangle", 0.22);
+  toneTo(1568, 0.25, "sine", 0.22, 0.30);
+}
+function sfxPurchase() {      // shimmer
+  duckMusic(0.4);
+  toneTo(784, 0.06, "sine", 0.15);
+  toneTo(1047, 0.08, "sine", 0.15, 0.05);
+  toneTo(1319, 0.10, "sine", 0.15, 0.10);
+}
+
+/* =======================================================================
+   MUSIC — light C-major pentatonic loop, 90 BPM
+   Uses one master gain node so we can duck and mute cleanly.
+   ======================================================================= */
+const MUSIC = {
+  playing: false,
+  beat: 0,
+  nextNoteTime: 0,
+  interval: null,
+  baseGain: 0.10,
+  currentView: "pathView"
+};
+const M_TEMPO = 90;
+const M_SEC_PER_BEAT = 60 / M_TEMPO;
+const M_BEATS_PER_BAR = 4;
+const M_LOOP_BARS = 8;
+const M_LOOP_BEATS = M_BEATS_PER_BAR * M_LOOP_BARS;
+
+function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+// C major / A minor pentatonic feel — bright, simple, loopy
+const M_CHORDS = [
+  { root: 48, notes: [60, 64, 67] },   // C major (C4, E4, G4)
+  { root: 45, notes: [57, 60, 64] },   // A minor
+  { root: 41, notes: [57, 60, 65] },   // F major
+  { root: 43, notes: [59, 62, 67] }    // G major
+];
+const M_MELODY_NOTES = [72, 76, 79, 74, 72, 79, 76, 74]; // C5 E5 G5 D5 C5 G5 E5 D5
+
+function ensureMusicGain() {
+  initAudioCtx();
+  if (!audioCtx || musicGainNode) return;
+  musicGainNode = audioCtx.createGain();
+  musicGainNode.gain.value = 0;
+  musicGainNode.connect(audioCtx.destination);
+}
+
+function musicPad(midi, time, duration) {
+  if (!audioCtx || !musicGainNode) return;
+  const o1 = audioCtx.createOscillator();
+  const o2 = audioCtx.createOscillator();
+  const filter = audioCtx.createBiquadFilter();
+  const g = audioCtx.createGain();
+  o1.type = "sine"; o2.type = "triangle";
+  o1.frequency.value = midiToFreq(midi);
+  o2.frequency.value = midiToFreq(midi) * 1.007;
+  filter.type = "lowpass";
+  filter.frequency.value = 1600;
+  g.gain.setValueAtTime(0, time);
+  g.gain.linearRampToValueAtTime(0.07, time + 0.3);
+  g.gain.linearRampToValueAtTime(0.04, time + duration * 0.7);
+  g.gain.linearRampToValueAtTime(0.0001, time + duration);
+  o1.connect(filter); o2.connect(filter); filter.connect(g); g.connect(musicGainNode);
+  o1.start(time); o2.start(time);
+  o1.stop(time + duration + 0.05); o2.stop(time + duration + 0.05);
+}
+function musicMelody(midi, time, duration) {
+  if (!audioCtx || !musicGainNode) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = "triangle";
+  o.frequency.value = midiToFreq(midi);
+  g.gain.setValueAtTime(0, time);
+  g.gain.linearRampToValueAtTime(0.055, time + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.001, time + duration);
+  o.connect(g); g.connect(musicGainNode);
+  o.start(time); o.stop(time + duration + 0.05);
+}
+function musicBass(midi, time, duration) {
+  if (!audioCtx || !musicGainNode) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = "sine";
+  o.frequency.value = midiToFreq(midi - 12);
+  g.gain.setValueAtTime(0, time);
+  g.gain.linearRampToValueAtTime(0.12, time + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.001, time + duration);
+  o.connect(g); g.connect(musicGainNode);
+  o.start(time); o.stop(time + duration + 0.05);
+}
+function musicHiHat(time) {
+  if (!audioCtx || !musicGainNode) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = "square";
+  o.frequency.value = 4200;
+  g.gain.setValueAtTime(0, time);
+  g.gain.linearRampToValueAtTime(0.006, time + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
+  o.connect(g); g.connect(musicGainNode);
+  o.start(time); o.stop(time + 0.04);
+}
+
+function musicScheduleBeat(beatIdx, time) {
+  const barInLoop = Math.floor(beatIdx / M_BEATS_PER_BAR);
+  const beatInBar = beatIdx % M_BEATS_PER_BAR;
+  const chord = M_CHORDS[barInLoop % M_CHORDS.length];
+
+  if (beatInBar === 0) {
+    // Pad for whole bar
+    chord.notes.forEach(n => musicPad(n, time, M_SEC_PER_BEAT * M_BEATS_PER_BAR * 0.98));
+    musicBass(chord.root, time, M_SEC_PER_BEAT * 1.6);
+  }
+  if (beatInBar === 2) {
+    musicBass(chord.root, time, M_SEC_PER_BEAT * 1.0);
+  }
+  // Hi-hat offbeats for a little energy
+  musicHiHat(time);
+  // Melody on beats 1 and 3, rotating through the 8-note pattern
+  if (beatInBar === 0 || beatInBar === 2) {
+    const idx = (barInLoop * 2 + (beatInBar === 2 ? 1 : 0)) % M_MELODY_NOTES.length;
+    musicMelody(M_MELODY_NOTES[idx], time, M_SEC_PER_BEAT * 0.8);
+  }
+  // Accent on beat 4 occasionally
+  if (beatInBar === 3 && barInLoop % 2 === 1) {
+    const accentNote = M_MELODY_NOTES[(barInLoop * 2 + 1) % M_MELODY_NOTES.length] + 12;
+    musicMelody(accentNote, time, M_SEC_PER_BEAT * 0.4);
+  }
+}
+
+function musicScheduler() {
+  if (!MUSIC.playing || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const LOOKAHEAD = 0.2;
+  while (MUSIC.nextNoteTime < now + LOOKAHEAD) {
+    musicScheduleBeat(MUSIC.beat, MUSIC.nextNoteTime);
+    MUSIC.nextNoteTime += M_SEC_PER_BEAT;
+    MUSIC.beat = (MUSIC.beat + 1) % M_LOOP_BEATS;
+  }
+}
+
+function startMusic() {
+  if (!soundEnabled || MUSIC.playing) return;
+  initAudioCtx();
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().then(() => { if (soundEnabled) _startMusicInner(); });
+    return;
+  }
+  _startMusicInner();
+}
+function _startMusicInner() {
+  ensureMusicGain();
+  if (!musicGainNode) return;
+  MUSIC.playing = true;
+  MUSIC.beat = 0;
+  MUSIC.nextNoteTime = audioCtx.currentTime + 0.05;
+  const now = audioCtx.currentTime;
+  musicGainNode.gain.cancelScheduledValues(now);
+  musicGainNode.gain.setValueAtTime(musicGainNode.gain.value, now);
+  musicGainNode.gain.linearRampToValueAtTime(MUSIC.baseGain, now + 0.8);
+  if (!MUSIC.interval) MUSIC.interval = setInterval(musicScheduler, 50);
+}
+function stopMusic(fadeSec) {
+  if (!MUSIC.playing) return;
+  if (fadeSec === undefined) fadeSec = 0.4;
+  MUSIC.playing = false;
+  if (!audioCtx || !musicGainNode) return;
+  const now = audioCtx.currentTime;
+  musicGainNode.gain.cancelScheduledValues(now);
+  musicGainNode.gain.setValueAtTime(musicGainNode.gain.value, now);
+  musicGainNode.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+  setTimeout(() => {
+    if (MUSIC.interval) { clearInterval(MUSIC.interval); MUSIC.interval = null; }
+  }, fadeSec * 1000 + 80);
+}
+function duckMusic(duration) {
+  if (!MUSIC.playing || !musicGainNode) return;
+  duration = duration || 0.3;
+  const now = audioCtx.currentTime;
+  musicGainNode.gain.cancelScheduledValues(now);
+  const cur = musicGainNode.gain.value || MUSIC.baseGain;
+  musicGainNode.gain.setValueAtTime(cur, now);
+  musicGainNode.gain.linearRampToValueAtTime(MUSIC.baseGain * 0.3, now + 0.04);
+  musicGainNode.gain.linearRampToValueAtTime(MUSIC.baseGain, now + duration);
+}
+
+/* Decide music state based on current view */
+function updateMusicForView(viewId) {
+  MUSIC.currentView = viewId;
+  if (!soundEnabled) { stopMusic(0.25); return; }
+  // Music on for: pathView, lessonView, shopView, profileView
+  // Music off for: resultsView, noHeartsView
+  if (viewId === "resultsView" || viewId === "noHeartsView") stopMusic(0.35);
+  else startMusic();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem("aphug_vocab_duo_v1_sound", soundEnabled ? "1" : "0"); } catch (e) {}
+  const btn = document.getElementById("soundToggleBtn");
+  if (btn) btn.textContent = soundEnabled ? "🔊" : "🔇";
+  if (soundEnabled) {
+    sfxTap();
+    updateMusicForView(MUSIC.currentView);
+  } else {
+    stopMusic(0.25);
+  }
+}
+
+/* Unlock audio on first user gesture */
+document.addEventListener("click", function unlockAudio() {
+  initAudioCtx();
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  if (soundEnabled && MUSIC.currentView !== "resultsView" && MUSIC.currentView !== "noHeartsView") {
+    startMusic();
+  }
+  document.removeEventListener("click", unlockAudio);
+}, { once: true });
+document.addEventListener("touchstart", function unlockAudio2() {
+  initAudioCtx();
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  if (soundEnabled && MUSIC.currentView !== "resultsView" && MUSIC.currentView !== "noHeartsView") {
+    startMusic();
+  }
+  document.removeEventListener("touchstart", unlockAudio2);
+}, { once: true });
+
+/* Pause music when tab hidden */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopMusic(0.15);
+  else if (soundEnabled) setTimeout(() => updateMusicForView(MUSIC.currentView), 120);
+});
+
+
+/* =======================================================================
+   DARK / LIGHT MODE
+   Persists in localStorage. Applied on DOMContentLoaded so no flash.
+   ======================================================================= */
+function isDarkMode() { return document.body.classList.contains("dark-mode"); }
+function applyTheme(dark) {
+  document.body.classList.toggle("dark-mode", !!dark);
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = dark ? "☀️" : "🌙";
+  try { localStorage.setItem("aphug_vocab_duo_v1_theme", dark ? "dark" : "light"); } catch (e) {}
+}
+function toggleTheme() {
+  applyTheme(!isDarkMode());
+  if (typeof sfxTap === "function") sfxTap();
+}
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem("aphug_vocab_duo_v1_theme");
+    // DEFAULT DARK — only honor explicit light preference
+    applyTheme(saved !== "light");
+  } catch (e) { applyTheme(true); }
+}
+
+/* =======================================================================
+   INIT
+   ======================================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  loadTheme();
+  load();
+  refillHeartsIfDue();
+  updateTopbar();
+  renderPath();
+  // Sound toggle icon
+  const sbtn = document.getElementById("soundToggleBtn");
+  if (sbtn) sbtn.textContent = soundEnabled ? "🔊" : "🔇";
+  // First-time name entry
+  if (!STATE.lastDayActive) {
+    setTimeout(() => document.getElementById("nameModal").classList.add("open"), 500);
+  } else {
+    // Update hero text with saved name
+    const hero = document.querySelector(".path-hero p");
+    if (hero) hero.innerHTML = hero.innerHTML.replace("NAME_PLACEHOLDER", STATE.name);
+  }
+  // Heart regen tick every minute
+  setInterval(() => {
+    refillHeartsIfDue();
+    updateTopbar();
+  }, 60000);
+});
+</script>
+<script>
+/* ====================================================
+   AUGUSTINE'S AP HUG — SHARED AUDIO MODULE
+   Procedural Web Audio. Mute toggle saved in localStorage.
+   Auto-mutes inside Canvas LMS iframes.
+   ==================================================== */
+(function() {
+  const KEY = "augustine_audio_v1";
+  // Detect iframe context — Canvas iframes auto-mute by default
+  const inIframe = (function() { try { return window.self !== window.top; } catch (e) { return true; } })();
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // Default: on, unless in iframe
+  window.augAudioOn = stored == null ? !inIframe : stored === "1";
+  window.augAudioCtx = null;
+  function ctx() {
+    if (!window.augAudioOn) return null;
+    if (!window.augAudioCtx) {
+      try { window.augAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+    }
+    return window.augAudioCtx;
+  }
+  function tone(freq, dur, type, gain) {
+    const c = ctx(); if (!c) return;
+    try {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      g.gain.value = 0;
+      g.gain.linearRampToValueAtTime(gain || 0.15, c.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(); osc.stop(c.currentTime + dur);
+    } catch (e) {}
+  }
+  window.sndCorrect = function() { tone(659, 0.10, "sine", 0.18); setTimeout(() => tone(988, 0.18, "sine", 0.14), 90); };
+  window.sndWrong   = function() { tone(180, 0.30, "sawtooth", 0.10); };
+  window.sndTap     = function() { tone(800, 0.04, "triangle", 0.06); };
+  window.sndFanfare = function() { tone(523, 0.10, "sine", 0.16); setTimeout(() => tone(659, 0.10, "sine", 0.14), 100); setTimeout(() => tone(784, 0.18, "sine", 0.14), 200); setTimeout(() => tone(1047, 0.30, "sine", 0.12), 300); };
+  window.sndLevelUp = function() { tone(440, 0.10, "sine", 0.16); setTimeout(() => tone(659, 0.10, "sine", 0.14), 100); setTimeout(() => tone(880, 0.20, "sine", 0.14), 200); };
+  window.sndStreak  = function() { tone(880, 0.10, "sine", 0.14); setTimeout(() => tone(1175, 0.18, "sine", 0.12), 90); };
+
+  window.augToggleAudio = function() {
+    window.augAudioOn = !window.augAudioOn;
+    try { localStorage.setItem(KEY, window.augAudioOn ? "1" : "0"); } catch (e) {}
+    const btn = document.getElementById("augAudioBtn");
+    if (btn) btn.textContent = window.augAudioOn ? "🔊" : "🔇";
+  };
+  // On load, sync the visual state
+  document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("augAudioBtn");
+    if (btn) btn.textContent = window.augAudioOn ? "🔊" : "🔇";
+  });
+})();
+
+
+/* ====================================================
+   AUGUSTINE'S AP HUG — SHARED CONFETTI MODULE
+   No dependencies. Bursts colored squares.
+   Trigger: window.augConfetti() or augConfetti(x, y).
+   ==================================================== */
+(function() {
+  const COLORS = ["#58CC02", "#1CB0F6", "#FFC800", "#CE82FF", "#FF4B4B", "#58A700"];
+  let canvas = null, ctx = null, particles = [], rafId = null;
+  function ensureCanvas() {
+    canvas = document.getElementById("augConfettiCanvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.className = "aug-confetti";
+      canvas.id = "augConfettiCanvas";
+      document.body.appendChild(canvas);
+    }
+    ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  function loop() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    particles.forEach(p => {
+      p.life -= 1;
+      if (p.life <= 0) return;
+      alive = true;
+      p.vy += 0.18;       // gravity
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+      ctx.restore();
+    });
+    if (alive) rafId = requestAnimationFrame(loop);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); rafId = null; }
+  }
+  window.augConfetti = function(x, y, count) {
+    ensureCanvas();
+    x = x || canvas.width / 2;
+    y = y || canvas.height / 3;
+    count = count || 80;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 8;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.3,
+        size: 6 + Math.random() * 8,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 80 + Math.random() * 40,
+        maxLife: 100
+      });
+    }
+    if (!rafId) loop();
+  };
+  window.addEventListener("resize", function() {
+    if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  });
+})();
+</script>
+</body>
+</html>

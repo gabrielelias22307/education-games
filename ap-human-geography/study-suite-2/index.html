@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AP HUG Suite">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>🦏 AP HUG — Study Suite</title>
+<style>
+
+/* =====================================================================
+   AP HUG STUDY SUITE — Launch Hub  (redesigned)
+   ===================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; padding: 0; }
+a { text-decoration: none; color: inherit; }
+
+:root {
+  --bg:          #0c0f1a;
+  --surface:     #131726;
+  --card:        #181e30;
+  --card-h:      #1e2540;
+  --border:      #252e48;
+  --border-lit:  #313d60;
+  --text:        #e4e9f5;
+  --text-dim:    #8892aa;
+  --text-faint:  #4a546e;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r: 16px;
+  --r-sm: 10px;
+
+  --hub:         #7c6bff;
+  --hub-soft:    rgba(124,107,255,.13);
+  --hub-border:  rgba(124,107,255,.30);
+
+  --green:       #58cc02;
+  --green-dk:    #46a100;
+  --g-quest:     linear-gradient(135deg, #3fb950 0%, #58cc02 55%, #9be62c 100%);
+
+  --cyan:        #00e5ff;
+  --magenta:     #ff2bd6;
+  --g-arcade:    linear-gradient(135deg, #00e5ff 0%, #7c6bff 50%, #ff2bd6 100%);
+
+  --gold:        #ffb830;
+  --gold-dk:     #c98a00;
+  --g-review:    linear-gradient(135deg, #e09010 0%, #ffb830 55%, #ffe49e 100%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ─────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, #0e1225 0%, #131726 40%, #0c0f1a 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: max(env(safe-area-inset-top, 0px), 0px) 0 0;
+}
+/* Ambient glows */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%,  rgba(124,107,255,.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,229,255,.10)   0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(88,204,2,.06)    0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 44px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+/* Rhino mascot */
+.hero-mascot {
+  width: 110px;
+  height: 92px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 28px rgba(124,107,255,.50));
+  animation: rhinoFloat 3.8s ease-in-out infinite;
+}
+@keyframes rhinoFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.hero-kicker {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #a99fff;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.hero-title .grad {
+  background: linear-gradient(90deg, #a99fff 0%, #e0d9ff 55%, #7de0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: .95rem;
+  color: var(--text-dim);
+  margin: 0 0 26px;
+  font-weight: 500;
+}
+
+/* Exam date badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 18px;
+  border-radius: 30px;
+  background: rgba(124,107,255,.12);
+  border: 1px solid rgba(124,107,255,.35);
+  color: #c0b4ff;
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* Countdown — pinned to top-right corner of hero */
+.countdown {
+  position: absolute;
+  top: max(env(safe-area-inset-top, 0px) + 10px, 12px);
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(0,0,0,.45);
+  border: 1px solid var(--border-lit);
+  border-radius: 12px;
+  padding: 8px 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 2;
+}
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+}
+.cd-num {
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(160deg, #fff 20%, #a99fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  min-width: 2ch;
+  text-align: center;
+}
+.cd-label {
+  font-size: .48rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 3px;
+}
+.cd-sep {
+  font-size: 1rem;
+  font-weight: 900;
+  color: rgba(124,107,255,.5);
+  padding: 0 1px;
+  align-self: flex-start;
+  padding-top: 2px;
+  line-height: 1;
+  animation: cdPulse 1s step-start infinite;
+}
+@keyframes cdPulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.countdown.urgent { border-color: rgba(255,75,75,.45); }
+.countdown.urgent .cd-num {
+  background: linear-gradient(160deg, #ff9999 0%, #ff4b4b 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* ── CONTENT WRAP ───────────────────────────────────────────────── */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* ── MODE CARDS ─────────────────────────────────────────────────── */
+.modes-label {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 740px) {
+  .modes { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.mode-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.mode-card:hover  { transform: translateY(-5px); background: var(--card-h); }
+.mode-card:active { transform: translateY(0) scale(.98); }
+
+.mode-card.quest:hover  { box-shadow: 0 0 32px rgba(88,204,2,.22);   border-color: rgba(88,204,2,.45); }
+.mode-card.arcade:hover { box-shadow: 0 0 32px rgba(0,229,255,.22);  border-color: rgba(0,229,255,.40); }
+.mode-card.review:hover { box-shadow: 0 0 32px rgba(255,184,48,.22); border-color: rgba(255,184,48,.40); }
+
+/* Banner top */
+.card-banner {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.card-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.10);
+}
+.mode-card.quest  .card-banner { background: var(--g-quest); }
+.mode-card.arcade .card-banner { background: var(--g-arcade); }
+.mode-card.review .card-banner { background: var(--g-review); }
+
+.banner-mascot {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.40));
+}
+
+/* Card body */
+.card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-tag {
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 7px;
+}
+.card-title {
+  margin: 0 0 9px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -.3px;
+}
+.card-desc {
+  margin: 0 0 14px;
+  font-size: .875rem;
+  color: var(--text-dim);
+  line-height: 1.55;
+  flex: 1;
+}
+.card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.card-chip.seen-quest  { background: rgba(88,204,2,.08);   border-color: rgba(88,204,2,.25);   color: #85e030; }
+.card-chip.seen-arcade { background: rgba(0,229,255,.08);  border-color: rgba(0,229,255,.25);  color: #3af0ff; }
+.card-chip.seen-review { background: rgba(255,184,48,.08); border-color: rgba(255,184,48,.25); color: #ffc84a; }
+
+.card-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--r-sm);
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: .3px;
+  text-align: center;
+  min-height: 48px;
+  transition: opacity .15s, transform .12s, filter .15s;
+}
+.card-btn:active { transform: scale(.96); opacity: .88; }
+
+.mode-card.quest  .card-btn { background: var(--green);  color: #fff;    box-shadow: 0 4px 0 var(--green-dk); }
+.mode-card.quest:hover .card-btn { filter: brightness(1.08); }
+.mode-card.arcade .card-btn { background: var(--surface); color: var(--cyan); border: 2px solid var(--cyan); box-shadow: 0 0 18px rgba(0,229,255,.22); }
+.mode-card.arcade:hover .card-btn { box-shadow: 0 0 28px rgba(0,229,255,.38); }
+.mode-card.review .card-btn { background: var(--gold);   color: #1a1000; box-shadow: 0 4px 0 var(--gold-dk); }
+.mode-card.review:hover .card-btn { filter: brightness(1.08); }
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+.hub-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  text-align: center;
+  font-size: .78rem;
+  color: var(--text-faint);
+  line-height: 2;
+}
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; }
+.footer-links a { color: var(--text-faint); font-weight: 600; transition: color .15s; }
+.footer-links a:hover { color: var(--text-dim); }
+
+/* ── MUSIC FAB ──────────────────────────────────────────────────── */
+.music-fab {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  right: 14px;
+  z-index: 9500;
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(12,16,28,.90);
+  border: 1.5px solid rgba(255,255,255,.14);
+  border-radius: 28px;
+  padding: 9px 14px 9px 11px;
+  font-size: .74rem; font-weight: 800; letter-spacing: .3px;
+  color: rgba(255,255,255,.6);
+  cursor: pointer;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 18px rgba(0,0,0,.5);
+  transition: transform .15s, border-color .2s, color .2s, box-shadow .2s;
+  min-height: 44px; min-width: 44px;
+  user-select: none;
+  font-family: inherit;
+}
+.music-fab:active { transform: scale(.9); }
+.music-fab.mf-on {
+  border-color: rgba(124,107,255,.7); color: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,.5), 0 0 14px rgba(124,107,255,.35);
+}
+.mf-i { font-size: 1.1rem; line-height: 1; }
+.mf-t { font-size: .68rem; min-width: 1ch; }
+
+/* ── SNAP FAB ───────────────────────────────────────────────────── */
+#globalSnapFab {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  right: 14px;
+  z-index: 9600;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.15);
+  background: rgba(12,15,26,.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-size: 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 14px rgba(0,0,0,.45);
+  transition: transform .15s, border-color .2s, box-shadow .2s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  color: #fff;
+}
+#globalSnapFab:active { transform: scale(.88); }
+#globalSnapFab.snap-on {
+  border-color: rgba(255,100,130,.7);
+  box-shadow: 0 0 16px rgba(255,100,130,.6), 0 3px 14px rgba(0,0,0,.4);
+  animation: snapFabPulse 2s ease-in-out infinite;
+}
+@keyframes snapFabPulse {
+  0%,100% { box-shadow: 0 0 12px rgba(255,100,130,.5), 0 3px 12px rgba(0,0,0,.4); }
+  50%      { box-shadow: 0 0 26px rgba(255,100,130,.9), 0 3px 12px rgba(0,0,0,.4); }
+}
+
+/* ── MOBILE ─────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero-inner { padding: 32px 20px 28px; }
+  .hero-mascot { width: 88px; height: 74px; margin-bottom: 14px; }
+  .hero-title { font-size: 1.65rem; }
+  .countdown { padding: 12px 14px; }
+  .cd-unit { min-width: 46px; }
+  .wrap { padding: 24px 14px 80px; }
+  .card-banner { height: 82px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     HERO
+     ================================================================ -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <!-- Rhino SVG mascot -->
+    <svg class="hero-mascot" viewBox="0 0 110 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Body -->
+      <ellipse cx="58" cy="60" rx="36" ry="24" fill="#9fa8b8"/>
+      <!-- Head -->
+      <ellipse cx="25" cy="52" rx="22" ry="19" fill="#b0bac8"/>
+      <!-- Snout/muzzle -->
+      <ellipse cx="10" cy="57" rx="11" ry="9" fill="#c8d0db"/>
+      <!-- Horn -->
+      <polygon points="8,48 3,28 14,48" fill="#e8dfc0" stroke="#cfc9a8" stroke-width="0.8"/>
+      <!-- Small secondary horn -->
+      <polygon points="13,46 10,36 17,46" fill="#e8dfc0" stroke="#cfc9a8" stroke-width="0.6"/>
+      <!-- Eye -->
+      <circle cx="20" cy="46" r="4.5" fill="#fff"/>
+      <circle cx="20" cy="46" r="2.8" fill="#2a2a3a"/>
+      <circle cx="21.2" cy="44.8" r="1" fill="#fff"/>
+      <!-- Ear -->
+      <ellipse cx="34" cy="36" rx="6" ry="8" fill="#b0bac8"/>
+      <ellipse cx="34" cy="37" rx="3.5" ry="5" fill="#e8c4c4"/>
+      <!-- Nostril -->
+      <ellipse cx="5" cy="60" r="2" rx="2" ry="1.5" fill="#8899aa"/>
+      <!-- Leg front-left -->
+      <rect x="16" y="76" width="11" height="17" rx="4" fill="#9fa8b8"/>
+      <!-- Leg front-right -->
+      <rect x="30" y="76" width="11" height="17" rx="4" fill="#9fa8b8"/>
+      <!-- Leg back-left -->
+      <rect x="62" y="76" width="11" height="17" rx="4" fill="#8d96a6"/>
+      <!-- Leg back-right -->
+      <rect x="76" y="76" width="11" height="17" rx="4" fill="#8d96a6"/>
+      <!-- Tail -->
+      <path d="M93,56 Q106,50 102,42 Q98,36 104,30" stroke="#9fa8b8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Spots / wrinkle lines -->
+      <path d="M45,48 Q50,44 55,48" stroke="#8893a8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M60,42 Q67,39 72,43" stroke="#8893a8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <div class="hero-kicker">AP Human Geography</div>
+
+    <h1 class="hero-title">Rostow's <span class="grad">Study Suite</span></h1>
+    <p class="hero-sub">Three modes. One exam. Let's go. 🦏</p>
+
+    <div class="hero-badge">📅 AP HUG Exam — May 5, 2026</div>
+
+  </div><!-- /hero-inner -->
+
+  <!-- Countdown pinned top-right -->
+  <div class="countdown" id="countdownBlock">
+      <div class="cd-unit">
+        <span class="cd-num" id="cdDays">--</span>
+        <span class="cd-label">Days</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdHours">--</span>
+        <span class="cd-label">Hours</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdMins">--</span>
+        <span class="cd-label">Mins</span>
+      </div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdSecs">--</span>
+        <span class="cd-label">Secs</span>
+      </div>
+  </div>
+
+</section>
+
+<!-- ================================================================
+     MODE CARDS
+     ================================================================ -->
+<div class="wrap">
+
+  <p class="modes-label">Pick your mode</p>
+  <div class="modes">
+
+    <!-- THE QUEST -->
+    <div class="mode-card quest" onclick="launch('quest.html','quest')">
+      <div class="card-banner">
+        <!-- Owl mascot -->
+        <svg class="banner-mascot" width="70" height="70" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="35" cy="45" rx="20" ry="18" fill="rgba(255,255,255,.18)"/>
+          <ellipse cx="35" cy="32" rx="17" ry="16" fill="rgba(255,255,255,.22)"/>
+          <circle cx="27" cy="30" r="7" fill="rgba(255,255,255,.9)"/>
+          <circle cx="43" cy="30" r="7" fill="rgba(255,255,255,.9)"/>
+          <circle cx="27" cy="30" r="4" fill="#1a2a1a"/>
+          <circle cx="43" cy="30" r="4" fill="#1a2a1a"/>
+          <circle cx="28.2" cy="28.8" r="1.5" fill="#fff"/>
+          <circle cx="44.2" cy="28.8" r="1.5" fill="#fff"/>
+          <polygon points="35,34 32,38 38,38" fill="rgba(255,220,100,.9)"/>
+          <polygon points="22,20 17,12 25,18" fill="rgba(255,255,255,.25)"/>
+          <polygon points="48,20 53,12 45,18" fill="rgba(255,255,255,.25)"/>
+          <ellipse cx="35" cy="53" rx="8" ry="5" fill="rgba(255,220,100,.7)"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Skill Path</span>
+        <h2 class="card-title">Augustine's Quest</h2>
+        <p class="card-desc">Duolingo-style vocab missions. Earn XP, build your streak, and master every AP HUG unit.</p>
+        <span class="card-chip" id="chip-quest">○&nbsp; Not started yet</span>
+        <button class="card-btn">Start Quest →</button>
+      </div>
+    </div>
+
+    <!-- CRAM ARCADE -->
+    <div class="mode-card arcade" onclick="launch('cram-arcade.html','arcade')">
+      <div class="card-banner">
+        <!-- Walrus mascot -->
+        <svg class="banner-mascot" width="74" height="70" viewBox="0 0 74 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="37" cy="46" rx="24" ry="18" fill="rgba(255,255,255,.18)"/>
+          <ellipse cx="37" cy="32" rx="19" ry="17" fill="rgba(255,255,255,.22)"/>
+          <ellipse cx="37" cy="38" rx="13" ry="10" fill="rgba(255,255,255,.15)"/>
+          <circle cx="29" cy="29" r="5.5" fill="rgba(255,255,255,.9)"/>
+          <circle cx="45" cy="29" r="5.5" fill="rgba(255,255,255,.9)"/>
+          <circle cx="29" cy="29" r="3" fill="#0d1a2a"/>
+          <circle cx="45" cy="29" r="3" fill="#0d1a2a"/>
+          <circle cx="30" cy="27.8" r="1.2" fill="#fff"/>
+          <circle cx="46" cy="27.8" r="1.2" fill="#fff"/>
+          <ellipse cx="37" cy="36" rx="9" ry="6" fill="rgba(255,255,255,.20)"/>
+          <ellipse cx="33" cy="35" r="2" rx="2" ry="1.5" fill="rgba(0,0,0,.25)"/>
+          <ellipse cx="41" cy="35" r="2" rx="2" ry="1.5" fill="rgba(0,0,0,.25)"/>
+          <rect x="31" y="37" width="4" height="10" rx="2" fill="rgba(255,255,255,.85)"/>
+          <rect x="39" y="37" width="4" height="10" rx="2" fill="rgba(255,255,255,.85)"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Flashcard Mode</span>
+        <h2 class="card-title">Wallerstein's Cram</h2>
+        <p class="card-desc">Neon flashcard battles. Rapid-fire rounds, score streaks, and high-pressure boss modes.</p>
+        <span class="card-chip" id="chip-arcade">○&nbsp; Not started yet</span>
+        <button class="card-btn">Enter Arcade →</button>
+      </div>
+    </div>
+
+    <!-- MENAGERIE -->
+    <div class="mode-card review" onclick="launch('Augustine-Speed-Review.html','review')">
+      <div class="card-banner">
+        <!-- Monkey mascot -->
+        <svg class="banner-mascot" width="70" height="70" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="30" r="10" fill="rgba(255,255,255,.22)"/>
+          <circle cx="52" cy="30" r="10" fill="rgba(255,255,255,.22)"/>
+          <circle cx="18" cy="30" r="6" fill="rgba(255,255,255,.18)"/>
+          <circle cx="52" cy="30" r="6" fill="rgba(255,255,255,.18)"/>
+          <circle cx="35" cy="34" r="20" fill="rgba(255,255,255,.22)"/>
+          <ellipse cx="35" cy="42" rx="13" ry="9" fill="rgba(255,255,255,.18)"/>
+          <circle cx="28" cy="30" r="5" fill="rgba(255,255,255,.9)"/>
+          <circle cx="42" cy="30" r="5" fill="rgba(255,255,255,.9)"/>
+          <circle cx="28" cy="30" r="3" fill="#1a0a00"/>
+          <circle cx="42" cy="30" r="3" fill="#1a0a00"/>
+          <circle cx="29" cy="28.8" r="1.2" fill="#fff"/>
+          <circle cx="43" cy="28.8" r="1.2" fill="#fff"/>
+          <ellipse cx="35" cy="38" rx="8" ry="6" fill="rgba(255,240,200,.35)"/>
+          <path d="M31,41 Q35,44 39,41" stroke="rgba(100,50,0,.6)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Concept Drill</span>
+        <h2 class="card-title">Magellan's Menagerie</h2>
+        <p class="card-desc">Rapid topic drill. Burn through AP HUG concepts unit by unit before the exam.</p>
+        <span class="card-chip" id="chip-review">○&nbsp; Not started yet</span>
+        <button class="card-btn">Start Review →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="hub-footer">
+    <div class="footer-links">
+      <a href='ap-hug-deep-dive-lab.html'>📖 Deep-Dive Lab</a>
+      <a href='ap-hug-duolingo.html'>🎯 AP HUG Duolingo</a>
+      <a href='augustine-lab.html'>🧪 Augustine's Lab</a>
+    </div>
+    AP Human Geography · Rostow the Rhino's Study Suite 🦏<br>
+    <span id="footer-date"></span>
+  </footer>
+
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT  (unchanged)
+     ================================================================ -->
+<script>
+const TOOLS = {
+  quest:  { chipId: 'chip-quest',  key: 'hub_last_quest',  cls: 'seen-quest'  },
+  arcade: { chipId: 'chip-arcade', key: 'hub_last_arcade', cls: 'seen-arcade' },
+  review: { chipId: 'chip-review', key: 'hub_last_review', cls: 'seen-review' }
+};
+
+function timeAgo(ts) {
+  const diff = Date.now() - Number(ts);
+  const m = Math.floor(diff / 60000);
+  const h = Math.floor(diff / 3600000);
+  const d = Math.floor(diff / 86400000);
+  if (m < 2)   return 'Just now';
+  if (m < 60)  return m + 'm ago';
+  if (h < 24)  return h + 'h ago';
+  if (d === 1) return 'Yesterday';
+  if (d < 7)   return d + ' days ago';
+  const date = new Date(Number(ts));
+  return date.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+}
+
+function renderChips() {
+  for (const [tool, cfg] of Object.entries(TOOLS)) {
+    const ts  = localStorage.getItem(cfg.key);
+    const el  = document.getElementById(cfg.chipId);
+    if (!el) continue;
+    if (ts) {
+      el.textContent = '● Last studied: ' + timeAgo(ts);
+      el.classList.add(cfg.cls);
+    } else {
+      el.textContent = '○  Not started yet';
+    }
+  }
+}
+
+function launch(url, tool) {
+  try { localStorage.setItem(TOOLS[tool].key, Date.now().toString()); } catch(e) {}
+  window.location.href = url;
+}
+
+(function() {
+  const el = document.getElementById('footer-date');
+  if (el) el.textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+})();
+
+renderChips();
+
+/* Countdown */
+(function() {
+  const EXAM = new Date(2026, 4, 5, 8, 0, 0);
+  function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+  function tick() {
+    const diff = EXAM.getTime() - Date.now();
+    const block = document.getElementById('countdownBlock');
+    if (diff <= 0) {
+      ['cdDays','cdHours','cdMins','cdSecs'].forEach(id => { document.getElementById(id).textContent = '00'; });
+      if (block) block.style.opacity = '0.5';
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    document.getElementById('cdDays').textContent  = pad(Math.floor(s / 86400));
+    document.getElementById('cdHours').textContent = pad(Math.floor((s % 86400) / 3600));
+    document.getElementById('cdMins').textContent  = pad(Math.floor((s % 3600) / 60));
+    document.getElementById('cdSecs').textContent  = pad(s % 60);
+    if (block) block.classList.toggle('urgent', diff < 86400000);
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+
+<!-- Music FAB -->
+<button id="musicFab" class="music-fab" aria-label="Toggle background music">
+  <span class="mf-i">🎵</span><span class="mf-t"></span>
+</button>
+<script>
+(function(){
+  const KEY='music_hub';
+  const WAVE='triangle',VOL=0.07;
+  const F={C3:130.81,D3:146.83,E3:164.81,G3:196,A3:220,B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.26,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,R:0};
+  const SEQ=[
+    [F.C5,0.4],[F.E5,0.4],[F.G5,0.4],[F.C6,0.8],[F.B5,0.4],[F.G5,0.4],[F.R,0.8],
+    [F.A5,0.4],[F.G5,0.4],[F.F5,0.4],[F.E5,0.4],[F.D5,0.9],[F.C5,0.3],[F.R,0.1],
+    [F.G4,0.4],[F.C5,0.4],[F.E5,0.4],[F.G5,0.4],[F.A5,0.8],[F.F5,0.4],[F.G5,0.4],
+    [F.E5,0.4],[F.D5,0.4],[F.C5,0.4],[F.D5,0.4],[F.C5,1.2],[F.R,0.6]
+  ];
+  let ctx=null,master=null,playing=false,shed=null,step=0,nxt=0,unlocked=false;
+  function ensureCtx(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=VOL;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();}
+  function tone(f,t,d){if(!f)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=WAVE;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.8,t+0.012);g.gain.exponentialRampToValueAtTime(0.001,t+Math.max(d*0.88,0.02));o.connect(g);g.connect(master);o.start(t);o.stop(t+d);}
+  function sched(){if(!playing)return;while(nxt<ctx.currentTime+0.15){const[f,d]=SEQ[step%SEQ.length];tone(f,nxt,d);nxt+=d;step++;}shed=setTimeout(sched,60);}
+  function startMusic(){ensureCtx();playing=true;step=0;nxt=ctx.currentTime+0.05;sched();ui();}
+  function stopMusic(){playing=false;clearTimeout(shed);if(master){master.gain.setTargetAtTime(0,ctx.currentTime,0.08);setTimeout(()=>{if(!playing&&master)master.gain.value=VOL;},600);}ui();}
+  let on=localStorage.getItem(KEY)!=='off';
+  function ui(){if(!fab)return;fab.querySelector('.mf-i').textContent=playing?'🔊':'🎵';fab.querySelector('.mf-t').textContent=playing?'ON':'';fab.classList.toggle('mf-on',playing);}
+  function _onTouch(e){if(e.target&&e.target.id==='musicFab')return;unlocked=true;ensureCtx();if(on)setTimeout(startMusic,80);ui();document.removeEventListener('touchstart',_onTouch,{passive:true});document.removeEventListener('pointerdown',_onPointer,{capture:true});}
+  function _onPointer(e){if(e.target&&e.target.id==='musicFab')return;unlocked=true;ensureCtx();if(on)startMusic();ui();document.removeEventListener('touchstart',_onTouch,{passive:true});document.removeEventListener('pointerdown',_onPointer,{capture:true});}
+  document.addEventListener('touchstart',_onTouch,{passive:true});
+  document.addEventListener('pointerdown',_onPointer,{capture:true});
+  const fab=document.getElementById('musicFab');
+  if(fab)fab.addEventListener('click',function(e){e.stopPropagation();ensureCtx();unlocked=true;on=!on;try{localStorage.setItem(KEY,on?'on':'off');}catch(e_){}if(on){if(!playing)startMusic();}else{if(playing)stopMusic();}ui();});
+  ui();
+})();
+</script>
+
+<!-- Snap FAB -->
+<button id="globalSnapFab" aria-label="Snap Mode" title="Snap Mode">👻</button>
+<script>
+(function() {
+  var KEY = 'augustine_snap_v1';
+  var fab = document.getElementById('globalSnapFab');
+  if (!fab) return;
+  function isActive() { try { var s = localStorage.getItem(KEY); return !!(s && JSON.parse(s)); } catch(e) { return false; } }
+  function startSnap() { try { localStorage.setItem(KEY, JSON.stringify({ startedAt: Date.now(), correct: 0, total: 0, perUnit: {} })); } catch(e) {} }
+  function updateUI() {
+    var on = isActive();
+    fab.classList.toggle('snap-on', on);
+    fab.title = on ? 'Snap active — tap to end & view summary' : 'Start Snap Mode';
+  }
+  fab.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (isActive()) {
+      if (typeof window.augSnapToggle === 'function') { window.augSnapToggle(); setTimeout(updateUI, 100); }
+      else { window.location.href = 'Augustine-Speed-Review.html?snapend=1'; }
+    } else {
+      if (typeof window.augSnapStart === 'function') { window.augSnapStart(); } else { startSnap(); }
+      updateUI();
+    }
+  });
+  updateUI();
+  setInterval(updateUI, 2000);
+})();
+</script>
+
+</body>
+</html>
