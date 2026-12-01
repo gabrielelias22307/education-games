@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trade Words Twice - World Geography vocabulary game.">
+<title>Trade Words Twice</title>
+<style>:root{--c:#155e3f;--gold:#f3b61f}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:transparent;color:#17202a;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:700px;margin:0 auto;padding:10px 12px 14px;background:#fffdfa;border:1px solid #d3dde3;border-radius:12px}
+.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-bottom:2px solid var(--c);padding-bottom:8px;margin-bottom:10px}
+.badge{background:var(--c);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ttl{font-weight:800;font-size:1.02rem;flex:1;min-width:130px;line-height:1.25}
+.sc{font-weight:800;font-size:.9rem;color:var(--c);white-space:nowrap}
+.dots{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.dots i{width:100%;max-width:26px;flex:1;height:5px;border-radius:999px;background:#dbe4ea}
+.dots i.on{background:var(--c)}
+.dots i.bad{background:#d9534f}
+.how{background:#f4f8fb;border-left:4px solid var(--gold);padding:7px 11px;border-radius:0 6px 6px 0;font-size:.88rem;margin-bottom:11px}
+.stage{min-height:250px}
+.prompt{font-size:1.05rem;font-weight:700;margin:0 0 4px}
+.sub{color:#4c5c66;font-size:.88rem;margin:0 0 10px}
+.grid{display:grid;gap:7px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.one{grid-template-columns:1fr}
+button{font:inherit;cursor:pointer}
+.opt{width:100%;text-align:left;background:#f7fafc;border:2px solid #cdd8df;border-radius:8px;padding:9px 12px;display:flex;gap:8px;align-items:flex-start;color:inherit}
+.opt:hover:not([disabled]){background:#eaf2f7;border-color:#9db4c2}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--c);background:#eaf2f7}
+.opt.right{background:#e7f7ec;border-color:#1c7a3a}
+.opt.wrong{background:#fdeaea;border-color:#b33}
+.opt .k{font-weight:800;color:var(--c);flex:0 0 auto}
+.opt.right .k{color:#14622c}.opt.wrong .k{color:#992222}
+.opt.right::after{content:"\2713";margin-left:auto;font-weight:900;color:#14622c}
+.opt.wrong::after{content:"\2715";margin-left:auto;font-weight:900;color:#992222}
+.yn{display:flex;gap:9px;margin-top:11px}
+.yn button{flex:1;border:2px solid #cdd8df;border-radius:9px;padding:11px;font-weight:800;background:#f7fafc}
+.yn button.y:hover{background:#e7f7ec;border-color:#1c7a3a}
+.yn button.n:hover{background:#fdeaea;border-color:#b33}
+.card{border:2px solid #cdd8df;border-radius:10px;background:#fff;padding:13px 15px;text-align:center}
+.card .big{font-size:1.3rem;font-weight:800;margin:2px 0 4px}
+.term{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--c)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:#eef4f8;border:2px solid #b9cbd8;border-radius:999px;padding:5px 11px;font-size:.9rem;font-weight:700;color:#12414f}
+.chip.pick{background:var(--c);color:#fff;border-color:var(--c)}
+.chip.right{background:#e7f7ec;border-color:#1c7a3a;color:#14622c}
+.chip.wrong{background:#fdeaea;border-color:#b33;color:#992222}
+.chip.gone{opacity:.35;text-decoration:line-through}
+.fb{margin-top:10px;padding:9px 12px;border-radius:7px;font-size:.9rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e7f7ec;border-left:4px solid #1c7a3a}
+.fb.no{background:#fdeaea;border-left:4px solid #b33}
+.fb b{display:block}
+.cl{margin:6px 0;padding:8px 11px;background:#f4f8fb;border-left:3px solid var(--c);border-radius:0 6px 6px 0;font-size:.94rem}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.act{background:var(--c);color:#fff;font-weight:700;border:0;border-radius:7px;padding:9px 14px}
+.act.g{background:#2b4553}
+.act:disabled{opacity:.45;cursor:default}
+.end{text-align:center;padding:16px 10px}
+.end .n{font-size:2.1rem;font-weight:800;color:var(--c);line-height:1.1}
+.end .msg{margin:6px 0 2px;font-weight:700}
+.end .tip{color:#4c5c66;font-size:.92rem}
+.miss{text-align:left;background:#f4f8fb;border-radius:8px;padding:9px 12px;margin-top:11px;font-size:.9rem}
+.miss b{display:block;margin-bottom:3px}
+.miss li{margin:.15rem 0}
+.src{margin-top:11px;font-size:.74rem;color:#69787f;border-top:1px solid #e2e9ee;padding-top:7px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1f7fd0;outline-offset:2px}
+@media(max-width:520px){.grid.two{grid-template-columns:1fr}body{font-size:14.5px}}
+@media(prefers-reduced-motion:no-preference){.opt,.chip{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge">Come Back Later</span>
+    <span class="ttl">Trade Words Twice</span>
+    <span class="sc" id="score" aria-live="polite" aria-label="Score">0 / 0</span>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <p class="how">Every word is asked twice. Words you miss return sooner.</p>
+  <div class="stage" id="stage"></div>
+  <p class="src"><strong>Why this game:</strong> Spaced and interleaved retrieval. The gap between the two tries is what moves a word into long-term memory. <em>Cepeda et al. (2006); Rohrer &amp; Taylor (2007)</em></p>
+</div>
+<script>
+(function(){
+"use strict";
+var D={"terms": [["globalization", "the whole world trading and sharing more every year"], ["interdependence", "countries needing each other, so neither can stand alone"], ["comparative advantage", "the good a country can make at lowest cost"], ["specialization", "focusing on making one product instead of many"], ["sovereign state", "a country that rules itself and its own land"], ["strait", "a narrow water passage between two larger seas"]], "kind": "ladder"};
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var stage=$("#stage"), scoreEl=$("#score"), dotsEl=$("#dots");
+var asked=0, right=0, total=0, missed=[];
+
+function dots(n){dotsEl.innerHTML="";for(var i=0;i<n;i++)dotsEl.appendChild(el("i"));}
+function markDot(i,ok){var d=dotsEl.children[i];if(d)d.className=ok?"on":"bad";}
+function setScore(){scoreEl.textContent=right+" / "+total;}
+function feedback(host,ok,msg){
+  var f=el("div","fb show "+(ok?"ok":"no"));
+  var b=el("b",null,ok?"Correct.":"Not quite.");
+  f.appendChild(b);
+  if(msg)f.appendChild(document.createTextNode(msg));
+  host.appendChild(f);
+  return f;
+}
+function nextBtn(host,label,fn){
+  var w=el("div","acts"), b=el("button","act",label||"Next");
+  b.type="button"; b.addEventListener("click",fn); w.appendChild(b); host.appendChild(w);
+  b.focus();
+}
+function finish(){
+  var pct=total?Math.round(right/total*100):0;
+  stage.innerHTML="";
+  var e=el("div","end");
+  e.appendChild(el("div","n",right+" of "+total));
+  var msg = pct===100?"Every one correct.":pct>=80?"Strong.":pct>=60?"Getting there.":"Keep practicing.";
+  e.appendChild(el("div","msg",msg));
+  var tip = pct===100?"Try another game, or play this one again to keep it fresh."
+          : pct>=60?"Look at the words below, then play again."
+          : "Reread the words below, then play again. Repeating is how these stick.";
+  e.appendChild(el("div","tip",tip));
+  if(missed.length){
+    var m=el("div","miss"); m.appendChild(el("b","Words to look at again:"));
+    var ul=el("ul");
+    var seen={};
+    missed.forEach(function(x){if(seen[x])return;seen[x]=1;ul.appendChild(el("li",null,x));});
+    m.appendChild(ul); e.appendChild(m);
+  }
+  stage.appendChild(e);
+  var w=el("div","acts"); w.style.justifyContent="center";
+  var b=el("button","act","Play again"); b.type="button";
+  b.addEventListener("click",function(){start();});
+  w.appendChild(b); stage.appendChild(w);
+  b.focus();
+}
+
+/* ---------------- 1. RETRIEVAL MATCH ---------------- */
+function gameMatch(){
+  var pairs=shuffle(D.pairs); total=pairs.length; setScore(); dots(total);
+  var terms=shuffle(pairs.map(function(p,i){return {t:p[0],i:i};}));
+  var means=shuffle(pairs.map(function(p,i){return {m:p[1],i:i};}));
+  var pick=null, done=0;
+  stage.innerHTML="";
+  stage.appendChild(el("p","prompt","Match each word to its meaning."));
+  var g=el("div","grid two");
+  var colA=el("div","grid one"), colB=el("div","grid one");
+  terms.forEach(function(o){
+    var b=el("button","opt"); b.type="button";
+    b.appendChild(el("span",null,o.t)); b.dataset.i=o.i; b.dataset.side="t";
+    b.addEventListener("click",function(){choose(b,o.i,"t");});
+    colA.appendChild(b);
+  });
+  means.forEach(function(o){
+    var b=el("button","opt"); b.type="button";
+    b.appendChild(el("span",null,o.m)); b.dataset.i=o.i; b.dataset.side="m";
+    b.addEventListener("click",function(){choose(b,o.i,"m");});
+    colB.appendChild(b);
+  });
+  g.appendChild(colA);g.appendChild(colB);stage.appendChild(g);
+  function choose(btn,idx,side){
+    if(btn.disabled)return;
+    if(!pick){pick={btn:btn,i:idx,side:side};btn.classList.add("sel");return;}
+    if(pick.btn===btn){btn.classList.remove("sel");pick=null;return;}
+    if(pick.side===side){pick.btn.classList.remove("sel");pick={btn:btn,i:idx,side:side};btn.classList.add("sel");return;}
+    var ok=(pick.i===idx);
+    pick.btn.classList.remove("sel");
+    if(ok){
+      right++;
+      pick.btn.classList.add("right");btn.classList.add("right");
+      pick.btn.disabled=true;btn.disabled=true;
+    }else{
+      var a=pick.btn, b2=btn;
+      a.classList.add("wrong");b2.classList.add("wrong");
+      missed.push(pairs[pick.side==="t"?pick.i:idx][0]);
+      setTimeout(function(){a.classList.remove("wrong");b2.classList.remove("wrong");},650);
+    }
+    markDot(done,ok); done++; asked++;
+    pick=null; setScore();
+    if(colA.querySelectorAll("button:not([disabled])").length===0)setTimeout(finish,450);
+    else if(done>=total)setTimeout(finish,650);
+  }
+}
+
+/* ---------------- 2. EXAMPLE / NOT AN EXAMPLE ---------------- */
+function gameExamples(){
+  var rounds=shuffle(D.rounds), qi=0, items=[];
+  rounds.forEach(function(r){ shuffle(r.items).forEach(function(it){ items.push({r:r,it:it}); }); });
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var cur=items[qi];
+    stage.innerHTML="";
+    var c=el("div","card");
+    c.appendChild(el("div","term",cur.r.term));
+    c.appendChild(el("div","sub",cur.r.definition));
+    stage.appendChild(c);
+    stage.appendChild(el("p","prompt","Is this an example?"));
+    var q=el("div","card"); q.appendChild(el("div","big",cur.it.text)); stage.appendChild(q);
+    var yn=el("div","yn");
+    var by=el("button","y","Yes"), bn=el("button","n","No");
+    by.type="button";bn.type="button";
+    yn.appendChild(by);yn.appendChild(bn);stage.appendChild(yn);
+    function answer(said){
+      by.disabled=true;bn.disabled=true;
+      var ok=(said===cur.it.yes);
+      if(ok)right++; else missed.push(cur.r.term);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,cur.it.why||(cur.it.yes?"This is an example of "+cur.r.term+".":"This is not an example of "+cur.r.term+"."));
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+    by.addEventListener("click",function(){answer(true);});
+    bn.addEventListener("click",function(){answer(false);});
+  }
+  step();
+}
+
+/* ---------------- 3. CONTEXT CLOZE ---------------- */
+function gameCloze(){
+  var items=shuffle(D.items), qi=0;
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var it=items[qi];
+    stage.innerHTML="";
+    stage.appendChild(el("p","prompt","Which word fits the blank?"));
+    var c=el("div","card"); c.style.textAlign="left";
+    c.appendChild(el("div",null,it.sentence)); stage.appendChild(c);
+    var opts=shuffle(it.options.map(function(o,i){return {o:o,i:i};}));
+    var g=el("div","grid one"); g.style.marginTop="9px";
+    opts.forEach(function(o,n){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span","k","ABCD"[n]));
+      b.appendChild(el("span",null,o.o));
+      b.addEventListener("click",function(){answer(o.i,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(i,grid){
+      var btns=$$("button",grid);
+      btns.forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n].i===it.answer)b.classList.add("right");
+        else if(opts[n].i===i)b.classList.add("wrong");
+      });
+      var ok=(i===it.answer);
+      if(ok)right++; else missed.push(it.options[it.answer]);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,it.why);
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+  }
+  step();
+}
+
+/* ---------------- 4. WORD PARTS ---------------- */
+function gameParts(){
+  var items=shuffle(D.items), qi=0;
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var it=items[qi];
+    stage.innerHTML="";
+    stage.appendChild(el("p","prompt","Look at the parts of this word."));
+    var c=el("div","card");
+    c.appendChild(el("div","term",it.word));
+    var ch=el("div","chips"); ch.style.justifyContent="center";
+    it.parts.forEach(function(p){
+      var x=el("span","chip",p[0]+" = "+p[1]); ch.appendChild(x);
+    });
+    c.appendChild(ch);
+    stage.appendChild(c);
+    stage.appendChild(el("p","prompt",it.question));
+    var opts=shuffle(it.options.map(function(o,i){return {o:o,i:i};}));
+    var g=el("div","grid one");
+    opts.forEach(function(o,n){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span","k","ABCD"[n]));
+      b.appendChild(el("span",null,o.o));
+      b.addEventListener("click",function(){answer(o.i,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(i,grid){
+      $$("button",grid).forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n].i===it.answer)b.classList.add("right");
+        else if(opts[n].i===i)b.classList.add("wrong");
+      });
+      var ok=(i===it.answer);
+      if(ok)right++; else missed.push(it.word);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,it.why);
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+  }
+  step();
+}
+
+/* ---------------- 5. ODD ONE OUT ---------------- */
+function gameOdd(){
+  var items=shuffle(D.items), qi=0;
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var it=items[qi];
+    stage.innerHTML="";
+    stage.appendChild(el("p","prompt","Which one does not belong?"));
+    stage.appendChild(el("p","sub",it.hint||"Three of these go together. One does not."));
+    var opts=shuffle(it.words.map(function(w,i){return {w:w,i:i};}));
+    var g=el("div","grid two");
+    opts.forEach(function(o){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span",null,o.w));
+      b.addEventListener("click",function(){answer(o.i,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(i,grid){
+      $$("button",grid).forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n].i===it.odd)b.classList.add("right");
+        else if(opts[n].i===i)b.classList.add("wrong");
+      });
+      var ok=(i===it.odd);
+      if(ok)right++; else missed.push(it.words[it.odd]);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,it.why);
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+  }
+  step();
+}
+
+/* ---------------- 6. WHICH SITUATION ---------------- */
+function gameSituation(){
+  var items=shuffle(D.items), qi=0;
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var it=items[qi];
+    stage.innerHTML="";
+    stage.appendChild(el("p","prompt","Which word does this show?"));
+    var c=el("div","card"); c.style.textAlign="left";
+    c.appendChild(el("div",null,it.scenario)); stage.appendChild(c);
+    var opts=shuffle(it.options.map(function(o,i){return {o:o,i:i};}));
+    var g=el("div","grid two"); g.style.marginTop="9px";
+    opts.forEach(function(o){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span",null,o.o));
+      b.addEventListener("click",function(){answer(o.i,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(i,grid){
+      $$("button",grid).forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n].i===it.answer)b.classList.add("right");
+        else if(opts[n].i===i)b.classList.add("wrong");
+      });
+      var ok=(i===it.answer);
+      if(ok)right++; else missed.push(it.options[it.answer]);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,it.why);
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+  }
+  step();
+}
+
+/* ---------------- 7. SPACED LADDER ---------------- */
+/* Every term is asked twice. A missed term comes back sooner than a known one. */
+function gameLadder(){
+  var terms=D.terms;
+  var queue=[];
+  shuffle(terms).forEach(function(t,i){queue.push({t:t,pass:1});});
+  total=terms.length*2; setScore(); dots(total);
+  var qi=0;
+  function step(){
+    if(!queue.length||qi>=total)return finish();
+    var cur=queue.shift();
+    var term=cur.t[0], mean=cur.t[1];
+    var wrongs=shuffle(terms.filter(function(x){return x[0]!==term;})).slice(0,3).map(function(x){return x[1];});
+    var opts=shuffle([mean].concat(wrongs));
+    stage.innerHTML="";
+    var lab=el("p","sub",cur.pass===1?"First time seeing this word.":"You saw this word earlier. What does it mean?");
+    stage.appendChild(lab);
+    var c=el("div","card"); c.appendChild(el("div","term",term)); stage.appendChild(c);
+    stage.appendChild(el("p","prompt","What does it mean?"));
+    var g=el("div","grid one");
+    opts.forEach(function(o,n){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span","k","ABCD"[n]));
+      b.appendChild(el("span",null,o));
+      b.addEventListener("click",function(){answer(o,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(picked,grid){
+      $$("button",grid).forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n]===mean)b.classList.add("right");
+        else if(opts[n]===picked)b.classList.add("wrong");
+      });
+      var ok=(picked===mean);
+      if(ok)right++; else missed.push(term);
+      markDot(qi,ok); qi++; setScore();
+      if(cur.pass===1){
+        // known words come back later, missed words come back soon
+        var at = ok ? Math.min(queue.length,3) : 1;
+        queue.splice(at,0,{t:cur.t,pass:2});
+      }else if(!ok){
+        queue.push({t:cur.t,pass:2});   // still missed on the second pass: try once more
+      }
+      feedback(stage,ok, ok?"":(term+" means: "+mean));
+      nextBtn(stage,(qi>=total||!queue.length)?"See score":"Next",function(){step();});
+    }
+  }
+  step();
+}
+
+/* ---------------- 8. TWO-CLUE GUESS ---------------- */
+function gameClues(){
+  var items=shuffle(D.items), qi=0;
+  total=items.length; setScore(); dots(total);
+  function step(){
+    if(qi>=items.length)return finish();
+    var it=items[qi], shown=1;
+    stage.innerHTML="";
+    stage.appendChild(el("p","prompt","Guess the word from the clues."));
+    stage.appendChild(el("p","sub","Fewer clues used is better, but there is no penalty for looking."));
+    var box=el("div"); stage.appendChild(box);
+    var clueWrap=el("div"); box.appendChild(clueWrap);
+    function draw(){
+      clueWrap.innerHTML="";
+      for(var i=0;i<shown;i++){
+        clueWrap.appendChild(el("div","cl","Clue "+(i+1)+": "+it.clues[i]));
+      }
+    }
+    draw();
+    var moreWrap=el("div","acts");
+    var more=el("button","act g","Show another clue"); more.type="button";
+    more.addEventListener("click",function(){
+      shown++; draw();
+      if(shown>=it.clues.length)more.disabled=true;
+    });
+    moreWrap.appendChild(more); box.appendChild(moreWrap);
+    var opts=shuffle(it.options.map(function(o,i){return {o:o,i:i};}));
+    var g=el("div","grid two"); g.style.marginTop="10px";
+    opts.forEach(function(o){
+      var b=el("button","opt"); b.type="button";
+      b.appendChild(el("span",null,o.o));
+      b.addEventListener("click",function(){answer(o.i,g);});
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    function answer(i,grid){
+      more.disabled=true;
+      $$("button",grid).forEach(function(b,n){
+        b.disabled=true;
+        if(opts[n].i===it.answer)b.classList.add("right");
+        else if(opts[n].i===i)b.classList.add("wrong");
+      });
+      var ok=(i===it.answer);
+      if(ok)right++; else missed.push(it.options[it.answer]);
+      markDot(qi,ok); setScore();
+      feedback(stage,ok,it.why);
+      nextBtn(stage, qi===items.length-1?"See score":"Next", function(){qi++;step();});
+    }
+  }
+  step();
+}
+
+var GAMES={match:gameMatch,examples:gameExamples,cloze:gameCloze,parts:gameParts,
+           odd:gameOdd,situation:gameSituation,ladder:gameLadder,clues:gameClues};
+
+function start(){
+  asked=0;right=0;total=0;missed=[];
+  scoreEl.textContent="0 / 0";
+  GAMES[D.kind]();
+  setScore();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+else start();
+})();
+</script>
+</body>
+</html>

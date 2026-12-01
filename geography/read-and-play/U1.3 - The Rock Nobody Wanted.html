@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Rock Nobody Wanted - World Geography read and play activity.">
+<title>The Rock Nobody Wanted</title>
+<style>:root{--c:#0b6b57}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef2f5;color:#17202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+     font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.page{max-width:640px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 30px #0001}
+
+/* ---------- sticky top ---------- */
+.hud{position:sticky;top:0;z-index:30;background:var(--c);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.hud .lab{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.hud .bar{flex:1;height:8px;background:#ffffff38;border-radius:99px;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:#ffd75e;border-radius:99px;transition:width .35s}
+.hud .pts{font-weight:800;font-size:1rem;white-space:nowrap;min-width:52px;text-align:right}
+.hud .streak{font-size:.8rem;font-weight:800;background:#ffd75e;color:#4a3600;border-radius:99px;padding:1px 8px;opacity:0;transition:opacity .2s}
+.hud .streak.on{opacity:1}
+
+/* ---------- generic card ---------- */
+.card{padding:16px 16px 20px}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+h1{font-size:1.5rem;line-height:1.2;margin:.1rem 0 .5rem}
+h2{font-size:1.15rem;margin:0 0 .4rem}
+.lead{font-size:1.05rem;margin:.2rem 0 .8rem}
+.hero{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dde5ea}
+.imgwrap{position:relative}
+.imgcap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000b);
+        color:#fff;font-size:.82rem;padding:22px 12px 8px}
+
+/* ---------- buttons ---------- */
+.btn{display:block;width:100%;font:inherit;font-size:1.02rem;font-weight:600;text-align:left;
+     background:#f4f7fa;border:2px solid #d3dde4;border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer;
+     color:inherit;transition:transform .08s,background .12s,border-color .12s}
+.btn:active:not([disabled]){transform:scale(.985)}
+.btn:hover:not([disabled]){background:#e9f0f6;border-color:#a9bdc9}
+.btn[disabled]{cursor:default}
+.btn.right{background:#e4f7ea;border-color:#1f8a44}
+.btn.wrong{background:#fdeaea;border-color:#cc3b3b}
+.btn.right::after{content:"\2713";float:right;font-weight:900;color:#14622c}
+.btn.wrong::after{content:"\2715";float:right;font-weight:900;color:#992222}
+.go{background:var(--c);color:#fff;border-color:var(--c);text-align:center;font-weight:800;font-size:1.05rem}
+.go:hover:not([disabled]){background:var(--c);filter:brightness(1.08)}
+.ghost{background:#fff;border-color:#c9d6de;text-align:center;font-weight:700}
+
+/* ---------- match ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.tile{font:inherit;font-size:.94rem;font-weight:600;background:#f4f7fa;border:2px solid #d3dde4;border-radius:11px;
+      padding:11px 10px;cursor:pointer;min-height:60px;display:flex;align-items:center;color:inherit;text-align:left}
+.tile:active:not([disabled]){transform:scale(.97)}
+.tile.sel{border-color:var(--c);background:#e6eff6;box-shadow:0 0 0 3px #0d6efd22}
+.tile.right{background:#e4f7ea;border-color:#1f8a44;opacity:.55}
+.tile.wrong{background:#fdeaea;border-color:#cc3b3b;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ---------- sort ---------- */
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.bucket{border:2px dashed #b9cbd8;border-radius:12px;padding:9px;min-height:70px;background:#f7fafc}
+.bucket b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--c);margin-bottom:5px}
+.bucket .chip{display:block;margin:4px 0;font-size:.86rem;background:#fff;border:1px solid #cfd9e0;border-radius:8px;padding:5px 8px}
+.sortitem{font-size:1.05rem;font-weight:700;text-align:center;padding:16px 12px;background:#fff;
+          border:2px solid #d3dde4;border-radius:12px;margin:10px 0}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* ---------- sequence ---------- */
+.seq{counter-reset:s}
+.seqitem{display:flex;gap:9px;align-items:center;background:#f4f7fa;border:2px solid #d3dde4;border-radius:11px;
+         padding:11px 12px;margin:7px 0;font-size:.96rem;cursor:pointer;font-weight:600}
+.seqitem .n{flex:0 0 26px;height:26px;border-radius:99px;background:#fff;border:2px solid #c9d6de;
+            display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#7b8b96}
+.seqitem.picked .n{background:var(--c);color:#fff;border-color:var(--c)}
+.seqitem.right{background:#e4f7ea;border-color:#1f8a44}
+.seqitem.wrong{background:#fdeaea;border-color:#cc3b3b}
+
+/* ---------- reading help ---------- */
+.rh{margin:9px 0 2px}
+.rhb{width:100%;font:inherit;font-size:.9rem;font-weight:700;background:#eef4f8;border:2px solid #c3d4e0;
+     color:#12414f;border-radius:10px;padding:9px;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center}
+.rhb::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+             border-radius:99px;background:#ffd75e;color:#4a3600;font-size:.72rem;font-weight:900}
+.rhb[aria-expanded=true]{background:#ffd75e;border-color:#e0b62c;color:#4a3600}
+.rhbody{border:2px solid #c3d4e0;border-top:0;border-radius:0 0 10px 10px;background:#f7fbfd;padding:11px 13px;font-size:.94rem}
+.rhbody[hidden]{display:none}
+.rhbody h5{margin:0 0 5px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#12414f}
+.rhbody ol{margin:0 0 9px;padding-left:1.1rem}
+.rhbody li{margin:.15rem 0}
+.hard{font-family:Georgia,serif;background:#fff;border-left:4px solid #12414f;padding:7px 10px;margin:0 0 7px}
+.bd{display:flex;border:1px solid #cfd8df;border-radius:7px;overflow:hidden;margin:.25rem 0;background:#fff}
+.bd .lab{flex:0 0 104px;background:var(--bc);color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.04em;
+         text-transform:uppercase;padding:6px 7px;display:flex;align-items:center;line-height:1.15}
+.bd .txt{flex:1;padding:6px 9px;font-family:Georgia,serif;font-size:.92rem}
+@media(max-width:430px){.bd{display:block}.bd .lab{flex:none;width:100%}}
+
+/* ---------- read chunk ---------- */
+.chunk p{font-size:1.06rem;margin:.5rem 0}
+.chunklab{display:inline-block;background:var(--c);color:#fff;font-size:.68rem;font-weight:800;
+          letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:5px}
+.dw{border-bottom:2px dotted #1976a5;background:#f2f9ff;cursor:pointer}
+.dw::after{content:"\2022";font-size:.6em;vertical-align:super;color:#1976a5;font-weight:900}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:10px;padding:10px 13px;border-radius:10px;font-size:.94rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e4f7ea;border-left:4px solid #1f8a44}
+.fb.no{background:#fdeaea;border-left:4px solid #cc3b3b}
+.fb b{display:block}
+.pop{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%) scale(.6);z-index:60;
+     background:#1f8a44;color:#fff;font-weight:900;font-size:1.5rem;padding:12px 26px;border-radius:99px;
+     opacity:0;pointer-events:none;transition:all .22s}
+.pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pop.bad{background:#cc3b3b}
+
+/* ---------- myth ---------- */
+.flip{border:3px solid #8a2f2f;border-radius:14px;overflow:hidden;margin-top:6px;cursor:pointer}
+.flip .m{background:#fbeaea;padding:13px 15px}
+.flip .m b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#8a2f2f;margin-bottom:3px}
+.flip .m p{margin:0;font-family:Georgia,serif;font-style:italic;font-size:1.02rem}
+.flip .a{background:#e4f7ea;padding:13px 15px;display:none}
+.flip.open .a{display:block}
+.flip .a b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#1c6b34;margin-bottom:3px}
+.flip .a p{margin:0}
+.tapme{text-align:center;font-size:.82rem;font-weight:700;color:#8a2f2f;padding:6px}
+
+/* ---------- end ---------- */
+.end{text-align:center;padding:26px 16px}
+.end .big{font-size:3rem;font-weight:900;color:var(--c);line-height:1}
+.end .of{color:#6b7b86;font-weight:700;margin-bottom:8px}
+.medal{font-size:3.2rem;line-height:1;margin-bottom:4px}
+.again{margin-top:14px}
+.review{text-align:left;background:#f4f8fb;border-radius:12px;padding:11px 14px;margin-top:14px;font-size:.92rem}
+.review b{display:block;margin-bottom:4px}
+.review li{margin:.18rem 0}
+/* ---------- test ---------- */
+.qnum{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.qnum i{width:22px;height:22px;border-radius:6px;background:#e3eaef;font-style:normal;font-size:.74rem;
+        font-weight:800;color:#7b8b96;display:flex;align-items:center;justify-content:center}
+.qnum i.done{background:var(--c);color:#fff}
+.qnum i.now{outline:3px solid #ffd75e;outline-offset:1px}
+.tq{font-size:1.1rem;font-weight:700;margin:0 0 10px}
+.rev{border:2px solid #d3dde4;border-radius:11px;padding:11px 13px;margin:9px 0;background:#fff}
+.rev.ok{border-color:#1f8a44;background:#f2fbf5}
+.rev.no{border-color:#cc3b3b;background:#fdf3f3}
+.rev .q{font-weight:700;margin:0 0 5px}
+.rev .a{font-size:.92rem;margin:2px 0}
+.rev .a.mine{color:#992222}
+.rev .a.good{color:#14622c;font-weight:700}
+.rev .w{font-size:.88rem;color:#4c5c66;margin-top:5px}
+.scorebig{text-align:center;padding:14px 0 4px}
+.scorebig .n{font-size:3.2rem;font-weight:900;line-height:1;color:var(--c)}
+.scorebig .p{font-weight:700;color:#4c5c66}
+.expbox{background:#0f1c24;color:#dbe8ef;font-family:Menlo,Consolas,monospace;font-size:.74rem;
+        padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;margin-top:9px;
+        max-height:210px;overflow:auto;display:none}
+.expbox.show{display:block}
+.namerow{display:flex;gap:8px;align-items:center;margin:10px 0}
+.namerow input{flex:1;font:inherit;font-size:1rem;padding:10px 12px;border:2px solid #d3dde4;border-radius:10px}
+.defcard{position:absolute;z-index:70;max-width:290px;background:#15242d;color:#fff;border-radius:12px;
+  padding:11px 14px;box-shadow:0 10px 28px #0005;display:none;font-size:.95rem;line-height:1.4}
+.defcard.open{display:block}
+.defcard b{display:block;color:#ffd75e;margin-bottom:2px}
+button:focus-visible{outline:3px solid #1f7fd0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hud">
+    <span class="lab" id="hudlab">Look</span>
+    <span class="bar"><i id="bar"></i></span>
+    <span class="streak" id="streak"></span>
+    <span class="pts" id="pts">0</span>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="pop" id="pop" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var D={"title": "The Rock Nobody Wanted", "subtitle": "Unit 1.3 · Resources and Economic Activity", "hook": {"intro": "Oil used to ruin farms. Then someone built an engine, and the same black liquid became the most valuable stuff on earth.", "notice": ["Black oil soaking into a field", "Land that nobody wants to farm", "A machine that has not been invented yet"]}, "match": [["natural resource", "something useful that comes out of the earth"], ["human resource", "the people who do the work and their skills"], ["capital resource", "a tool or building people made to make things"], ["raw materials", "natural resources a factory turns into goods"], ["technology", "tools and know-how that people invent"], ["trade", "buying and selling between countries"]], "chunks": [{"label": "Three Kinds", "html": "A resource is anything people use to make what they need. A <span class=\"dw\" data-t=\"natural resource\">natural resource</span> comes out of the earth, like water, soil, oil or trees. A <span class=\"dw\" data-t=\"human resource\">human resource</span> is a person who does the work. A <span class=\"dw\" data-t=\"capital resource\">capital resource</span> is something people built, like an oven, a truck or a road. A bakery needs wheat, a baker and an oven. Take one away and the bread does not get made.", "check": {"q": "In a bakery, which one is the capital resource?", "options": ["The wheat", "The baker", "The oven"], "answer": 2, "why": "Capital resources are things people built to make other things, like an oven."}}, {"label": "Spread Unevenly", "html": "No country has everything it needs. Japan has almost no metal in its ground. It buys <span class=\"dw\" data-t=\"raw materials\">raw materials</span> from other countries and sells cars and machines back. That swap is <span class=\"dw\" data-t=\"trade\">trade</span>. A country trades what it has for what it lacks.", "check": {"q": "Why does Japan buy raw materials?", "options": ["It has almost no metal of its own", "Its factories are too small", "It does not want to sell cars"], "answer": 0, "why": "Japan has few natural resources, so it buys them and sells finished goods."}}, {"label": "Under The Ground", "html": "What lies under the ground shapes the work above it. Chile sits on huge amounts of copper, so copper mining is big work there. Cool, wet mountain slopes grow coffee, so farmers there pick beans. A country with a deep harbor and little farmland ships goods instead. The land does not decide everything, but it gives a country a starting point.", "check": {"q": "Why is mining big work in Chile?", "options": ["Chile has too little farmland", "Chile has huge amounts of copper", "Chile has no deep harbor"], "answer": 1, "why": "The land gives a country a starting point, and Chile started with copper."}}, {"label": "Value Changes", "html": "Something counts as a resource only when people find a use for it. For years the oil that seeped up ruined wells and fields. Then engines were invented, and that same oil became the most valuable liquid on earth. Lithium was a minor metal until phones and cars needed batteries. <span class=\"dw\" data-t=\"technology\">Technology</span> decides what is worth digging up.", "check": {"q": "What turned oil from a problem into a prize?", "options": ["The oil got thicker", "People invented engines", "Farmers moved away"], "answer": 1, "why": "Technology changed what oil was good for, and the oil itself stayed the same."}}, {"label": "Who Gains", "html": "People argue about how a resource should be used. A new mine brings jobs and tax money for schools and roads. A mine can also poison the water and strip the soil bare. People who fish downstream may lose their work so others can gain theirs. Both sides have a real reason.", "check": {"q": "Why do people downstream fight a new mine?", "options": ["They want the jobs for themselves", "They do not need new roads", "Mining can poison their water"], "answer": 2, "why": "A mine can bring jobs and harm the water at the same time."}}], "panels": [{"plain": ["Natural resources come out of the earth, like water, soil and trees.", "Human resources are the people who do the work.", "Capital resources are things people built, like ovens and trucks.", "A bakery needs all three or there is no bread."], "hard": "A bakery needs wheat, a baker and an oven.", "chunks": [{"label": "WHO", "text": "A bakery"}, {"label": "DID WHAT", "text": "needs"}, {"label": "TO WHAT", "text": "wheat, a baker and an oven."}]}, {"plain": ["No country has every resource it needs.", "Japan has almost no metal in the ground.", "Japan buys metal and sells cars and machines."], "hard": "It buys raw materials from other countries and sells cars and machines back.", "chunks": [{"label": "WHO", "text": "It"}, {"label": "DID WHAT", "text": "buys"}, {"label": "TO WHAT", "text": "raw materials"}, {"label": "WHERE", "text": "from other countries"}, {"label": "CONNECTING WORD", "text": "and"}, {"label": "DID WHAT", "text": "sells"}, {"label": "TO WHAT", "text": "cars and machines back."}]}, {"plain": ["What is under the ground shapes the work above it.", "Chile has a lot of copper, so many people mine.", "The land does not decide everything, but it is a starting point."], "hard": "Chile sits on huge amounts of copper, so copper mining is big work there.", "chunks": [{"label": "WHO", "text": "Chile"}, {"label": "DID WHAT", "text": "sits on"}, {"label": "TO WHAT", "text": "huge amounts of copper,"}, {"label": "CONNECTING WORD", "text": "so"}, {"label": "WHO", "text": "copper mining"}, {"label": "DID WHAT", "text": "is big work"}, {"label": "WHERE", "text": "there."}]}, {"plain": ["A thing is a resource only when people find a use for it.", "Oil ruined fields until engines were invented.", "Lithium was a minor metal until batteries needed it."], "hard": "Then engines were invented, and that same oil became the most valuable liquid on earth.", "chunks": [{"label": "WHEN", "text": "Then"}, {"label": "WHO", "text": "engines"}, {"label": "DID WHAT", "text": "were invented,"}, {"label": "CONNECTING WORD", "text": "and"}, {"label": "WHO", "text": "that same oil"}, {"label": "DID WHAT", "text": "became"}, {"label": "TO WHAT", "text": "the most valuable liquid on earth."}]}, {"plain": ["A new mine brings jobs and tax money to a town.", "A mine can also poison the water and ruin the soil.", "Some people gain work while others lose theirs."], "hard": "People who fish downstream may lose their work so others can gain theirs.", "chunks": [{"label": "WHO", "text": "People"}, {"label": "EXTRA INFO", "text": "who fish downstream"}, {"label": "DID WHAT", "text": "may lose"}, {"label": "TO WHAT", "text": "their work"}, {"label": "CONNECTING WORD", "text": "so"}, {"label": "WHO", "text": "others"}, {"label": "DID WHAT", "text": "can gain"}, {"label": "TO WHAT", "text": "theirs."}]}], "sort": {"prompt": "Natural or capital resource?", "catA": "Natural", "catB": "Capital", "items": [{"text": "copper in the ground", "cat": "A", "why": "It comes out of the earth."}, {"text": "a river", "cat": "A", "why": "Nobody built the river."}, {"text": "wheat in a field", "cat": "A", "why": "Wheat grows from soil and rain."}, {"text": "oil under a farm", "cat": "A", "why": "It was in the earth before people came."}, {"text": "an oven", "cat": "B", "why": "People built the oven to bake bread."}, {"text": "a highway", "cat": "B", "why": "People built the road to move goods."}, {"text": "a delivery truck", "cat": "B", "why": "A truck is a tool people made."}, {"text": "a battery factory", "cat": "B", "why": "A factory is built to make other things."}]}, "myth": {"myth": "I thought gold is worth a lot because of what it is, and a plain rock is worth nothing.", "actually": "People decide what counts as a resource. Oil ruined fields until engines were invented, and lithium was a minor metal until batteries needed it."}, "sequence": {"prompt": "How did lithium become valuable?", "steps": ["Lithium sits in the ground, barely used", "People invent batteries that need lithium", "Buyers start paying a lot for it", "New mines open where the lithium is"], "why": "A rock becomes a resource only after people find a use for it."}, "closehome": {"q": "A bakery on King Street in Alexandria needs all three resources. Which one is natural?", "options": ["The wheat grown in a field", "The oven", "The baker"], "answer": 0, "why": "Wheat grows out of soil, rain and sun, so it comes from the earth."}, "images": [null, null, null, null, null], "defs": {"natural resource": "something useful that comes out of the earth", "human resource": "the people who do the work and their skills", "capital resource": "a tool or building people made to make things", "raw materials": "natural resources a factory turns into goods", "technology": "tools and know-how that people invent", "trade": "buying and selling between countries"}, "test": [{"q": "In the bakery example, which one is the human resource?", "options": ["The baker", "The oven", "The wheat", "The bread"], "answer": 0, "why": "Human resources are the people who do the work, like the baker."}, {"q": "Why does Japan buy raw materials from other countries?", "options": ["It has almost no metal in its ground", "Its factories cannot build cars", "It has too many mines already", "It does not trade with anyone"], "answer": 0, "why": "A country trades for what its own land does not give it."}, {"q": "Why is copper mining big work in Chile?", "options": ["Chile sits on huge amounts of copper", "Chile has cool, wet mountain slopes", "Chile has no deep harbor", "Chile buys copper from Japan"], "answer": 0, "why": "What lies under the ground gives a country its starting point for work."}, {"q": "What made oil become the most valuable liquid on earth?", "options": ["People invented engines that used it", "Farmers stopped growing wheat", "The oil grew thicker over time", "Countries stopped trading metals"], "answer": 0, "why": "Technology decides what is worth digging up, and engines gave oil a use."}, {"q": "According to the reading, what can a new mine give a town?", "options": ["Jobs and tax money for schools", "Cheaper metal for shops in town", "A rail line out to the coast", "More visitors coming to see the mine"], "answer": 0, "why": "The reading says a mine brings work and tax money, plus real harm."}, {"q": "What is a capital resource?", "options": ["A tool or building people made", "Something useful dug from the earth", "A worker with a useful skill", "Buying and selling between countries"], "answer": 0, "why": "Capital resources are made by people to help make other things."}, {"q": "Which one is a natural resource?", "options": ["A river", "A highway", "A delivery truck", "A battery factory"], "answer": 0, "why": "Nobody built the river, so it counts as natural."}, {"q": "What does trade mean here?", "options": ["Buying and selling between countries", "Digging metal out of the ground", "Inventing new tools and machines", "Training workers to do a job"], "answer": 0, "why": "Japan's swap of metal for cars is the example the reading gives."}, {"q": "What are raw materials?", "options": ["Natural resources a factory turns into goods", "Finished cars ready to be sold", "Workers who run the factory machines", "Roads that carry goods to ports"], "answer": 0, "why": "Japan buys them first, then its factories turn them into cars."}, {"q": "A coffee farm needs pickers, hillsides and trucks; which one is capital?", "options": ["The trucks", "The pickers", "The hillsides", "The coffee beans"], "answer": 0, "why": "People built the trucks, and built things count as capital resources."}, {"q": "A metal in the ground has no use today; can that change?", "options": ["Yes, if someone invents a use for it", "No, value comes from the metal itself", "Yes, but only if the metal changes", "No, unless the ground moves it"], "answer": 0, "why": "Lithium was minor until batteries needed it, so use decides value."}, {"q": "A country has a deep harbor but little farmland; what does the reading expect?", "options": ["It ships goods instead of farming", "It grows all its own food", "It stops trading with other countries", "It mines copper under the harbor"], "answer": 0, "why": "The land gives a starting point, and a harbor points a country toward shipping."}, {"q": "Fishers fight a mine while builders want it; why do both sides make sense?", "options": ["A mine brings jobs and can poison water", "Both groups want the same new road", "The mine will close very soon", "Fishers do not need tax money"], "answer": 0, "why": "One group gains work while the other may lose it, so both reasons are real."}, {"q": "In the lithium story, what happens right after buyers start paying a lot?", "options": ["New mines open where the lithium is", "People invent batteries that need lithium", "Lithium sits in the ground, barely used", "Factories stop buying the metal"], "answer": 0, "why": "High prices pull miners to the places that hold the metal."}]};
+var BC={"WHO":"#2563eb","DID WHAT":"#c62828","TO WHAT":"#1b7a3d","WHEN":"#a06a00",
+        "WHERE":"#a06a00","CONNECTING WORD":"#4b5563","EXTRA INFO":"#7c3aed"};
+var app=document.getElementById("app"), bar=document.getElementById("bar"),
+    ptsEl=document.getElementById("pts"), stEl=document.getElementById("streak"),
+    labEl=document.getElementById("hudlab"), pop=document.getElementById("pop");
+var pts=0, streak=0, best=0, missed=[], step=0;
+var TOTAL = D.match.length + D.chunks.length + D.sort.items.length + D.sequence.steps.length + 1;
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var inTest=false;
+function testBar(done,of){
+  bar.style.width=Math.min(100,(done/of*100))+"%";
+  ptsEl.textContent=done+"/"+of;
+}
+function paint(){
+  ptsEl.textContent=pts;
+  bar.style.width=Math.min(100,(pts/TOTAL*100))+"%";
+  if(streak>=3){stEl.textContent="🔥 "+streak;stEl.classList.add("on");}
+  else stEl.classList.remove("on");
+}
+function score(ok,word){
+  if(ok){pts++;streak++;if(streak>best)best=streak;}
+  else{streak=0;if(word)missed.push(word);}
+  paint(); flash(ok);
+}
+function flash(ok){
+  pop.textContent = ok ? (streak>=3? "🔥 "+streak+" in a row!" : "Nice!") : "Try again";
+  pop.className="pop show"+(ok?"":" bad");
+  setTimeout(function(){pop.className="pop"+(ok?"":" bad");},620);
+}
+function setLab(t){labEl.textContent=t;}
+function card(){app.innerHTML="";var c=el("div","card");app.appendChild(c);
+  try{window.scrollTo(0,0);}catch(e){}
+  return c;}
+function nextBtn(host,label,fn){
+  var b=el("button","btn go",label||"Next"); b.type="button";
+  b.addEventListener("click",fn); host.appendChild(b); return b;
+}
+function fb(host,ok,msg){
+  var f=el("div","fb show "+(ok?"ok":"no"));
+  f.appendChild(el("b",null,ok?"Yes.":"Not quite."));
+  if(msg)f.appendChild(document.createTextNode(msg));
+  host.appendChild(f); return f;
+}
+function img(src,cap){
+  var w=el("div","imgwrap");
+  var i=document.createElement("img"); i.className="hero"; i.src=src; i.alt=cap||""; i.loading="lazy";
+  w.appendChild(i);
+  if(cap){var c=el("div","imgcap",cap);w.appendChild(c);}
+  return w;
+}
+
+/* tap a dotted word to see what it means */
+var dcard=el("div","defcard"); document.body.appendChild(dcard);
+function hideDef(){dcard.classList.remove("open");}
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t && t.classList && t.classList.contains("dw")){
+    var w=t.getAttribute("data-t"), d=D.defs&&D.defs[w];
+    if(!d)return;
+    dcard.innerHTML="";
+    dcard.appendChild(el("b",null,w));
+    dcard.appendChild(document.createTextNode(d));
+    var r=t.getBoundingClientRect();
+    dcard.classList.add("open");
+    var top=window.scrollY+r.bottom+8;
+    var left=Math.max(8,Math.min(window.scrollX+r.left, window.innerWidth-dcard.offsetWidth-8));
+    dcard.style.top=top+"px"; dcard.style.left=left+"px";
+    ev.stopPropagation();
+  } else hideDef();
+});
+window.addEventListener("scroll",hideDef,{passive:true});
+
+/* ---------------- 1. HOOK ---------------- */
+function hook(){
+  setLab("Look");
+  var c=card();
+  if(D.images && D.images[0]) c.appendChild(img(D.images[0].src, D.images[0].cap));
+  c.appendChild(el("div","eyebrow",D.subtitle||""));
+  c.appendChild(el("h1",null,D.title));
+  c.appendChild(el("p","lead",D.hook.intro));
+  c.appendChild(el("h2",null,"What do you notice first?"));
+  shuffle(D.hook.notice).forEach(function(o){
+    var b=el("button","btn",o); b.type="button";
+    b.addEventListener("click",function(){
+      [].forEach.call(c.querySelectorAll(".btn"),function(x){x.disabled=true;});
+      b.classList.add("right");
+      fb(c,true,"Good eye. Now let's learn the words you will need.");
+      nextBtn(c,"Start",match);
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 2. WORD MATCH ---------------- */
+function match(){
+  setLab("Match");
+  var c=card();
+  c.appendChild(el("h2",null,"Match the word to what it means"));
+  c.appendChild(el("p","lead","Tap a word. Then tap its meaning."));
+  var pairs=D.match, done=0, pick=null;
+  var g=el("div","mgrid");
+  var left=el("div"), right=el("div");
+  left.style.display=right.style.display="grid";
+  left.style.gap=right.style.gap="7px";
+  shuffle(pairs.map(function(p,i){return {t:p[0],i:i};})).forEach(function(o){
+    var b=el("button","tile",o.t); b.type="button"; b.dataset.i=o.i; b.dataset.s="t";
+    b.addEventListener("click",function(){tap(b,o.i,"t");}); left.appendChild(b);
+  });
+  shuffle(pairs.map(function(p,i){return {m:p[1],i:i};})).forEach(function(o){
+    var b=el("button","tile",o.m); b.type="button"; b.dataset.i=o.i; b.dataset.s="m";
+    b.addEventListener("click",function(){tap(b,o.i,"m");}); right.appendChild(b);
+  });
+  g.appendChild(left); g.appendChild(right); c.appendChild(g);
+  function tap(b,i,s){
+    if(b.disabled)return;
+    if(!pick){pick={b:b,i:i,s:s};b.classList.add("sel");return;}
+    if(pick.b===b){b.classList.remove("sel");pick=null;return;}
+    if(pick.s===s){pick.b.classList.remove("sel");pick={b:b,i:i,s:s};b.classList.add("sel");return;}
+    var ok=(pick.i===i), a=pick.b;
+    a.classList.remove("sel");
+    if(ok){a.classList.add("right");b.classList.add("right");a.disabled=b.disabled=true;done++;}
+    else{a.classList.add("wrong");b.classList.add("wrong");
+         setTimeout(function(){a.classList.remove("wrong");b.classList.remove("wrong");},380);}
+    score(ok, ok?null:pairs[i][0]);
+    pick=null;
+    if(done===pairs.length) setTimeout(function(){ readChunk(0); },420);
+  }
+}
+
+/* ---------------- 3. READ + CHECK ---------------- */
+function readChunk(n){
+  if(n>=D.chunks.length) return sortGame();
+  setLab("Read "+(n+1)+" of "+D.chunks.length);
+  var ch=D.chunks[n], c=card();
+  var im=D.images && D.images[n+1];
+  if(im) c.appendChild(img(im.src, im.cap));
+  c.appendChild(el("span","chunklab",ch.label));
+  var p=el("p"); p.innerHTML=ch.html||ch.text; c.appendChild(p);
+
+  // reading help
+  var pan=D.panels[n];
+  if(pan){
+    var w=el("div","rh");
+    var b=el("button","rhb"); b.type="button"; b.setAttribute("aria-expanded","false");
+    b.appendChild(document.createTextNode("Make this easier"));
+    var body=el("div","rhbody"); body.hidden=true;
+    var h=el("h5",null,"In easy words"); body.appendChild(h);
+    var ol=el("ol"); pan.plain.forEach(function(l){ol.appendChild(el("li",null,l));}); body.appendChild(ol);
+    body.appendChild(el("h5",null,"The hard sentence, split up"));
+    body.appendChild(el("p","hard",pan.hard));
+    pan.chunks.forEach(function(k){
+      var r=el("div","bd"); r.style.setProperty("--bc",BC[k.label]||"#4b5563");
+      r.appendChild(el("span","lab",k.label)); r.appendChild(el("span","txt",k.text)); body.appendChild(r);
+    });
+    b.addEventListener("click",function(){
+      var open=body.hidden; body.hidden=!open;
+      b.setAttribute("aria-expanded",String(open));
+      b.lastChild.nodeValue = open ? "Hide" : "Make this easier";
+    });
+    w.appendChild(b); w.appendChild(body); c.appendChild(w);
+  }
+  // one tap check
+  c.appendChild(el("h2",null,ch.check.q));
+  var opts=shuffle(ch.check.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      var all=[].slice.call(c.querySelectorAll(".btn"));
+      all.forEach(function(x,j){x.disabled=true;
+        if(opts[j].i===ch.check.answer)x.classList.add("right");
+        else if(opts[j].i===o.i)x.classList.add("wrong");});
+      var ok=(o.i===ch.check.answer);
+      score(ok, ok?null:ch.label);
+      fb(c,ok,ch.check.why);
+      nextBtn(c, n===D.chunks.length-1?"Next game":"Keep reading", function(){readChunk(n+1);});
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 4. SORT ---------------- */
+function sortGame(){
+  setLab("Sort");
+  var S=D.sort, items=shuffle(S.items), i=0;
+  var placed={A:[],B:[]};
+  function step(){
+    if(i>=items.length) return setTimeout(mythGame,350);
+    var c=card();
+    c.appendChild(el("h2",null,S.prompt));
+    var bk=el("div","buckets");
+    ["A","B"].forEach(function(k){
+      var d=el("div","bucket"); d.appendChild(el("b",null,k==="A"?S.catA:S.catB));
+      placed[k].forEach(function(t){d.appendChild(el("span","chip",t));});
+      bk.appendChild(d);
+    });
+    c.appendChild(bk);
+    var it=items[i];
+    c.appendChild(el("div","sortitem",it.text));
+    var row=el("div","pick2");
+    ["A","B"].forEach(function(k){
+      var b=el("button","btn",k==="A"?S.catA:S.catB); b.type="button"; b.style.margin="0";
+      b.addEventListener("click",function(){
+        [].forEach.call(row.querySelectorAll("button"),function(x){x.disabled=true;});
+        var ok=(k===it.cat);
+        b.classList.add(ok?"right":"wrong");
+        if(!ok){var other=row.querySelector("button:not(.wrong)");if(other)other.classList.add("right");}
+        placed[it.cat].push(it.text);
+        score(ok, ok?null:it.text);
+        fb(c,ok,it.why||"");
+        nextBtn(c,"Next",function(){i++;step();});
+      });
+      row.appendChild(b);
+    });
+    c.appendChild(row);
+  }
+  step();
+}
+
+/* ---------------- 5. MYTH FLIP ---------------- */
+function mythGame(){
+  setLab("Surprise");
+  var c=card();
+  c.appendChild(el("h2",null,"A lot of people think this"));
+  var f=el("div","flip");
+  var m=el("div","m"); m.appendChild(el("b",null,"Many people think"));
+  m.appendChild(el("p",null,"“"+D.myth.myth+"”")); f.appendChild(m);
+  var tap=el("div","tapme","Tap to see what is really true"); f.appendChild(tap);
+  var a=el("div","a"); a.appendChild(el("b",null,"Actually"));
+  a.appendChild(el("p",null,D.myth.actually)); f.appendChild(a);
+  f.addEventListener("click",function(){
+    if(f.classList.contains("open"))return;
+    f.classList.add("open"); tap.remove();
+    nextBtn(c,"Last game",seqGame);
+  });
+  c.appendChild(f);
+}
+
+/* ---------------- 6. SEQUENCE ---------------- */
+function seqGame(){
+  setLab("Order");
+  var Q=D.sequence, c=card();
+  c.appendChild(el("h2",null,Q.prompt));
+  c.appendChild(el("p","lead","Tap them in the right order, first to last."));
+  var want=0, box=el("div","seq");
+  shuffle(Q.steps.map(function(s,i){return {s:s,i:i};})).forEach(function(o){
+    var d=el("div","seqitem");
+    var n=el("span","n","?"); d.appendChild(n);
+    d.appendChild(el("span",null,o.s));
+    d.addEventListener("click",function(){
+      if(d.classList.contains("right")||d.classList.contains("picked"))return;
+      var ok=(o.i===want);
+      if(ok){ d.classList.add("right"); n.textContent=String(want+1); want++; }
+      else { d.classList.add("wrong"); setTimeout(function(){d.classList.remove("wrong");},380); }
+      score(ok, ok?null:o.s);
+      if(want===Q.steps.length){
+        fb(c,true,Q.why||"");
+        nextBtn(c,"Last question",homeQ);
+      }
+    });
+    box.appendChild(d);
+  });
+  c.appendChild(box);
+}
+
+/* ---------------- 7. CLOSE TO HOME ---------------- */
+function homeQ(){
+  setLab("Alexandria");
+  var H=D.closehome, c=card();
+  c.appendChild(el("div","eyebrow","Close to home"));
+  c.appendChild(el("h2",null,H.q));
+  var opts=shuffle(H.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      var all=[].slice.call(c.querySelectorAll(".btn"));
+      all.forEach(function(x,j){x.disabled=true;
+        if(opts[j].i===H.answer)x.classList.add("right");
+        else if(opts[j].i===o.i)x.classList.add("wrong");});
+      var ok=(o.i===H.answer);
+      score(ok,null); fb(c,ok,H.why);
+      nextBtn(c,"See my score",finish);
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ---------------- 8. THE TEST ---------------- */
+var testQ=[], testA=[], testI=0, studentName="";
+function testIntro(){
+  setLab("Test");
+  var c=card();
+  c.appendChild(el("div","eyebrow","Last part"));
+  c.appendChild(el("h2",null,"Ten questions"));
+  c.appendChild(el("p","lead","No hints this time. You will see how you did at the end, and you can take it again."));
+  var row=el("div","namerow");
+  var inp=document.createElement("input");
+  inp.type="text"; inp.id="sName"; inp.placeholder="Your name (for your score sheet)";
+  inp.setAttribute("autocomplete","name");
+  inp.value=studentName;
+  row.appendChild(inp); c.appendChild(row);
+  nextBtn(c,"Start the test",function(){
+    studentName=inp.value||"";
+    testQ=shuffle(D.test).slice(0,10);
+    testA=[]; testI=0;
+    askTest();
+  });
+}
+function askTest(){
+  if(testI>=testQ.length) return results();
+  setLab("Test "+(testI+1)+" of "+testQ.length);
+  var q=testQ[testI], c=card();
+  inTest=true; testBar(testI,testQ.length);
+  var nums=el("div","qnum");
+  for(var i=0;i<testQ.length;i++){
+    var b=el("i",null,String(i+1));
+    if(i<testI)b.className="done";
+    if(i===testI)b.className="now";
+    nums.appendChild(b);
+  }
+  c.appendChild(nums);
+  c.appendChild(el("p","tq",q.q));
+  var opts=shuffle(q.options.map(function(o,i){return {o:o,i:i};}));
+  opts.forEach(function(o){
+    var b=el("button","btn",o.o); b.type="button";
+    b.addEventListener("click",function(){
+      testA.push({q:q, picked:o.i, ok:(o.i===q.answer)});
+      testI++; askTest();
+    });
+    c.appendChild(b);
+  });
+}
+function sheet(){
+  var right=testA.filter(function(a){return a.ok;}).length;
+  var L=["APA World Geography - "+D.title,
+         D.subtitle,
+         "Name: "+(studentName||"(not given)"),
+         "",
+         "TEST SCORE: "+right+" out of "+testA.length,
+         "Activity points: "+pts+" out of "+TOTAL,
+         ""];
+  testA.forEach(function(a,i){
+    L.push((i+1)+". "+a.q.q);
+    L.push("   Your answer:    "+a.q.options[a.picked]);
+    L.push("   Correct answer: "+a.q.options[a.q.answer]);
+    L.push("   "+(a.ok?"CORRECT":"incorrect"));
+    L.push("");
+  });
+  return L.join("\n");
+}
+function results(){
+  setLab("Score");
+  inTest=false; paint();
+  var right=testA.filter(function(a){return a.ok;}).length;
+  var pct=Math.round(right/testA.length*100);
+  var c=card();
+  c.appendChild(el("div","medal", pct>=90?"🏆":pct>=70?"⭐":"💪"));
+  var sb=el("div","scorebig");
+  sb.appendChild(el("div","n",right+" / "+testA.length));
+  sb.appendChild(el("div","p",pct+"% on the test"));
+  c.appendChild(sb);
+  c.appendChild(el("p",null, pct>=90?"Excellent." : pct>=70?"Good work." :
+    "Look at the ones you missed, then take it again."));
+  c.appendChild(el("p","lead","You also earned "+pts+" of "+TOTAL+" points playing."+(best>=3?"  Best streak: "+best+".":"")));
+
+  c.appendChild(el("h2",null,"Your answers"));
+  testA.forEach(function(a,i){
+    var r=el("div","rev "+(a.ok?"ok":"no"));
+    r.appendChild(el("p","q",(i+1)+". "+a.q.q));
+    if(!a.ok) r.appendChild(el("p","a mine","You picked: "+a.q.options[a.picked]));
+    r.appendChild(el("p","a good","Correct: "+a.q.options[a.q.answer]));
+    if(a.q.why) r.appendChild(el("p","w",a.q.why));
+    c.appendChild(r);
+  });
+
+  var box=el("div","expbox"); box.id="expbox"; c.appendChild(box);
+
+  var dl=el("button","btn go","Download my score"); dl.type="button";
+  dl.addEventListener("click",function(){
+    var txt=sheet();
+    try{
+      var blob=new Blob([txt],{type:"text/plain"});
+      var url=URL.createObjectURL(blob);
+      var a2=document.createElement("a");
+      var who=(studentName||"student").replace(/[^a-z0-9]+/gi,"-")
+                 .replace(/^-+|-+$/g,"").toLowerCase() || "student";
+      a2.href=url; a2.download=(who+"-wg1-3-three-kinds-of-resources").replace(/-+/g,"-")+".txt";
+      document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    }catch(e){
+      box.textContent=txt; box.classList.add("show");
+      dl.textContent="Download blocked - copy the text below";
+    }
+  });
+  c.appendChild(dl);
+
+  var cp=el("button","btn ghost","Show my score to copy"); cp.type="button";
+  cp.addEventListener("click",function(){
+    var txt=sheet();
+    box.textContent=txt; box.classList.add("show");
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copied";},function(){});
+    }}catch(e){}
+    box.scrollIntoView&&box.scrollIntoView({block:"nearest"});
+  });
+  c.appendChild(cp);
+
+  var rt=el("button","btn ghost","Take the test again"); rt.type="button";
+  rt.addEventListener("click",function(){
+    testQ=shuffle(D.test).slice(0,10); testA=[]; testI=0; askTest();
+  });
+  c.appendChild(rt);
+
+  var pa=el("button","btn ghost","Start the whole activity over"); pa.type="button";
+  pa.addEventListener("click",function(){
+    pts=0;streak=0;best=0;missed=[];testA=[];testI=0;inTest=false;paint();hook();
+  });
+  c.appendChild(pa);
+}
+
+/* ---------------- 9. FINISH (after the games, before the test) ---------------- */
+function finish(){
+  setLab("Done");
+  var c=card(); c.className="card end";
+  var pct=Math.round(pts/TOTAL*100);
+  c.appendChild(el("div","medal", pct>=90?"🏆":pct>=70?"⭐":"💪"));
+  c.appendChild(el("div","big",pts));
+  c.appendChild(el("div","of","points out of "+TOTAL));
+  c.appendChild(el("p",null, pct>=90?"You crushed it."
+    : pct>=70?"Solid work." : "You finished it. That is the hard part."));
+  if(best>=3) c.appendChild(el("p",null,"Best streak: "+best+" in a row 🔥"));
+  var seen={}, uniq=missed.filter(function(m){if(seen[m])return false;seen[m]=1;return true;});
+  if(uniq.length){
+    var r=el("div","review"); r.appendChild(el("b",null,"Worth another look:"));
+    var ul=el("ul"); uniq.slice(0,6).forEach(function(m){ul.appendChild(el("li",null,m));});
+    r.appendChild(ul); c.appendChild(r);
+  }
+  var go=el("button","btn go again","Take the test"); go.type="button";
+  go.addEventListener("click",testIntro);
+  c.appendChild(go);
+  var again=el("button","btn ghost","Play the games again"); again.type="button";
+  again.addEventListener("click",function(){pts=0;streak=0;best=0;missed=[];paint();hook();});
+  c.appendChild(again);
+}
+
+paint(); hook();
+})();
+</script>
+</body>
+</html>

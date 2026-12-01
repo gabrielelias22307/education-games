@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Geography &mdash; Vocabulary Games</title>
+<style>:root{--c:#12414f;--gold:#f3b61f}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:transparent;color:#17202a;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:700px;margin:0 auto;padding:10px 12px 14px;background:#fffdfa;border:1px solid #d3dde3;border-radius:12px}
+.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-bottom:2px solid var(--c);padding-bottom:8px;margin-bottom:10px}
+.badge{background:var(--c);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ttl{font-weight:800;font-size:1.02rem;flex:1;min-width:130px;line-height:1.25}
+.sc{font-weight:800;font-size:.9rem;color:var(--c);white-space:nowrap}
+.dots{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.dots i{width:100%;max-width:26px;flex:1;height:5px;border-radius:999px;background:#dbe4ea}
+.dots i.on{background:var(--c)}
+.dots i.bad{background:#d9534f}
+.how{background:#f4f8fb;border-left:4px solid var(--gold);padding:7px 11px;border-radius:0 6px 6px 0;font-size:.88rem;margin-bottom:11px}
+.stage{min-height:250px}
+.prompt{font-size:1.05rem;font-weight:700;margin:0 0 4px}
+.sub{color:#4c5c66;font-size:.88rem;margin:0 0 10px}
+.grid{display:grid;gap:7px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.one{grid-template-columns:1fr}
+button{font:inherit;cursor:pointer}
+.opt{width:100%;text-align:left;background:#f7fafc;border:2px solid #cdd8df;border-radius:8px;padding:9px 12px;display:flex;gap:8px;align-items:flex-start;color:inherit}
+.opt:hover:not([disabled]){background:#eaf2f7;border-color:#9db4c2}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--c);background:#eaf2f7}
+.opt.right{background:#e7f7ec;border-color:#1c7a3a}
+.opt.wrong{background:#fdeaea;border-color:#b33}
+.opt .k{font-weight:800;color:var(--c);flex:0 0 auto}
+.opt.right .k{color:#14622c}.opt.wrong .k{color:#992222}
+.opt.right::after{content:"\2713";margin-left:auto;font-weight:900;color:#14622c}
+.opt.wrong::after{content:"\2715";margin-left:auto;font-weight:900;color:#992222}
+.yn{display:flex;gap:9px;margin-top:11px}
+.yn button{flex:1;border:2px solid #cdd8df;border-radius:9px;padding:11px;font-weight:800;background:#f7fafc}
+.yn button.y:hover{background:#e7f7ec;border-color:#1c7a3a}
+.yn button.n:hover{background:#fdeaea;border-color:#b33}
+.card{border:2px solid #cdd8df;border-radius:10px;background:#fff;padding:13px 15px;text-align:center}
+.card .big{font-size:1.3rem;font-weight:800;margin:2px 0 4px}
+.term{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--c)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:#eef4f8;border:2px solid #b9cbd8;border-radius:999px;padding:5px 11px;font-size:.9rem;font-weight:700;color:#12414f}
+.chip.pick{background:var(--c);color:#fff;border-color:var(--c)}
+.chip.right{background:#e7f7ec;border-color:#1c7a3a;color:#14622c}
+.chip.wrong{background:#fdeaea;border-color:#b33;color:#992222}
+.chip.gone{opacity:.35;text-decoration:line-through}
+.fb{margin-top:10px;padding:9px 12px;border-radius:7px;font-size:.9rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e7f7ec;border-left:4px solid #1c7a3a}
+.fb.no{background:#fdeaea;border-left:4px solid #b33}
+.fb b{display:block}
+.cl{margin:6px 0;padding:8px 11px;background:#f4f8fb;border-left:3px solid var(--c);border-radius:0 6px 6px 0;font-size:.94rem}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.act{background:var(--c);color:#fff;font-weight:700;border:0;border-radius:7px;padding:9px 14px}
+.act.g{background:#2b4553}
+.act:disabled{opacity:.45;cursor:default}
+.end{text-align:center;padding:16px 10px}
+.end .n{font-size:2.1rem;font-weight:800;color:var(--c);line-height:1.1}
+.end .msg{margin:6px 0 2px;font-weight:700}
+.end .tip{color:#4c5c66;font-size:.92rem}
+.miss{text-align:left;background:#f4f8fb;border-radius:8px;padding:9px 12px;margin-top:11px;font-size:.9rem}
+.miss b{display:block;margin-bottom:3px}
+.miss li{margin:.15rem 0}
+.src{margin-top:11px;font-size:.74rem;color:#69787f;border-top:1px solid #e2e9ee;padding-top:7px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1f7fd0;outline-offset:2px}
+@media(max-width:520px){.grid.two{grid-template-columns:1fr}body{font-size:14.5px}}
+@media(prefers-reduced-motion:no-preference){.opt,.chip{transition:background .12s,border-color .12s}}
+
+body{background:#e9eef2}
+.wrap{max-width:900px;margin:18px auto;padding:20px 24px 26px}
+h1{font-size:1.55rem;margin:.1rem 0 .3rem}
+.lead{color:#4c5c66;margin:0 0 14px}
+.unith{margin:20px 0 6px;font-size:1.02rem;color:#12414f;border-bottom:2px solid #cfd8df;padding-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px}
+.card{border:1px solid #d3dde3;border-radius:10px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:5px}
+.card .kind{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--u);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.card h3{margin:.15rem 0 0;font-size:.98rem}
+.card .w{font-size:.8rem;color:#5a6a74}
+.card a{margin-top:auto;align-self:flex-start;background:var(--u);color:#fff;font-weight:700;padding:6px 11px;border-radius:6px;text-decoration:none;font-size:.85rem}
+.embed{background:#0f1c24;color:#dbe8ef;font-family:Menlo,Consolas,monospace;font-size:.78rem;padding:11px 13px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:6px 0 0}
+details{background:#f4f8fb;border:1px solid #d3dde3;border-radius:9px;padding:10px 13px;margin:14px 0}
+summary{font-weight:800;cursor:pointer;color:#12414f}
+table{width:100%;border-collapse:collapse;margin-top:9px;font-size:.86rem}
+th,td{border:1px solid #cfd8df;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef4f8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge" style="background:#12414f">APA &middot; Alexandria City High School</div>
+  <h1>World Geography &mdash; Vocabulary Games</h1>
+  <p class="lead">Twenty short games, two or three per unit, each about three to five minutes. Every game uses a different research-backed way of learning a word, and each one says which at the bottom of the page. Nothing is saved and nothing is graded &mdash; these are for practice.</p>
+  <details><summary>How to put a game on a Canvas page</summary>
+  <p>Upload the game file to Canvas Files, copy its file link, then edit a Canvas page, click the HTML editor button, and paste this &mdash; swapping in your own link:</p>
+  <div class="embed">&lt;iframe src="YOUR-CANVAS-FILE-LINK" width="100%" height="620" style="border:1px solid #d3dde3;border-radius:12px" title="Vocabulary game" loading="lazy"&gt;&lt;/iframe&gt;</div>
+  <p style="margin-top:9px;font-size:.9rem">A height of <strong>620</strong> fits every game without the frame scrolling. The games do not save anything, do not use cookies, and never try to reach the page around them, so they work in a locked-down frame.</p>
+  </details>
+  <details><summary>The eight kinds of game, and the research behind each</summary>
+  <table><thead><tr><th>Game</th><th>What the student does</th><th>Why it works</th><th>Research</th></tr></thead><tbody>
+    <tr><td><strong>Word Match</strong></td><td>Tap a word, then tap its meaning. Pull the meaning out of your memory before you look.</td><td>Retrieval practice: pulling a meaning out of memory strengthens it far more than rereading it.</td><td><em>Roediger &amp; Karpicke (2006); Dunlosky et al. (2013)</em></td></tr>
+    <tr><td><strong>Example or Not?</strong></td><td>Decide whether each thing shown is an example of the word.</td><td>Concept attainment: seeing what a word is NOT is what fixes its boundary. Non-examples are the part usually left out.</td><td><em>Frayer, Frederick &amp; Klausmeier (1969); Beck, McKeown &amp; Kucan (2013)</em></td></tr>
+    <tr><td><strong>Fill the Blank</strong></td><td>Choose the word that fits the sentence.</td><td>Multiple exposures in new contexts. A word met in only one sentence is not yet learned; every sentence here is new.</td><td><em>Stahl &amp; Fairbanks (1986); Nagy &amp; Scott (2000)</em></td></tr>
+    <tr><td><strong>Word Parts</strong></td><td>Use the pieces of the word to work out what the whole word means.</td><td>Morphological awareness: prefixes, roots and suffixes let a reader unlock words nobody taught them.</td><td><em>Baumann et al. (2002); Bowers, Kirby &amp; Deacon (2010)</em></td></tr>
+    <tr><td><strong>Odd One Out</strong></td><td>Three of the four belong together. Find the one that does not.</td><td>Semantic mapping: sorting words by how they relate builds the network that makes a word easy to recall.</td><td><em>Johnson &amp; Pearson (1984); Marzano (2004)</em></td></tr>
+    <tr><td><strong>Which Word?</strong></td><td>Read the short situation and choose the word it shows.</td><td>Applied meaning: knowing a definition is not the same as recognising the idea in the wild.</td><td><em>Beck, McKeown &amp; Kucan (2013); Marzano (2004)</em></td></tr>
+    <tr><td><strong>Come Back Later</strong></td><td>Every word is asked twice. Words you miss return sooner.</td><td>Spaced and interleaved retrieval. The gap between the two tries is what moves a word into long-term memory.</td><td><em>Cepeda et al. (2006); Rohrer &amp; Taylor (2007)</em></td></tr>
+    <tr><td><strong>Guess From Clues</strong></td><td>Read one clue and guess. Ask for more clues if you need them.</td><td>Generation effect: a guess you produce yourself is remembered better than an answer you were handed.</td><td><em>Slamecka &amp; Graf (1978); Richland, Kornell &amp; Kao (2009)</em></td></tr>
+  </tbody></table></details>
+<h2 class="unith">Unit 1 &mdash; Skills and Foundations</h2>
+<div class="cards">
+  <div class="card" style="--u:#0b6b57">
+    <span class="kind">Example or Not?</span>
+    <span class="w"><strong>1.1</strong> Regions, Maps and Mental Maps</span>
+    <h3>Is That a Region?</h3>
+    <span class="w">formal region, functional region, perceptual region, natural resource, capital resource</span>
+    <a href="U1.1%20-%20Is%20That%20a%20Region.html">Play</a>
+  </div>
+  <div class="card" style="--u:#0b6b57">
+    <span class="kind">Word Parts</span>
+    <span class="w"><strong>1.1</strong> Regions, Maps and Mental Maps</span>
+    <h3>Taking Words Apart</h3>
+    <span class="w">cartography, hemisphere, geography, peninsula, semi-arid</span>
+    <a href="U1.1%20-%20Taking%20Words%20Apart.html">Play</a>
+  </div>
+  <div class="card" style="--u:#0b6b57">
+    <span class="kind">Word Match</span>
+    <span class="w"><strong>1.2</strong> Physical and Cultural Characteristics</span>
+    <h3>Geographer's Toolkit</h3>
+    <span class="w">region, physical characteristics, cultural characteristics, landform, vegetation, natural resource</span>
+    <a href="U1.2%20-%20Geographer%27s%20Toolkit.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 2 &mdash; The Americas</h2>
+<div class="cards">
+  <div class="card" style="--u:#8b4b08">
+    <span class="kind">Odd One Out</span>
+    <span class="w"><strong>2.1</strong> United States and Canada</span>
+    <h3>Which One Is Different?</h3>
+    <span class="w">harbor, Great Lakes, navigable river, altitude, colonization, Indigenous peoples, diversified economy</span>
+    <a href="U2.1%20-%20Which%20One%20Is%20Different.html">Play</a>
+  </div>
+  <div class="card" style="--u:#8b4b08">
+    <span class="kind">Fill the Blank</span>
+    <span class="w"><strong>2.2</strong> Latin America and the Caribbean</span>
+    <h3>The Americas: Fill It In</h3>
+    <span class="w">harbor, navigable river, fertile soil, altitude, highland climate, export</span>
+    <a href="U2.2%20-%20The%20Americas%20Fill%20It%20In.html">Play</a>
+  </div>
+  <div class="card" style="--u:#8b4b08">
+    <span class="kind">Example or Not?</span>
+    <span class="w"><strong>2.3</strong> Migration in the Americas</span>
+    <h3>Is That a Push Factor?</h3>
+    <span class="w">push factor, pull factor, natural hazard, arable land, infrastructure</span>
+    <a href="U2.3%20-%20Is%20That%20a%20Push%20Factor.html">Play</a>
+  </div>
+  <div class="card" style="--u:#8b4b08">
+    <span class="kind">Which Word?</span>
+    <span class="w"><strong>2.3</strong> Migration in the Americas</span>
+    <h3>Push or Pull?</h3>
+    <span class="w">push factor, pull factor, migration, remittance, literacy rate, infrastructure</span>
+    <a href="U2.3%20-%20Push%20or%20Pull.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 3 &mdash; Europe, Russia and Central Asia</h2>
+<div class="cards">
+  <div class="card" style="--u:#1c5d99">
+    <span class="kind">Word Match</span>
+    <span class="w"><strong>3.1</strong> Europe</span>
+    <h3>Europe and Russia Words</h3>
+    <span class="w">peninsula, natural barrier, North European Plain, taiga, steppe, landlocked</span>
+    <a href="U3.1%20-%20Europe%20and%20Russia%20Words.html">Play</a>
+  </div>
+  <div class="card" style="--u:#1c5d99">
+    <span class="kind">Which Word?</span>
+    <span class="w"><strong>3.2</strong> Russia and Central Asia</span>
+    <h3>Name That Situation</h3>
+    <span class="w">natural barrier, landlocked, canal, temperate climate, settlement pattern, semi-arid</span>
+    <a href="U3.2%20-%20Name%20That%20Situation.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 4 &mdash; Sub-Saharan Africa</h2>
+<div class="cards">
+  <div class="card" style="--u:#a3541c">
+    <span class="kind">Example or Not?</span>
+    <span class="w"><strong>4.1</strong> Nigeria and Kenya</span>
+    <h3>Sahel or Not?</h3>
+    <span class="w">Sahel, plateau, water scarcity, petroleum, desertification</span>
+    <a href="U4.1%20-%20Sahel%20or%20Not.html">Play</a>
+  </div>
+  <div class="card" style="--u:#a3541c">
+    <span class="kind">Fill the Blank</span>
+    <span class="w"><strong>4.2</strong> DR Congo and Ethiopia</span>
+    <h3>Africa and Southwest Asia</h3>
+    <span class="w">Sahel, rain forest, plateau, water scarcity, upstream, downstream</span>
+    <a href="U4.2%20-%20Africa%20and%20Southwest%20Asia.html">Play</a>
+  </div>
+  <div class="card" style="--u:#a3541c">
+    <span class="kind">Come Back Later</span>
+    <span class="w"><strong>4.3</strong> South Africa and Patterns Across the Region</span>
+    <h3>Say It Twice</h3>
+    <span class="w">Sahel, Great Rift Valley, plateau, population density, petroleum, colonialism</span>
+    <a href="U4.3%20-%20Say%20It%20Twice.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 5 &mdash; North Africa and Southwest Asia</h2>
+<div class="cards">
+  <div class="card" style="--u:#7a315f">
+    <span class="kind">Word Parts</span>
+    <span class="w"><strong>5.2</strong> Iran, the UAE and Cultural Diffusion</span>
+    <h3>Culture Word Parts</h3>
+    <span class="w">cultural diffusion, urban planning, confluence, transregional, monolingual</span>
+    <a href="U5.2%20-%20Culture%20Word%20Parts.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 6 &mdash; South Asia and Southeast Asia</h2>
+<div class="cards">
+  <div class="card" style="--u:#6842a3">
+    <span class="kind">Word Match</span>
+    <span class="w"><strong>6.1</strong> South Asia</span>
+    <h3>Asia and the Pacific</h3>
+    <span class="w">monsoon, delta, Ring of Fire, landlocked, coral reef, supply chain</span>
+    <a href="U6.1%20-%20Asia%20and%20the%20Pacific.html">Play</a>
+  </div>
+  <div class="card" style="--u:#6842a3">
+    <span class="kind">Guess From Clues</span>
+    <span class="w"><strong>6.2</strong> Southeast Asia</span>
+    <h3>Guess the Landform</h3>
+    <span class="w">monsoon, delta, Ring of Fire, plateau, coral reef, megacity</span>
+    <a href="U6.2%20-%20Guess%20the%20Landform.html">Play</a>
+  </div>
+  <div class="card" style="--u:#6842a3">
+    <span class="kind">Fill the Blank</span>
+    <span class="w"><strong>6.3</strong> Population and Development</span>
+    <h3>Numbers About People</h3>
+    <span class="w">literacy rate, life expectancy, per capita GDP, migration, drought, arable land</span>
+    <a href="U6.3%20-%20Numbers%20About%20People.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 7 &mdash; East Asia</h2>
+<div class="cards">
+  <div class="card" style="--u:#12414f">
+    <span class="kind">Word Match</span>
+    <span class="w"><strong>7.2</strong> Cities, Site and Situation</span>
+    <h3>City and Culture Words</h3>
+    <span class="w">site, situation, cultural landscape, fall line, confluence, oasis</span>
+    <a href="U7.2%20-%20City%20and%20Culture%20Words.html">Play</a>
+  </div>
+  <div class="card" style="--u:#12414f">
+    <span class="kind">Odd One Out</span>
+    <span class="w"><strong>7.3</strong> Manufacturing, Trade and Supply Chains</span>
+    <h3>Sort the Pacific</h3>
+    <span class="w">monsoon, delta, silt, tourism, manufacturing, supply chain, raw material, export</span>
+    <a href="U7.3%20-%20Sort%20the%20Pacific.html">Play</a>
+  </div>
+</div>
+<h2 class="unith">Unit 8 &mdash; Australia, the Pacific and the Global View</h2>
+<div class="cards">
+  <div class="card" style="--u:#155e3f">
+    <span class="kind">Come Back Later</span>
+    <span class="w"><strong>8.2</strong> Global Interdependence and Trade</span>
+    <h3>Trade Words Twice</h3>
+    <span class="w">globalization, interdependence, comparative advantage, specialization, sovereign state, strait</span>
+    <a href="U8.2%20-%20Trade%20Words%20Twice.html">Play</a>
+  </div>
+  <div class="card" style="--u:#155e3f">
+    <span class="kind">Guess From Clues</span>
+    <span class="w"><strong>8.3</strong> Borders, Conflict and Cooperation</span>
+    <h3>Guess the Trade Word</h3>
+    <span class="w">strait, canal, comparative advantage, specialization, interdependence, political division</span>
+    <a href="U8.3%20-%20Guess%20the%20Trade%20Word.html">Play</a>
+  </div>
+</div>
+</div>
+</body>
+</html>
