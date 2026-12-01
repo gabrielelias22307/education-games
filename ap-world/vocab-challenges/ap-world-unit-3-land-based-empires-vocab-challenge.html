@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP World Unit 3 — Land-Based Empires Vocab Challenge</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="theme-color" content="#12191d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Desk">
+
+  <style>
+    :root{
+      --bg1:#07101f; --bg2:#0f1a33; --panel:#132442; --panel2:#172c50; --line:#304a7a;
+      --text:#edf4ff; --muted:#aab9d7; --accent:#78bcff; --accent2:#9b7dff; --gold:#ffdc76;
+      --green:#34d27d; --red:#ff7373; --yellow:#ffd057; --shadow:0 14px 34px rgba(0,0,0,.28); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text); font-family:Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(155,125,255,.18), transparent 25%),
+        radial-gradient(circle at top left, rgba(120,188,255,.14), transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1280px; margin:0 auto; padding:24px;}
+    .hero{
+      background:linear-gradient(135deg, rgba(120,188,255,.16), rgba(155,125,255,.14));
+      border:1px solid var(--line); border-radius:28px; padding:28px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .hero:after{content:""; position:absolute; right:-60px; top:-80px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.06);}
+    h1{margin:0 0 10px; font-size:2.3rem; line-height:1.08;}
+    .subtitle{color:var(--muted); max-width:980px; font-size:1.02rem;}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .badge{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); font-weight:800; font-size:.9rem;}
+    .layout{display:grid; grid-template-columns:1.55fr .8fr; gap:22px; margin-top:20px;}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);}
+    .topbar{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0;}
+    button{border:none; border-radius:14px; padding:12px 16px; cursor:pointer; font-weight:800; font-size:.95rem; transition:.18s ease;}
+    .btn-primary{background:linear-gradient(135deg, #a7d6ff, #78bcff); color:#07101f;}
+    .btn-secondary{background:#1a3159; color:var(--text); border:1px solid var(--line);}
+    .btn-primary:hover,.btn-secondary:hover{transform:translateY(-1px)}
+    .hud{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px;}
+    .stat{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center;}
+    .label{color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em;}
+    .value{font-size:1.45rem; font-weight:900; margin-top:6px;}
+    .progress-shell{background:#0a1530; border:1px solid var(--line); border-radius:999px; overflow:hidden; height:18px; margin:12px 0 18px;}
+    .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease;}
+    .section-title{display:inline-block; padding:7px 12px; border-radius:999px; background:rgba(120,188,255,.12); color:#d2e8ff; border:1px solid rgba(120,188,255,.2); font-weight:800; font-size:.88rem; margin-bottom:10px;}
+    .question-card{background:linear-gradient(180deg, #11213f, #10203a); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:10px;}
+    .question-meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.92rem; margin-bottom:12px;}
+    .prompt{font-size:1.16rem; line-height:1.5; margin-bottom:16px;}
+    .choices{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+    .choice-btn{background:#182d52; color:var(--text); border:1px solid var(--line); padding:16px; border-radius:16px; text-align:left; font-size:1rem; font-weight:800;}
+    .choice-btn:hover{background:#21406f; transform:translateY(-1px)}
+    .choice-btn.locked{opacity:.88; cursor:default}
+    .choice-btn.correct{background:rgba(52,210,125,.18); border-color:rgba(52,210,125,.7); color:#e4ffef;}
+    .choice-btn.incorrect{background:rgba(255,115,115,.18); border-color:rgba(255,115,115,.7); color:#ffe8e8;}
+    .feedback{display:none; margin-top:16px; border-radius:16px; padding:16px; border:1px solid var(--line); background:#0f1d36;}
+    .feedback.show{display:block}
+    .feedback.good{border-color:rgba(52,210,125,.55); background:rgba(52,210,125,.10);}
+    .feedback.bad{border-color:rgba(255,115,115,.45); background:rgba(255,115,115,.09);}
+    .feedback h3{margin:0 0 8px; font-size:1rem;}
+    .small{color:var(--muted); font-size:.92rem}
+    .next-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    .list{display:grid; gap:10px;}
+    .mini-card{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px;}
+    .mini-card h3{margin:0 0 8px; color:#dbebff; font-size:1rem;}
+    .mini-card p,.mini-card li{color:var(--muted);}
+    .mini-card ul{margin:8px 0 0 18px; padding:0;}
+    a{color:#b7dcff; text-decoration:none; font-weight:800;}
+    a:hover{text-decoration:underline}
+    .final-screen{display:none; margin-top:18px; border:1px solid var(--line); border-radius:20px; padding:20px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+    .final-screen.show{display:block}
+    .rank{font-size:1.35rem; font-weight:900; color:var(--gold); margin:8px 0;}
+    .review-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+    .pill{display:inline-block; padding:4px 9px; border-radius:999px; font-size:.8rem; font-weight:800; margin-left:6px;}
+    .pill-easy{background:rgba(52,210,125,.15); color:#a7f1c5;}
+    .pill-med{background:rgba(255,208,87,.14); color:#ffe4a7;}
+    .pill-hard{background:rgba(255,115,115,.12); color:#ffc1c1;}
+    .pill-boss{background:rgba(155,125,255,.18); color:#e1d1ff;}
+    .tip-box{background:linear-gradient(180deg, rgba(255,220,118,.12), rgba(255,220,118,.06)); border:1px solid rgba(255,220,118,.35);}
+    .boss-banner{margin-top:10px; display:none; padding:10px 12px; border-radius:14px; background:rgba(155,125,255,.14); border:1px solid rgba(155,125,255,.35); font-weight:900; color:#e6ddff;}
+    .show-boss{display:block}
+    @media (max-width: 980px){ .layout{grid-template-columns:1fr;} .hud{grid-template-columns:1fr 1fr;} .choices{grid-template-columns:1fr;} .review-grid{grid-template-columns:1fr;} }
+    @media print{ .topbar{display:none} body{background:white;color:black} .panel,.hero,.question-card,.mini-card,.stat,.feedback,.final-screen{box-shadow:none;background:white;color:black;border:1px solid #ccc} a{color:black} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>🏰 Land-Based Empires — Unit 3 Vocab Challenge</h1>
+      <div class="subtitle">
+        A game run through <strong>112 questions</strong> on the terms and ideas of AP World Unit 3, c. 1450–1750
+        &mdash; multiple-choice rounds, boss rounds, streaks, accuracy and targeted review of whatever you miss.
+        Covers <strong>the Ottoman, Safavid, Mughal and Qing empires, Russia, Songhai and Tokugawa Japan,
+        how empires ruled, the Reformation, Sunni and Shi'a, Sikhism</strong> and the <strong>comparison</strong> topic.
+      </div>
+      <div class="badges">
+        <span class="badge">AP World History: Modern</span>
+        <span class="badge">Unit 3 · Land-Based Empires</span>
+        <span class="badge">c. 1450 – c. 1750</span>
+        <span class="badge">112 Questions</span>
+        <span class="badge">8 Boss Rounds</span>
+      </div>
+    </section>
+
+    <div class="topbar">
+      <button class="btn-primary" onclick="startGame()">Start / Restart Challenge</button>
+      <button class="btn-secondary" onclick="toggleLinks()">Show / Hide Review Links</button>
+      <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="hud">
+            <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+            <div class="stat"><div class="label">Streak</div><div class="value" id="streak">0</div></div>
+            <div class="stat"><div class="label">Question</div><div class="value" id="qCount">1 / 112</div></div>
+            <div class="stat"><div class="label">Accuracy</div><div class="value" id="accuracy">0%</div></div>
+            <div class="stat"><div class="label">Boss Wins</div><div class="value" id="bossWins">0</div></div>
+          </div>
+
+          <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="section-title" id="sectionTitle">Mission Section</div>
+          <div class="boss-banner" id="bossBanner">⚔️ Boss Round</div>
+
+          <div class="question-card" id="questionCard">
+            <div class="question-meta">
+              <div id="difficultyLabel">Difficulty</div>
+              <div id="topicLabel">Topic</div>
+            </div>
+
+            <div class="prompt" id="promptText">Press <strong>Start / Restart Challenge</strong> to begin.</div>
+            <div class="choices" id="choicesBox"></div>
+
+            <div class="feedback" id="feedbackBox">
+              <h3 id="feedbackTitle">Feedback</h3>
+              <div class="explanation" id="feedbackText"></div>
+              <div class="small" id="feedbackLink"></div>
+              <div class="next-row">
+                <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="final-screen" id="finalScreen">
+            <h2>🏁 Challenge Complete</h2>
+            <div class="rank" id="rankText">Rank</div>
+            <p id="summaryText"></p>
+            <div class="review-grid" id="reviewGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel tip-box">
+          <div class="section-title">What to Lock In</div>
+          <div class="list">
+            <div class="mini-card">
+              <h3>The empires, one line each</h3>
+              <ul>
+                <li><strong>Ottoman</strong> — Constantinople 1453, Suleiman, Sunni, devshirme</li>
+                <li><strong>Safavid</strong> — Ismail 1501, Shi'a, Chaldiran 1514, Isfahan</li>
+                <li><strong>Mughal</strong> — Babur at Panipat 1526, Akbar's tolerance, Aurangzeb's jizya</li>
+                <li><strong>Qing</strong> — Manchus take Beijing 1644, Kangxi, the queue</li>
+                <li><strong>Russia</strong> — Ivan IV tsar 1547, Cossacks, furs, Peter the Great</li>
+                <li><strong>Songhai</strong> — Timbuktu, Askia Muhammad, falls to Morocco 1591</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Three jobs of every ruler</h3>
+              <ul>
+                <li><strong>Loyal officials:</strong> devshirme, salaried samurai, scholar-officials</li>
+                <li><strong>Money:</strong> zamindars, tax farming, tribute</li>
+                <li><strong>Legitimacy:</strong> divine right, Confucian ritual, Versailles, the Taj Mahal</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Traps that cost the most marks</h3>
+              <ul>
+                <li>Mixing up <strong>zamindars</strong> (tax collectors) and <strong>mansabdars</strong> (ranked officials)</li>
+                <li>Calling the Safavids Sunni — they were <strong>Shi'a</strong></li>
+                <li>Putting Akbar and Aurangzeb on the same side of tolerance</li>
+                <li>Writing "empires used religion" with no named example</li>
+                <li>Forgetting Unit 3 is <strong>land</strong> empires; sea empires are Unit 4</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="linksPanel" style="display:none;">
+          <div class="section-title">Review Links</div>
+          <div class="list">
+            <div class="mini-card"><h3><a href="https://www.youtube.com/@heimlershistory" target="_blank">Heimler's History</a></h3><p>Short videos for every Unit 3 topic.</p></div>
+            <div class="mini-card"><h3><a href="https://www.khanacademy.org/humanities/whp-1750" target="_blank">Khan Academy: World History</a></h3><p>Free articles and videos for 1450–1750.</p></div>
+            <div class="mini-card"><h3><a href="https://openstax.org/details/books/world-history-volume-2" target="_blank">OpenStax World History, Volume 2</a></h3><p>A free textbook covering the period.</p></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questions = [{"section": "3.1 Ottomans and Safavids", "difficulty": "Easy", "q": "The empire that took Constantinople in 1453 was the…", "choices": ["Safavid Empire", "Mughal Empire", "Byzantine Empire", "Ottoman Empire"], "a": 3, "exp": "Sultan Mehmed II used giant cannons to break the city's walls.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Easy", "q": "After 1453, Constantinople was renamed…", "choices": ["Ankara", "Baghdad", "Istanbul", "Isfahan"], "a": 2, "exp": "It became the Ottoman capital.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The Ottoman sultan who besieged Vienna in 1529 was…", "choices": ["Suleiman the Magnificent", "Mehmed II", "Osman", "Selim the Grim"], "a": 0, "exp": "It failed; a second siege in 1683 also failed.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The Ottomans gained Egypt, Syria and the holy cities by defeating the…", "choices": ["Mamluks", "Byzantines", "Safavids", "Mughals"], "a": 0, "exp": "That 1516–17 campaign made the sultan protector of Mecca and Medina.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Easy", "q": "The Safavid Empire was centered in…", "choices": ["Egypt", "Anatolia", "India", "Persia (Iran)"], "a": 3, "exp": "Founded by Shah Ismail I in 1501.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The Safavids made which faith official?", "choices": ["Sunni Islam", "Sikhism", "Shi'a Islam", "Zoroastrianism"], "a": 2, "exp": "That set them against the Sunni Ottomans.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The 1514 battle where Ottoman guns beat Safavid cavalry was…", "choices": ["Tondibi", "Chaldiran", "Vienna", "Panipat"], "a": 1, "exp": "After more wars, a 1639 treaty set a border still close to today's Turkey-Iran border.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Hard", "q": "The Safavid shah who built up Isfahan and an army loyal only to him was…", "choices": ["Shah Abbas I", "Shah Jahan", "Mehmed II", "Shah Ismail I"], "a": 0, "exp": "He ruled 1588–1629.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Easy", "q": "Ottoman rulers held the title…", "choices": ["tsar", "shah", "shogun", "sultan"], "a": 3, "exp": "Safavid rulers were shahs; Russian rulers, tsars.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The Ottoman Empire's religion was mainly…", "choices": ["Orthodox Christianity", "Shi'a Islam", "Sunni Islam", "Sikhism"], "a": 2, "exp": "The sultans saw themselves as leaders of Sunni Islam.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Medium", "q": "The Ottomans controlled lands on how many continents at their height?", "choices": ["two", "three", "five", "one"], "a": 1, "exp": "Southeastern Europe, the Middle East and North Africa.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Hard", "q": "Safavid rulers held the title…", "choices": ["khan of khans", "emperor", "sultan", "shah"], "a": 3, "exp": "Shah Ismail, Shah Abbas.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Hard", "q": "Shah Abbas's slave soldiers came mostly from the…", "choices": ["Caucasus", "Balkans", "Sahara", "Punjab"], "a": 0, "exp": "Georgians, Armenians and Circassians.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Ottomans and Safavids", "difficulty": "Boss", "q": "Why did the Ottoman–Safavid wars last so long, beyond simple land grabs?", "choices": ["Both were fighting the Protestant Reformation", "Both wanted to conquer Japan", "They were also a Sunni-versus-Shi'a religious rivalry", "Both wanted to control the fur trade"], "a": 2, "exp": "Religion made the rivalry about identity and legitimacy, not just territory.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.1 Mughals and Qing", "difficulty": "Easy", "q": "The Mughal Empire was founded by…", "choices": ["Shah Jahan", "Babur", "Akbar", "Aurangzeb"], "a": 1, "exp": "He won the First Battle of Panipat in 1526.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "Babur won the First Battle of Panipat (1526) largely because of…", "choices": ["an alliance with the Qing", "elephants alone", "a navy", "guns and cannons"], "a": 3, "exp": "Gunpowder beat a much larger Delhi Sultanate army.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Easy", "q": "The Mughal ruler famous for religious tolerance was…", "choices": ["Akbar", "Selim", "Babur", "Aurangzeb"], "a": 0, "exp": "He ended the jizya and brought Hindus into government.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "A tax on non-Muslims in Muslim-ruled states was the…", "choices": ["devshirme", "jizya", "zamindar", "tribute"], "a": 1, "exp": "Akbar ended it; Aurangzeb brought it back in 1679.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "The Mughal emperor under whom the empire was largest, but revolts grew, was…", "choices": ["Aurangzeb", "Babur", "Akbar", "Humayun"], "a": 0, "exp": "He ruled 1658–1707.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Easy", "q": "The Qing dynasty was founded by the…", "choices": ["Japanese", "Manchus", "Mongols", "Han Chinese"], "a": 1, "exp": "They took Beijing in 1644.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "The hairstyle the Qing required of Han Chinese men was the…", "choices": ["turban", "queue", "tonsure", "topknot"], "a": 1, "exp": "Front shaved, the rest in a long braid — a sign of submission.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "The Qing emperor who studied Confucian classics and issued the Sacred Edict was…", "choices": ["Qianlong", "Hongwu", "Kangxi", "Yongle"], "a": 2, "exp": "He ruled 1661–1722.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Hard", "q": "The Qing added all of these EXCEPT…", "choices": ["Xinjiang", "Korea", "Taiwan", "Mongolia"], "a": 1, "exp": "Korea was a tributary state, not ruled directly.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Easy", "q": "The Mughal Empire was in…", "choices": ["West Africa", "Persia", "South Asia", "East Asia"], "a": 2, "exp": "Present-day India, Pakistan and Bangladesh.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "The Mughal emperor who built the Taj Mahal was…", "choices": ["Babur", "Akbar", "Aurangzeb", "Shah Jahan"], "a": 3, "exp": "Built for his wife, Mumtaz Mahal.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "Babur was descended from Genghis Khan and…", "choices": ["Osman", "Timur", "Suleiman", "Kublai"], "a": 1, "exp": "Timur, the Central Asian conqueror.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Easy", "q": "The Qing took Beijing in…", "choices": ["1644", "1368", "1453", "1526"], "a": 0, "exp": "Ending the Ming dynasty.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Medium", "q": "Before the Qing, China was ruled by the…", "choices": ["Han", "Song", "Yuan", "Ming"], "a": 3, "exp": "The Ming fell to rebels and then the Manchus.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Hard", "q": "Qing emperors kept China's government running mainly through the…", "choices": ["civil service exam", "devshirme", "millet system", "mansabdar system"], "a": 0, "exp": "Scholar-officials staffed the bureaucracy.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Hard", "q": "The Qing were China's…", "choices": ["only Mongol dynasty", "shortest dynasty", "last dynasty", "first dynasty"], "a": 2, "exp": "It lasted until 1912.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Mughals and Qing", "difficulty": "Boss", "q": "Akbar and the Qing emperors both ruled large populations of a different background from their own. What did they both do?", "choices": ["Moved their capitals out of the region", "Forced everyone to convert", "Kept local traditions and brought locals into government", "Refused to collect taxes"], "a": 2, "exp": "Akbar brought Hindus into government; the Qing kept the Confucian exam and paired Han and Manchu officials.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Easy", "q": "The first ruler crowned tsar of Russia (1547) was…", "choices": ["Catherine the Great", "Ivan IV", "Ivan III", "Peter the Great"], "a": 1, "exp": "He took Kazan and Astrakhan on the Volga.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "Frontier soldiers who pushed Russia into Siberia were the…", "choices": ["ghulams", "samurai", "Cossacks", "Janissaries"], "a": 2, "exp": "They were chasing furs.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "Russian expansion into Siberia was driven by the trade in…", "choices": ["furs", "silk", "spices", "sugar"], "a": 0, "exp": "Sable and fox fur were worth a fortune.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "The tsar who copied western Europe and built St. Petersburg was…", "choices": ["Ivan IV", "Ivan III", "Nicholas I", "Peter the Great"], "a": 3, "exp": "He ruled 1682–1725.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Easy", "q": "The West African empire that followed Mali on the Niger River was…", "choices": ["Songhai", "Benin", "Ghana", "Great Zimbabwe"], "a": 0, "exp": "Sunni Ali took Timbuktu in 1468.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "The Songhai ruler who promoted Islam and made the hajj was…", "choices": ["Ibn Battuta", "Askia Muhammad", "Sunni Ali", "Mansa Musa"], "a": 1, "exp": "He ruled 1493–1528.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Hard", "q": "Songhai fell in 1591 to a gun-armed army from…", "choices": ["Mali", "Portugal", "the Ottoman Empire", "Morocco"], "a": 3, "exp": "At the Battle of Tondibi.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "The Japanese government that began in 1603 was the…", "choices": ["Meiji state", "Ashikaga shogunate", "Tokugawa shogunate", "Yamato court"], "a": 2, "exp": "It made samurai into salaried officials.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Easy", "q": "Russian rulers held the title…", "choices": ["tsar", "shah", "sultan", "shogun"], "a": 0, "exp": "From the Roman \"Caesar.\"", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "Moscow threw off Mongol control in…", "choices": ["1547", "1480", "1700", "1603"], "a": 1, "exp": "Under Ivan III.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "Russians reached the Pacific Ocean by about…", "choices": ["1500", "1453", "1750", "1639"], "a": 3, "exp": "Less than a century after crossing the Urals.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Easy", "q": "Songhai's great trading and learning city was…", "choices": ["Timbuktu", "Cairo", "Kilwa", "Zanzibar"], "a": 0, "exp": "Captured by Sunni Ali in 1468.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Medium", "q": "Songhai's main river was the…", "choices": ["Nile", "Niger", "Zambezi", "Congo"], "a": 1, "exp": "Trade flowed along it to the Sahara routes.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Hard", "q": "The Tokugawa capital where lords had to spend every other year was…", "choices": ["Osaka", "Nagasaki", "Kyoto", "Edo"], "a": 3, "exp": "Today's Tokyo.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.1 Russia, Songhai, Japan", "difficulty": "Boss", "q": "What do Russia's march across Siberia and Morocco's defeat of Songhai have in common?", "choices": ["Both spread Shi'a Islam", "Both were driven by the Reformation", "Both used guns against peoples with fewer of them", "Both were stopped by the Qing"], "a": 2, "exp": "Gunpowder gave expanding states a decisive edge.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.2 Running the empire", "difficulty": "Easy", "q": "The Ottoman practice of taking Christian boys to train as soldiers and officials was the…", "choices": ["devshirme", "millet", "mansabdar", "jizya"], "a": 0, "exp": "Recruits owed everything to the sultan.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Easy", "q": "The sultan's elite gun-carrying infantry were the…", "choices": ["samurai", "zamindars", "Janissaries", "Cossacks"], "a": 2, "exp": "Many came through the devshirme.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Mughal landowners who collected taxes from farmers were…", "choices": ["Janissaries", "viziers", "mansabdars", "zamindars"], "a": 3, "exp": "They kept a share for themselves.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Mughal officials ranked by the soldiers they had to supply were…", "choices": ["mansabdars", "daimyo", "Janissaries", "zamindars"], "a": 0, "exp": "Ranks were not hereditary.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Selling the right to collect taxes in an area is…", "choices": ["tribute", "tax farming", "the devshirme", "the jizya"], "a": 1, "exp": "Used by the Ottomans; fast cash for the state, hard on farmers.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Goods the Aztec Empire collected from conquered city-states were…", "choices": ["indulgences", "tithes", "jizya", "tribute"], "a": 3, "exp": "Recorded in painted tribute lists.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Hard", "q": "Under the Tokugawa, samurai became…", "choices": ["Christian priests", "merchants", "salaried officials", "independent warlords"], "a": 2, "exp": "The shogun turned warriors into a paid ruling class.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "The chief minister of the Ottoman Empire was the…", "choices": ["tsar", "daimyo", "grand vizier", "shah"], "a": 2, "exp": "Some grand viziers came up through the devshirme.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Easy", "q": "A system of government departments and officials is a…", "choices": ["shogunate", "caliphate", "tribute system", "bureaucracy"], "a": 3, "exp": "Every big empire needed one.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Shah Abbas balanced the power of tribal cavalry by building an army of…", "choices": ["slave soldiers loyal only to him", "Cossacks", "Portuguese mercenaries", "Janissaries on loan from the Ottomans"], "a": 0, "exp": "Like the Ottoman devshirme.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Medium", "q": "Qing government paired Manchu and Han officials in top posts to…", "choices": ["prepare for war with Russia", "spread Shi'a Islam", "keep control while using Han expertise", "replace the civil service exam"], "a": 2, "exp": "A minority ruling a majority needs both.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Hard", "q": "A weakness of zamindar tax collection was that…", "choices": ["the emperor got nothing", "zamindars kept a share and could squeeze farmers", "it needed a navy", "it only taxed Muslims"], "a": 1, "exp": "Middlemen took their cut.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Hard", "q": "Aztec tribute records survive in painted books like the…", "choices": ["Akbarnama", "Sacred Edict", "Ninety-Five Theses", "Codex Mendoza"], "a": 3, "exp": "Made in the 1500s after the Spanish conquest.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Running the empire", "difficulty": "Boss", "q": "Why would a sultan prefer officials recruited through the devshirme over local nobles?", "choices": ["They had no independent power, so they stayed loyal to him", "They could inherit their posts", "They were richer and could pay more taxes", "They were more likely to be Christian"], "a": 0, "exp": "Men who owe everything to the ruler can't easily challenge him.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.2 Legitimacy", "difficulty": "Easy", "q": "A ruler's claimed right to rule is called…", "choices": ["tribute", "legitimacy", "bureaucracy", "tax farming"], "a": 1, "exp": "Religion, ritual, art and buildings were all used to build it.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Easy", "q": "The belief that monarchs are chosen by God is…", "choices": ["predestination", "divine right", "the devshirme", "the millet system"], "a": 1, "exp": "Claimed by European kings like Louis XIV.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Easy", "q": "The French king who built Versailles was…", "choices": ["Louis XIV", "Charles V", "Peter the Great", "Henry VIII"], "a": 0, "exp": "The \"Sun King\" ruled 1643–1715.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "The Taj Mahal was built by…", "choices": ["Akbar", "Babur", "Shah Jahan", "Shah Abbas"], "a": 2, "exp": "A tomb for his wife, Mumtaz Mahal.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "Qing emperors showed legitimacy partly by…", "choices": ["building mosques", "performing Confucian rituals", "selling indulgences", "holding elections"], "a": 1, "exp": "And through grand imperial portraits.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "The Aztec practice that showed the ruler's sacred role was…", "choices": ["tax farming", "the devshirme", "the jizya", "human sacrifice"], "a": 3, "exp": "Rulers presented themselves as keeping the gods fed.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Hard", "q": "The Inca rulers centered their power on the Sun Temple in…", "choices": ["Cusco", "Tenochtitlan", "Quito", "Cahokia"], "a": 0, "exp": "The Inca ruler was seen as the son of the sun.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "The Songhai ruler who strengthened his rule by promoting Islam was…", "choices": ["Osman", "Sunni Ali", "Mansa Musa", "Askia Muhammad"], "a": 3, "exp": "He made the hajj and supported scholars in Timbuktu.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Easy", "q": "Louis XIV was known as the…", "choices": ["Magnificent", "Terrible", "Great", "Sun King"], "a": 3, "exp": "He ruled France 1643–1715.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "Ottoman sultans boosted their legitimacy by protecting…", "choices": ["Beijing and Nanjing", "Mecca and Medina", "Rome and Jerusalem", "Cusco and Quito"], "a": 1, "exp": "Islam's two holiest cities.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Medium", "q": "The Qing emperor Kangxi's moral rules for every village were the…", "choices": ["Council of Trent", "Peace of Westphalia", "Sacred Edict", "Ninety-Five Theses"], "a": 2, "exp": "Issued 1670.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Hard", "q": "Qing emperors also used ___ to display their authority.", "choices": ["Janissary parades", "indulgences", "tribute lists", "grand imperial portraits"], "a": 3, "exp": "Art as a statement of power.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Hard", "q": "Monumental architecture helped legitimacy because it…", "choices": ["defended against cannons", "showed wealth and power that seemed destined", "raised taxes", "trained new officials"], "a": 1, "exp": "Splendor made rule look meant to be.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.2 Legitimacy", "difficulty": "Boss", "q": "Versailles, the Taj Mahal and the Sun Temple of Cusco all served rulers mainly by…", "choices": ["displaying power so great it seemed meant to be", "printing religious texts", "storing tax money", "training soldiers"], "a": 0, "exp": "Monumental architecture was a statement of legitimacy.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.3 The Reformation", "difficulty": "Easy", "q": "The monk who wrote the Ninety-Five Theses in 1517 was…", "choices": ["Henry VIII", "Ignatius of Loyola", "Martin Luther", "John Calvin"], "a": 2, "exp": "He attacked the sale of indulgences.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Easy", "q": "Certificates said to reduce punishment for sins were…", "choices": ["edicts", "tributes", "theses", "indulgences"], "a": 3, "exp": "Sold to raise money for St. Peter's Basilica.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "Luther taught that salvation comes through…", "choices": ["the pope's blessing", "good works alone", "faith alone", "pilgrimage"], "a": 2, "exp": "And that the Bible is the final authority.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "The technology that spread Luther's ideas quickly was the…", "choices": ["printing press", "telegraph", "astrolabe", "caravel"], "a": 0, "exp": "Copies circulated across Germany within weeks.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "John Calvin's belief that God has already chosen who will be saved is…", "choices": ["faith alone", "divine right", "purgatory", "predestination"], "a": 3, "exp": "Calvin preached in Geneva.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "The English king who broke with Rome in 1534 was…", "choices": ["Henry VIII", "Charles V", "Elizabeth I", "Louis XIV"], "a": 0, "exp": "He became head of the Church of England.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "The Catholic response to the Reformation was the…", "choices": ["Enlightenment", "Counter-Reformation", "Great Schism", "Renaissance"], "a": 1, "exp": "Also called the Catholic Reformation.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Hard", "q": "The Catholic meeting from 1545 to 1563 that cracked down on abuses but kept Catholic beliefs was the…", "choices": ["Diet of Worms", "Council of Trent", "Council of Nicaea", "Peace of Augsburg"], "a": 1, "exp": "It was the heart of the Counter-Reformation.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "The Catholic order known for schools and missionaries, founded in 1540, was the…", "choices": ["Lutherans", "Calvinists", "Jesuits", "Franciscans"], "a": 2, "exp": "Jesuits reached India, China and Japan.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Hard", "q": "The religious war that devastated the German lands from 1618 to 1648 was the…", "choices": ["War of the Roses", "Seven Years' War", "Thirty Years' War", "Hundred Years' War"], "a": 2, "exp": "It ended with the Peace of Westphalia.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Easy", "q": "The movement started by Luther is called the…", "choices": ["Protestant Reformation", "Counter-Reformation", "Enlightenment", "Renaissance"], "a": 0, "exp": "From \"protest.\"", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "Luther translated the Bible into…", "choices": ["Latin", "German", "French", "English"], "a": 1, "exp": "So ordinary people could read it.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "Indulgences were sold partly to fund…", "choices": ["the Hagia Sophia", "St. Peter's Basilica", "Versailles", "the Taj Mahal"], "a": 1, "exp": "In Rome.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Medium", "q": "Calvin preached in…", "choices": ["London", "Wittenberg", "Rome", "Geneva"], "a": 3, "exp": "Switzerland.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Hard", "q": "The Jesuits were founded by…", "choices": ["Ignatius of Loyola", "John Calvin", "Henry VIII", "Martin Luther"], "a": 0, "exp": "In 1540.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Hard", "q": "The Thirty Years' War ended with the…", "choices": ["Treaty of Tordesillas", "Peace of Augsburg", "Peace of Westphalia", "Council of Trent"], "a": 2, "exp": "In 1648.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": false}, {"section": "3.3 The Reformation", "difficulty": "Boss", "q": "Why did the Reformation become a POLITICAL event, not only a religious one?", "choices": ["Rulers chose sides to gain power and church wealth", "The pope converted to Protestantism", "The Ottomans forced it on Europe", "Luther wanted to become king"], "a": 0, "exp": "Princes and kings used the split to take church land and authority, as Henry VIII did.", "link": ["OpenStax World History Vol. 2", "https://openstax.org/details/books/world-history-volume-2"], "boss": true}, {"section": "3.3 Islam and Sikhism", "difficulty": "Easy", "q": "The two main branches of Islam are…", "choices": ["Catholic and Protestant", "Theravada and Mahayana", "Sunni and Shi'a", "Sufi and Sikh"], "a": 2, "exp": "The split began over who should lead after Muhammad.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Medium", "q": "Which empire was Shi'a?", "choices": ["the Mughal Empire", "the Ottoman Empire", "the Safavid Empire", "Songhai"], "a": 2, "exp": "The Ottomans and Mughals were Sunni-ruled.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Easy", "q": "Sikhism was founded by…", "choices": ["Babur", "Akbar", "Kabir Khan", "Guru Nanak"], "a": 3, "exp": "He lived 1469–1539.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Medium", "q": "Sikhism began in…", "choices": ["Bengal", "the Punjab", "Anatolia", "Persia"], "a": 1, "exp": "In northwest India.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Medium", "q": "Sikhism developed where ___ met.", "choices": ["Shinto and Confucianism", "Hinduism and Islam", "Christianity and Judaism", "Buddhism and Daoism"], "a": 1, "exp": "It grew up in the Punjab, where Hindu and Muslim ideas met.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Hard", "q": "Sikhs reject…", "choices": ["service to others", "belief in one God", "the caste system", "equality"], "a": 2, "exp": "They stress one God, equality and service.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Medium", "q": "The Ottoman–Safavid rivalry hardened the split between…", "choices": ["Sunni and Shi'a Islam", "Catholics and Protestants", "Hindus and Sikhs", "Confucians and Buddhists"], "a": 0, "exp": "Chaldiran in 1514 was partly religious.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Medium", "q": "Guru Nanak lived from…", "choices": ["1200 to 1260", "1750 to 1810", "1600 to 1660", "1469 to 1539"], "a": 3, "exp": "He founded Sikhism in the Punjab.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Hard", "q": "Sikhs believe in…", "choices": ["no god", "many gods", "one God", "the pope's authority"], "a": 2, "exp": "Along with equality and service.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.3 Islam and Sikhism", "difficulty": "Boss", "q": "Sikhism and Akbar's court both show what happened when Islam and Hinduism met in South Asia. What?", "choices": ["Hinduism spread to Persia", "Islam disappeared from India", "Hindus were forced to convert", "New ideas and policies could grow from the meeting, not only conflict"], "a": 3, "exp": "Encounters produced new combinations as well as conflict.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}, {"section": "3.4 Comparison", "difficulty": "Easy", "q": "The Ottoman system letting each religious community run its own affairs was the…", "choices": ["shogunate", "millet system", "devshirme", "jizya"], "a": 1, "exp": "Communities paid taxes and stayed loyal.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Medium", "q": "Which empire was a Muslim minority ruling a Hindu majority?", "choices": ["the Safavid Empire", "the Mughal Empire", "Russia", "the Qing"], "a": 1, "exp": "Rulers had to win over Hindu elites.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Medium", "q": "Which empire was a Manchu minority ruling a Han majority?", "choices": ["the Qing", "Songhai", "the Mughal Empire", "the Ottoman Empire"], "a": 0, "exp": "They kept Chinese institutions while marking Manchu authority.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Medium", "q": "A policy most likely to bring revolt in a diverse empire was…", "choices": ["taxing and pressuring religious minorities", "the millet system", "appointing local officials", "ending the jizya"], "a": 0, "exp": "Aurangzeb's policies are the classic example.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Hard", "q": "Which pair both expanded mainly over LAND rather than sea?", "choices": ["Portugal and the Netherlands", "Venice and Genoa", "the Mughals and Russia", "Spain and England"], "a": 2, "exp": "Unit 3 is land; Unit 4 is the sea-based empires.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Easy", "q": "Unit 3's empires mostly expanded over…", "choices": ["sea", "ice", "rivers only", "land"], "a": 3, "exp": "Sea-based empires are Unit 4.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Medium", "q": "Which ruler is the clearest example of religious PRESSURE on subjects?", "choices": ["Suleiman", "Akbar", "Kangxi", "Aurangzeb"], "a": 3, "exp": "He reinstated the jizya in 1679.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Medium", "q": "Which two empires both used guns to win famous battles?", "choices": ["the Ottomans and the Mughals", "the Qing and Songhai", "Songhai and the Inca", "Russia and the Aztecs"], "a": 0, "exp": "Chaldiran (Ottomans) and Panipat (Mughals).", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Hard", "q": "Which empire relied most on furs for its expansion?", "choices": ["the Qing", "Songhai", "the Mughal Empire", "Russia"], "a": 3, "exp": "Fur drew Cossacks east across Siberia.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Hard", "q": "Divine right in Europe and Confucian ritual in China both served to…", "choices": ["spread Protestantism", "raise taxes", "train soldiers", "legitimize rulers"], "a": 3, "exp": "Different traditions, same job.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": false}, {"section": "3.4 Comparison", "difficulty": "Boss", "q": "Which claim is best supported by Panipat (1526), Chaldiran (1514) and Tondibi (1591)?", "choices": ["Sea power decided land wars", "Gunpowder weapons often decided battles between empires", "Religion never mattered in war", "Cavalry beat infantry with guns"], "a": 1, "exp": "In each, the side with better guns won.", "link": ["Heimler's History: AP World Unit 3", "https://www.youtube.com/@heimlershistory"], "boss": true}];
+    let index = 0, score = 0, streak = 0, correct = 0, answered = 0, locked = false, review = [], bossWins = 0;
+
+    function startGame(){
+      index = 0; score = 0; streak = 0; correct = 0; answered = 0; locked = false; review = []; bossWins = 0;
+      document.getElementById('finalScreen').classList.remove('show');
+      document.getElementById('questionCard').style.display = 'block';
+      document.getElementById('feedbackBox').classList.remove('show');
+      updateHUD();
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = questions[index];
+      document.getElementById('sectionTitle').textContent = q.section;
+      document.getElementById('promptText').textContent = q.q;
+      const diffClass = q.boss ? 'pill-boss' : (q.difficulty === 'Easy' ? 'pill-easy' : q.difficulty === 'Medium' ? 'pill-med' : 'pill-hard');
+      const diffLabel = q.boss ? 'Boss' : q.difficulty;
+      document.getElementById('difficultyLabel').innerHTML = `Difficulty <span class="pill ${diffClass}">${diffLabel}</span>`;
+      document.getElementById('topicLabel').textContent = `Topic: ${q.section}`;
+      document.getElementById('feedbackBox').classList.remove('show');
+      document.getElementById('bossBanner').className = q.boss ? 'boss-banner show-boss' : 'boss-banner';
+
+      const box = document.getElementById('choicesBox');
+      box.innerHTML = '';
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<strong>${String.fromCharCode(65+i)}.</strong> ${choice}`;
+        btn.onclick = () => submitAnswer(i);
+        box.appendChild(btn);
+      });
+      locked = false;
+      updateHUD();
+    }
+
+    function submitAnswer(choiceIndex){
+      if(locked) return;
+      locked = true;
+      const q = questions[index];
+      answered++;
+      const feedback = document.getElementById('feedbackBox');
+      const title = document.getElementById('feedbackTitle');
+      const text = document.getElementById('feedbackText');
+      const link = document.getElementById('feedbackLink');
+      const buttons = Array.from(document.querySelectorAll('.choice-btn'));
+
+      let points = 0;
+      if(choiceIndex === q.a){
+        correct++;
+        streak++;
+        if(q.boss) bossWins++;
+        points = q.boss ? 35 : (q.difficulty === 'Easy' ? 10 : q.difficulty === 'Medium' ? 16 : 24);
+        points += Math.min(streak - 1, 6) * 2;
+        score += points;
+        title.textContent = `Correct ✅  +${points} points`;
+        feedback.className = 'feedback show good';
+      } else {
+        streak = 0;
+        title.textContent = 'Not quite ❌';
+        feedback.className = 'feedback show bad';
+        review.push(q);
+      }
+
+      buttons.forEach((btn, i) => {
+        if(i === q.a) btn.classList.add('correct');
+        else if(i === choiceIndex) btn.classList.add('incorrect');
+        btn.classList.add('locked');
+        btn.onclick = null;
+      });
+
+      text.textContent = q.exp;
+      link.innerHTML = `Review: <a href="${q.link[1]}" target="_blank">${q.link[0]}</a>`;
+      updateHUD();
+    }
+
+    function nextQuestion(){
+      index++;
+      if(index >= questions.length) showFinal();
+      else renderQuestion();
+    }
+
+    function showFinal(){
+      document.getElementById('questionCard').style.display = 'none';
+      const final = document.getElementById('finalScreen');
+      final.classList.add('show');
+      const pct = Math.round((correct / questions.length) * 100);
+      let rank = '', summary = '';
+      if(pct >= 92) {
+        rank = '🏆 Rank: Grand Vizier';
+        summary = 'Excellent command of Unit 3. Work now on precision — exact names, exact dates, and the wording traps.';
+      } else if(pct >= 84) {
+        rank = '🌟 Rank: AP Ready';
+        summary = 'Very solid. The big ideas are in place. Review the misses, then practise writing them as specific evidence.';
+      } else if(pct >= 72) {
+        rank = '⚡ Rank: Almost There';
+        summary = 'Good base, and several terms still need another pass. Start with whatever is listed below.';
+      } else {
+        rank = '📜 Rank: Needs Another Pass';
+        summary = 'There is a foundation here. Go back through the Read and Respond by section, then play this again.';
+      }
+      document.getElementById('rankText').textContent = rank;
+      document.getElementById('summaryText').textContent =
+        `${summary} Final score: ${score}. Accuracy: ${pct}% (${correct}/${questions.length}). Boss wins: ${bossWins}.`;
+
+      const weakList = review.slice(0, 10);
+      const reviewGrid = document.getElementById('reviewGrid');
+      reviewGrid.innerHTML = '';
+      if(!weakList.length){
+        reviewGrid.innerHTML = `<div class="mini-card"><h3>No weak spots flagged 🎉</h3><p>That means Amelia answered every question correctly in this run.</p></div>`;
+      } else {
+        weakList.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'mini-card';
+          div.innerHTML = `
+            <h3>${item.section}</h3>
+            <p><strong>Missed concept:</strong> ${item.q}</p>
+            <p>${item.exp}</p>
+            <p><a href="${item.link[1]}" target="_blank">Open explanation</a></p>
+          `;
+          reviewGrid.appendChild(div);
+        });
+      }
+      document.getElementById('progressBar').style.width = '100%';
+      updateHUD();
+    }
+
+    function updateHUD(){
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak;
+      document.getElementById('qCount').textContent = `${Math.min(index + 1, questions.length)} / ${questions.length}`;
+      document.getElementById('bossWins').textContent = bossWins;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById('accuracy').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${(index / questions.length) * 100}%`;
+    }
+
+    function toggleLinks(){
+      const panel = document.getElementById('linksPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+<script>
+// Registering from every page means she can install it from wherever she happens to be.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
