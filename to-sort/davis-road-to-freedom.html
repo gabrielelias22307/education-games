@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davis and the Road to Freedom</title>
+<meta name="description" content="A top-down adventure where Davis throws coins at bills and answers supply and demand questions to reach financial freedom. Spanish, Dari, and Arabic support.">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light dark;
+  --bg: #e9ecf8; --bar: #dfe3f4; --panel: #ffffff; --panel2: #f1f3fb; --text: #182038; --muted: #56607f;
+  --line: #c3c9e2; --accent: #ffb703; --accent-ink: #2a1c00; --teal: #1b8f83; --good: #1d8a52; --bad: #c23b4d;
+  --goodbg: #dff5e8; --badbg: #fbe3e6; --heart: #e63946; --heartoff: #b9bfd6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12172b; --bar: #0d1122; --panel: #1b2342; --panel2: #232d54; --text: #eef1ff; --muted: #a2abd0;
+    --line: #34406e; --teal: #2ec4b6; --good: #6ee7a3; --bad: #ff8a9a; --goodbg: #17382b; --badbg: #40202a; --heartoff: #3d4670;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12172b; --bar: #0d1122; --panel: #1b2342; --panel2: #232d54; --text: #eef1ff; --muted: #a2abd0;
+  --line: #34406e; --teal: #2ec4b6; --good: #6ee7a3; --bad: #ff8a9a; --goodbg: #17382b; --badbg: #40202a; --heartoff: #3d4670;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); min-height: 100%;
+  font-family: ui-rounded, "Avenir Next", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+  line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.langbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 14px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.langbar .lbl { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.langbar .fixed { padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--panel2); border: 1px solid var(--line); }
+.lang { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 36px; background: transparent; border: 1.5px solid var(--line); }
+@media (max-width: 480px) { .langbar { gap: 6px; padding: 8px 10px; } .lang, .langbar .fixed { padding: 6px 11px; font-size: 13px; } .lw { display: none; } }
+.lang[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 12px 14px 28px; }
+.hud { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 10px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.hearts { display: flex; flex-wrap: wrap; gap: 1px; font-size: 22px; line-height: 1; min-width: 90px; }
+.ht { color: var(--heartoff); }
+.ht.f { color: var(--heart); }
+.ht.h { background: linear-gradient(90deg, var(--heart) 50%, var(--heartoff) 50%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.lvl { font-size: 14px; min-width: 150px; }
+.lvl .lv { font-weight: 800; color: var(--teal); }
+.xp { height: 6px; border-radius: 4px; background: var(--panel2); overflow: hidden; margin-top: 3px; }
+.xp i { display: block; height: 100%; background: var(--accent); }
+.shares { font-size: 14px; }
+.shares span { color: var(--heartoff); font-size: 16px; }
+.shares span.on { color: #2ec4b6; }
+.shares .sub { color: var(--muted); }
+.sub { font-weight: 400; font-size: 0.85em; color: var(--muted); }
+.coins { font-size: 18px; }
+.area { font-weight: 700; flex: 1 1 140px; font-size: 14px; }
+.mini { display: grid; grid-template-columns: repeat(3, 11px); gap: 2px; }
+.mini i { width: 11px; height: 11px; border-radius: 2px; background: var(--panel2); border: 1px solid var(--line); }
+.mini i.vis { background: var(--teal); opacity: .55; }
+.mini i.cur { background: var(--accent); opacity: 1; border-color: var(--text); }
+.hud button { padding: 6px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); min-height: 36px; }
+.hud button:hover { border-color: var(--accent); }
+
+.play { display: block; }
+@media (min-width: 900px) { .play { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr); gap: 14px; align-items: start; } .play .panel { margin-top: 0; min-height: 300px; } }
+.stage { position: relative; width: 100%; aspect-ratio: 256 / 176; border-radius: 12px; overflow: hidden; background: #14182b; border: 3px solid var(--text); }
+#cv { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: clamp(12px, 3.4vw, 30px); background: rgba(18, 23, 43, 0.94); color: #eef1ff; overflow: auto; }
+.over h1 { margin: 0; font-size: clamp(20px, 4.2vw, 34px); line-height: 1.15; color: #ffd166; }
+.over .tr { color: #c9d0f2; background: rgba(255, 255, 255, .07); }
+.over .en { font-size: clamp(14px, 2vw, 17px); }
+.over .ctl { font-size: 13px; color: #c9d0f2; }
+.over .how { border-left: 3px solid #ffb703; padding-left: 10px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.btns button { padding: 10px 20px; border-radius: 12px; border: 2px solid #eef1ff; background: transparent; color: #eef1ff; font-weight: 700; min-height: 44px; }
+.btns button.primary { background: #ffb703; border-color: #ffb703; color: #2a1c00; }
+.stats { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.hide { display: none !important; }
+.toast { position: absolute; left: 50%; top: 8px; transform: translateX(-50%) translateY(-6px); width: min(94%, 520px); padding: 6px 12px; border-radius: 12px; background: rgba(255, 183, 3, .97); color: #2a1c00; font-weight: 700; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 3; text-align: center; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+.toast .en { font-size: clamp(12px, 1.8vw, 15px); }
+.toast .tr { background: transparent; color: #4a3300; padding: 1px 0; margin-top: 2px; font-size: 14px; font-weight: 600; }
+.bossbar { position: absolute; left: 8px; right: 8px; bottom: 6px; z-index: 2; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+.bossbar div { height: 8px; border-radius: 5px; background: rgba(0,0,0,.55); overflow: hidden; margin-top: 2px; }
+.bossbar i { display: block; height: 100%; background: #e63946; }
+
+.panel { margin-top: 12px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; min-height: 150px; }
+.speaker { font-weight: 800; color: var(--teal); }
+.duelhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.progress { font-weight: 800; color: var(--teal); }
+.goal .tag { display: inline-block; color: var(--teal); margin-bottom: 2px; }
+.legend { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #2b2d42; margin-right: 2px; }
+.en { font-size: 17px; }
+.tr { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--panel2); font-size: 16px; }
+.tr[dir="rtl"] { font-size: 18px; line-height: 1.85; text-align: right; }
+.tr[lang="es"] { font-style: italic; }
+.qlabel { font-size: 13px; color: var(--muted); margin: 2px 0 4px; }
+.q { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 720px) and (max-width: 899px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1.5px solid var(--line); font-size: 16px; }
+.opt b { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; background: var(--bg); font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; opacity: .88; }
+.opt.good { border-color: var(--good); background: var(--goodbg); } .opt.bad { border-color: var(--bad); background: var(--badbg); }
+.banner { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-weight: 700; }
+.banner.ok { background: var(--goodbg); color: var(--good); } .banner.bad { background: var(--badbg); color: var(--bad); }
+.banner .tr { background: transparent; padding: 2px 0; font-weight: 600; }
+.why { margin-top: 10px; }
+.loot { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--panel2); border: 1.5px dashed var(--accent); }
+.mast { margin-top: 6px; font-weight: 700; color: var(--teal); }
+.next { display: block; margin: 12px 0 0 auto; padding: 9px 18px; border-radius: 10px; font-weight: 800; min-height: 40px; background: var(--accent); color: var(--accent-ink); border: none; }
+.ghost { margin-top: 10px; padding: 6px 12px; border-radius: 9px; background: transparent; border: 1.5px solid var(--line); color: var(--muted); }
+
+.pad { display: none; margin-top: 14px; justify-content: space-between; align-items: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse), (max-width: 700px) { .pad { display: flex; } }
+.dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 4px; }
+.dpad button, .abtn { border: 2px solid var(--line); background: var(--panel); border-radius: 14px; font-size: 24px; font-weight: 800; touch-action: none; }
+.dpad button.down, .abtn:active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dpad .up { grid-column: 2; grid-row: 1; } .dpad .left { grid-column: 1; grid-row: 2; } .dpad .right { grid-column: 3; grid-row: 2; } .dpad .dn { grid-column: 2; grid-row: 3; }
+.abtns { display: flex; gap: 14px; align-items: flex-end; }
+.abtn { width: 78px; height: 78px; border-radius: 50%; font-size: 28px; }
+.abtn.b { margin-bottom: 26px; }
+
+.modal { position: fixed; inset: 0; z-index: 40; background: rgba(8, 11, 24, 0.72); display: flex; justify-content: center; align-items: flex-start; overflow: auto; padding: calc(76px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.sheet { width: 100%; max-width: 720px; background: var(--panel); border-radius: 14px; padding: 16px 18px 20px; border: 1.5px solid var(--line); }
+.sheethead { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: -16px; background: var(--panel); padding: 4px 0 8px; }
+.sheethead h2 { margin: 0; font-size: 22px; }
+.sheethead button { padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel2); min-height: 38px; }
+.term { padding: 10px 0; border-top: 1px solid var(--line); }
+.term h3 { margin: 0 0 2px; font-size: 17px; color: var(--teal); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="langbar" role="group" aria-label="Language choices">
+  <span class="lbl">&#127760;<span class="lw"> Language</span></span>
+  <span class="fixed">English</span>
+  <button class="lang" id="l-es" type="button" aria-pressed="false" lang="es">Español</button>
+  <button class="lang" id="l-fa" type="button" aria-pressed="false" lang="fa">دری</button>
+  <button class="lang" id="l-ar" type="button" aria-pressed="false" lang="ar">العربية</button>
+</header>
+<main class="wrap">
+  <div class="hud">
+    <div class="hearts" id="hud-hearts" aria-label="Hearts"></div>
+    <div class="coins" id="hud-coins"></div>
+    <div class="lvl" id="hud-level"></div>
+    <div class="shares" id="hud-shares"></div>
+    <div class="area" id="hud-area"></div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <button type="button" id="btn-notebook"></button>
+    <button type="button" id="btn-sound" aria-label="Sound"></button>
+  </div>
+  <div class="play">
+    <div class="stage">
+      <canvas id="cv" width="256" height="176" role="img" aria-label="Top-down map where Davis walks, throws coins at bills, and talks to teachers"></canvas>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="bossbar hide" id="bossbar"></div>
+      <div class="over" id="over"></div>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+  <div class="pad" id="pad">
+    <div class="dpad">
+      <button type="button" class="up" data-dir="up" aria-label="Up">&#9650;</button>
+      <button type="button" class="left" data-dir="left" aria-label="Left">&#9664;</button>
+      <button type="button" class="right" data-dir="right" aria-label="Right">&#9654;</button>
+      <button type="button" class="dn" data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <div class="abtns">
+      <button type="button" class="abtn b" id="btn-b" aria-label="Throw a coin">B</button>
+      <button type="button" class="abtn" id="btn-a" aria-label="Talk">A</button>
+    </div>
+  </div>
+</main>
+<div class="modal hide" id="modal"></div>
+<script>
+/* Shown after each answer, in whichever languages the student turned on */
+const HINT = {
+  schedule: ["A schedule is a table of prices and quantities. It does not list the factors that shift demand or supply.",
+    "Una tabla (schedule) muestra precios y cantidades. No enumera los factores que desplazan la demanda o la oferta.",
+    "جدول (schedule) یک جدول قیمت‌ها و مقدارهاست. عواملی را که تقاضا یا عرضه را جابه‌جا می‌کنند فهرست نمی‌کند.",
+    "الجدول (schedule) هو جدول للأسعار والكميات. ولا يسرد العوامل التي تنقل الطلب أو العرض."],
+  lawDemand: ["Law of demand: lower price, people buy MORE. Higher price, people buy LESS.",
+    "Ley de la demanda: precio más bajo, la gente compra MÁS. Precio más alto, compra MENOS.",
+    "قانون تقاضا: قیمت پایین‌تر، مردم بیشتر می‌خرند. قیمت بالاتر، کمتر می‌خرند.",
+    "قانون الطلب: سعر أقل، يشتري الناس أكثر. سعر أعلى، يشترون أقل."],
+  complements: ["Complements are used together (hot dogs and buns), so their demand moves in the SAME direction.",
+    "Los bienes complementarios se usan juntos (salchichas y panes), así que su demanda se mueve en el MISMO sentido.",
+    "کالاهای مکمل با هم استفاده می‌شوند (هات‌داگ و نان)، پس تقاضای آنها در یک جهت حرکت می‌کند.",
+    "السلع المكمِّلة تُستخدم معًا (النقانق والخبز)، لذلك يتحرك الطلب عليها في الاتجاه نفسه."],
+  substitutes: ["Substitutes replace each other (coffee and tea). If one gets expensive, demand for the other goes UP.",
+    "Los sustitutos se reemplazan entre sí (café y té). Si uno se encarece, la demanda del otro SUBE.",
+    "کالاهای جایگزین جای هم را می‌گیرند (قهوه و چای). اگر یکی گران شود، تقاضا برای دیگری بالا می‌رود.",
+    "السلع البديلة يحل بعضها محل بعض (القهوة والشاي). إذا غلا أحدها ارتفع الطلب على الآخر."],
+  necessity: ["Necessities like medicine have inelastic demand: people keep buying even when the price rises.",
+    "Las necesidades, como las medicinas, tienen demanda inelástica: la gente sigue comprando aunque suba el precio.",
+    "ضروریات مثل دوا تقاضای بی‌کشش دارند: مردم حتی وقتی قیمت بالا می‌رود می‌خرند.",
+    "الضروريات مثل الدواء طلبها غير مرن: يواصل الناس الشراء حتى عند ارتفاع السعر."],
+  inferior: ["An inferior good is one you buy LESS of when your income rises (like instant noodles).",
+    "Un bien inferior es uno que compras MENOS cuando sube tu ingreso (como los fideos instantáneos).",
+    "کالای پست کالایی است که وقتی درآمدتان بالا می‌رود کمتر از آن می‌خرید (مثل نودل فوری).",
+    "السلعة الدنيا هي التي تشتري منها أقل عندما يرتفع دخلك (مثل النودلز سريعة التحضير)."],
+  arith: ["Subtract: 800 minus 500.", "Resta: 800 menos 500.", "تفریق کنید: 800 منفی 500.", "اطرح: 800 ناقص 500."],
+  moveAlong: ["Only a change in the good's OWN price slides you along the curve. Everything else shifts the whole curve.",
+    "Solo un cambio en el precio PROPIO del bien te desliza por la curva. Todo lo demás desplaza toda la curva.",
+    "فقط تغییر در قیمت خود کالا شما را روی منحنی می‌لغزاند. هر چیز دیگر تمام منحنی را جابه‌جا می‌کند.",
+    "فقط تغيّر سعر السلعة نفسها ينقلك على المنحنى. وكل شيء آخر ينقل المنحنى كله."],
+  lawSupply: ["Law of supply: price goes UP, producers make MORE. Price goes down, some make less or leave.",
+    "Ley de la oferta: si el precio SUBE, los productores hacen MÁS. Si baja, algunos hacen menos o se van.",
+    "قانون عرضه: قیمت بالا می‌رود، تولیدکنندگان بیشتر تولید می‌کنند. قیمت پایین می‌آید، بعضی کمتر تولید می‌کنند یا می‌روند.",
+    "قانون العرض: يرتفع السعر فينتج المنتجون أكثر. وينخفض فينتج بعضهم أقل أو يغادر."],
+  demandCurve: ["The demand curve slopes DOWN from left to right. D for demand, D for down.",
+    "La curva de demanda BAJA de izquierda a derecha. D de demanda, D de «down».",
+    "منحنی تقاضا از چپ به راست پایین می‌رود. D برای demand، D برای down.",
+    "منحنى الطلب ينحدر إلى الأسفل من اليسار إلى اليمين. D للطلب وD للأسفل."],
+  profit: ["The profit motive is the main reason businesses decide what to produce.",
+    "El motivo de ganancia es la razón principal por la que las empresas deciden qué producir.",
+    "انگیزهٔ سود دلیل اصلی تصمیم کسب‌وکارها برای تولید است.",
+    "دافع الربح هو السبب الرئيسي لقرارات الشركات بشأن ما تنتجه."],
+  equilibrium: ["Equilibrium is where quantity demanded equals quantity supplied. Free prices move toward it.",
+    "El equilibrio es donde la cantidad demandada es igual a la ofrecida. Los precios libres se mueven hacia él.",
+    "تعادل جایی است که مقدار تقاضا با مقدار عرضه برابر است. قیمت‌های آزاد به سوی آن حرکت می‌کنند.",
+    "التوازن هو حيث تتساوى الكمية المطلوبة مع الكمية المعروضة. والأسعار الحرة تتجه نحوه."],
+  ceiling: ["A price ceiling is a legal MAXIMUM price. It is used to keep essential goods affordable.",
+    "Un precio máximo es un precio MÁXIMO legal. Se usa para mantener accesibles los bienes esenciales.",
+    "سقف قیمت یک حداکثر قیمت قانونی است. برای ارزان نگه داشتن کالاهای ضروری استفاده می‌شود.",
+    "سقف السعر هو حدّ أقصى قانوني للسعر. يُستخدم لإبقاء السلع الأساسية في المتناول."],
+  shortagePrice: ["In a shortage, buyers want more than exists, so the price rises until the market balances.",
+    "En una escasez, los compradores quieren más de lo que hay, así que el precio sube hasta que el mercado se equilibra.",
+    "در کمبود، خریداران بیشتر از موجودی می‌خواهند، پس قیمت بالا می‌رود تا بازار متعادل شود.",
+    "في حالة النقص يريد المشترون أكثر مما هو موجود، فيرتفع السعر حتى يتوازن السوق."],
+  surplus: ["Above equilibrium: buyers want less, sellers offer more, goods pile up. That is a surplus.",
+    "Por encima del equilibrio: los compradores quieren menos, los vendedores ofrecen más y los productos se acumulan. Eso es un excedente.",
+    "بالاتر از تعادل: خریداران کمتر می‌خواهند، فروشندگان بیشتر عرضه می‌کنند و جنس‌ها جمع می‌شوند. این مازاد است.",
+    "فوق التوازن: يريد المشترون أقل ويعرض البائعون أكثر وتتكدس البضائع. هذا هو الفائض."],
+  supplyShift: ["Better technology lowers costs and shifts supply RIGHT. Higher taxes or costs shift it LEFT.",
+    "Mejor tecnología baja los costos y desplaza la oferta a la DERECHA. Impuestos o costos más altos la desplazan a la IZQUIERDA.",
+    "تکنالوژی بهتر هزینه‌ها را کم می‌کند و عرضه را به راست جابه‌جا می‌کند. مالیات یا هزینهٔ بیشتر آن را به چپ جابه‌جا می‌کند.",
+    "التكنولوجيا الأفضل تخفض التكاليف وتنقل العرض إلى اليمين. والضرائب أو التكاليف الأعلى تنقله إلى اليسار."],
+  diminishing: ["Diminishing marginal returns: with the same kitchen, each new worker adds LESS than the last.",
+    "Rendimientos marginales decrecientes: con la misma cocina, cada nuevo trabajador agrega MENOS que el anterior.",
+    "بازده نهایی کاهنده: با همان آشپزخانه، هر کارگر تازه کمتر از قبلی اضافه می‌کند.",
+    "تناقص العوائد الحدية: مع المطبخ نفسه، يضيف كل عامل جديد أقل من سابقه."],
+  supplyCurve: ["The supply curve slopes UP from left to right. Only the good's OWN price slides along it.",
+    "La curva de oferta SUBE de izquierda a derecha. Solo el precio PROPIO del bien te desliza por ella.",
+    "منحنی عرضه از چپ به راست بالا می‌رود. فقط قیمت خود کالا روی آن می‌لغزاند.",
+    "منحنى العرض يرتفع من اليسار إلى اليمين. فقط سعر السلعة نفسها ينقلك عليه."],
+  priceControls: ["Ceilings and floors are the government's price controls.",
+    "Los precios máximos y mínimos son los controles de precios del gobierno.",
+    "سقف و کف قیمت کنترول‌های قیمت حکومت هستند.",
+    "السقوف والحدود الدنيا هي ضوابط الأسعار الحكومية."],
+  ceilingShortage: ["A ceiling set BELOW equilibrium makes the good cheap, so buyers want more than sellers offer: a shortage.",
+    "Un precio máximo POR DEBAJO del equilibrio abarata el bien, así que los compradores quieren más de lo que se ofrece: escasez.",
+    "سقف قیمتی که پایین‌تر از تعادل باشد کالا را ارزان می‌کند، پس خریداران بیشتر از عرضه می‌خواهند: کمبود.",
+    "سقف السعر الأقل من التوازن يجعل السلعة رخيصة، فيريد المشترون أكثر مما يعرضه البائعون: نقص."],
+  ceilingEssential: ["Ceilings go on goods that are essential but too expensive for some people.",
+    "Los precios máximos se ponen a bienes esenciales que son demasiado caros para algunas personas.",
+    "سقف قیمت برای کالاهایی گذاشته می‌شود که ضروری‌اند اما برای بعضی مردم بسیار گران.",
+    "تُوضع السقوف على السلع الأساسية التي تغلو على بعض الناس."]
+};
+
+/* Notebook: [term, English, Español, دری, العربية] */
+const TERMS = [
+  ["Law of demand", "When the price goes up, people buy less.", "Cuando el precio sube, la gente compra menos.", "وقتی قیمت بالا می‌رود، مردم کمتر می‌خرند.", "عندما يرتفع السعر يشتري الناس أقل."],
+  ["Demand curve", "A line on a graph that shows how much people buy at each price. It always slopes down from left to right.", "Una línea en un gráfico que muestra cuánto compra la gente a cada precio. Siempre baja de izquierda a derecha.", "خطی در گراف که نشان می‌دهد مردم در هر قیمت چقدر می‌خرند. همیشه از چپ به راست پایین می‌رود.", "خط في الرسم البياني يبيّن كم يشتري الناس عند كل سعر. وهو ينحدر دائمًا من اليسار إلى اليمين."],
+  ["Quantity demanded", "How much people buy at ONE price. When the price changes, you move along the same curve.", "Cuánto compra la gente a UN solo precio. Cuando cambia el precio, te mueves por la misma curva.", "مقداری که مردم در یک قیمت می‌خرند. وقتی قیمت تغییر می‌کند، روی همان منحنی حرکت می‌کنید.", "كمية ما يشتريه الناس عند سعر واحد. وعندما يتغير السعر تتحرك على المنحنى نفسه."],
+  ["Substitutes", "Goods that can replace each other, like coffee and tea.", "Bienes que se pueden reemplazar entre sí, como el café y el té.", "کالاهایی که می‌توانند جای همدیگر را بگیرند، مثل قهوه و چای.", "سلع يمكن أن يحل بعضها محل بعض، مثل القهوة والشاي."],
+  ["Complements", "Goods used together, like hot dogs and buns.", "Bienes que se usan juntos, como las salchichas y sus panes.", "کالاهایی که با هم استفاده می‌شوند، مثل هات‌داگ و نان آن.", "سلع تُستخدم معًا، مثل النقانق وخبزها."],
+  ["Inelastic demand", "Buyers keep buying even when the price rises. Necessities like medicine are usually inelastic.", "Los compradores siguen comprando aunque suba el precio. Las necesidades, como las medicinas, suelen ser inelásticas.", "خریداران حتی وقتی قیمت بالا می‌رود هم به خریدن ادامه می‌دهند. ضروریات مثل دوا معمولاً بی‌کشش‌اند.", "يواصل المشترون الشراء حتى عندما يرتفع السعر. الضروريات مثل الدواء عادةً غير مرنة."],
+  ["Law of supply", "When the price goes up, producers make more. The supply curve slopes up.", "Cuando el precio sube, los productores hacen más. La curva de oferta sube.", "وقتی قیمت بالا می‌رود، تولیدکنندگان بیشتر تولید می‌کنند. منحنی عرضه بالا می‌رود.", "عندما يرتفع السعر ينتج المنتجون أكثر. منحنى العرض يرتفع."],
+  ["Diminishing marginal returns", "Each new worker adds less output than the worker before.", "Cada nuevo trabajador agrega menos producción que el anterior.", "هر کارگر تازه نسبت به کارگر قبلی تولید کمتری اضافه می‌کند.", "كل عامل جديد يضيف إنتاجًا أقل من العامل الذي قبله."],
+  ["Equilibrium", "The price where the amount buyers want equals the amount sellers offer.", "El precio donde lo que quieren los compradores es igual a lo que ofrecen los vendedores.", "قیمتی که در آن مقدار خواستهٔ خریداران با مقدار عرضهٔ فروشندگان برابر است.", "السعر الذي تتساوى عنده الكمية التي يريدها المشترون مع الكمية التي يعرضها البائعون."],
+  ["Surplus", "Too much supply. It happens when the price is ABOVE equilibrium.", "Demasiada oferta. Ocurre cuando el precio está POR ENCIMA del equilibrio.", "عرضهٔ بیش از حد. وقتی پیش می‌آید که قیمت بالاتر از تعادل باشد.", "عرض زائد. يحدث عندما يكون السعر فوق سعر التوازن."],
+  ["Shortage", "Too little supply. It happens when the price is BELOW equilibrium.", "Muy poca oferta. Ocurre cuando el precio está POR DEBAJO del equilibrio.", "عرضهٔ بسیار کم. وقتی پیش می‌آید که قیمت پایین‌تر از تعادل باشد.", "عرض قليل جدًا. يحدث عندما يكون السعر تحت سعر التوازن."],
+  ["Price ceiling", "A legal MAXIMUM price, like rent control. It is meant to keep essential goods affordable.", "Un precio MÁXIMO legal, como el control de alquileres. Sirve para mantener accesibles los bienes esenciales.", "یک حداکثر قیمت قانونی، مثل کنترول کرایهٔ خانه. هدفش این است که کالاهای ضروری ارزان بماند.", "حدّ أقصى قانوني للسعر، مثل تحديد الإيجارات. الهدف منه إبقاء السلع الأساسية في متناول الناس."],
+  ["Price floor", "A legal MINIMUM price, like the minimum wage.", "Un precio MÍNIMO legal, como el salario mínimo.", "یک حداقل قیمت قانونی، مثل حداقل معاش.", "سعر أدنى قانوني، مثل الحد الأدنى للأجور."]
+];
+
+/* The 35 practice questions from the Unit 2 study guide.
+   [id, question, options, correct index, hint key, why]  (ns = keep option order) */
+const QRAW = [
+  [1, "Why would an economist make a market demand schedule?", ["to predict how buyers will change what they buy when prices change", "to show how the weather changes demand", "to list the costs of making a good", "to show how much sellers will supply"], 0, "schedule", "A demand schedule predicts how buying changes as prices change."],
+  [2, "Which is an example of the law of demand?", ["The price of tacos rises when demand for tacos rises.", "People buy more tacos when the price of tacos drops.", "People buy fewer tacos when the supply of tacos drops.", "People buy more tacos when the price of tacos rises."], 1, "lawDemand", "Lower price, more bought: that is the law of demand."],
+  [3, "If prices go up and your income stays the same, what happens?", ["You buy more goods.", "Companies make more goods.", "You buy fewer goods.", "Nothing changes."], 2, "lawDemand", "Higher prices with the same income means you can afford less."],
+  [4, "Demand for game consoles goes up. What happens to demand for video games?", ["It goes up, because they are complements.", "It goes down, because they are complements.", "It goes down, because they are substitutes.", "It stays the same."], 0, "complements", "Consoles and games are used together, so demand moves together."],
+  [5, "How does seeing a good as a necessity affect whether a person buys it?", ["People stop buying necessities when the price rises.", "Any good that becomes expensive turns into a luxury.", "People keep buying a necessity even when its price rises.", "Demand for luxuries never changes."], 2, "necessity", "People buy necessities even when prices rise."],
+  [6, "Why is the demand for insulin inelastic?", ["There are many substitutes for insulin.", "Insulin is a luxury.", "Insulin is very cheap.", "Insulin is a necessity with no good substitutes."], 3, "necessity", "Necessities with no substitutes have inelastic demand."],
+  [7, "Maria gets a raise and switches from store-brand cereal to a name brand. For Maria, store-brand cereal is:", ["a normal good", "a complement", "an inferior good", "market demand"], 2, "inferior", "A good you buy less of when income rises is an inferior good."],
+  [8, "At $10, a store sold 800 hats. After demand fell, the store sold 500 hats at the same $10 price. How many fewer hats were sold?", ["200", "300", "500", "800"], 1, "arith", "800 minus 500 is 300 fewer hats."],
+  [9, "A coffee shop raises the price of a latte from $2 to $4. What happens on the demand curve?", ["Demand shifts to the left.", "Demand shifts to the right.", "Quantity demanded decreases.", "Quantity demanded increases."], 2, "moveAlong", "A price change moves along the curve; quantity demanded falls."],
+  [10, "When the price of a product goes down, what do producers usually do?", ["Existing producers expand, and new producers join.", "Some producers make less, and some leave the market.", "Producers keep making the same amount.", "New firms replace the old ones."], 1, "lawSupply", "Lower prices mean less profit, so producers cut back or leave."],
+  [11, "What does a supply schedule show?", ["the factors that could change supply", "how much is supplied at only one price", "how much consumers want to buy", "how much of a good is supplied at different prices"], 3, "schedule", "A schedule lists quantities at several prices, not the factors."],
+  [12, "Which best describes a demand curve?", ["It slopes downward from left to right.", "It slopes upward from left to right.", "It is always a flat line.", "It rises when supply falls."], 0, "demandCurve", "Demand slopes down: D for demand, D for down."],
+  [13, "What mainly drives a business's decisions about what to produce?", ["government rules", "available natural resources", "the public's need for better goods", "the desire to earn a profit"], 3, "profit", "The profit motive drives production decisions."],
+  [14, "When a market is out of equilibrium and prices can change freely, what happens?", ["The shortage or surplus lasts forever.", "Market forces push the price toward equilibrium.", "Sellers waste their resources.", "The government sets a new price."], 1, "equilibrium", "Flexible prices move the market back toward equilibrium."],
+  [15, "Why does a government use a price ceiling like rent control?", ["to stop businesses from making profits", "to keep essential goods affordable", "to reduce demand for housing", "to prevent inflation"], 1, "ceiling", "Price ceilings keep essential goods affordable."],
+  [16, "When there is a shortage of a good, what usually happens to its price?", ["It drops until the shortage ends.", "It stays the same.", "The government lowers it.", "It rises until quantity demanded equals quantity supplied."], 3, "shortagePrice", "In a shortage, price rises until the market balances."],
+  [17, "A market is at equilibrium when:", ["quantity demanded equals quantity supplied", "price equals the cost of production", "sellers begin cutting prices", "unsold goods pile up"], 0, "equilibrium", "Equilibrium is where quantity demanded equals quantity supplied."],
+  [18, "Governments usually put price ceilings on goods that are:", ["luxuries", "already cheap", "essential but too expensive for some people", "common but not necessary"], 2, "ceilingEssential", "Ceilings go on essential goods that are too costly for some people."],
+  [19, "Concert tickets are in equilibrium at $50, and 1,000 tickets sell. The promoter raises the price to $70 but still prints 1,000 tickets. What will likely happen?", ["a shortage of tickets", "a surplus of unsold tickets", "demand for tickets goes up", "supply of tickets goes down"], 1, "surplus", "A price above equilibrium means fewer buyers, so tickets go unsold."],
+  [20, "Which could shift the supply curve of a good to the right?", ["higher taxes on the good", "a shortage of raw materials", "a new machine that makes the good faster and cheaper", "higher wages for workers"], 2, "supplyShift", "Better technology lowers costs, so supply shifts right."],
+  [21, "On a supply and demand graph, where is a surplus?", ["below the equilibrium point", "above the equilibrium point", "at the equilibrium point", "to the left of the equilibrium point"], 1, "surplus", "A surplus happens at prices above equilibrium."],
+  [22, "New robots let a company make sneakers faster and cheaper. What happens?", ["The demand curve shifts right.", "The supply curve shifts left.", "The supply curve shifts right.", "The demand curve shifts left."], 2, "supplyShift", "New technology increases supply, shifting the curve right."],
+  [23, "Which are ways the government controls prices in markets?", ["shortages and surpluses", "price ceilings and price floors", "equilibrium price and equilibrium point", "subsidies and disequilibrium"], 1, "priceControls", "Ceilings and floors are government price controls."],
+  [24, "The government raises taxes on a bakery. What happens?", ["It costs more to make bread, so supply goes down.", "It costs more to make bread, so supply goes up.", "It costs less to make bread, so supply goes up.", "It costs less to make bread, so supply goes down."], 0, "supplyShift", "Taxes raise costs, so supply goes down."],
+  [25, "Hot dogs go on sale. What happens to demand for hot dogs and hot dog buns?", ["Demand goes up for both.", "Demand goes up for hot dogs and down for buns.", "Demand goes down for hot dogs and up for buns.", "Demand goes down for both."], 0, "complements", "Hot dogs and buns are complements, so demand for both rises."],
+  [26, "A bakery keeps hiring workers but keeps the same small kitchen. What does diminishing marginal returns predict?", ["Each new worker adds more bread than the last.", "Output always doubles with each new worker.", "The bakery can hire as many workers as it wants.", "Each new worker adds less bread than the worker before."], 3, "diminishing", "Each extra worker adds less when space and tools stay the same."],
+  [27, "Which does NOT shift the entire demand curve?", ["a change in income", "a change in population", "a change in the good's own price", "a change in what consumers expect"], 2, "moveAlong", "A change in price only moves along the curve."],
+  [28, "What is a substitute good?", ["a good used together with another good", "a good that can replace another good", "a good bought only when you have extra money", "a good given away for free"], 1, "substitutes", "A substitute can replace another good."],
+  [29, "The law of supply says:", ["producers supply more as the price goes down", "producers supply more no matter what the price is", "all of the above", "producers supply more as the price goes up"], 3, "lawSupply", "Higher price, more supplied. A and B contradict D, so C is wrong.", true],
+  [30, "What are complementary goods?", ["goods that replace each other", "goods whose demand moves in opposite directions", "goods that are usually bought together", "free goods given as a reward"], 2, "complements", "Complements are bought together."],
+  [31, "Which causes a movement ALONG the demand curve instead of a shift?", ["Buyers' incomes rise.", "The population grows.", "A new trend makes the good popular.", "The price of the good changes."], 3, "moveAlong", "Only a price change moves along the curve; the others shift it."],
+  [32, "A city sets a maximum price of $2 for bread, but the equilibrium price is $3. What will happen?", ["a shortage of bread", "a surplus of bread", "the market stays at equilibrium", "demand for bread falls"], 0, "ceilingShortage", "A price ceiling below equilibrium creates a shortage."],
+  [33, "The price of coffee rises sharply. What happens to the demand for tea?", ["It falls, because they are complements.", "It falls, because they are substitutes.", "It stays the same.", "It rises, because they are substitutes."], 3, "substitutes", "Coffee and tea are substitutes, so people switch to tea."],
+  [34, "Which best describes a supply curve?", ["It slopes upward from left to right.", "It slopes downward from left to right.", "It is a flat line.", "It is a straight up-and-down line."], 0, "supplyCurve", "Supply slopes up: producers make more at higher prices."],
+  [35, "Which does NOT shift the entire supply curve?", ["new technology", "higher taxes", "a change in the cost of materials", "a change in the good's own price"], 3, "supplyCurve", "A change in the good's own price moves along the supply curve."]
+];
+const Q = {};
+QRAW.forEach(r => { Q[r[0]] = { q: r[1], o: r[2], a: r[3], c: r[4], w: r[5], ns: !!r[6] }; });
+
+/* Every translated entry is [English, Español, دری, العربية]. */
+const ZU = {
+  title: ["Davis and the Road to Freedom", "Davis y el Camino a la Libertad", "دیویس و راه آزادی", "ديفيس والطريق إلى الحرية"],
+  story: ["Davis wants financial freedom, but bills are chasing him! Learn how markets work, earn all 7 Freedom Fund shares, then face the Mountain of Debt.",
+    "Davis quiere libertad financiera, ¡pero las cuentas lo persiguen! Aprende cómo funcionan los mercados, gana las 7 acciones del Fondo de Libertad y enfrenta la Montaña de Deudas.",
+    "دیویس آزادی مالی می‌خواهد، اما قرض‌ها او را دنبال می‌کنند! یاد بگیرید بازارها چگونه کار می‌کنند، هر 7 سهم صندوق آزادی را به دست آورید و با کوه قرض روبه‌رو شوید.",
+    "ديفيس يريد الحرية المالية، لكن الفواتير تطارده! تعلّم كيف تعمل الأسواق، واكسب الحصص السبع لصندوق الحرية، ثم واجه جبل الديون."],
+  how: ["Throw coins at the bills to pay them off. Every coin you throw costs 1 coin. Teachers give supplies when you answer right.",
+    "Lanza monedas a las cuentas para pagarlas. Cada moneda que lanzas cuesta 1 moneda. Los maestros dan provisiones cuando respondes bien.",
+    "سکه‌ها را به سوی قرض‌ها پرتاب کنید تا پرداخت شوند. هر سکه‌ای که پرتاب می‌کنید 1 سکه خرج دارد. وقتی درست جواب بدهید، معلم‌ها آذوقه می‌دهند.",
+    "ارمِ العملات على الفواتير لسدادها. كل عملة ترميها تكلفك عملة واحدة. يعطيك المعلمون المؤن عندما تجيب صحيحًا."],
+  controls: ["Move: arrow keys or WASD. Throw a coin: Space. Talk: E or Enter. Notebook: N.",
+    "Moverse: flechas o WASD. Lanzar moneda: Espacio. Hablar: E o Enter. Cuaderno: N.",
+    "حرکت: کلیدهای جهت یا WASD. پرتاب سکه: Space. صحبت: E یا Enter. کتابچه: N.",
+    "الحركة: الأسهم أو WASD. رمي عملة: Space. التحدث: E أو Enter. الدفتر: N."],
+  controlsTouch: ["Use the arrow pad to move. B throws a coin. A talks.",
+    "Usa el pad de flechas para moverte. B lanza una moneda. A habla.",
+    "از صفحهٔ فلش‌ها برای حرکت استفاده کنید. B سکه پرتاب می‌کند. A صحبت می‌کند.",
+    "استخدم لوحة الأسهم للحركة. زر B يرمي عملة. زر A للتحدث."],
+  start: ["Start the adventure", "Comenzar la aventura", "شروع ماجرا", "ابدأ المغامرة"],
+  cont: ["Continue", "Continuar", "ادامه", "متابعة"],
+  restart: ["Start over", "Empezar de nuevo", "از نو شروع کنید", "ابدأ من جديد"],
+  level: ["Level", "Nivel", "سطح", "المستوى"],
+  coins: ["Coins", "Monedas", "سکه‌ها", "العملات"],
+  fund: ["Freedom Fund", "Fondo de Libertad", "صندوق آزادی", "صندوق الحرية"],
+  notebook: ["Notebook", "Cuaderno", "کتابچه", "الدفتر"],
+  close: ["Close", "Cerrar", "بستن", "إغلاق"],
+  noMoney: ["No coins left to throw! Answer a teacher's question for more.", "¡No te quedan monedas! Responde una pregunta de un maestro para conseguir más.", "سکه‌ای برای پرتاب نمانده! به پرسش یک معلم جواب بدهید تا بیشتر بگیرید.", "لا توجد عملات للرمي! أجب عن سؤال معلم لتحصل على المزيد."],
+  paycheck: ["Paycheck: +1 coin", "Sueldo: +1 moneda", "معاش: +1 سکه", "الراتب: +1 عملة"],
+  levelUp: ["Level up!", "¡Subiste de nivel!", "سطح بالا رفت!", "ارتقيت مستوى!"],
+  gate: ["The Debt Tower is locked. Earn all 7 Freedom Fund shares first.", "La Torre de Deudas está cerrada. Gana primero las 7 acciones del Fondo de Libertad.", "برج قرض بسته است. اول هر 7 سهم صندوق آزادی را به دست آورید.", "برج الديون مغلق. اكسب أولًا الحصص السبع لصندوق الحرية."],
+  gateOpen: ["All 7 shares! The tower door opens.", "¡Las 7 acciones! La puerta de la torre se abre.", "هر 7 سهم! دروازهٔ برج باز می‌شود.", "الحصص السبع! يُفتح باب البرج."],
+  died: ["Davis ran out of hearts. A late fee takes half of his coins.", "A Davis se le acabaron los corazones. Un recargo se lleva la mitad de sus monedas.", "دل‌های دیویس تمام شد. جریمهٔ تأخیر نصف سکه‌هایش را می‌برد.", "نفدت قلوب ديفيس. رسوم التأخير تأخذ نصف عملاته."],
+  qTitle: ["Teacher's question", "Pregunta del maestro", "پرسش معلم", "سؤال المعلم"],
+  right: ["Correct!", "¡Correcto!", "درست!", "صحيح!"],
+  wrong: ["Not quite. Read the hint and try again.", "Casi. Lee la pista e inténtalo otra vez.", "درست نیست. راهنمایی را بخوانید و دوباره امتحان کنید.", "ليس تمامًا. اقرأ التلميح وحاول مرة أخرى."],
+  leave: ["Leave", "Salir", "رفتن", "مغادرة"],
+  next: ["Next question", "Siguiente pregunta", "پرسش بعدی", "السؤال التالي"],
+  go: ["Continue", "Continuar", "ادامه", "متابعة"],
+  mastered: ["You mastered this topic! Take this Freedom Fund share.", "¡Dominaste este tema! Toma esta acción del Fondo de Libertad.", "شما بر این موضوع مسلط شدید! این سهم صندوق آزادی را بگیرید.", "لقد أتقنت هذا الموضوع! خذ هذه الحصة من صندوق الحرية."],
+  done: ["I have taught you everything I know. Go find the other teachers!", "Te he enseñado todo lo que sé. ¡Busca a los otros maestros!", "هر آنچه می‌دانستم به شما یاد دادم. بروید معلم‌های دیگر را پیدا کنید!", "لقد علمتك كل ما أعرفه. اذهب وابحث عن المعلمين الآخرين!"],
+  got: ["You got", "Recibiste", "شما گرفتید", "حصلت على"],
+  bossHint: ["Compound interest grows while you wait. Keep hitting it!", "El interés compuesto crece mientras esperas. ¡Sigue golpeándolo!", "سود مرکب وقتی صبر می‌کنید بزرگ می‌شود. به زدن ادامه دهید!", "تنمو الفائدة المركبة وأنت تنتظر. واصل ضربها!"],
+  boss: ["Mountain of Debt", "Montaña de Deudas", "کوه قرض", "جبل الديون"],
+  endTitle: ["Financial Freedom!", "¡Libertad Financiera!", "آزادی مالی!", "الحرية المالية!"],
+  end: ["Davis paid off the Mountain of Debt. He learned that prices share information, that choices cost money, and that knowledge is the best savings of all.",
+    "Davis pagó la Montaña de Deudas. Aprendió que los precios comparten información, que las decisiones cuestan dinero y que el conocimiento es el mejor ahorro de todos.",
+    "دیویس کوه قرض را پرداخت کرد. او یاد گرفت که قیمت‌ها معلومات را رد و بدل می‌کنند، انتخاب‌ها پول خرج دارند، و دانش بهترین پس‌انداز است.",
+    "سدّد ديفيس جبل الديون. تعلّم أن الأسعار تتبادل المعلومات، وأن الخيارات تكلف مالًا، وأن المعرفة أفضل ادخار على الإطلاق."],
+  keep: ["Keep exploring", "Seguir explorando", "به گشت‌وگار ادامه دهید", "واصل الاستكشاف"],
+  stBills: ["Bills paid", "Cuentas pagadas", "قرض‌های پرداخت‌شده", "الفواتير المسددة"],
+  stFirst: ["Answers right on the first try", "Respuestas correctas al primer intento", "جواب‌های درست در بار اول", "إجابات صحيحة من المحاولة الأولى"],
+  sound: ["Sound", "Sonido", "صدا", "الصوت"],
+  goalHint: ["Walk to a teacher and press E. Walk off the edge of the screen to explore.", "Camina hacia un maestro y pulsa E. Sal por el borde de la pantalla para explorar.", "نزدیک یک معلم بروید و E را بزنید. از لبهٔ صفحه بیرون بروید تا کاوش کنید.", "امشِ إلى معلم واضغط E. اخرج من حافة الشاشة لتستكشف."],
+  goalHintTouch: ["Walk to a teacher and press A. Walk off the edge of the screen to explore.", "Camina hacia un maestro y pulsa A. Sal por el borde de la pantalla para explorar.", "نزدیک یک معلم بروید و A را بزنید. از لبهٔ صفحه بیرون بروید تا کاوش کنید.", "امشِ إلى معلم واضغط A. اخرج من حافة الشاشة لتستكشف."]
+};
+
+const LEVEL_NAME = [
+  ["Paycheck to Paycheck", "Al día con el sueldo", "از معاش تا معاش", "من راتب إلى راتب"],
+  ["Budgeter", "Presupuestador", "بودجه‌بند", "مُخطِّط الميزانية"],
+  ["Saver", "Ahorrador", "پس‌انداز‌کننده", "مُدّخِر"],
+  ["Investor", "Inversionista", "سرمایه‌گذار", "مستثمر"],
+  ["Debt Crusher", "Aplasta Deudas", "شکننده قرض", "قاهر الديون"],
+  ["Financially Free", "Libre Financieramente", "آزاد از نظر مالی", "حر ماليًا"]
+];
+
+const AREA = {
+  "1,1": ["Town Square", "Plaza del Pueblo", "میدان شهرک", "ساحة البلدة"],
+  "0,0": ["Berry Grove", "Bosque de Bayas", "باغ بیری", "بستان التوت"],
+  "1,0": ["Mountain Pass", "Paso de la Montaña", "گذرگاه کوه", "ممر الجبل"],
+  "2,0": ["Debt Tower", "Torre de Deudas", "برج قرض", "برج الديون"],
+  "0,1": ["Quiet Lake", "Lago Tranquilo", "دریاچهٔ آرام", "البحيرة الهادئة"],
+  "2,1": ["Market Street", "Calle del Mercado", "سرک بازار", "شارع السوق"],
+  "0,2": ["Bill Field", "Campo de Cuentas", "دشت قرض‌ها", "حقل الفواتير"],
+  "1,2": ["Bakery Road", "Camino de la Panadería", "سرک نانوایی", "طريق المخبز"],
+  "2,2": ["Rent Hill", "Colina del Alquiler", "تپهٔ کرایه", "تلة الإيجار"],
+  "tower": ["Inside the Debt Tower", "Dentro de la Torre de Deudas", "داخل برج قرض", "داخل برج الديون"]
+};
+
+const REWARD = {
+  purse: ["Coin purse (+10 coins)", "Monedero (+10 monedas)", "کیسهٔ سکه (+10 سکه)", "كيس عملات (+10 عملات)"],
+  snack: ["Lunch (hearts refilled)", "Almuerzo (corazones recargados)", "ناهار (دل‌ها پر شد)", "غداء (امتلأت القلوب)"],
+  book: ["Budget Book (coins hit harder)", "Libro de presupuesto (las monedas pegan más fuerte)", "کتاب بودجه (سکه‌ها محکم‌تر می‌زنند)", "دفتر الميزانية (العملات تضرب أقوى)"],
+  bank: ["Savings Account (+1 heart)", "Cuenta de ahorros (+1 corazón)", "حساب پس‌انداز (+1 دل)", "حساب توفير (+1 قلب)"],
+  share: ["Freedom Fund share", "Acción del Fondo de Libertad", "سهم صندوق آزادی", "حصة صندوق الحرية"]
+};
+
+/* What each teacher says before the first question */
+const ZT = {
+  penny: ["Welcome, Davis! Bills chase everyone who does not understand money. Answer my questions and I will give you coins to fight them.",
+    "¡Bienvenido, Davis! Las cuentas persiguen a todos los que no entienden el dinero. Responde mis preguntas y te daré monedas para combatirlas.",
+    "خوش آمدید، دیویس! قرض‌ها هر کسی را که پول را نمی‌فهمد دنبال می‌کنند. به پرسش‌های من جواب بدهید تا برای جنگ با آنها سکه بدهم.",
+    "مرحبًا يا ديفيس! تطارد الفواتير كل من لا يفهم المال. أجب عن أسئلتي وسأعطيك عملات لمحاربتها."],
+  lou: ["Two goods, one budget. Which goods go together, and which ones swap places? Show me and take supplies.",
+    "Dos bienes, un presupuesto. ¿Qué bienes van juntos y cuáles se reemplazan? Demuéstramelo y llévate provisiones.",
+    "دو کالا، یک بودجه. کدام کالاها با هم می‌روند و کدام جای هم را می‌گیرند؟ نشان بدهید و آذوقه بگیرید.",
+    "سلعتان وميزانية واحدة. أي السلع تسير معًا وأيها يحل محل الآخر؟ أرني واحصل على المؤن."],
+  maya: ["I sell what people need, and what they only want. Do you know the difference? Answer right for supplies.",
+    "Vendo lo que la gente necesita y lo que solo quiere. ¿Conoces la diferencia? Responde bien y recibe provisiones.",
+    "من چیزهایی را می‌فروشم که مردم نیاز دارند و چیزهایی که فقط می‌خواهند. فرق را می‌دانید؟ درست جواب بدهید و آذوقه بگیرید.",
+    "أبيع ما يحتاجه الناس وما يريدونه فقط. هل تعرف الفرق؟ أجب صحيحًا لتحصل على المؤن."],
+  lena: ["The higher the price of bread, the more I bake. Prove you understand supply and I will share my coins.",
+    "Cuanto más sube el precio del pan, más horneo. Demuestra que entiendes la oferta y compartiré mis monedas.",
+    "هر چه قیمت نان بالاتر برود، بیشتر می‌پزم. ثابت کنید عرضه را می‌فهمید تا سکه‌هایم را با شما تقسیم کنم.",
+    "كلما ارتفع سعر الخبز خبزت أكثر. أثبت أنك تفهم العرض وسأتقاسم عملاتي معك."],
+  omar: ["Rent is due and prices must balance. Answer my questions about equilibrium, surplus, and shortage.",
+    "El alquiler vence y los precios deben equilibrarse. Responde mis preguntas sobre equilibrio, excedente y escasez.",
+    "کرایه سررسید شده و قیمت‌ها باید متعادل شوند. به پرسش‌های من دربارهٔ تعادل، مازاد و کمبود جواب بدهید.",
+    "الإيجار مستحق ويجب أن تتوازن الأسعار. أجب عن أسئلتي حول التوازن والفائض والنقص."],
+  sam: ["My workshop shifts supply every day. Can you tell which way the curve moves?",
+    "Mi taller desplaza la oferta todos los días. ¿Puedes decir hacia dónde se mueve la curva?",
+    "کارگاه من هر روز عرضه را جابه‌جا می‌کند. می‌توانید بگویید منحنی به کدام طرف می‌رود؟",
+    "ورشتي تنقل العرض كل يوم. هل تستطيع أن تقول في أي اتجاه يتحرك المنحنى؟"],
+  reyes: ["Price rules can help families and hurt them. Answer my questions about ceilings and floors.",
+    "Las reglas de precios pueden ayudar a las familias y también perjudicarlas. Responde mis preguntas sobre precios máximos y mínimos.",
+    "قوانین قیمت می‌توانند به خانواده‌ها کمک کنند و به آنها ضرر هم برسانند. به پرسش‌های من دربارهٔ سقف و کف قیمت جواب بدهید.",
+    "قواعد الأسعار قد تساعد العائلات وقد تضرها. أجب عن أسئلتي حول السقوف والحدود الدنيا."]
+};
+
+"use strict";
+/* ============================================================
+   Davis and the Road to Freedom: an original top-down adventure.
+   One screen at a time, hearts, respawning enemies, and a gate
+   that opens when you collect all the pieces. Written from scratch.
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const TS = 16, SW = 16, SH = 11, PW = 256, PH = 176;
+const cv = $("#cv"), ctx = cv.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+const SOLID = new Set("TR~WBHSD".split(""));
+const XPAT = [0, 10, 26, 48, 80];           // xp needed for levels 2..5
+
+/* ---------------- save ---------------- */
+const KEY = "davis-road-to-freedom-v1";
+function fresh() {
+  return { sx: 1, sy: 1, px: 120, py: 120, dir: "down", hp: 6, coins: 10, xp: 0, lvl: 1, book: 0, bank: 0, shares: 0,
+           npc: {}, qstat: {}, visited: { "1,1": 1 }, bills: 0, started: false, ended: false, boss: false,
+           lang: { es: false, fa: false, ar: false }, mute: false };
+}
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(fresh(), JSON.parse(raw)); S.lang = Object.assign({ es: false, fa: false, ar: false }, S.lang); } } catch (e) { /* no storage */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* fine */ } }
+const maxHalf = () => 6 + 2 * S.bank + (S.lvl >= 2 ? 2 : 0) + (S.lvl >= 4 ? 2 : 0);
+const coinDmg = () => 1 + S.book + (S.lvl >= 3 ? 1 : 0) + (S.lvl >= 5 ? 1 : 0);
+
+/* ---------------- world ---------------- */
+function mkRows() { const g = []; for (let y = 0; y < SH; y++) g.push(Array(SW).fill(".")); return g; }
+function rect(g, x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (g[j] && g[j][i] !== undefined) g[j][i] = c; }
+function pts(g, a, c) { a.forEach(([x, y]) => { g[y][x] = c; }); }
+const C = (skin, hair, shirt, pants, hat) => ({ skin, hair, shirt, pants, hat });
+
+const SCR = {
+  "1,1": { safe: true, ops: [["r", 2, 1, 4, 1, "H"], ["r", 2, 2, 4, 1, "B"], ["r", 10, 1, 4, 1, "H"], ["r", 10, 2, 4, 1, "B"], ["p", [[3, 8], [12, 8], [8, 9], [2, 6]], "F"]], spawns: [] },
+  "0,0": { ops: [["r", 1, 1, 3, 2, "T"], ["r", 12, 1, 3, 2, "T"], ["p", [[2, 8], [3, 8], [12, 8], [13, 9], [2, 9], [10, 1]], "T"], ["p", [[8, 2], [9, 2], [6, 8]], "F"]], spawns: ["phone", "phone", "electric"] },
+  "1,0": { ops: [["r", 1, 1, 3, 2, "R"], ["r", 12, 7, 3, 3, "R"], ["p", [[5, 8], [6, 2], [9, 2]], "R"]], spawns: ["phone", "electric", "late"] },
+  "2,0": { ops: [["r", 5, 1, 6, 3, "W"], ["p", [[7, 3], [8, 3]], "D"], ["r", 1, 1, 3, 3, "T"], ["r", 12, 1, 3, 3, "T"], ["p", [[3, 8], [11, 8]], "T"]], spawns: ["electric", "late", "credit", "credit"] },
+  "0,1": { ops: [["r", 2, 6, 5, 3, "~"], ["r", 1, 7, 1, 2, "~"], ["p", [[10, 2], [12, 3]], "T"], ["p", [[12, 8], [13, 9]], "F"]], spawns: ["phone", "electric", "late"] },
+  "2,1": { ops: [["r", 3, 2, 3, 1, "S"], ["r", 10, 2, 3, 1, "S"], ["p", [[2, 8], [3, 9], [14, 8], [13, 9]], "T"], ["p", [[7, 8], [8, 9]], "F"]], spawns: ["phone", "phone", "credit"] },
+  "0,2": { ops: [["p", [[3, 2], [5, 8], [10, 3], [12, 8], [2, 6], [13, 2]], "T"], ["r", 2, 8, 2, 1, "R"]], spawns: ["phone", "phone", "electric", "electric", "late"] },
+  "1,2": { ops: [["r", 10, 1, 4, 1, "H"], ["r", 10, 2, 4, 1, "B"], ["r", 1, 1, 3, 2, "T"], ["p", [[3, 8], [4, 8], [12, 8]], "T"], ["p", [[7, 9], [8, 9]], "F"]], spawns: ["phone", "electric", "credit"] },
+  "2,2": { ops: [["r", 2, 1, 3, 2, "R"], ["r", 11, 7, 3, 2, "R"], ["p", [[9, 8], [7, 1]], "R"]], spawns: ["rent", "late", "credit", "electric"] },
+  "tower": { ops: [], spawns: [] }
+};
+const NEIGH = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const hasScr = (sx, sy) => !!SCR[sx + "," + sy] && sx >= 0 && sy >= 0 && sx < 3 && sy < 3;
+const TILES = {};
+function buildTiles(key) {
+  if (TILES[key]) return TILES[key];
+  const g = mkRows();
+  if (key === "tower") {
+    rect(g, 0, 0, SW, SH, "W"); rect(g, 1, 1, SW - 2, SH - 2, ","); pts(g, [[3, 3], [12, 3], [3, 7], [12, 7]], "W");
+    rect(g, 7, 10, 2, 1, "D");
+    TILES[key] = g; return g;
+  }
+  const [sx, sy] = key.split(",").map(Number), nb = {};
+  Object.keys(NEIGH).forEach((d) => { nb[d] = hasScr(sx + NEIGH[d][0], sy + NEIGH[d][1]); });
+  rect(g, 6, 4, 4, 3, ",");
+  if (nb.left) rect(g, 0, 4, 6, 3, ","); if (nb.right) rect(g, 10, 4, 6, 3, ",");
+  if (nb.up) rect(g, 6, 0, 4, 4, ","); if (nb.down) rect(g, 6, 7, 4, 4, ",");
+  SCR[key].ops.forEach((o) => { if (o[0] === "r") rect(g, o[1], o[2], o[3], o[4], o[5]); else pts(g, o[1], o[2]); });
+  // border of trees, except where a neighbour screen connects
+  for (let x = 0; x < SW; x++) {
+    if (!(nb.up && x >= 6 && x <= 9)) g[0][x] = "T";
+    if (!(nb.down && x >= 6 && x <= 9)) g[SH - 1][x] = "T";
+  }
+  for (let y = 0; y < SH; y++) {
+    if (!(nb.left && y >= 4 && y <= 6)) g[y][0] = "T";
+    if (!(nb.right && y >= 4 && y <= 6)) g[y][SW - 1] = "T";
+  }
+  TILES[key] = g; return g;
+}
+
+/* teachers */
+const NPCS = {
+  penny: { name: "Penny, teller", scr: "1,1", tx: 4, ty: 3, c: C("#e0ac86", "#7b3f1d", "#2a9d8f", "#264653", null), qs: [1, 2, 3, 12, 31], perk: "bank" },
+  lou: { name: "Lou, grove keeper", scr: "0,0", tx: 4, ty: 3, c: C("#8d5a3b", "#bbbbbb", "#6a994e", "#386641", "#a7c957"), qs: [4, 25, 28, 30, 33], perk: "book" },
+  maya: { name: "Maya, market seller", scr: "2,1", tx: 11, ty: 8, c: C("#f2c9a0", "#3b2a20", "#e76f51", "#33415c", null), qs: [5, 6, 7, 8, 27], perk: "bank" },
+  lena: { name: "Lena, baker", scr: "1,2", tx: 11, ty: 3, c: C("#f2c9a0", "#d9a441", "#ffffff", "#9c6644", "#ffffff"), qs: [10, 13, 26, 29, 34], perk: "book" },
+  omar: { name: "Omar, landlord", scr: "2,2", tx: 4, ty: 8, c: C("#b98560", "#222222", "#6a4c93", "#3d405b", null), qs: [14, 16, 17, 19, 21], perk: "bank" },
+  sam: { name: "Sam, inventor", scr: "0,1", tx: 10, ty: 8, c: C("#d9a37a", "#444444", "#e9c46a", "#264653", "#e76f51"), qs: [20, 22, 24, 35, 11], perk: "book" },
+  reyes: { name: "Mayor Reyes", scr: "1,0", tx: 11, ty: 2, c: C("#c68863", "#dddddd", "#7b2cbf", "#222222", "#ffd166"), qs: [15, 18, 23, 32, 9], perk: "bank" }
+};
+const NPC_IDS = Object.keys(NPCS);
+const REWARDS = ["purse", "purse", "snack", "purse", "purse"];
+
+/* bills (enemies) */
+const BILL = {
+  phone: { hp: 2, w: 12, spd: 22, dmg: 1, xp: 1, col: "#4cc9f0" },
+  electric: { hp: 3, w: 12, spd: 40, dmg: 1, xp: 2, col: "#ffd23f" },
+  late: { hp: 2, w: 12, spd: 24, dmg: 1, xp: 2, col: "#ff9f1c" },
+  credit: { hp: 4, w: 14, spd: 14, dmg: 1, xp: 3, col: "#b388eb" },
+  rent: { hp: 6, w: 20, spd: 20, dmg: 2, xp: 4, col: "#e63946" },
+  boss: { hp: 60, w: 40, spd: 18, dmg: 2, xp: 0, col: "#6a040f" }
+};
+
+/* ---------------- helpers ---------------- */
+const LK = [["es", 1, "ltr"], ["fa", 2, "rtl"], ["ar", 3, "rtl"]];
+const active = () => LK.filter(([k]) => S.lang[k]);
+const trHTML = (e) => active().map(([k, i, d]) => e[i] ? '<div class="tr" lang="' + k + '" dir="' + d + '">' + e[i] + "</div>" : "").join("");
+const lineHTML = (e) => '<div class="en">' + e[0] + "</div>" + trHTML(e);
+const inline = (e) => { const t = active().map(([, i]) => e[i]).filter(Boolean); return e[0] + (t.length ? ' <span class="sub">' + t.join(" / ") + "</span>" : ""); };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const rnd = (a, b) => a + Math.random() * (b - a);
+const isTouch = () => matchMedia("(pointer: coarse)").matches;
+
+/* ---------------- sound ---------------- */
+let AC = null;
+function tone(f, d, type, vol, when) {
+  if (S.mute) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + (when || 0);
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.02);
+  } catch (e) { /* no audio */ }
+}
+function sfx(n) {
+  if (n === "throw") tone(700, 0.07, "square", 0.025);
+  else if (n === "hit") tone(240, 0.08, "square", 0.035);
+  else if (n === "kill") { tone(400, 0.08, "square", 0.04); tone(600, 0.1, "square", 0.04, 0.07); }
+  else if (n === "hurt") tone(150, 0.2, "sawtooth", 0.05);
+  else if (n === "coin") tone(1100, 0.07, "triangle", 0.04);
+  else if (n === "talk") tone(520, 0.05, "square", 0.02);
+  else if (n === "correct") { tone(660, 0.1, "triangle", 0.06); tone(880, 0.16, "triangle", 0.06, 0.09); }
+  else if (n === "wrong") tone(180, 0.22, "sawtooth", 0.04);
+  else if (n === "level") [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.18, "triangle", 0.06, i * 0.08));
+  else if (n === "empty") tone(130, 0.1, "square", 0.03);
+}
+
+/* ---------------- game state ---------------- */
+const P = { x: 120, y: 120, dir: "down", step: 0, inv: 0, cd: 0, walk: 0 };
+const W = { enemies: [], shots: [], coins: [], drops: [], fx: [], tr: null, key: "1,1", boss: null, regenT: 0 };
+const ui = { mode: "title", talk: null, modal: false };
+const held = [];
+let fade = 0, toastT = 0, payT = 0, bossHit = 0, last = performance.now();
+
+const curKey = () => W.key;
+const tiles = () => buildTiles(W.key);
+function tileAtPx(x, y) { const g = tiles(); const tx = Math.floor(x / TS), ty = Math.floor(y / TS); if (tx < 0 || ty < 0 || tx >= SW || ty >= SH) return "."; return g[ty][tx]; }
+function boxFree(x, y, w, h, ignoreNpc) {
+  for (const [cx, cy] of [[x, y], [x + w - 1, y], [x, y + h - 1], [x + w - 1, y + h - 1], [x + w / 2, y], [x + w / 2, y + h - 1], [x, y + h / 2], [x + w - 1, y + h / 2]]) {
+    if (SOLID.has(tileAtPx(cx, cy))) return false;
+  }
+  if (!ignoreNpc) for (const n of npcsHere()) { const nx = n.tx * TS + 1, ny = n.ty * TS + 1; if (x < nx + 14 && x + w > nx && y < ny + 14 && y + h > ny) return false; }
+  return true;
+}
+const npcsHere = () => NPC_IDS.map((id) => Object.assign({ id }, NPCS[id])).filter((n) => n.scr === W.key);
+const hb = () => ({ x: P.x + 3, y: P.y + 6, w: 10, h: 9 });
+
+/* ---------------- screens ---------------- */
+function enterScreen(key, px, py, announce) {
+  W.key = key; W.enemies = []; W.shots = []; W.coins = []; W.drops = []; W.fx = []; W.boss = null; buildTiles(key);
+  if (px !== undefined) { P.x = px; P.y = py; }
+  S.visited[key] = 1;
+  if (key === "tower") {
+    W.enemies.push(mkEnemy("boss", 108, 40)); W.boss = W.enemies[0]; W.enemies[0].spawnT = 0; W.regenT = 0;
+  } else spawnEnemies();
+  renderHud(); if (ui.mode === "play") renderPanel(); save();
+}
+function spawnEnemies() {
+  const sc = SCR[W.key]; if (!sc || sc.safe) return;
+  const g = tiles();
+  sc.spawns.forEach((t) => {
+    for (let tries = 0; tries < 60; tries++) {
+      const tx = 2 + Math.floor(Math.random() * (SW - 4)), ty = 2 + Math.floor(Math.random() * (SH - 4)), w = BILL[t].w;
+      const x = tx * TS + 2, y = ty * TS + 2;
+      if (!boxFree(x, y, w, w)) continue;
+      if (Math.abs(x - P.x) < 56 && Math.abs(y - P.y) < 56) continue;
+      if (W.enemies.some((e) => Math.abs(e.x - x) < 20 && Math.abs(e.y - y) < 20)) continue;
+      W.enemies.push(mkEnemy(t, x, y)); return;
+    }
+  });
+}
+function mkEnemy(t, x, y) {
+  const d = BILL[t];
+  return { t, x, y, w: d.w, hp: d.hp, max: d.hp, dir: [0, 1], timer: rnd(200, 900), spawnT: 700, flash: 0, fire: rnd(1200, 2600), state: "walk", st: 0, spawn2: 6000 };
+}
+
+function startTransition(dx, dy) {
+  const nx = parseInt(W.key.split(",")[0]) + dx, ny = parseInt(W.key.split(",")[1]) + dy;
+  const nk = nx + "," + ny; if (!hasScr(nx, ny)) return false;
+  const oldKey = W.key;
+  const npx = dx > 0 ? 3 : dx < 0 ? PW - 19 : P.x, npy = dy > 0 ? 3 : dy < 0 ? PH - 19 : P.y;
+  W.tr = { dx, dy, t: 0, from: oldKey, to: nk, npx, npy, ox: P.x, oy: P.y };
+  return true;
+}
+
+/* ---------------- toasts / hud ---------------- */
+function toast(entry, extra) {
+  const el = $("#toast"); el.innerHTML = lineHTML(entry) + (extra ? '<div class="en">' + extra + "</div>" : ""); el.classList.add("on"); toastT = 2600;
+}
+function heartsHTML() {
+  const mh = maxHalf() / 2; let h = "";
+  for (let i = 0; i < mh; i++) { const v = S.hp - i * 2; h += '<span class="ht ' + (v >= 2 ? "f" : v === 1 ? "h" : "e") + '">\u2665</span>'; }
+  return h;
+}
+function miniHTML() {
+  let h = "";
+  for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) {
+    const k = x + "," + y, cur = (W.key === k) || (W.key === "tower" && k === "2,0");
+    h += '<i class="' + (cur ? "cur " : "") + (S.visited[k] ? "vis" : "") + '"></i>';
+  }
+  return h;
+}
+function renderHud() {
+  $("#hud-hearts").innerHTML = heartsHTML();
+  $("#hud-coins").innerHTML = "\u{1FA99} <b>" + S.coins + "</b>";
+  const nxt = S.lvl < 5 ? XPAT[S.lvl] : null, prev = XPAT[S.lvl - 1] || 0;
+  const pct = nxt ? Math.min(100, Math.round(((S.xp - prev) / (nxt - prev)) * 100)) : 100;
+  $("#hud-level").innerHTML = '<span class="lv">' + ZU.level[0] + " " + S.lvl + "</span> " + inline(LEVEL_NAME[S.lvl - 1]) + '<div class="xp"><i style="width:' + pct + '%"></i></div>';
+  let sh = ""; for (let i = 0; i < 7; i++) sh += '<span class="' + (i < S.shares ? "on" : "") + '">\u25C6</span>';
+  $("#hud-shares").innerHTML = '<span class="sub">' + inline(ZU.fund) + "</span> " + sh;
+  $("#hud-area").innerHTML = inline(AREA[W.key]);
+  $("#mini").innerHTML = miniHTML();
+  $("#btn-notebook").innerHTML = "\u{1F4D3} " + inline(ZU.notebook);
+  $("#btn-sound").textContent = S.mute ? "\u{1F507}" : "\u{1F50A}";
+  const bb = $("#bossbar");
+  if (W.boss && W.boss.hp > 0) { bb.classList.remove("hide"); bb.innerHTML = '<span>' + inline(ZU.boss) + '</span><div><i style="width:' + Math.max(0, Math.round((W.boss.hp / W.boss.max) * 100)) + '%"></i></div>'; }
+  else bb.classList.add("hide");
+}
+
+/* ---------------- progress ---------------- */
+function addXp(n) {
+  S.xp += n; let up = false;
+  while (S.lvl < 5 && S.xp >= XPAT[S.lvl]) { S.lvl++; up = true; }
+  if (up) { S.hp = maxHalf(); sfx("level"); toast(ZU.levelUp, inlineEN(LEVEL_NAME[S.lvl - 1]) + " (" + ZU.level[0] + " " + S.lvl + ")"); }
+  renderHud();
+}
+const inlineEN = (e) => e[0];
+function giveCoins(n) { S.coins = Math.min(99, S.coins + n); }
+function hurt(dmg, fx, fy) {
+  if (P.inv > 0 || ui.mode !== "play") return;
+  S.hp -= dmg; P.inv = 1100; sfx("hurt");
+  const dx = Math.sign(P.x + 8 - fx), dy = Math.sign(P.y + 8 - fy);
+  for (let i = 0; i < 10; i++) { const b = hb(); if (boxFree(b.x + dx, b.y, b.w, b.h)) P.x += dx; if (boxFree(b.x, b.y + dy, b.w, b.h)) P.y += dy; }
+  if (S.hp <= 0) { S.hp = 0; die(); }
+  renderHud();
+}
+function die() { ui.mode = "dead"; renderOverlay(); renderPanel(); }
+function respawn() {
+  S.coins = Math.floor(S.coins / 2); S.hp = maxHalf(); S.boss = false; S.sx = 1; S.sy = 1;
+  ui.mode = "play"; enterScreen("1,1", 120, 120); fade = 1; renderOverlay(); renderPanel();
+}
+
+/* ---------------- combat ---------------- */
+function throwCoin() {
+  if (P.cd > 0) return;
+  if (S.coins <= 0) { P.cd = 500; sfx("empty"); toast(ZU.noMoney); return; }
+  S.coins--; P.cd = 260; sfx("throw");
+  const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[P.dir];
+  W.coins.push({ x: P.x + 8 + d[0] * 8, y: P.y + 9 + d[1] * 8, vx: d[0] * 150, vy: d[1] * 150, life: 700 });
+  renderHud();
+}
+function killEnemy(e) {
+  e.dead = true; sfx("kill"); S.bills++;
+  W.fx.push({ x: e.x + e.w / 2, y: e.y + e.w / 2, t: 0, kind: "poof" });
+  if (e.t === "boss") { winGame(); return; }
+  addXp(BILL[e.t].xp);
+  if (Math.random() < 0.7) W.drops.push({ x: e.x + e.w / 2 - 4, y: e.y + e.w / 2 - 4, type: "coin", v: e.t === "rent" ? 3 : 1, life: 9000 });
+  else if (Math.random() < 0.3) W.drops.push({ x: e.x + e.w / 2 - 4, y: e.y + e.w / 2 - 4, type: "heart", v: 2, life: 9000 });
+}
+function moveEnt(e, dx, dy, spd, dt) {
+  const s = spd * dt / 1000; let moved = false;
+  const nx = e.x + dx * s, ny = e.y + dy * s;
+  if (boxFree(nx, e.y, e.w, e.w, true) && nx > 4 && nx + e.w < PW - 4) { e.x = nx; moved = true; }
+  if (boxFree(e.x, ny, e.w, e.w, true) && ny > 4 && ny + e.w < PH - 4) { e.y = ny; moved = true; }
+  return moved;
+}
+const randDir = () => [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(Math.random() * 4)];
+function updateEnemy(e, dt) {
+  if (e.flash > 0) e.flash -= dt;
+  if (e.spawnT > 0) { e.spawnT -= dt; return; }
+  const d = BILL[e.t], px = P.x + 8, py = P.y + 8, cx = e.x + e.w / 2, cy = e.y + e.w / 2;
+  if (e.t === "phone") {
+    e.timer -= dt; if (e.timer <= 0) { e.dir = Math.random() < 0.2 ? [0, 0] : randDir(); e.timer = rnd(600, 1500); }
+    if (!moveEnt(e, e.dir[0], e.dir[1], d.spd, dt)) e.timer = 0;
+  } else if (e.t === "electric") {
+    e.timer -= dt; if (e.timer <= 0) { e.dir = randDir(); e.timer = rnd(900, 2200); }
+    if (!moveEnt(e, e.dir[0], e.dir[1], d.spd, dt)) e.timer = 0;
+  } else if (e.t === "rent") {
+    e.timer -= dt; if (e.timer <= 0) { const ax = Math.abs(px - cx) > Math.abs(py - cy); e.dir = ax ? [Math.sign(px - cx), 0] : [0, Math.sign(py - cy)]; e.timer = 350; }
+    moveEnt(e, e.dir[0], e.dir[1], d.spd, dt);
+  } else if (e.t === "credit") {
+    e.timer -= dt; if (e.timer <= 0) { e.dir = randDir(); e.timer = rnd(1200, 2400); }
+    moveEnt(e, e.dir[0], e.dir[1], d.spd, dt);
+    e.fire -= dt;
+    if (e.fire <= 0) {
+      e.fire = rnd(2000, 3200);
+      const ax = Math.abs(px - cx) > Math.abs(py - cy), v = 70;
+      W.shots.push({ x: cx - 3, y: cy - 3, vx: ax ? Math.sign(px - cx) * v : 0, vy: ax ? 0 : Math.sign(py - cy) * v, life: 2500, dmg: 1 });
+    }
+  } else if (e.t === "late") {
+    e.st -= dt;
+    if (e.state === "walk") {
+      e.timer -= dt; if (e.timer <= 0) { e.dir = randDir(); e.timer = rnd(500, 1200); }
+      moveEnt(e, e.dir[0], e.dir[1], d.spd, dt);
+      const alignX = Math.abs(px - cx) < 10 && Math.abs(py - cy) < 130, alignY = Math.abs(py - cy) < 10 && Math.abs(px - cx) < 130;
+      if ((alignX || alignY) && e.st <= 0) { e.state = "dash"; e.st = 550; e.dir = alignX ? [0, Math.sign(py - cy)] : [Math.sign(px - cx), 0]; }
+    } else if (e.state === "dash") { if (!moveEnt(e, e.dir[0], e.dir[1], 120, dt) || e.st <= 0) { e.state = "rest"; e.st = 800; } }
+    else if (e.state === "rest" && e.st <= 0) { e.state = "walk"; e.st = 0; }
+  } else if (e.t === "boss") {
+    e.timer -= dt; if (e.timer <= 0) { e.dir = Math.random() < 0.5 ? [Math.sign(px - cx) || 1, 0] : randDir(); e.timer = rnd(800, 1800); }
+    moveEnt(e, e.dir[0], e.dir[1], d.spd, dt);
+    e.fire -= dt;
+    if (e.fire <= 0) {
+      e.fire = 2300;
+      const a = Math.atan2(py - cy, px - cx);
+      [-0.45, 0, 0.45].forEach((o) => W.shots.push({ x: cx - 3, y: cy - 3, vx: Math.cos(a + o) * 80, vy: Math.sin(a + o) * 80, life: 3000, dmg: 1 }));
+    }
+    e.spawn2 -= dt;
+    if (e.spawn2 <= 0) { e.spawn2 = 8000; if (W.enemies.filter((x) => x.t === "phone" && !x.dead).length < 3) { const m = mkEnemy("phone", cx - 6 + rnd(-30, 30), e.y + e.w + 4); if (boxFree(m.x, m.y, m.w, m.w, true)) W.enemies.push(m); } }
+    // compound interest: the debt grows back if you stop paying
+    if (e.hp < e.max && bossHit > 2200) { W.regenT += dt; if (W.regenT > 1800) { W.regenT = 0; e.hp++; renderHud(); } }
+  }
+  // touching a bill costs hearts
+  const b = hb();
+  if (b.x < e.x + e.w && b.x + b.w > e.x && b.y < e.y + e.w && b.y + b.h > e.y) hurt(d.dmg, cx, cy);
+}
+
+/* ---------------- talking and quizzes ---------------- */
+function nearNpc() {
+  for (const n of npcsHere()) { const dx = n.tx * TS + 8 - (P.x + 8), dy = n.ty * TS + 8 - (P.y + 8); if (Math.hypot(dx, dy) < 30) return n; }
+  return null;
+}
+const npcState = (id) => S.npc[id] || (S.npc[id] = { done: [], mastered: false, seen: false });
+function openTalk(n) {
+  const st = npcState(n.id);
+  ui.mode = "talk"; sfx("talk");
+  ui.talk = { n, phase: st.mastered ? "done" : (st.seen ? "q" : "intro"), qid: null, order: [], pick: -1, right: false, got: [] };
+  if (ui.talk.phase === "q") nextQuestion();
+  renderPanel();
+}
+function nextQuestion() {
+  const t = ui.talk, st = npcState(t.n.id), left = t.n.qs.filter((q) => st.done.indexOf(q) < 0);
+  if (!left.length) { t.phase = "done"; return; }
+  t.qid = t.qid && left.indexOf(t.qid) >= 0 && t.wrongLast ? left[(left.indexOf(t.qid) + 1) % left.length] : left[0];
+  const q = Q[t.qid]; t.order = q.o.map((_, i) => i); if (!q.ns) shuffle(t.order);
+  t.pick = -1; t.right = false; t.got = []; t.phase = "q"; t.wrongLast = false;
+}
+function choose(k) {
+  const t = ui.talk; if (!t || t.phase !== "q" || k < 0 || k >= t.order.length) return;
+  const q = Q[t.qid], st = npcState(t.n.id), qs = S.qstat[t.qid] || (S.qstat[t.qid] = { tries: 0, first: false, solved: false });
+  qs.tries++; t.pick = k; t.right = t.order[k] === q.a; t.phase = "fb";
+  if (t.right) {
+    sfx("correct"); st.done.push(t.qid); if (!qs.solved) { qs.solved = true; qs.first = qs.tries === 1; addXp(2); }
+    const r = REWARDS[Math.min(st.done.length - 1, 4)];
+    if (r === "purse") { giveCoins(10); t.got.push(REWARD.purse); }
+    if (r === "snack") { S.hp = maxHalf(); t.got.push(REWARD.snack); }
+    if (st.done.length >= t.n.qs.length) {
+      st.mastered = true; S.shares++; t.got.push(REWARD.share);
+      if (t.n.perk === "bank") { S.bank++; S.hp = maxHalf(); t.got.push(REWARD.bank); } else { S.book++; t.got.push(REWARD.book); }
+      t.mastered = true; if (S.shares === 7) t.allShares = true;
+    }
+  } else { sfx("wrong"); t.wrongLast = true; }
+  save(); renderHud(); renderPanel();
+}
+function talkContinue() {
+  const t = ui.talk; if (!t) return;
+  if (t.phase === "intro") { npcState(t.n.id).seen = true; nextQuestion(); }
+  else if (t.phase === "fb") { if (t.right) { t.qid = null; } nextQuestion(); }
+  else if (t.phase === "done") { closeTalk(); return; }
+  sfx("talk"); renderPanel();
+}
+function closeTalk() { ui.mode = "play"; ui.talk = null; renderPanel(); save(); }
+
+/* ---------------- win ---------------- */
+function winGame() {
+  S.ended = true; S.lvl = 6; S.boss = false; ui.mode = "ending"; save(); renderHud(); renderOverlay(); renderPanel();
+}
+
+/* ---------------- update ---------------- */
+function movePlayer(dt) {
+  const dir = held.length ? held[held.length - 1] : null;
+  if (P.cd > 0) P.cd -= dt;
+  if (P.inv > 0) P.inv -= dt;
+  if (!dir) { P.walk = 0; return; }
+  P.dir = dir; P.walk += dt;
+  const s = 62 * dt / 1000, horiz = dir === "left" || dir === "right";
+  let b = hb();
+  // line up with the grid when walking, like old adventure games
+  if (horiz) { const target = Math.round((P.y - 0) / 8) * 8; const diff = target - P.y; if (Math.abs(diff) > 0 && Math.abs(diff) <= 4) { const m = Math.sign(diff) * Math.min(Math.abs(diff), s); if (boxFree(b.x, b.y + m, b.w, b.h)) P.y += m; } }
+  else { const target = Math.round((P.x - 0) / 8) * 8; const diff = target - P.x; if (Math.abs(diff) > 0 && Math.abs(diff) <= 4) { const m = Math.sign(diff) * Math.min(Math.abs(diff), s); if (boxFree(b.x + m, b.y, b.w, b.h)) P.x += m; } }
+  b = hb();
+  const dx = dir === "left" ? -s : dir === "right" ? s : 0, dy = dir === "up" ? -s : dir === "down" ? s : 0;
+  if (boxFree(b.x + dx, b.y + dy, b.w, b.h)) { P.x += dx; P.y += dy; }
+  // door of the Debt Tower
+  const c = hb();
+  if (W.key === "2,0" && dir === "up" && tileAtPx(c.x + c.w / 2, c.y - 2) === "D") towerDoor();
+  if (W.key === "tower" && dir === "down" && tileAtPx(c.x + c.w / 2, c.y + c.h + 2) === "D") leaveTower();
+  // walk off the edge to the next screen
+  if (W.key !== "tower" && !W.tr) {
+    const cx = P.x + 8, cy = P.y + 10;
+    if (cx < 2) startTransition(-1, 0); else if (cx > PW - 2) startTransition(1, 0);
+    else if (cy < 4) startTransition(0, -1); else if (cy > PH - 2) startTransition(0, 1);
+  }
+}
+let doorCool = 0;
+function towerDoor() {
+  if (performance.now() < doorCool) return;
+  doorCool = performance.now() + 1500;
+  if (S.shares >= 7) { toast(ZU.gateOpen); S.boss = true; fade = 1; enterScreen("tower", 120, 140); P.dir = "up"; toast(ZU.bossHint); }
+  else { toast(ZU.gate); P.y += 10; }
+}
+function leaveTower() { fade = 1; enterScreen("2,0", 7.4 * TS, 4.6 * TS); P.dir = "down"; }
+
+function update(dt) {
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $("#toast").classList.remove("on"); }
+  if (fade > 0) fade = Math.max(0, fade - dt / 400);
+  if (ui.mode !== "play" && ui.mode !== "ending") return;
+  if (W.tr) {
+    W.tr.t += dt / 450;
+    if (W.tr.t >= 1) { const tr = W.tr; W.tr = null; enterScreen(tr.to, tr.npx, tr.npy); }
+    return;
+  }
+  if (ui.mode !== "play") return;
+  movePlayer(dt);
+  bossHit += dt;
+  // allowance: a little income keeps Davis from getting stuck at zero coins
+  if (S.coins < 5) { payT += dt; if (payT > 12000) { payT = 0; giveCoins(1); sfx("coin"); toast(ZU.paycheck); renderHud(); } } else payT = 0;
+  // thrown coins
+  W.coins.forEach((c) => {
+    c.x += c.vx * dt / 1000; c.y += c.vy * dt / 1000; c.life -= dt;
+    if (SOLID.has(tileAtPx(c.x, c.y)) || c.x < 0 || c.y < 0 || c.x > PW || c.y > PH) c.life = 0;
+    for (const e of W.enemies) {
+      if (e.dead || e.spawnT > 0) continue;
+      if (c.x > e.x - 2 && c.x < e.x + e.w + 2 && c.y > e.y - 2 && c.y < e.y + e.w + 2) {
+        e.hp -= coinDmg(); e.flash = 120; c.life = 0; sfx("hit");
+        if (e.t === "boss") { bossHit = 0; W.regenT = 0; renderHud(); }
+        else { const ax = Math.abs(c.vx) > 0; moveEnt(e, ax ? Math.sign(c.vx) : 0, ax ? 0 : Math.sign(c.vy), 600, 40); }
+        if (e.hp <= 0) killEnemy(e);
+        break;
+      }
+    }
+  });
+  W.coins = W.coins.filter((c) => c.life > 0);
+  W.enemies.forEach((e) => { if (!e.dead) updateEnemy(e, dt); });
+  W.enemies = W.enemies.filter((e) => !e.dead);
+  // enemy shots (interest!)
+  W.shots.forEach((s) => {
+    s.x += s.vx * dt / 1000; s.y += s.vy * dt / 1000; s.life -= dt;
+    if (SOLID.has(tileAtPx(s.x, s.y)) || s.x < 0 || s.y < 0 || s.x > PW || s.y > PH) s.life = 0;
+    const b = hb(); if (s.x > b.x - 2 && s.x < b.x + b.w + 2 && s.y > b.y - 2 && s.y < b.y + b.h + 2) { hurt(s.dmg, s.x, s.y); s.life = 0; }
+  });
+  W.shots = W.shots.filter((s) => s.life > 0);
+  // pickups
+  W.drops.forEach((d) => {
+    d.life -= dt;
+    if (Math.abs(d.x + 4 - (P.x + 8)) < 9 && Math.abs(d.y + 4 - (P.y + 10)) < 9) {
+      d.life = 0;
+      if (d.type === "coin") { giveCoins(d.v); sfx("coin"); } else { S.hp = Math.min(maxHalf(), S.hp + d.v); sfx("coin"); }
+      renderHud();
+    }
+  });
+  W.drops = W.drops.filter((d) => d.life > 0);
+  W.fx.forEach((f) => { f.t += dt; }); W.fx = W.fx.filter((f) => f.t < 350);
+}
+
+/* ---------------- drawing ---------------- */
+function R(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
+function grass(px, py, tx, ty) {
+  const r = ((tx * 73 + ty * 31) ^ (tx * ty)) % 7;
+  R("#6cc069", px, py, 16, 16);
+  if (r === 0 || r === 5) R("#5aae57", px + 3, py + 5, 2, 1); if (r === 2) R("#7ed07a", px + 9, py + 10, 2, 1); if (r === 3) R("#5aae57", px + 11, py + 3, 1, 2);
+}
+function drawTile(ch, px, py, tx, ty, tm) {
+  if (".FTRS".indexOf(ch) >= 0) grass(px, py, tx, ty);
+  switch (ch) {
+    case "F": { const cols = ["#ff6b9d", "#ffd23f", "#ffffff", "#c77dff"], sw = Math.sin(tm / 500 + tx) > 0 ? 1 : 0; R(cols[(tx + ty) % 4], px + 4 + sw, py + 5, 2, 2); R("#fff2a8", px + 5 + sw, py + 6, 1, 1); R(cols[(tx * 2 + ty) % 4], px + 10, py + 10, 2, 2); break; }
+    case ",": R("#e3cf9a", px, py, 16, 16); if ((tx + ty) % 3 === 0) R("#cdb67e", px + 4, py + 6, 2, 1); if ((tx * 2 + ty) % 4 === 0) R("#cdb67e", px + 10, py + 11, 3, 1); break;
+    case "~": { R("#3f9bd8", px, py, 16, 16); const o = Math.floor(tm / 280 + tx * 3) % 12; R("#7cc4ef", px + o, py + 4 + (ty % 2) * 5, 3, 1); R("#2f86c2", px + ((o + 6) % 12), py + 11, 3, 1); break; }
+    case "T": R("rgba(0,0,0,.18)", px + 2, py + 13, 12, 3); R("#7a4e2d", px + 6, py + 10, 4, 6); R("#2f8f4a", px + 2, py + 1, 12, 10); R("#3fa65c", px + 4, py, 8, 3); R("#58c077", px + 4, py + 3, 3, 2); R("#277a3e", px + 9, py + 7, 4, 3); break;
+    case "R": R("#7f8597", px + 1, py + 3, 14, 12); R("#9aa0b5", px + 2, py + 2, 10, 4); R("#656b7d", px + 7, py + 9, 7, 5); R("#b3b8cb", px + 3, py + 3, 3, 1); break;
+    case "B": R("#f1e2b8", px, py, 16, 16); R("#d9c690", px, py + 7, 16, 1); R("#d9c690", px + 7, py, 1, 7); R("#d9c690", px + 3, py + 8, 1, 8); if (tx % 2 === 0) { R("#7a4e2d", px + 4, py + 3, 8, 8); R("#7cc4ef", px + 5, py + 4, 6, 6); R("#b6e1f7", px + 5, py + 4, 2, 2); } break;
+    case "H": R("#c4553f", px, py, 16, 16); R("#d96a52", px, py + 3, 16, 2); R("#a8402d", px, py + 8, 16, 2); R("#d96a52", px, py + 11, 16, 2); break;
+    case "W": R("#cfd3de", px, py, 16, 16); R("#aeb4c4", px, py + 7, 16, 1); R("#aeb4c4", px + (ty % 2 ? 4 : 11), py, 1, 7); R("#aeb4c4", px + (ty % 2 ? 11 : 4), py + 8, 1, 8); break;
+    case "D": R("#cfd3de", px, py, 16, 16); R("#3b2a5c", px + 1, py + 1, 14, 15); R("#2a1d44", px + 7, py + 1, 2, 15); R("#ffd23f", px + 4, py + 8, 2, 2); R("#ffd23f", px + 10, py + 8, 2, 2); break;
+    case "S": R("#8a5a34", px, py + 8, 16, 8); R("#a8713f", px, py + 8, 16, 2); for (let i = 0; i < 4; i++) R(i % 2 ? "#ffffff" : "#e85d75", px + i * 4, py, 4, 8); break;
+    default: break;
+  }
+}
+function drawChar(c, px, py, dir, step, bob) {
+  const y = py + (bob || 0);
+  R("rgba(0,0,0,.25)", px + 3, py + 14, 10, 2);
+  const lo = step ? 1 : 0;
+  R(c.pants, px + 5, y + 10, 2, 4 - lo); R(c.pants, px + 9, y + 10, 2, 3 + lo); R("#222", px + 5, y + 14 - lo, 2, 1); R("#222", px + 9, y + 13 + lo, 2, 1);
+  R(c.shirt, px + 4, y + 6, 8, 5); R(c.shirt, px + 3, y + 7, 1, 3); R(c.shirt, px + 12, y + 7, 1, 3); R(c.skin, px + 3, y + 10, 1, 1); R(c.skin, px + 12, y + 10, 1, 1);
+  R(c.skin, px + 4, y + 1, 8, 6);
+  if (dir === "up") R(c.hair, px + 4, y + 1, 8, 6);
+  else {
+    R(c.hair, px + 4, y + 1, 8, 2);
+    if (dir === "left") { R(c.hair, px + 8, y + 3, 4, 3); R("#222", px + 5, y + 4, 1, 2); }
+    else if (dir === "right") { R(c.hair, px + 4, y + 3, 4, 3); R("#222", px + 10, y + 4, 1, 2); }
+    else { R(c.hair, px + 4, y + 3, 1, 2); R(c.hair, px + 11, y + 3, 1, 2); R("#222", px + 6, y + 4, 1, 2); R("#222", px + 9, y + 4, 1, 2); }
+  }
+  if (c.hat) { R(c.hat, px + 3, y, 10, 2); R(c.hat, px + 5, y - 2, 6, 2); }
+}
+const DAVIS = C("#c68863", "#1b1b1b", "#2A9D8F", "#264653", null);
+function drawBill(e, tm) {
+  const d = BILL[e.t], s = e.w / 14;
+  if (e.spawnT > 0) { const k = Math.floor(tm / 90) % 2; R(k ? "#fff" : "#ffd23f", e.x + e.w / 2 - 3, e.y + e.w / 2 - 3, 6, 6); return; }
+  ctx.save(); ctx.translate(Math.round(e.x), Math.round(e.y)); ctx.scale(s, s);
+  const wob = Math.round(Math.sin(tm / 160 + e.x) * 0.6);
+  R("#2b2d42", 0, wob, 14, 14); R(e.flash > 0 ? "#ffffff" : "#f6f4ee", 1, 1 + wob, 12, 12); R(d.col, 1, 1 + wob, 12, 3);
+  R("#9aa0b5", 3, 5 + wob, 3, 1); R("#222", 4, 6 + wob, 2, 2); R("#222", 8, 6 + wob, 2, 2); R("#222", 3, 5 + wob, 3, 1); R("#222", 8, 5 + wob, 3, 1);
+  R("#c0392b", 4, 10 + wob, 6, 1); R("#c0392b", 3, 9 + wob, 1, 1); R("#c0392b", 10, 9 + wob, 1, 1);
+  R("#2a9d3a", 6, 2 + wob, 2, 1);
+  ctx.restore();
+  if (e.t !== "boss") { for (let i = 0; i < e.hp; i++) R("#e63946", e.x + (i % 6) * 3, e.y - 3 - Math.floor(i / 6) * 3, 2, 2); }
+  if (e.t === "boss") { ctx.fillStyle = "#ffd23f"; ctx.font = "bold 12px monospace"; ctx.fillText("$$$", Math.round(e.x + 8), Math.round(e.y + 36)); }
+}
+function drawScreen(key, ox, oy, tm) {
+  const g = buildTiles(key);
+  ctx.save(); ctx.translate(Math.round(ox), Math.round(oy));
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) drawTile(g[y][x], x * TS, y * TS, x, y, tm);
+  ctx.restore();
+}
+function drawWorld(tm) {
+  if (W.tr) {
+    const t = W.tr, off = Math.min(1, t.t);
+    drawScreen(t.from, -t.dx * PW * off, -t.dy * PH * off, tm);
+    drawScreen(t.to, t.dx * PW * (1 - off), t.dy * PH * (1 - off), tm);
+    const px = t.npx + t.dx * PW * (1 - off), py = t.npy + t.dy * PH * (1 - off);
+    drawChar(DAVIS, Math.round(px), Math.round(py), P.dir, Math.floor(tm / 120) % 2, 0);
+    return;
+  }
+  drawScreen(W.key, 0, 0, tm);
+  W.drops.forEach((d) => { if (d.life < 2000 && Math.floor(tm / 120) % 2) return; if (d.type === "coin") { R("#b8860b", d.x, d.y, 8, 8); R("#ffd23f", d.x + 1, d.y + 1, 6, 6); R("#fff2a8", d.x + 2, d.y + 2, 2, 2); } else { R("#e63946", d.x, d.y + 1, 3, 3); R("#e63946", d.x + 4, d.y + 1, 3, 3); R("#e63946", d.x + 1, d.y + 3, 5, 3); R("#e63946", d.x + 2, d.y + 5, 3, 2); } });
+  const ents = npcsHere().map((n) => ({ y: n.ty * TS, n })).concat(W.enemies.map((e) => ({ y: e.y, e }))).concat([{ y: P.y, p: true }]).sort((a, b) => a.y - b.y);
+  const near = ui.mode === "play" ? nearNpc() : null;
+  ents.forEach((o) => {
+    if (o.p) { if (P.inv > 0 && Math.floor(tm / 70) % 2) return; drawChar(DAVIS, Math.round(P.x), Math.round(P.y), P.dir, P.walk > 0 ? (Math.floor(P.walk / 140) % 2) : 0, 0); }
+    else if (o.e) drawBill(o.e, tm);
+    else {
+      const n = o.n, st = S.npc[n.id], px = n.tx * TS, py = n.ty * TS, b = Math.round(Math.sin(tm / 600 + n.tx) * 0.5);
+      const face = P.x + 8 < px + 8 ? "left" : "right";
+      drawChar(n.c, px, py, near === n ? (Math.abs(P.y - py) > Math.abs(P.x - px) ? (P.y > py ? "down" : "up") : face) : "down", 0, b);
+      const m = Math.round(Math.sin(tm / 260));
+      if (st && st.mastered) { R("#3ddc84", px + 5, py - 9, 6, 6); R("#fff", px + 6, py - 6, 1, 1); R("#fff", px + 7, py - 5, 1, 1); R("#fff", px + 8, py - 6, 1, 1); R("#fff", px + 9, py - 7, 1, 1); }
+      else { R("#ffd23f", px + 5, py - 10 + m, 6, 8); R("#222", px + 7, py - 9 + m, 2, 4); R("#222", px + 7, py - 4 + m, 2, 1); }
+      if (near === n) { R("#14182b", px + 12, py - 12, 11, 11); R("#ffffff", px + 13, py - 11, 9, 9); ctx.fillStyle = "#14182b"; ctx.font = "bold 8px monospace"; ctx.fillText(isTouch() ? "A" : "E", px + 15, py - 4); }
+    }
+  });
+  W.coins.forEach((c) => { const w = Math.abs(Math.cos(tm / 60)) * 5 + 1; R("#b8860b", c.x - w / 2 - 1, c.y - 3, w + 2, 7); R("#ffd23f", c.x - w / 2, c.y - 2, w, 5); });
+  W.shots.forEach((s) => { ctx.fillStyle = "#e63946"; ctx.font = "bold 9px monospace"; ctx.fillText("%", Math.round(s.x - 3), Math.round(s.y + 4)); });
+  W.fx.forEach((f) => { const r = f.t / 350 * 9; R("rgba(255,255,255,.8)", f.x - r, f.y - 1, r * 2, 2); R("rgba(255,255,255,.8)", f.x - 1, f.y - r, 2, r * 2); });
+}
+function draw(tm) {
+  ctx.fillStyle = "#14182b"; ctx.fillRect(0, 0, PW, PH);
+  drawWorld(tm);
+  if (fade > 0) { ctx.fillStyle = "rgba(20,24,40," + fade.toFixed(2) + ")"; ctx.fillRect(0, 0, PW, PH); }
+}
+function frame(now) { const dt = Math.min(40, now - last); last = now; update(dt); draw(now); requestAnimationFrame(frame); }
+
+/* ---------------- panel and overlays ---------------- */
+function renderPanel() {
+  const el = $("#panel");
+  if (ui.mode === "title") { el.innerHTML = ""; el.classList.add("hide"); return; }
+  el.classList.remove("hide");
+  if (ui.mode === "play" || ui.mode === "ending" || ui.mode === "dead") {
+    el.innerHTML = '<div class="goal"><b class="tag">' + inline(AREA[W.key]) + "</b>" + lineHTML(isTouch() ? ZU.goalHintTouch : ZU.goalHint) + "</div>" +
+      '<div class="legend"><span class="sw" style="background:#4cc9f0"></span>Phone <span class="sw" style="background:#ffd23f"></span>Electric <span class="sw" style="background:#ff9f1c"></span>Late fee <span class="sw" style="background:#b388eb"></span>Credit card <span class="sw" style="background:#e63946"></span>Rent</div>';
+    return;
+  }
+  if (ui.mode === "talk") {
+    const t = ui.talk, n = t.n, st = npcState(n.id);
+    let h = '<div class="duelhead"><span class="speaker">' + n.name + '</span><span class="progress">' + st.done.length + "/" + n.qs.length + " \u25C6</span></div>";
+    if (t.phase === "intro") h += lineHTML(ZT[n.id]) + '<button class="next" id="btn-go" type="button">' + (isTouch() ? "A" : "Space") + " \u25B8</button>";
+    else if (t.phase === "done") h += lineHTML(ZU.done) + '<button class="next" id="btn-go" type="button">' + ZU.leave[0] + " \u25B8</button>";
+    else {
+      const q = Q[t.qid];
+      h += '<div class="qlabel">' + inline(ZU.qTitle) + '</div><div class="q">' + q.q + '</div><div class="opts">';
+      t.order.forEach((oi, k) => {
+        let cls = "opt"; if (t.phase === "fb" && k === t.pick) cls += t.right ? " good" : " bad";
+        h += '<button type="button" class="' + cls + '" data-k="' + k + '"' + (t.phase === "fb" ? " disabled" : "") + "><b>" + "ABCD"[k] + "</b><span>" + q.o[oi] + "</span></button>";
+      });
+      h += "</div>";
+      if (t.phase === "fb") {
+        h += '<div class="banner ' + (t.right ? "ok" : "bad") + '">' + lineHTML(t.right ? ZU.right : ZU.wrong) + "</div><div class=\"why\">" + q.w + "</div>" + trHTML(HINT[q.c]);
+        if (t.right && t.got.length) h += '<div class="loot"><b>' + inline(ZU.got) + ":</b> " + t.got.map((r) => "\u2728 " + inline(r)).join("<br>") + (t.mastered ? "<div class=\"mast\">" + lineHTML(ZU.mastered) + "</div>" : "") + "</div>";
+        h += '<button class="next" id="btn-go" type="button">' + (t.right && npcState(n.id).done.length >= n.qs.length ? ZU.leave[0] : (t.right ? ZU.next[0] : ZU.go[0])) + " (" + (isTouch() ? "A" : "Space") + ") \u25B8</button>";
+      }
+      h += '<button type="button" class="ghost" id="btn-leave">' + inline(ZU.leave) + "</button>";
+    }
+    el.innerHTML = h;
+  }
+}
+function renderOverlay() {
+  const o = $("#over");
+  if (ui.mode === "title") {
+    const hasSave = S.started;
+    o.classList.remove("hide");
+    o.innerHTML = "<h1>" + inline(ZU.title) + "</h1>" + lineHTML(ZU.story) + '<div class="how">' + lineHTML(ZU.how) + '</div><div class="ctl">' + lineHTML(isTouch() ? ZU.controlsTouch : ZU.controls) + "</div>" +
+      '<div class="btns"><button type="button" class="primary" id="btn-start">' + inline(hasSave ? ZU.cont : ZU.start) + "</button>" + (hasSave ? '<button type="button" id="btn-restart">' + inline(ZU.restart) + "</button>" : "") + "</div>";
+  } else if (ui.mode === "dead") {
+    o.classList.remove("hide"); o.innerHTML = "<h1>\u{1F4B8}</h1>" + lineHTML(ZU.died) + '<div class="btns"><button type="button" class="primary" id="btn-respawn">' + inline(ZU.cont) + "</button></div>";
+  } else if (ui.mode === "ending") {
+    const firsts = Object.values(S.qstat).filter((q) => q.solved && q.first).length;
+    o.classList.remove("hide");
+    o.innerHTML = "<h1>" + inline(ZU.endTitle) + "</h1>" + lineHTML(ZU.end) + '<ul class="stats"><li>' + inline(ZU.level) + " 6: " + inlineEN(LEVEL_NAME[5]) + "</li><li>\u{1FA99} " + S.coins + "</li><li>" + inline(ZU.stBills) + ": <b>" + S.bills + "</b></li><li>" + inline(ZU.stFirst) + ": <b>" + firsts + "/35</b></li></ul>" +
+      '<div class="btns"><button type="button" class="primary" id="btn-keep">' + inline(ZU.keep) + '</button><button type="button" id="btn-again">' + inline(ZU.restart) + "</button></div>";
+  } else { o.classList.add("hide"); o.innerHTML = ""; }
+}
+function renderNotebook() {
+  const m = $("#modal");
+  if (!ui.modal) { m.classList.add("hide"); m.innerHTML = ""; return; }
+  m.classList.remove("hide");
+  m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><div class="sheethead"><h2>\u{1F4D3} ' + inline(ZU.notebook) + '</h2><button type="button" id="btn-closenb">' + ZU.close[0] + " (Esc)</button></div>" +
+    TERMS.map((t) => '<div class="term"><h3>' + t[0] + '</h3><div class="en">' + t[1] + "</div>" + active().map(([k, i, d]) => '<div class="tr" lang="' + k + '" dir="' + d + '">' + t[i + 1] + "</div>").join("") + "</div>").join("") + "</div>";
+  const c = $("#btn-closenb"); if (c) c.focus();
+}
+function renderAll() {
+  [["es", "#l-es"], ["fa", "#l-fa"], ["ar", "#l-ar"]].forEach(([k, id]) => $(id).setAttribute("aria-pressed", S.lang[k] ? "true" : "false"));
+  renderHud(); renderPanel(); renderOverlay(); renderNotebook();
+}
+
+/* ---------------- flow ---------------- */
+function startGame() {
+  S.started = true; ui.mode = "play"; held.length = 0;
+  enterScreen(S.boss ? "tower" : (S.sx + "," + S.sy), S.px, S.py); P.dir = S.dir; fade = 1; renderAll();
+}
+function savePos() { if (W.key !== "tower") { const [a, b] = W.key.split(",").map(Number); S.sx = a; S.sy = b; S.px = P.x; S.py = P.y; S.dir = P.dir; } }
+setInterval(() => { if (ui.mode === "play" && !W.tr) { savePos(); save(); } }, 3000);
+function resetGame() {
+  const keep = { lang: S.lang, mute: S.mute }; S = Object.assign(fresh(), keep); save(); ui.mode = "title"; ui.talk = null; W.boss = null; W.enemies = [];
+  enterScreen("1,1", 120, 120); renderAll();
+}
+
+/* ---------------- input ---------------- */
+const KEYDIR = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+function actionTalk() {
+  if (ui.modal) return;
+  if (ui.mode === "title") { startGame(); return; }
+  if (ui.mode === "talk") { if (ui.talk.phase !== "q") talkContinue(); return; }
+  if (ui.mode === "play" && !W.tr) { const n = nearNpc(); if (n) openTalk(n); }
+}
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (ui.modal) { if (k === "Escape" || k === "n" || k === "N") { e.preventDefault(); ui.modal = false; renderNotebook(); } return; }
+  if ((k === "n" || k === "N") && ui.mode !== "title") { ui.modal = true; held.length = 0; renderNotebook(); return; }
+  if (ui.mode === "talk") {
+    const t = ui.talk;
+    if (t.phase === "q") { const idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k.toLowerCase()); if (idx >= 0) { e.preventDefault(); choose(idx); return; } }
+    if (k === "Escape") { closeTalk(); return; }
+    if (k === " " || k === "Enter" || k === "e" || k === "E") { e.preventDefault(); if (!e.repeat && t.phase !== "q") talkContinue(); }
+    return;
+  }
+  if (ui.mode === "title") { if (k === " " || k === "Enter") { if (e.target.tagName !== "BUTTON") { e.preventDefault(); startGame(); } } return; }
+  if (k === " " || k === "j" || k === "J" || k === "z" || k === "Z") { e.preventDefault(); if (ui.mode === "play" && !W.tr) throwCoin(); return; }
+  if (k === "e" || k === "E" || k === "Enter" || k === "k" || k === "K") { if (e.target.tagName === "BUTTON" && e.target.id !== "btn-go") return; e.preventDefault(); if (!e.repeat) actionTalk(); return; }
+  const dir = KEYDIR[k]; if (dir) { e.preventDefault(); const i = held.indexOf(dir); if (i >= 0) held.splice(i, 1); held.push(dir); }
+});
+addEventListener("keyup", (e) => { const dir = KEYDIR[e.key]; if (dir) { const i = held.indexOf(dir); if (i >= 0) held.splice(i, 1); } });
+addEventListener("blur", () => { held.length = 0; });
+document.querySelectorAll("[data-dir]").forEach((b) => {
+  const d = b.dataset.dir;
+  const on = (e) => { e.preventDefault(); const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); held.push(d); b.classList.add("down"); };
+  const off = (e) => { e.preventDefault(); const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); b.classList.remove("down"); };
+  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
+});
+$("#btn-a").addEventListener("pointerdown", (e) => { e.preventDefault(); actionTalk(); });
+$("#btn-b").addEventListener("pointerdown", (e) => { e.preventDefault(); if (ui.mode === "play" && !W.tr && !ui.modal) throwCoin(); });
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (e.detail > 0 && !t.classList.contains("opt")) setTimeout(() => t.blur(), 0);
+  const id = t.id;
+  if (id === "btn-start") startGame();
+  else if (id === "btn-restart" || id === "btn-again") resetGame();
+  else if (id === "btn-respawn") respawn();
+  else if (id === "btn-keep") { ui.mode = "play"; renderOverlay(); renderPanel(); }
+  else if (id === "btn-notebook") { if (ui.mode !== "title") { ui.modal = true; held.length = 0; renderNotebook(); } }
+  else if (id === "btn-closenb") { ui.modal = false; renderNotebook(); }
+  else if (id === "btn-sound") { S.mute = !S.mute; save(); renderHud(); }
+  else if (id === "btn-go") { if (ui.talk && ui.talk.phase === "done") closeTalk(); else if (ui.talk && ui.talk.phase === "fb" && ui.talk.right && npcState(ui.talk.n.id).done.length >= ui.talk.n.qs.length) closeTalk(); else talkContinue(); }
+  else if (id === "btn-leave") closeTalk();
+  else if (t.classList.contains("opt")) choose(+t.dataset.k);
+  else if (id === "l-es" || id === "l-fa" || id === "l-ar") { const k = id.slice(2); S.lang[k] = !S.lang[k]; save(); renderAll(); }
+});
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") { ui.modal = false; renderNotebook(); } });
+
+/* ---------------- boot ---------------- */
+enterScreen("1,1", 120, 120);
+renderAll();
+requestAnimationFrame(frame);
+window.__z = { get S() { return S; }, W, P, ui, SCR, NPCS, BILL, TILES, buildTiles, Q, SOLID, boxFree, choose, openTalk, startGame, hb, enterScreen, throwCoin, held, maxHalf, coinDmg, tileAtPx, towerDoor };
+
+</script>
+</body>
+</html>

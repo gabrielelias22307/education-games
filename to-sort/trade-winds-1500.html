@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Winds 1500</title>
+<style>
+:root{--bg:#04070e;--panel:#0b1324;--panel2:#101b33;--line:#24365c;--txt:#dfe7f5;--dim:#91a0bd;--cy:#5ee0f0;--yl:#ffd75e;--gr:#6ee07a;--rd:#ff6b6b;--mg:#e08cff;--or:#ffa54f;--sea:#081a30;--land:#1d2f22}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:"Courier New",Consolas,monospace;font-size:17px;line-height:1.45}
+body.fa{font-family:Tahoma,"Noto Naskh Arabic","Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.8}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:8px 12px;min-height:40px}
+button:hover{border-color:var(--cy);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.pri{background:#0f4c5c;border-color:var(--cy);color:#fff;font-weight:bold}
+button.warn{background:#5c1f1f;border-color:var(--rd)}
+input,textarea{font:inherit;background:#050a14;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px}
+textarea{width:100%;min-height:90px;resize:vertical}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:#02040a;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.logo{color:var(--yl);font-weight:bold;letter-spacing:3px;font-family:"Courier New",monospace;font-size:20px;text-shadow:0 0 8px #ffb30066}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button.on{background:#3a2f0a;border-color:var(--yl);color:var(--yl)}
+.screen{display:none;max-width:1100px;margin:0 auto;padding:12px 14px}
+.screen.on{display:block}
+.ascii{color:var(--cy);white-space:pre;font-family:"Courier New",monospace;font-size:13px;line-height:1.15;overflow:hidden;text-align:center;direction:ltr}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.nations{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.nation{text-align:start;padding:12px;border-width:2px}
+.nation.on{border-color:var(--yl);background:#2a2208}
+.nation b{display:block;font-size:19px}
+#status{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:15px}
+.chip b{color:var(--yl)}
+.chip.low b{color:var(--rd)}
+#mapWrap{background:var(--sea);border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr}
+#mapWrap svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:#2f4a35;stroke-width:1}
+.edge{stroke:#2d4a73;stroke-width:1.4}
+.edge.adj{stroke:var(--cy);stroke-width:2.2;stroke-dasharray:6 4}
+.node{cursor:pointer}
+.node text{font-size:12px;fill:#c9d6ee;paint-order:stroke;stroke:#04101f;stroke-width:3px;font-family:Arial,sans-serif}
+.node.adj text{fill:#fff;font-weight:bold}
+.node.cur text{fill:var(--yl);font-weight:bold;font-size:14px}
+.pulse{fill:none;stroke:var(--cy);stroke-width:2;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{r:8;opacity:1}100%{r:17;opacity:0}}
+.region{font-size:15px;fill:#ffffff30;font-family:Arial,sans-serif;letter-spacing:4px;font-weight:bold;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim);padding:6px 4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+#lower{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:10px}
+.term{background:#02060c;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:150px}
+.term .hd{color:var(--yl);font-size:19px;font-weight:bold}
+.term .k{color:var(--dim)}
+.rule{margin-top:8px;padding:8px 10px;border-radius:6px;border-inline-start:4px solid var(--dim);background:#0b1324}
+.rule.g{border-color:var(--gr)}.rule.y{border-color:var(--yl)}.rule.r{border-color:var(--rd);background:#1e0b0b}
+.warps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.warps button{min-width:46px}
+.cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cargo div{display:flex;justify-content:space-between;border-bottom:1px dotted #22314f;padding:2px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+#log{max-height:220px;overflow:auto;font-size:15px}
+#log p{margin:3px 0;padding-bottom:3px;border-bottom:1px dotted #1a2742}
+#log p:first-child{color:#fff}
+.g{color:var(--gr)}.r{color:var(--rd)}.y{color:var(--yl)}.c{color:var(--cy)}.m{color:var(--mg)}
+#overlay{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:20}
+#overlay.on{display:flex}
+#modal{background:var(--panel);border:2px solid var(--cy);border-radius:10px;max-width:760px;width:100%;padding:18px;box-shadow:0 0 30px #5ee0f033}
+#modal h2{margin:0 0 8px;color:var(--yl);font-size:22px}
+#modal .tag{color:var(--cy);font-size:13px;letter-spacing:2px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{text-align:start}
+.opts button.right{background:#123d1d;border-color:var(--gr)}
+.opts button.wrongc{background:#3d1212;border-color:var(--rd)}
+table.mk{width:100%;border-collapse:collapse;font-size:15px}
+table.mk td,table.mk th{padding:6px;border-bottom:1px solid #1d2b47;text-align:start;vertical-align:middle}
+table.mk th{color:var(--dim);font-weight:normal}
+table.mk input{width:64px;padding:5px}
+.mkrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.msg{min-height:26px;margin:8px 0;font-weight:bold}
+.big{font-size:22px;color:var(--yl)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.stats div{background:#060c18;border:1px solid var(--line);border-radius:6px;padding:8px}
+.stats b{display:block;color:var(--yl);font-size:19px}
+.rq{margin:14px 0}.rq label{display:block;font-weight:bold;margin-bottom:4px}
+.starter{color:var(--dim);font-size:14px;margin-bottom:4px}
+footer{color:#5e6c88;font-size:12px;text-align:center;padding:16px}
+.mute{min-width:44px}
+@media (max-width:760px){#lower{grid-template-columns:1fr}.ascii{font-size:8px}#mapWrap{overflow-x:auto}#mapWrap svg{min-width:780px}.node text{font-size:13px}body{font-size:16px}table.mk input{width:52px}}
+@media print{#top,footer,.noprint{display:none!important}body{background:#fff;color:#000}.box,.stats div{background:#fff;border-color:#999}.big,.stats b{color:#000}textarea{border:1px solid #999;color:#000;background:#fff}}
+</style>
+</head>
+<body>
+<div id="top">
+  <span class="logo">⚓ TRADE WINDS 1500</span>
+  <div class="langs">
+    <button data-l="en">English</button><button data-l="es">Español</button><button data-l="fa">دری</button>
+    <button id="mute" class="mute" title="Sound">🔊</button>
+  </div>
+</div>
+<div id="startScreen" class="screen on"></div>
+<div id="game" class="screen">
+  <div id="status"></div>
+  <div id="mapWrap"></div>
+  <div class="legend" id="legend"></div>
+  <div id="lower">
+    <div><div class="term" id="secPanel"></div><div class="cmds" id="cmds"></div></div>
+    <div><div class="term cargo" id="cargo"></div><div class="term" id="log" style="margin-top:10px"></div></div>
+  </div>
+</div>
+<div id="endScreen" class="screen"></div>
+<div id="overlay"><div id="modal" role="dialog" aria-modal="true"></div></div>
+<footer>Trade Winds 1500 · Virginia World History II: Age of Exploration, mercantilism, colonization and the Asian empires (about 1450–1750)</footer>
+<script>
+/* ================= CONTENT DATA ================= */
+const COMM=['spice','asian','silver','crop','fur','goods'];
+const CN={
+ spice:{en:'Spices',es:'Especias',fa:'ادویه'},
+ asian:{en:'Silk & Porcelain',es:'Seda y porcelana',fa:'ابریشم و ظروف چینی'},
+ silver:{en:'Silver & Gold',es:'Plata y oro',fa:'نقره و طلا'},
+ crop:{en:'Sugar & Tobacco',es:'Azúcar y tabaco',fa:'شکر و تنباکو'},
+ fur:{en:'Furs',es:'Pieles',fa:'پوست'},
+ goods:{en:'European Goods',es:'Productos europeos',fa:'کالاهای اروپایی'}
+};
+const CNOTE={
+ spice:{en:'pepper, nutmeg, cloves, cinnamon',es:'pimienta, nuez moscada, clavo, canela',fa:'مرچ، جوز بویا، میخک، دارچین'},
+ asian:{en:'silk, cotton cloth, porcelain, tea',es:'seda, tela de algodón, porcelana, té',fa:'ابریشم، تکهٔ نخی، ظروف چینی، چای'},
+ silver:{en:'the money metals',es:'los metales del dinero',fa:'فلزهای پول'},
+ crop:{en:'cash crops grown on plantations',es:'cultivos comerciales de plantaciones',fa:'محصولات نقدی کشتزارهای بزرگ'},
+ fur:{en:'beaver furs for hats',es:'pieles de castor para sombreros',fa:'پوست سگ آبی برای کلاه'},
+ goods:{en:'cloth, tools, guns',es:'tela, herramientas, armas',fa:'تکه، ابزار، تفنگ'}
+};
+const CCOL={spice:'#ff8c5a',asian:'#e08cff',silver:'#d9e2ec',crop:'#9be26e',fur:'#c9a27a',goods:'#6fc3ff'};
+
+const NATIONS={
+ portugal:{home:1,col:'#3ddc84',cash:1000,can:1,
+  n:{en:'Portugal',es:'Portugal',fa:'پرتگال'},
+  d:{en:'Home: Lisbon. Owns forts in Africa, India and Macau. First to reach Asia by sea.',es:'Base: Lisboa. Tiene fuertes en África, la India y Macao. Primero en llegar a Asia por mar.',fa:'وطن: لیسبون. قلعه‌هایی در افریقا، هند و ماکائو دارد. اولین کشوری که از راه بحر به آسیا رسید.'}},
+ spain:{home:2,col:'#ffd75e',cash:1000,can:1,
+  n:{en:'Spain',es:'España',fa:'اسپانیا'},
+  d:{en:'Home: Seville. Owns the silver ports of the Americas and Manila.',es:'Base: Sevilla. Tiene los puertos de plata de las Américas y Manila.',fa:'وطن: سویل. بندرهای نقرهٔ امریکا و مانیلا از آن اوست.'}},
+ dutch:{home:3,col:'#ffa54f',cash:1000,can:1,
+  n:{en:'the Netherlands',es:'los Países Bajos',fa:'هالند'},
+  d:{en:'Home: Amsterdam. Cheap goods, Batavia, and the only Europeans allowed in Japan.',es:'Base: Ámsterdam. Productos baratos, Batavia, y los únicos europeos permitidos en Japón.',fa:'وطن: امستردام. کالای ارزان، باتاویا، و تنها اروپایی‌هایی که اجازهٔ ورود به جاپان دارند.'}},
+ english:{home:4,col:'#ff6b6b',cash:1300,can:3,
+  n:{en:'England',es:'Inglaterra',fa:'انگلستان'},
+  d:{en:'Home: London. Cheap goods, extra ducats and cannons, but no colonies yet. Build your own!',es:'Base: Londres. Productos baratos, ducados y cañones extra, pero todavía sin colonias. ¡Funda las tuyas!',fa:'وطن: لندن. کالای ارزان، دوکات و توپ اضافی، اما هنوز مستعمره ندارد. خودتان بسازید!'}}
+};
+const EURO=['portugal','spain','dutch','english','french'];
+const ASIAN=['ottoman','safavid','mughal','ming','tokugawa'];
+const OWN={
+ portugal:NATIONS.portugal.n,spain:NATIONS.spain.n,dutch:NATIONS.dutch.n,english:NATIONS.english.n,
+ french:{en:'France',es:'Francia',fa:'فرانسه'},
+ ottoman:{en:'Ottoman Empire',es:'Imperio otomano',fa:'امپراتوری عثمانی'},
+ safavid:{en:'Safavid Empire',es:'Imperio safávida',fa:'امپراتوری صفوی'},
+ mughal:{en:'Mughal Empire',es:'Imperio mogol',fa:'امپراتوری مغل'},
+ ming:{en:'Ming China',es:'China Ming',fa:'چین مینگ'},
+ tokugawa:{en:'Tokugawa Japan',es:'Japón Tokugawa',fa:'جاپان توکوگاوا'},
+ venice:{en:'Republic of Venice',es:'República de Venecia',fa:'جمهوری ونیز'},
+ swahili:{en:'Swahili city-states',es:'Ciudades suajilis',fa:'شهرهای سواحیلی'},
+ zamorin:{en:'Zamorin of Calicut',es:'Samorín de Calicut',fa:'زامورین کالیکوت'},
+ maluku:{en:'Maluku sultans',es:'Sultanes de las Molucas',fa:'سلطان‌های ملوکو'},
+ powhatan:{en:'Powhatan people',es:'Pueblo powhatan',fa:'مردم پوهاتان'},
+ khoikhoi:{en:'Khoikhoi people',es:'Pueblo khoikhoi',fa:'مردم خویخوی'},
+ empty:{en:'No one (empty island)',es:'Nadie (isla vacía)',fa:'هیچ کس (جزیرهٔ خالی)'},
+ sea:{en:'Open sea',es:'Mar abierto',fa:'بحر آزاد'}
+};
+
+/* sectors: id, name, map x/y, owner, label side, market (s = port sells, b = port buys), card */
+const SEC={};
+function sec(id,en,es,fa,x,y,o,lab,s,b,card,extra){SEC[id]=Object.assign({id,n:{en,es,fa},x,y,o,lab,s:s||{},b:b||{},card,links:[]},extra||{});}
+sec(1,'Lisbon','Lisboa','لیسبون',432,101,'portugal','l',{goods:16},{spice:70,asian:75,crop:40,silver:30},'lisbon',{home:'portugal'});
+sec(2,'Seville','Sevilla','سویل',447,113,'spain','b',{goods:18},{silver:32,crop:40,spice:65,asian:70},'seville',{home:'spain'});
+sec(3,'Amsterdam','Ámsterdam','امستردام',482,36,'dutch','r',{goods:12},{spice:78,asian:80,crop:45,fur:42},'amsterdam',{home:'dutch'});
+sec(4,'London','Londres','لندن',464,40,'english','l',{goods:12},{spice:72,asian:82,crop:46,fur:40},'london',{home:'english'});
+sec(5,'Venice','Venecia','ونیز',508,70,'venice','t',{goods:15},{spice:55,asian:60},'venice');
+sec(6,'Istanbul','Estambul','استانبول',568,90,'ottoman','t',{asian:45},{spice:50,silver:30},'istanbul');
+sec(7,'North Atlantic','Atlántico Norte','اتلانتیک شمالی',321,60,'sea','b',null,null,null,{sea:1});
+sec(8,'Mid-Atlantic','Atlántico Central','اتلانتیک میانه',321,152,'sea','b',null,null,'midatl',{sea:1});
+sec(9,'Cape Verde Islands','Islas de Cabo Verde','جزایر کیپ ورد',380,214,'sea','l',null,null,null,{sea:1});
+sec(10,'Quebec','Quebec','کیوبک',210,63,'french','r',{fur:10},{goods:30},'quebec');
+sec(11,'Chesapeake Bay','Bahía de Chesapeake','خلیج چساپیک',190,109,'powhatan','r',{fur:16},{goods:30},'chesapeake',
+  {site:{income:15,s:{crop:12,fur:18},b:{goods:34}}});
+sec(12,'Havana','La Habana','هاوانا',170,176,'spain','l',{crop:16},{goods:35,asian:50},'havana');
+sec(13,'Santo Domingo','Santo Domingo','سانتو دومینگو',215,198,'spain','r',{crop:14},{goods:34},'santodomingo');
+sec(14,'Barbados','Barbados','باربادوس',251,223,'empty','r',null,null,'barbados',
+  {site:{income:15,s:{crop:9},b:{goods:36}}});
+sec(15,'Veracruz','Veracruz','وراکروز',121,194,'spain','l',{silver:14},{goods:40,asian:55},'veracruz');
+sec(16,'Acapulco','Acapulco','آکاپولکو',108,205,'spain','b',{silver:16},{asian:62},null);
+sec(17,'Portobelo','Portobelo','پورتوبلو',180,240,'spain','l',{silver:18},{goods:38},'portobelo');
+sec(18,'Lima (Potosí)','Lima (Potosí)','لیما (پوتوسی)',189,343,'spain','r',{silver:10},{goods:45,asian:58},'lima');
+sec(19,'Salvador (Brazil)','Salvador (Brasil)','سالوادور (برازیل)',327,348,'portugal','r',{crop:10},{goods:35},'salvador');
+sec(20,'Elmina','Elmina','المینا',460,261,'portugal','b',{silver:18},{goods:35,asian:40},'elmina');
+sec(21,'South Atlantic','Atlántico Sur','اتلانتیک جنوبی',411,381,'sea','b',null,null,null,{sea:1});
+sec(22,'Cape of Good Hope','Cabo de Buena Esperanza','دماغهٔ امید نیک',530,448,'khoikhoi','r',null,{goods:22},'cape',
+  {site:{income:30,s:{},b:{goods:30,spice:40}}});
+sec(23,'Mombasa','Mombasa','ممباسا',606,305,'swahili','r',{silver:22},{goods:30,asian:35},'mombasa');
+sec(24,'Indian Ocean','Océano Índico','بحر هند',714,357,'sea','b',null,null,'indian',{sea:1});
+sec(25,'Hormuz','Ormuz','هرمز',665,157,'safavid','t',{asian:25},{silver:38,spice:35},'hormuz');
+sec(26,'Surat','Surat','سورت',724,185,'mughal','l',{asian:18},{silver:42},'surat');
+sec(27,'Goa','Goa','گوا',728,212,'portugal','l',{spice:18},{silver:35,goods:25},'goa');
+sec(28,'Calicut','Calicut','کالیکوت',735,232,'zamorin','r',{spice:14},{silver:38,goods:22,asian:30},'calicut');
+sec(29,'Malacca','Malaca','ملاکا',829,275,'portugal','l',{spice:20,asian:32},{silver:40,goods:25},'malacca');
+sec(30,'Batavia','Batavia','باتاویا',846,315,'dutch','b',{spice:16},{silver:40,goods:28,asian:36},'batavia');
+sec(31,'Spice Islands','Islas de las Especias','جزایر ادویه',922,303,'maluku','b',{spice:8},{asian:40,silver:35,goods:20},'spice');
+sec(32,'Manila','Manila','مانیلا',896,216,'spain','r',{asian:30},{silver:48},'manila');
+sec(33,'Macau','Macao','ماکائو',874,184,'portugal','r',{asian:26},{silver:46,spice:30},'macau');
+sec(34,'Canton','Cantón','کانتون',856,162,'ming','l',{asian:20},{silver:55},'canton');
+sec(35,'Nagasaki','Nagasaki','ناگاساکی',928,130,'tokugawa','r',{silver:15},{asian:50,spice:35},'nagasaki');
+sec(36,'Pacific Ocean','Océano Pacífico','اقیانوس آرام',975,262,'sea','l',null,null,'pacific',{sea:1});
+
+const LINKS=[[1,2],[1,4],[1,7],[1,8],[1,9],[2,5],[2,8],[2,9],[3,4],[3,7],[4,7],[5,6],[6,25],[7,10],[7,11],[7,8],[8,11],[8,13],[8,14],[8,9],
+[10,11],[11,12],[12,13],[12,15],[13,14],[13,17],[14,17],[14,19],[15,16],[16,18],[16,36],[17,18],[9,19],[9,20],[19,21],[20,21],[21,22],
+[22,23],[22,24],[23,24],[23,28],[23,25],[24,28],[24,30],[25,26],[26,27],[27,28],[28,29],[29,30],[29,33],[29,32],[30,31],[31,32],[32,33],[32,36],[33,34],[33,35]];
+LINKS.forEach(([a,b])=>{SEC[a].links.push(b);SEC[b].links.push(a);});
+Object.values(SEC).forEach(s=>s.links.sort((a,b)=>a-b));
+
+/* land shapes for the chart (very simplified) */
+const LAND=[
+'0,24 18,57 25,105 46,133 71,176 89,190 118,210 136,214 154,224 168,243 186,248 193,243 180,236 168,214 150,210 154,186 143,186 118,181 118,157 143,148 164,143 171,162 179,162 175,138 193,119 200,95 214,86 229,76 250,67 264,48 250,24 232,0 0,0',
+'161,181 179,176 200,190 189,190',
+'200,190 222,193 220,201 203,199',
+'186,248 189,267 179,295 175,314 189,343 193,352 211,371 214,429 204,500 232,500 243,471 261,457 275,443 296,410 321,390 325,352 339,324 339,310 318,300 286,286 268,262 246,243 225,233 207,229 193,243',
+'403,186 403,214 421,248 436,262 457,262 482,257 496,267 500,295 507,314 511,343 507,371 518,414 528,448 543,448 561,443 579,424 589,400 589,381 607,357 607,333 604,310 614,290 636,267 646,233 618,229 600,200 586,157 579,138 554,133 536,133 504,129 500,110 464,114 443,114 429,143 418,157',
+'482,0 1000,0 1000,5 971,62 946,81 929,86 925,119 914,105 900,95 889,100 896,119 900,138 893,157 882,171 871,181 857,186 843,190 850,210 854,229 832,238 829,262 832,279 818,257 811,238 811,210 796,205 786,181 771,186 750,210 750,224 743,248 736,238 725,210 724,186 714,181 704,171 686,167 668,162 679,176 668,195 650,210 625,224 618,224 600,181 586,152 582,143 586,129 589,110 568,90 557,95 546,110 536,95 521,105 511,86 496,76 475,81 464,105 443,114 432,110 429,76 450,57 471,43 482,33 496,29 496,10',
+'446,48 468,43 471,33 454,19 446,10 443,24 454,29 446,38',
+'929,138 932,124 950,119 964,114 968,95 964,86 961,105 950,114 936,119',
+'800,262 811,267 832,295 839,314 821,300 804,276',
+'836,314 868,319 868,324 836,319',
+'854,281 864,271 882,252 889,262 879,300 861,300 854,290',
+'893,200 900,200 907,224 914,248 900,252 893,219',
+'893,281 911,281 900,290 896,310 889,310 889,290',
+'932,290 968,300 1000,333 986,329 957,324 936,305',
+'868,390 900,367 929,343 954,343 971,338 986,376 1000,395 1000,500 871,452 868,419',
+'621,405 639,357 643,362 632,405'
+];
+const REGIONS=[
+ [370,290,{en:'ATLANTIC OCEAN',es:'OCÉANO ATLÁNTICO',fa:'اقیانوس اتلانتیک'}],
+ [690,430,{en:'INDIAN OCEAN',es:'OCÉANO ÍNDICO',fa:'بحر هند'}],
+ [60,330,{en:'PACIFIC',es:'PACÍFICO',fa:'اقیانوس آرام'}],
+ [560,30,{en:'EUROPE',es:'EUROPA',fa:'اروپا'}],
+ [545,330,{en:'AFRICA',es:'ÁFRICA',fa:'افریقا'}],
+ [780,60,{en:'ASIA',es:'ASIA',fa:'آسیا'}],
+ [120,90,{en:'AMERICAS',es:'AMÉRICAS',fa:'امریکا'}]
+];
+
+/* ================= HISTORY CARDS ================= */
+/* a[0] is the correct answer; options are shuffled on screen */
+const CARDS={
+merc:{t:{en:"The Crown's Rules: Mercantilism",es:'Las reglas de la Corona: el mercantilismo',fa:'قانون‌های پادشاه: مرکانتیلیزم (سوداگری)'},
+x:{en:'Your king or queen believes in mercantilism. That means a country gets rich by collecting gold and silver and by selling more than it buys. Colonies send raw materials home and buy finished goods from the home country. Bring goods home and the Crown will reward you.',
+es:'Tu rey o reina cree en el mercantilismo. Eso significa que un país se hace rico al juntar oro y plata y al vender más de lo que compra. Las colonias mandan materias primas a casa y compran productos terminados del país de origen. Trae mercancías a casa y la Corona te premiará.',
+fa:'پادشاه یا ملکهٔ شما به مرکانتیلیزم باور دارد. یعنی یک کشور با جمع کردن طلا و نقره و با فروختن بیشتر از خریدن، ثروتمند می‌شود. مستعمره‌ها مواد خام را به کشور اصلی می‌فرستند و کالاهای ساخته‌شده را از آن می‌خرند. کالا را به وطن بیاورید تا پادشاه به شما پاداش بدهد.'},
+q:{en:'Under mercantilism, what were colonies supposed to do?',es:'Bajo el mercantilismo, ¿qué debían hacer las colonias?',fa:'در مرکانتیلیزم، مستعمره‌ها باید چه کار می‌کردند؟'},
+a:[{en:'Send raw materials home and buy goods from the home country',es:'Mandar materias primas a casa y comprar productos del país de origen',fa:'مواد خام به وطن بفرستند و از کشور اصلی کالا بخرند'},
+{en:'Trade with any country they wanted',es:'Comerciar con cualquier país que quisieran',fa:'با هر کشوری که بخواهند تجارت کنند'},
+{en:'Stay out of trade completely',es:'No participar en el comercio',fa:'اصلاً تجارت نکنند'}]},
+
+lisbon:{t:{en:'Portugal Leads the Way',es:'Portugal abre el camino',fa:'پرتگال راه را باز می‌کند'},
+x:{en:'Prince Henry of Portugal paid for sailors, mapmakers and shipbuilders in the 1400s. The caravel was a small, fast ship that could sail against the wind. Tools like the compass and the astrolabe helped sailors find their way far from land.',
+es:'El príncipe Enrique de Portugal pagó a marineros, cartógrafos y constructores de barcos en los años 1400. La carabela era un barco pequeño y rápido que podía navegar contra el viento. Herramientas como la brújula y el astrolabio ayudaban a los marineros a orientarse lejos de la tierra.',
+fa:'شهزاده هنری پرتگالی در دههٔ ۱۴۰۰ به ملوانان، نقشه‌کشان و کشتی‌سازان پول داد. کاراول یک کشتی کوچک و تیز بود که می‌توانست خلاف باد حرکت کند. ابزارهایی مانند قطب‌نما و اسطرلاب به ملوانان کمک می‌کرد که دور از خشکی راه خود را پیدا کنند.'},
+q:{en:'What helped Portuguese sailors travel far from land?',es:'¿Qué ayudó a los marineros portugueses a viajar lejos de la tierra?',fa:'چه چیزی به ملوانان پرتگالی کمک کرد که دور از خشکی سفر کنند؟'},
+a:[{en:'New ships and tools like the caravel and astrolabe',es:'Nuevos barcos y herramientas como la carabela y el astrolabio',fa:'کشتی‌ها و ابزارهای نو مانند کاراول و اسطرلاب'},
+{en:'Trains and railroads',es:'Trenes y ferrocarriles',fa:'قطار و راه‌آهن'},
+{en:'Maps from the Aztec Empire',es:'Mapas del Imperio azteca',fa:'نقشه‌های امپراتوری ازتک'}]},
+
+seville:{t:{en:"Spain's Treasure Fleets",es:'Las flotas del tesoro de España',fa:'کشتی‌های گنج اسپانیا'},
+x:{en:"Every year, Spanish treasure fleets carried silver from the Americas to Seville. The king took one fifth of the silver, called the 'royal fifth.' So much silver came in that prices in Spain went up. This is called inflation.",
+es:"Cada año, las flotas del tesoro españolas llevaban plata de las Américas a Sevilla. El rey se quedaba con una quinta parte de la plata, llamada el 'quinto real'. Llegó tanta plata que los precios en España subieron. Esto se llama inflación.",
+fa:'هر سال، کشتی‌های گنج اسپانیا نقره را از قارهٔ امریکا به سویل می‌آوردند. پادشاه یک پنجم نقره را می‌گرفت که به آن «پنجم شاهی» می‌گفتند. آن‌قدر نقره آمد که قیمت‌ها در اسپانیا بالا رفت. به این تورم می‌گویند.'},
+q:{en:'What is inflation?',es:'¿Qué es la inflación?',fa:'تورم چیست؟'},
+a:[{en:'When prices go up across a country',es:'Cuando los precios suben en todo un país',fa:'وقتی قیمت‌ها در سراسر یک کشور بالا می‌رود'},
+{en:'When a ship sinks in a storm',es:'Cuando un barco se hunde en una tormenta',fa:'وقتی یک کشتی در طوفان غرق می‌شود'},
+{en:'When a colony gets its freedom',es:'Cuando una colonia se independiza',fa:'وقتی یک مستعمره آزاد می‌شود'}]},
+
+amsterdam:{t:{en:'The Dutch Golden Age',es:'La Edad de Oro neerlandesa',fa:'دوران طلایی هالند'},
+x:{en:"In the 1600s, Amsterdam became the richest trading city in Europe. The Dutch built many cheap, roomy cargo ships. In Amsterdam, people could buy and sell shares of companies at the world's first stock exchange.",
+es:'En los años 1600, Ámsterdam se convirtió en la ciudad comercial más rica de Europa. Los neerlandeses construyeron muchos barcos de carga baratos y amplios. En Ámsterdam, la gente podía comprar y vender acciones de compañías en la primera bolsa de valores del mundo.',
+fa:'در دههٔ ۱۶۰۰، امستردام ثروتمندترین شهر تجارتی اروپا شد. هالندی‌ها کشتی‌های باربری زیاد، ارزان و جادار ساختند. در امستردام، مردم می‌توانستند در اولین بازار سهام جهان، سهم شرکت‌ها را بخرند و بفروشند.'},
+q:{en:'What could people do at the Amsterdam stock exchange?',es:'¿Qué podía hacer la gente en la bolsa de Ámsterdam?',fa:'مردم در بازار سهام امستردام چه کار می‌توانستند بکنند؟'},
+a:[{en:'Buy and sell shares of companies',es:'Comprar y vender acciones de compañías',fa:'سهم شرکت‌ها را بخرند و بفروشند'},
+{en:'Get free ships from the government',es:'Recibir barcos gratis del gobierno',fa:'از دولت کشتی مفت بگیرند'},
+{en:'Vote for the king',es:'Votar por el rey',fa:'به پادشاه رأی بدهند'}]},
+
+london:{t:{en:'The English East India Company',es:'La Compañía Inglesa de las Indias Orientales',fa:'کمپنی هند شرقی انگلیس'},
+x:{en:'In 1600, Queen Elizabeth I gave the English East India Company the right to trade in Asia. It was a joint-stock company: many people put in money, shared the risk, and shared the profits. Over time, this company took control of much of India.',
+es:'En 1600, la reina Isabel I le dio a la Compañía Inglesa de las Indias Orientales el derecho de comerciar en Asia. Era una sociedad por acciones: muchas personas ponían dinero, compartían el riesgo y compartían las ganancias. Con el tiempo, esta compañía tomó el control de gran parte de la India.',
+fa:'در سال ۱۶۰۰، ملکه الیزابت اول به کمپنی هند شرقی انگلیس حق تجارت در آسیا را داد. این یک شرکت سهامی بود: مردم زیادی پول می‌گذاشتند، در خطر شریک بودند و در فایده هم شریک بودند. با گذشت زمان، این کمپنی بخش بزرگی از هند را در کنترول خود گرفت.'},
+q:{en:'Why did merchants join a joint-stock company?',es:'¿Por qué los comerciantes se unían a una sociedad por acciones?',fa:'چرا تاجران به یک شرکت سهامی می‌پیوستند؟'},
+a:[{en:'To share the cost and risk of long voyages',es:'Para compartir el costo y el riesgo de los viajes largos',fa:'تا هزینه و خطر سفرهای دور را با هم تقسیم کنند'},
+{en:'To avoid paying for anything',es:'Para no pagar nada',fa:'تا برای هیچ چیز پول ندهند'},
+{en:'To build churches',es:'Para construir iglesias',fa:'تا کلیسا بسازند'}]},
+
+venice:{t:{en:'Venice, the Middleman',es:'Venecia, la intermediaria',fa:'ونیز، دلال تجارت'},
+x:{en:'For hundreds of years, Venice got rich as a middleman. Its merchants bought spices from Arab and Ottoman traders and sold them across Europe at high prices. When Portugal found a sea route to India, Venice began to lose this business.',
+es:'Durante cientos de años, Venecia se hizo rica como intermediaria. Sus comerciantes compraban especias a comerciantes árabes y otomanos y las vendían en toda Europa a precios altos. Cuando Portugal encontró una ruta por mar a la India, Venecia empezó a perder este negocio.',
+fa:'برای صدها سال، ونیز به عنوان دلال ثروتمند شد. تاجران آن ادویه را از تاجران عرب و عثمانی می‌خریدند و در سراسر اروپا به قیمت بلند می‌فروختند. وقتی پرتگال راه بحری به هند را پیدا کرد، ونیز این تجارت را کم‌کم از دست داد.'},
+q:{en:'Why did Venice lose business after 1500?',es:'¿Por qué Venecia perdió negocio después de 1500?',fa:'چرا ونیز بعد از سال ۱۵۰۰ تجارت خود را از دست داد؟'},
+a:[{en:'Portugal found a sea route to the spices',es:'Portugal encontró una ruta por mar hacia las especias',fa:'پرتگال راه بحری به ادویه را پیدا کرد'},
+{en:'Venice ran out of water',es:'Venecia se quedó sin agua',fa:'آب ونیز تمام شد'},
+{en:'Spices stopped growing',es:'Las especias dejaron de crecer',fa:'ادویه دیگر نرویید'}]},
+
+istanbul:{t:{en:'The Ottoman Empire',es:'El Imperio otomano',fa:'امپراتوری عثمانی'},
+x:{en:'In 1453, the Ottoman Turks captured Constantinople and renamed it Istanbul. The Ottoman Empire controlled the land routes between Europe and Asia and taxed the goods that passed through. Under Suleiman the Magnificent, it was one of the strongest empires in the world.',
+es:'En 1453, los turcos otomanos tomaron Constantinopla y la llamaron Estambul. El Imperio otomano controlaba las rutas por tierra entre Europa y Asia y cobraba impuestos a las mercancías que pasaban. Bajo Solimán el Magnífico, fue uno de los imperios más fuertes del mundo.',
+fa:'در سال ۱۴۵۳، ترکان عثمانی قسطنطنیه را گرفتند و نام آن را استانبول گذاشتند. امپراتوری عثمانی راه‌های خشکه میان اروپا و آسیا را کنترول می‌کرد و از کالاهایی که می‌گذشت مالیه می‌گرفت. در زمان سلیمان باشکوه، این یکی از قوی‌ترین امپراتوری‌های جهان بود.'},
+q:{en:'Why did the Ottoman Empire push Europeans to look for sea routes?',es:'¿Por qué el Imperio otomano empujó a los europeos a buscar rutas por mar?',fa:'چرا امپراتوری عثمانی اروپایی‌ها را مجبور کرد راه بحری پیدا کنند؟'},
+a:[{en:'It controlled and taxed the land routes to Asia',es:'Controlaba y cobraba impuestos en las rutas por tierra a Asia',fa:'راه‌های خشکه به آسیا را کنترول می‌کرد و از آن مالیه می‌گرفت'},
+{en:'It sold spices for free',es:'Vendía especias gratis',fa:'ادویه را مفت می‌فروخت'},
+{en:'It had no army',es:'No tenía ejército',fa:'هیچ اردو نداشت'}]},
+
+midatl:{t:{en:'Riding the Trade Winds',es:'Navegando con los vientos alisios',fa:'سفر با بادهای تجارت'},
+x:{en:'Why is this game called Trade Winds? Near the equator, steady winds blow from east to west. Farther north, winds blow from west to east. Sailors rode one wind to the Americas and the other wind back home.',
+es:'¿Por qué este juego se llama Trade Winds (vientos alisios)? Cerca del ecuador, vientos constantes soplan de este a oeste. Más al norte, los vientos soplan de oeste a este. Los marineros usaban un viento para ir a las Américas y el otro para volver a casa.',
+fa:'چرا نام این بازی «بادهای تجارت» است؟ نزدیک خط استوا، بادهای ثابت از شرق به غرب می‌وزند. دورتر در شمال، بادها از غرب به شرق می‌وزند. ملوانان با یک باد به امریکا می‌رفتند و با باد دیگر به وطن برمی‌گشتند.'},
+q:{en:'How did sailing ships cross the Atlantic?',es:'¿Cómo cruzaban el Atlántico los barcos de vela?',fa:'کشتی‌های بادبانی چطور از اتلانتیک عبور می‌کردند؟'},
+a:[{en:'They used steady ocean winds',es:'Usaban vientos constantes del océano',fa:'از بادهای ثابت بحر استفاده می‌کردند'},
+{en:'They used steam engines',es:'Usaban motores de vapor',fa:'از ماشین بخار استفاده می‌کردند'},
+{en:'Rowers pulled them the whole way',es:'Remeros los llevaban todo el camino',fa:'پاروزن‌ها تمام راه آن‌ها را می‌کشیدند'}]},
+
+santodomingo:{t:{en:'Columbus Arrives',es:'Llega Colón',fa:'رسیدن کلمبوس'},
+x:{en:'In 1492, Christopher Columbus sailed west for Spain, hoping to reach Asia. He landed in the Caribbean instead. The Taíno people already lived on these islands. Spanish settlers forced them to work, and within 50 years most Taíno had died from disease and harsh treatment.',
+es:'En 1492, Cristóbal Colón navegó hacia el oeste para España, esperando llegar a Asia. En cambio, llegó al Caribe. El pueblo taíno ya vivía en estas islas. Los colonos españoles los obligaron a trabajar, y en 50 años la mayoría de los taínos había muerto por enfermedades y maltrato.',
+fa:'در سال ۱۴۹۲، کریستوفر کلمبوس برای اسپانیا به سمت غرب سفر کرد و امید داشت به آسیا برسد. اما به جزیره‌های کارائیب رسید. مردم تاینو از قبل در این جزیره‌ها زندگی می‌کردند. مهاجران اسپانیایی آن‌ها را به زور به کار وادار کردند و در ۵۰ سال بیشتر تاینوها از بیماری و ظلم مردند.'},
+q:{en:'Who sailed for Spain in 1492?',es:'¿Quién navegó para España en 1492?',fa:'چه کسی در سال ۱۴۹۲ برای اسپانیا سفر کرد؟'},
+a:[{en:'Christopher Columbus',es:'Cristóbal Colón',fa:'کریستوفر کلمبوس'},{en:'Vasco da Gama',es:'Vasco da Gama',fa:'واسکو دا گاما'},{en:'Zheng He',es:'Zheng He',fa:'ژنگ هه'}]},
+
+havana:{t:{en:'The Columbian Exchange',es:'El intercambio colombino',fa:'تبادل کلمبیایی'},
+x:{en:'Ships carried more than trade goods. Horses, cows, pigs and wheat came to the Americas. Corn, potatoes, tomatoes and chocolate went to Europe, Africa and Asia. Diseases like smallpox came too, and they killed millions of Native Americans. This movement is called the Columbian Exchange.',
+es:'Los barcos llevaban más que mercancías. Caballos, vacas, cerdos y trigo llegaron a las Américas. El maíz, la papa, el tomate y el chocolate fueron a Europa, África y Asia. También llegaron enfermedades como la viruela, que mataron a millones de indígenas americanos. Este movimiento se llama el intercambio colombino.',
+fa:'کشتی‌ها بیشتر از کالای تجارتی می‌بردند. اسپ، گاو، خوک و گندم به امریکا آمد. جواری، کچالو، بادنجان رومی و چاکلیت به اروپا، افریقا و آسیا رفت. بیماری‌هایی مانند چیچک هم آمد و میلیون‌ها بومی امریکا را کشت. به این جابجایی، تبادل کلمبیایی می‌گویند.'},
+q:{en:'What was the Columbian Exchange?',es:'¿Qué fue el intercambio colombino?',fa:'تبادل کلمبیایی چه بود؟'},
+a:[{en:'The movement of plants, animals and diseases between the Americas and the rest of the world',es:'El movimiento de plantas, animales y enfermedades entre las Américas y el resto del mundo',fa:'جابجایی گیاهان، حیوانات و بیماری‌ها میان امریکا و باقی جهان'},
+{en:'A bank in Havana',es:'Un banco en La Habana',fa:'یک بانک در هاوانا'},
+{en:'A peace treaty between Spain and Portugal',es:'Un tratado de paz entre España y Portugal',fa:'یک پیمان صلح میان اسپانیا و پرتگال'}]},
+
+veracruz:{t:{en:'Conquest of the Aztecs',es:'La conquista de los aztecas',fa:'فتح ازتک‌ها'},
+x:{en:'In 1519, Hernán Cortés landed near Veracruz with a few hundred soldiers. With help from Native groups who hated Aztec rule, and with guns, horses and smallpox, he conquered the Aztec Empire by 1521. Spain called the land New Spain (Mexico).',
+es:'En 1519, Hernán Cortés desembarcó cerca de Veracruz con unos cientos de soldados. Con la ayuda de pueblos indígenas que odiaban el dominio azteca, y con armas de fuego, caballos y la viruela, conquistó el Imperio azteca en 1521. España llamó a la tierra Nueva España (México).',
+fa:'در سال ۱۵۱۹، ارنان کورتس با چند صد عسکر نزدیک وراکروز پیاده شد. با کمک مردمان بومی که از حکومت ازتک نفرت داشتند، و با تفنگ، اسپ و بیماری چیچک، او تا سال ۱۵۲۱ امپراتوری ازتک را فتح کرد. اسپانیا این سرزمین را اسپانیای نو (مکسیکو) نامید.'},
+q:{en:'Who conquered the Aztec Empire?',es:'¿Quién conquistó el Imperio azteca?',fa:'چه کسی امپراتوری ازتک را فتح کرد؟'},
+a:[{en:'Hernán Cortés',es:'Hernán Cortés',fa:'ارنان کورتس'},{en:'Francisco Pizarro',es:'Francisco Pizarro',fa:'فرانسیسکو پیزارو'},{en:'Ferdinand Magellan',es:'Fernando de Magallanes',fa:'فردیناند ماژلان'}]},
+
+lima:{t:{en:'The Silver Mountain',es:'La montaña de plata',fa:'کوه نقره'},
+x:{en:'Francisco Pizarro conquered the Inca Empire in the 1530s. Soon the Spanish found Potosí, a mountain full of silver. Native people were forced to work in the dangerous mines under a system called the mita. Silver from Potosí flowed to Spain and all the way to China.',
+es:'Francisco Pizarro conquistó el Imperio inca en los años 1530. Pronto los españoles encontraron Potosí, una montaña llena de plata. Los indígenas fueron obligados a trabajar en las minas peligrosas bajo un sistema llamado la mita. La plata de Potosí llegó a España y hasta China.',
+fa:'فرانسیسکو پیزارو در دههٔ ۱۵۳۰ امپراتوری اینکا را فتح کرد. به زودی اسپانیایی‌ها پوتوسی را پیدا کردند، کوهی پر از نقره. مردم بومی به زور در معدن‌های خطرناک کار می‌کردند، زیر سیستمی به نام میتا. نقرهٔ پوتوسی به اسپانیا و حتی تا چین رسید.'},
+q:{en:"Where did much of Spain's silver come from?",es:'¿De dónde venía mucha de la plata de España?',fa:'بیشتر نقرهٔ اسپانیا از کجا می‌آمد؟'},
+a:[{en:'Mines in the Americas, like Potosí',es:'De minas en las Américas, como Potosí',fa:'از معدن‌های امریکا، مانند پوتوسی'},
+{en:'Mines in England',es:'De minas en Inglaterra',fa:'از معدن‌های انگلستان'},
+{en:'The Spice Islands',es:'De las Islas de las Especias',fa:'از جزایر ادویه'}]},
+
+portobelo:{t:{en:'Privateers!',es:'¡Corsarios!',fa:'دزدان بحری با جواز!'},
+x:{en:'Spanish silver crossed Panama by mule train to Portobelo, then sailed home. England, France and the Netherlands wanted that silver. Their rulers gave licenses to privateers: sea raiders allowed to attack enemy ships. Francis Drake raided Spanish ports for Queen Elizabeth I.',
+es:'La plata española cruzaba Panamá en mulas hasta Portobelo y luego navegaba a casa. Inglaterra, Francia y los Países Bajos querían esa plata. Sus gobernantes daban permisos a los corsarios: atacantes del mar con permiso para atacar barcos enemigos. Francis Drake atacó puertos españoles para la reina Isabel I.',
+fa:'نقرهٔ اسپانیا با قاطرها از پاناما تا پورتوبلو می‌رفت و بعد با کشتی به وطن. انگلستان، فرانسه و هالند آن نقره را می‌خواستند. حاکمان آن‌ها به «پرایویتیر»ها جواز می‌دادند: حمله‌کنندگان بحری که اجازه داشتند به کشتی‌های دشمن حمله کنند. فرانسیس دریک برای ملکه الیزابت اول به بندرهای اسپانیا حمله کرد.'},
+q:{en:'What was a privateer?',es:'¿Qué era un corsario?',fa:'پرایویتیر چه بود؟'},
+a:[{en:'A sea raider with permission from a ruler to attack enemy ships',es:'Un atacante del mar con permiso de un gobernante para atacar barcos enemigos',fa:'حمله‌کنندهٔ بحری که از یک حاکم اجازهٔ حمله به کشتی‌های دشمن داشت'},
+{en:'A private school for sailors',es:'Una escuela privada para marineros',fa:'یک مکتب خصوصی برای ملوانان'},
+{en:'A ship that carried only mail',es:'Un barco que solo llevaba cartas',fa:'کشتی‌ای که فقط نامه می‌برد'}]},
+
+salvador:{t:{en:'Why Brazil Speaks Portuguese',es:'Por qué en Brasil se habla portugués',fa:'چرا در برازیل پرتگالی گپ می‌زنند'},
+x:{en:'In 1494, Spain and Portugal signed the Treaty of Tordesillas. It drew a line down the map: lands to the west went to Spain, lands to the east went to Portugal. Brazil stuck out east of the line, so it became Portuguese. Sugar plantations here used the forced labor of enslaved Africans.',
+es:'En 1494, España y Portugal firmaron el Tratado de Tordesillas. Trazó una línea en el mapa: las tierras al oeste eran para España y las del este para Portugal. Brasil quedaba al este de la línea, así que fue portugués. Las plantaciones de azúcar aquí usaban el trabajo forzado de africanos esclavizados.',
+fa:'در سال ۱۴۹۴، اسپانیا و پرتگال پیمان توردسیاس را امضا کردند. این پیمان یک خط روی نقشه کشید: زمین‌های غرب خط از اسپانیا و زمین‌های شرق از پرتگال. برازیل در شرق خط بود، پس پرتگالی شد. کشتزارهای شکر اینجا از کار اجباری افریقایی‌های به بردگی گرفته‌شده استفاده می‌کردند.'},
+q:{en:'Why is Portuguese spoken in Brazil today?',es:'¿Por qué hoy se habla portugués en Brasil?',fa:'چرا امروز در برازیل به زبان پرتگالی گپ می‌زنند؟'},
+a:[{en:'The Treaty of Tordesillas gave that land to Portugal',es:'El Tratado de Tordesillas le dio esa tierra a Portugal',fa:'پیمان توردسیاس آن سرزمین را به پرتگال داد'},
+{en:'Brazil was settled by Venice',es:'Brasil fue colonizado por Venecia',fa:'برازیل را ونیز آباد کرد'},
+{en:'Portugal bought it from China',es:'Portugal se lo compró a China',fa:'پرتگال آن را از چین خرید'}]},
+
+elmina:{t:{en:'The Atlantic Slave Trade',es:'La trata atlántica de esclavos',fa:'تجارت برده در اتلانتیک'},
+x:{en:'Portugal built Elmina Castle in West Africa in 1482 to trade for gold. Soon it became part of the Atlantic slave trade. Europeans forced millions of Africans onto ships and carried them across the ocean in terrible conditions. This voyage is called the Middle Passage. In this game you cannot trade people. They were human beings, not cargo.',
+es:'Portugal construyó el castillo de Elmina en África Occidental en 1482 para comerciar oro. Pronto se volvió parte de la trata atlántica de esclavos. Los europeos obligaron a millones de africanos a subir a barcos y los llevaron a través del océano en condiciones terribles. Este viaje se llama el Pasaje del Medio. En este juego no puedes comerciar con personas. Eran seres humanos, no carga.',
+fa:'پرتگال در سال ۱۴۸۲ قلعهٔ المینا را در غرب افریقا برای تجارت طلا ساخت. به زودی این قلعه بخشی از تجارت برده در اتلانتیک شد. اروپایی‌ها میلیون‌ها افریقایی را به زور سوار کشتی کردند و در حالت بسیار بد از بحر عبور دادند. به این سفر «گذرگاه میانه» می‌گویند. در این بازی شما نمی‌توانید با انسان تجارت کنید. آن‌ها انسان بودند، نه بار.'},
+q:{en:'What was the Middle Passage?',es:'¿Qué fue el Pasaje del Medio?',fa:'گذرگاه میانه چه بود؟'},
+a:[{en:'The forced voyage of enslaved Africans across the Atlantic',es:'El viaje forzado de africanos esclavizados a través del Atlántico',fa:'سفر اجباری افریقایی‌های به بردگی گرفته‌شده از اتلانتیک'},
+{en:'A road through the middle of Europe',es:'Un camino por el centro de Europa',fa:'یک سرک در میان اروپا'},
+{en:'A shortcut to the Spice Islands',es:'Un atajo a las Islas de las Especias',fa:'یک راه کوتاه به جزایر ادویه'}]},
+
+barbados:{t:{en:'Sugar and the Plantation System',es:'El azúcar y el sistema de plantaciones',fa:'شکر و سیستم کشتزارهای بزرگ'},
+x:{en:'Europeans loved sugar, so colonists cleared Caribbean islands for huge sugar farms called plantations. The work was brutal. Plantation owners used enslaved Africans. Ships linked Europe, Africa and the Americas in a pattern called the triangular trade. You may found a sugar colony here.',
+es:'A los europeos les encantaba el azúcar, así que los colonos limpiaron islas del Caribe para hacer enormes granjas de azúcar llamadas plantaciones. El trabajo era brutal. Los dueños usaban a africanos esclavizados. Los barcos unían Europa, África y las Américas en un patrón llamado el comercio triangular. Puedes fundar una colonia de azúcar aquí.',
+fa:'اروپایی‌ها شکر را بسیار دوست داشتند، پس مهاجران جزیره‌های کارائیب را برای کشتزارهای بزرگ شکر به نام «پلانتیشن» پاک کردند. کار بسیار سخت و بی‌رحمانه بود. صاحبان کشتزار از افریقایی‌های به بردگی گرفته‌شده کار می‌گرفتند. کشتی‌ها اروپا، افریقا و امریکا را در یک الگو به نام «تجارت مثلثی» به هم وصل می‌کردند. شما می‌توانید اینجا یک مستعمرهٔ شکر بسازید.'},
+q:{en:'What was the triangular trade?',es:'¿Qué era el comercio triangular?',fa:'تجارت مثلثی چه بود؟'},
+a:[{en:'Trade that linked Europe, Africa and the Americas',es:'Comercio que unía Europa, África y las Américas',fa:'تجارتی که اروپا، افریقا و امریکا را به هم وصل می‌کرد'},
+{en:'Trade only between three Asian cities',es:'Comercio solo entre tres ciudades de Asia',fa:'تجارت فقط میان سه شهر آسیا'},
+{en:'A game sailors played',es:'Un juego de los marineros',fa:'یک بازی ملوانان'}]},
+
+chesapeake:{t:{en:'Jamestown, Virginia',es:'Jamestown, Virginia',fa:'جیمزتاون، ویرجینیا'},
+x:{en:'In 1607, the Virginia Company, a joint-stock company, started Jamestown. It was the first lasting English settlement in North America. The land already belonged to the Powhatan people. Colonists grew tobacco to sell in England, and they took more and more Powhatan land. You may found a colony here.',
+es:'En 1607, la Compañía de Virginia, una sociedad por acciones, fundó Jamestown. Fue el primer asentamiento inglés permanente en América del Norte. La tierra ya pertenecía al pueblo powhatan. Los colonos cultivaban tabaco para venderlo en Inglaterra, y tomaban cada vez más tierra powhatan. Puedes fundar una colonia aquí.',
+fa:'در سال ۱۶۰۷، کمپنی ویرجینیا که یک شرکت سهامی بود، جیمزتاون را ساخت. این اولین آبادی دایمی انگلیسی در امریکای شمالی بود. این زمین از قبل مال مردم پوهاتان بود. مهاجران تنباکو می‌کاشتند تا در انگلستان بفروشند و هر روز زمین بیشتری از پوهاتان‌ها می‌گرفتند. شما می‌توانید اینجا یک مستعمره بسازید.'},
+q:{en:'What was Jamestown?',es:'¿Qué fue Jamestown?',fa:'جیمزتاون چه بود؟'},
+a:[{en:'The first lasting English settlement in North America',es:'El primer asentamiento inglés permanente en América del Norte',fa:'اولین آبادی دایمی انگلیسی در امریکای شمالی'},
+{en:'A Spanish silver mine',es:'Una mina de plata española',fa:'یک معدن نقرهٔ اسپانیا'},
+{en:'A Dutch fort in Asia',es:'Un fuerte neerlandés en Asia',fa:'یک قلعهٔ هالندی در آسیا'}]},
+
+quebec:{t:{en:'New France and the Fur Trade',es:'Nueva Francia y el comercio de pieles',fa:'فرانسهٔ نو و تجارت پوست'},
+x:{en:'In 1608, Samuel de Champlain founded Quebec for France. The French traded with Native nations like the Wendat (Huron). They gave metal tools and cloth for beaver furs, and Europeans made the furs into hats. France is not a player in this game, so trading here counts as smuggling for you.',
+es:'En 1608, Samuel de Champlain fundó Quebec para Francia. Los franceses comerciaban con naciones indígenas como los wendat (hurones). Daban herramientas de metal y tela a cambio de pieles de castor, y los europeos hacían sombreros con las pieles. Francia no es un jugador en este juego, así que comerciar aquí cuenta como contrabando para ti.',
+fa:'در سال ۱۶۰۸، ساموئل دو شامپلن کیوبک را برای فرانسه ساخت. فرانسوی‌ها با ملت‌های بومی مانند وندات (هورون) تجارت می‌کردند. آن‌ها ابزار فلزی و تکه را در بدل پوست سگ آبی می‌دادند و اروپایی‌ها از این پوست‌ها کلاه می‌ساختند. فرانسه در این بازی بازیکن نیست، پس تجارت در اینجا برای شما قاچاق حساب می‌شود.'},
+q:{en:'What did the French mainly trade for in North America?',es:'¿Qué buscaban principalmente los franceses en América del Norte?',fa:'فرانسوی‌ها در امریکای شمالی بیشتر برای چه چیزی تجارت می‌کردند؟'},
+a:[{en:'Beaver furs',es:'Pieles de castor',fa:'پوست سگ آبی'},{en:'Silver',es:'Plata',fa:'نقره'},{en:'Spices',es:'Especias',fa:'ادویه'}]},
+
+cape:{t:{en:'Around the Cape',es:'Alrededor del Cabo',fa:'دور زدن دماغهٔ امید نیک'},
+x:{en:'In 1488, Bartolomeu Dias sailed around the southern tip of Africa. This opened a sea route from Europe to the Indian Ocean. In 1652 the Dutch built a supply station here, on land of the Khoikhoi people, who lost land and cattle to the settlers. You may found a supply colony here.',
+es:'En 1488, Bartolomeu Dias navegó alrededor de la punta sur de África. Esto abrió una ruta por mar de Europa al océano Índico. En 1652 los neerlandeses construyeron aquí una estación de abastecimiento, en tierra del pueblo khoikhoi, que perdió tierras y ganado ante los colonos. Puedes fundar una colonia de abastecimiento aquí.',
+fa:'در سال ۱۴۸۸، بارتولومیو دیاس دور نوک جنوبی افریقا سفر کرد. این کار یک راه بحری از اروپا به بحر هند باز کرد. در سال ۱۶۵۲ هالندی‌ها اینجا یک ایستگاه آذوقه ساختند، روی زمین مردم خویخوی، که زمین و مواشی خود را به مهاجران از دست دادند. شما می‌توانید اینجا یک مستعمرهٔ آذوقه بسازید.'},
+q:{en:'Why was sailing around the Cape of Good Hope important?',es:'¿Por qué fue importante navegar alrededor del Cabo de Buena Esperanza?',fa:'چرا دور زدن دماغهٔ امید نیک مهم بود؟'},
+a:[{en:'It opened a sea route from Europe to the Indian Ocean',es:'Abrió una ruta por mar de Europa al océano Índico',fa:'یک راه بحری از اروپا به بحر هند باز کرد'},
+{en:'It was the shortest way to Mexico',es:'Era el camino más corto a México',fa:'کوتاه‌ترین راه به مکسیکو بود'},
+{en:'It was where silver was mined',es:'Ahí se sacaba plata',fa:'آنجا نقره استخراج می‌شد'}]},
+
+mombasa:{t:{en:'The Swahili Coast',es:'La costa suajili',fa:'ساحل سواحیلی'},
+x:{en:'Long before Europeans arrived, the Indian Ocean was busy with trade. Swahili cities like Mombasa and Kilwa traded gold and ivory with Arabia, India and China. When Vasco da Gama came in 1498, a local pilot showed him how to use the monsoon winds to reach India.',
+es:'Mucho antes de que llegaran los europeos, el océano Índico ya estaba lleno de comercio. Ciudades suajilis como Mombasa y Kilwa comerciaban oro y marfil con Arabia, la India y China. Cuando Vasco da Gama llegó en 1498, un piloto local le enseñó a usar los vientos monzones para llegar a la India.',
+fa:'مدت‌ها پیش از رسیدن اروپایی‌ها، بحر هند پر از تجارت بود. شهرهای سواحیلی مانند ممباسا و کیلوا طلا و عاج را با عربستان، هند و چین تجارت می‌کردند. وقتی واسکو دا گاما در سال ۱۴۹۸ آمد، یک رهنمای محلی به او نشان داد چطور از بادهای موسمی برای رسیدن به هند استفاده کند.'},
+q:{en:'Which is true about the Indian Ocean before 1498?',es:'¿Qué es verdad sobre el océano Índico antes de 1498?',fa:'کدام جمله دربارهٔ بحر هند پیش از ۱۴۹۸ درست است؟'},
+a:[{en:'It already had a busy trade network',es:'Ya tenía una red de comercio muy activa',fa:'از قبل یک شبکهٔ تجارت پرکار داشت'},
+{en:'No one sailed on it',es:'Nadie navegaba en él',fa:'هیچ کس در آن سفر نمی‌کرد'},
+{en:'Europeans controlled it',es:'Los europeos lo controlaban',fa:'اروپایی‌ها آن را کنترول می‌کردند'}]},
+
+indian:{t:{en:'Monsoon Winds',es:'Los vientos monzones',fa:'بادهای موسمی'},
+x:{en:'Monsoon winds change direction with the seasons. For half the year they blow toward India, and for the other half they blow away from it. Sailors timed their trips to ride these winds across the Indian Ocean.',
+es:'Los vientos monzones cambian de dirección según la estación. Durante medio año soplan hacia la India, y la otra mitad soplan en dirección contraria. Los marineros planeaban sus viajes para aprovechar estos vientos y cruzar el océano Índico.',
+fa:'بادهای موسمی با تغییر فصل جهت خود را عوض می‌کنند. نیم سال به سمت هند می‌وزند و نیم دیگر سال از هند دور می‌وزند. ملوانان سفرهای خود را طوری پلان می‌کردند که با این بادها از بحر هند عبور کنند.'},
+q:{en:'How did sailors use the monsoon winds?',es:'¿Cómo usaban los marineros los vientos monzones?',fa:'ملوانان چطور از بادهای موسمی استفاده می‌کردند؟'},
+a:[{en:'They timed trips so the wind pushed them where they wanted to go',es:'Planeaban los viajes para que el viento los llevara a donde querían ir',fa:'سفرها را طوری پلان می‌کردند که باد آن‌ها را به جای دلخواه ببرد'},
+{en:'They hid from them in caves',es:'Se escondían de ellos en cuevas',fa:'در غارها از آن‌ها پنهان می‌شدند'},
+{en:'They used them to grow spices',es:'Los usaban para cultivar especias',fa:'از آن‌ها برای کشت ادویه استفاده می‌کردند'}]},
+
+hormuz:{t:{en:'The Safavid Empire',es:'El Imperio safávida',fa:'امپراتوری صفوی'},
+x:{en:"The Safavid Empire ruled Persia (Iran). Its rulers made Shi'a Islam the official religion, which set them against the Sunni Ottomans. Shah Abbas built a beautiful capital at Isfahan and grew rich selling silk and carpets. In 1622 he worked with the English to push the Portuguese out of Hormuz.",
+es:'El Imperio safávida gobernó Persia (Irán). Sus gobernantes hicieron del islam chiita la religión oficial, lo que los enfrentó a los otomanos sunitas. El sha Abás construyó una hermosa capital en Isfahán y se hizo rico vendiendo seda y alfombras. En 1622 trabajó con los ingleses para sacar a los portugueses de Ormuz.',
+fa:'امپراتوری صفوی بر فارس (ایران) حکومت می‌کرد. حاکمان آن اسلام شیعه را دین رسمی ساختند، و همین آن‌ها را در برابر عثمانی‌های سنی قرار داد. شاه عباس پایتخت زیبایی در اصفهان ساخت و از فروش ابریشم و قالین ثروتمند شد. در سال ۱۶۲۲ او با انگلیس‌ها همکاری کرد تا پرتگالی‌ها را از هرمز بیرون کند.'},
+q:{en:'What did the Safavid Empire sell to the world?',es:'¿Qué vendía el Imperio safávida al mundo?',fa:'امپراتوری صفوی به جهان چه می‌فروخت؟'},
+a:[{en:'Silk and carpets',es:'Seda y alfombras',fa:'ابریشم و قالین'},{en:'Silver and furs',es:'Plata y pieles',fa:'نقره و پوست'},{en:'Sugar and tobacco',es:'Azúcar y tabaco',fa:'شکر و تنباکو'}]},
+
+surat:{t:{en:'The Mughal Empire',es:'El Imperio mogol',fa:'امپراتوری مغل'},
+x:{en:"The Mughal Empire ruled most of India. Emperor Akbar allowed people of different religions to live and worship in peace. Shah Jahan built the Taj Mahal. India made the world's best cotton cloth, and Europeans had to pay in silver to get it. In 1612, the English were allowed to trade at Surat.",
+es:'El Imperio mogol gobernaba la mayor parte de la India. El emperador Akbar permitió que personas de distintas religiones vivieran y practicaran su fe en paz. Shah Jahan construyó el Taj Mahal. La India hacía la mejor tela de algodón del mundo, y los europeos tenían que pagar con plata para conseguirla. En 1612, a los ingleses se les permitió comerciar en Surat.',
+fa:'امپراتوری مغل بر بیشتر هند حکومت می‌کرد. اکبر شاه به مردم دین‌های مختلف اجازه داد در صلح زندگی و عبادت کنند. شاه جهان تاج محل را ساخت. هند بهترین تکهٔ نخی جهان را می‌ساخت و اروپایی‌ها برای خریدن آن باید نقره می‌پرداختند. در سال ۱۶۱۲ به انگلیس‌ها اجازه داده شد در سورت تجارت کنند.'},
+q:{en:'Which empire ruled most of India in the 1500s and 1600s?',es:'¿Qué imperio gobernaba la mayor parte de la India en los años 1500 y 1600?',fa:'کدام امپراتوری در دهه‌های ۱۵۰۰ و ۱۶۰۰ بر بیشتر هند حکومت می‌کرد؟'},
+a:[{en:'The Mughal Empire',es:'El Imperio mogol',fa:'امپراتوری مغل'},{en:'The Ottoman Empire',es:'El Imperio otomano',fa:'امپراتوری عثمانی'},{en:'The Inca Empire',es:'El Imperio inca',fa:'امپراتوری اینکا'}]},
+
+goa:{t:{en:"Portugal's Trading-Post Empire",es:'El imperio de puestos comerciales de Portugal',fa:'امپراتوری پایگاه‌های تجارتی پرتگال'},
+x:{en:'In 1510, Afonso de Albuquerque captured Goa. Portugal did not try to conquer all of India. Instead, it built a chain of forts and trading posts at key ports, from Africa to China. With cannons on its ships, Portugal tried to control who could trade at sea.',
+es:'En 1510, Afonso de Albuquerque tomó Goa. Portugal no intentó conquistar toda la India. En cambio, construyó una cadena de fuertes y puestos comerciales en puertos clave, desde África hasta China. Con cañones en sus barcos, Portugal trató de controlar quién podía comerciar en el mar.',
+fa:'در سال ۱۵۱۰، آفونسو دو آلبوکرکی گوا را گرفت. پرتگال کوشش نکرد تمام هند را فتح کند. در عوض، یک زنجیر از قلعه‌ها و پایگاه‌های تجارتی در بندرهای مهم، از افریقا تا چین ساخت. پرتگال با توپ‌های روی کشتی‌هایش کوشش کرد کنترول کند که چه کسی در بحر تجارت کند.'},
+q:{en:'How did Portugal control trade in the Indian Ocean?',es:'¿Cómo controlaba Portugal el comercio en el océano Índico?',fa:'پرتگال چطور تجارت را در بحر هند کنترول می‌کرد؟'},
+a:[{en:'With forts and trading posts at key ports',es:'Con fuertes y puestos comerciales en puertos clave',fa:'با قلعه‌ها و پایگاه‌های تجارتی در بندرهای مهم'},
+{en:'By conquering all of India',es:'Conquistando toda la India',fa:'با فتح تمام هند'},
+{en:'By building a canal',es:'Construyendo un canal',fa:'با ساختن یک کانال'}]},
+
+calicut:{t:{en:'Vasco da Gama Reaches India',es:'Vasco da Gama llega a la India',fa:'واسکو دا گاما به هند می‌رسد'},
+x:{en:'In 1498, Vasco da Gama sailed around Africa and reached Calicut, India. He was the first European to reach India by sea. The ruler of Calicut was not impressed by his gifts, but da Gama went home with pepper worth many times the cost of his trip.',
+es:'En 1498, Vasco da Gama navegó alrededor de África y llegó a Calicut, en la India. Fue el primer europeo en llegar a la India por mar. Al gobernante de Calicut no le impresionaron sus regalos, pero da Gama volvió a casa con pimienta que valía muchas veces el costo del viaje.',
+fa:'در سال ۱۴۹۸، واسکو دا گاما دور افریقا سفر کرد و به کالیکوت در هند رسید. او اولین اروپایی بود که از راه بحر به هند رسید. حاکم کالیکوت از تحفه‌های او خوشش نیامد، اما دا گاما با مرچی به وطن برگشت که چندین برابر هزینهٔ سفرش ارزش داشت.'},
+q:{en:'Who was the first European to reach India by sea?',es:'¿Quién fue el primer europeo en llegar a la India por mar?',fa:'اولین اروپایی که از راه بحر به هند رسید که بود؟'},
+a:[{en:'Vasco da Gama',es:'Vasco da Gama',fa:'واسکو دا گاما'},{en:'Christopher Columbus',es:'Cristóbal Colón',fa:'کریستوفر کلمبوس'},{en:'Hernán Cortés',es:'Hernán Cortés',fa:'ارنان کورتس'}]},
+
+malacca:{t:{en:'The Strait of Malacca',es:'El estrecho de Malaca',fa:'تنگهٔ ملاکا'},
+x:{en:'Malacca sits on a strait: a narrow strip of water between two pieces of land. Almost every ship between India and China had to pass through it. Whoever held Malacca could control and tax that trade. Portugal took it in 1511, and the Dutch took it in 1641.',
+es:'Malaca está junto a un estrecho: una franja angosta de agua entre dos tierras. Casi todos los barcos entre la India y China tenían que pasar por ahí. Quien controlaba Malaca podía controlar ese comercio y cobrarle impuestos. Portugal la tomó en 1511, y los neerlandeses en 1641.',
+fa:'ملاکا کنار یک تنگه است: یک راه آبی باریک میان دو خشکی. تقریباً هر کشتی میان هند و چین باید از آن می‌گذشت. هر کسی ملاکا را در دست داشت، می‌توانست آن تجارت را کنترول کند و از آن مالیه بگیرد. پرتگال آن را در سال ۱۵۱۱ گرفت و هالندی‌ها در سال ۱۶۴۱.'},
+q:{en:'What is a strait?',es:'¿Qué es un estrecho?',fa:'تنگه چیست؟'},
+a:[{en:'A narrow strip of water between two pieces of land',es:'Una franja angosta de agua entre dos tierras',fa:'یک راه آبی باریک میان دو خشکی'},
+{en:'A tall mountain',es:'Una montaña alta',fa:'یک کوه بلند'},{en:'A kind of spice',es:'Un tipo de especia',fa:'یک نوع ادویه'}]},
+
+batavia:{t:{en:'The Dutch East India Company',es:'La Compañía Neerlandesa de las Indias Orientales',fa:'کمپنی هند شرقی هالند'},
+x:{en:"The Dutch East India Company (VOC) began in 1602. It was a joint-stock company with its own army and navy. In 1619 it made Batavia (today's Jakarta) its Asian headquarters. The VOC pushed out the Portuguese and became the most powerful trading company in Asia.",
+es:'La Compañía Neerlandesa de las Indias Orientales (VOC) comenzó en 1602. Era una sociedad por acciones con su propio ejército y marina. En 1619 hizo de Batavia (hoy Yakarta) su sede en Asia. La VOC sacó a los portugueses y se convirtió en la compañía comercial más poderosa de Asia.',
+fa:'کمپنی هند شرقی هالند (وی‌او‌سی) در سال ۱۶۰۲ شروع شد. یک شرکت سهامی بود که اردو و قوای بحری خود را داشت. در سال ۱۶۱۹ باتاویا (جاکارتای امروز) را مرکز آسیایی خود ساخت. وی‌او‌سی پرتگالی‌ها را بیرون کرد و قوی‌ترین کمپنی تجارتی آسیا شد.'},
+q:{en:'What was unusual about the Dutch East India Company?',es:'¿Qué tenía de raro la Compañía Neerlandesa de las Indias Orientales?',fa:'چه چیزی دربارهٔ کمپنی هند شرقی هالند عجیب بود؟'},
+a:[{en:'It was a company with its own army and navy',es:'Era una compañía con su propio ejército y marina',fa:'یک کمپنی بود که اردو و قوای بحری خود را داشت'},
+{en:'It sold only furs',es:'Solo vendía pieles',fa:'فقط پوست می‌فروخت'},{en:'It was run by China',es:'La dirigía China',fa:'چین آن را اداره می‌کرد'}]},
+
+spice:{t:{en:'The Spice Islands',es:'Las Islas de las Especias',fa:'جزایر ادویه'},
+x:{en:'Nutmeg and cloves grew only on a few small islands in what is now Indonesia. In Europe they sold for many times their cost. To control nutmeg, the Dutch attacked the Banda Islands in 1621 and killed or enslaved most of the Banda people. Islanders wanted Indian cotton cloth more than European goods.',
+es:'La nuez moscada y el clavo crecían solo en unas pocas islas pequeñas de lo que hoy es Indonesia. En Europa se vendían por muchas veces su costo. Para controlar la nuez moscada, los neerlandeses atacaron las islas Banda en 1621 y mataron o esclavizaron a la mayoría del pueblo de Banda. Los isleños querían tela de algodón de la India más que productos europeos.',
+fa:'جوز بویا و میخک فقط در چند جزیرهٔ کوچک در اندونیزیای امروزی می‌رویید. در اروپا چندین برابر قیمت خود فروخته می‌شد. برای کنترول جوز بویا، هالندی‌ها در سال ۱۶۲۱ به جزایر باندا حمله کردند و بیشتر مردم باندا را کشتند یا برده ساختند. مردم جزیره تکهٔ نخی هند را بیشتر از کالاهای اروپایی می‌خواستند.'},
+q:{en:'Why were the Spice Islands so valuable?',es:'¿Por qué eran tan valiosas las Islas de las Especias?',fa:'چرا جزایر ادویه این‌قدر ارزشمند بودند؟'},
+a:[{en:'Some spices grew only there',es:'Algunas especias crecían solo allí',fa:'بعضی ادویه‌ها فقط آنجا می‌روییدند'},
+{en:'They had the most silver mines',es:'Tenían más minas de plata',fa:'بیشترین معدن نقره را داشتند'},{en:'They were close to Europe',es:'Estaban cerca de Europa',fa:'نزدیک اروپا بودند'}]},
+
+manila:{t:{en:'The Manila Galleons',es:'Los galeones de Manila',fa:'گالیون‌های مانیلا'},
+x:{en:'From 1565 to 1815, Spanish galleons sailed across the Pacific between Acapulco, Mexico and Manila in the Philippines. They carried American silver west and brought Chinese silk and porcelain back. For the first time, trade linked every inhabited continent.',
+es:'De 1565 a 1815, galeones españoles cruzaban el Pacífico entre Acapulco, México, y Manila, en las Filipinas. Llevaban plata americana hacia el oeste y traían de vuelta seda y porcelana chinas. Por primera vez, el comercio unía todos los continentes habitados.',
+fa:'از ۱۵۶۵ تا ۱۸۱۵، کشتی‌های بزرگ اسپانیا (گالیون‌ها) از اقیانوس آرام میان آکاپولکو در مکسیکو و مانیلا در فیلیپین رفت‌وآمد می‌کردند. آن‌ها نقرهٔ امریکا را به غرب می‌بردند و ابریشم و ظروف چینی را برمی‌گرداندند. برای اولین بار، تجارت همهٔ قاره‌های آباد را به هم وصل کرد.'},
+q:{en:'What did the Manila Galleons carry from Mexico to Asia?',es:'¿Qué llevaban los galeones de Manila de México a Asia?',fa:'گالیون‌های مانیلا از مکسیکو به آسیا چه می‌بردند؟'},
+a:[{en:'Silver',es:'Plata',fa:'نقره'},{en:'Furs',es:'Pieles',fa:'پوست'},{en:'Sugar',es:'Azúcar',fa:'شکر'}]},
+
+macau:{t:{en:'Zheng He and Ming China',es:'Zheng He y la China Ming',fa:'ژنگ هه و چین مینگ'},
+x:{en:"From 1405 to 1433, the Chinese admiral Zheng He led huge fleets across the Indian Ocean, all the way to Africa. His ships were much bigger than Columbus's. Then the Ming emperors stopped the voyages and limited foreign trade. In 1557, Portugal was allowed to set up a small trading base at Macau.",
+es:'De 1405 a 1433, el almirante chino Zheng He dirigió enormes flotas por el océano Índico, hasta África. Sus barcos eran mucho más grandes que los de Colón. Luego los emperadores Ming detuvieron los viajes y limitaron el comercio extranjero. En 1557, a Portugal se le permitió establecer una pequeña base comercial en Macao.',
+fa:'از ۱۴۰۵ تا ۱۴۳۳، امیرالبحر چینی ژنگ هه کشتی‌های بسیار بزرگی را از بحر هند تا افریقا رهبری کرد. کشتی‌های او خیلی بزرگ‌تر از کشتی‌های کلمبوس بودند. بعد امپراتوران مینگ این سفرها را بند کردند و تجارت خارجی را محدود ساختند. در سال ۱۵۵۷، به پرتگال اجازه داده شد یک پایگاه تجارتی کوچک در ماکائو بسازد.'},
+q:{en:'Who led giant Chinese voyages before Columbus?',es:'¿Quién dirigió enormes viajes chinos antes de Colón?',fa:'چه کسی پیش از کلمبوس سفرهای بزرگ چینی را رهبری کرد؟'},
+a:[{en:'Zheng He',es:'Zheng He',fa:'ژنگ هه'},{en:'Akbar',es:'Akbar',fa:'اکبر'},{en:'Vasco da Gama',es:'Vasco da Gama',fa:'واسکو دا گاما'}]},
+
+canton:{t:{en:'China Wants Silver',es:'China quiere plata',fa:'چین نقره می‌خواهد'},
+x:{en:'Ming China, and later Qing China, made goods the whole world wanted: silk, porcelain and tea. But China wanted very little from Europe. Chinese merchants wanted one thing: silver. This port will only buy Silver & Gold. Much of the world’s silver ended up in China.',
+es:'La China Ming, y después la Qing, hacía productos que todo el mundo quería: seda, porcelana y té. Pero China quería muy poco de Europa. Los comerciantes chinos querían una sola cosa: plata. Este puerto solo compra plata y oro. Gran parte de la plata del mundo terminó en China.',
+fa:'چین در دورهٔ مینگ و بعد چینگ کالاهایی می‌ساخت که همهٔ جهان می‌خواست: ابریشم، ظروف چینی و چای. اما چین از اروپا خیلی کم چیز می‌خواست. تاجران چینی فقط یک چیز می‌خواستند: نقره. این بندر فقط نقره و طلا می‌خرد. بخش بزرگی از نقرهٔ جهان به چین رسید.'},
+q:{en:'What did China want from European traders?',es:'¿Qué quería China de los comerciantes europeos?',fa:'چین از تاجران اروپایی چه می‌خواست؟'},
+a:[{en:'Silver',es:'Plata',fa:'نقره'},{en:'European cloth',es:'Tela europea',fa:'تکهٔ اروپایی'},{en:'Furs and sugar',es:'Pieles y azúcar',fa:'پوست و شکر'}]},
+
+nagasaki:{t:{en:'Japan Closes Its Doors',es:'Japón cierra sus puertas',fa:'جاپان دروازه‌هایش را می‌بندد'},
+x:{en:'The Tokugawa shoguns united Japan in 1603. They worried that European traders and missionaries would bring trouble. By 1639 they closed Japan to almost all foreigners. Only Dutch and Chinese ships could trade, and only at the small island of Dejima in Nagasaki. Japan sold silver and copper.',
+es:'Los shogunes Tokugawa unificaron Japón en 1603. Les preocupaba que los comerciantes y misioneros europeos trajeran problemas. Para 1639 cerraron Japón a casi todos los extranjeros. Solo los barcos neerlandeses y chinos podían comerciar, y solo en la pequeña isla de Dejima en Nagasaki. Japón vendía plata y cobre.',
+fa:'شوگان‌های توکوگاوا در سال ۱۶۰۳ جاپان را متحد کردند. آن‌ها نگران بودند که تاجران و مبلغان اروپایی مشکل بیاورند. تا سال ۱۶۳۹ آن‌ها جاپان را به روی تقریباً همهٔ خارجی‌ها بستند. فقط کشتی‌های هالندی و چینی می‌توانستند تجارت کنند، آن هم فقط در جزیرهٔ کوچک دجیما در ناگاساکی. جاپان نقره و مس می‌فروخت.'},
+q:{en:'What did Tokugawa Japan do about foreign traders?',es:'¿Qué hizo el Japón Tokugawa con los comerciantes extranjeros?',fa:'جاپان توکوگاوا با تاجران خارجی چه کرد؟'},
+a:[{en:'Closed the country to almost all of them',es:'Le cerró el país a casi todos',fa:'کشور را به روی تقریباً همهٔ آن‌ها بست'},
+{en:'Invited every country to trade',es:'Invitó a todos los países a comerciar',fa:'همهٔ کشورها را برای تجارت دعوت کرد'},
+{en:'Became a Spanish colony',es:'Se volvió colonia española',fa:'مستعمرهٔ اسپانیا شد'}]},
+
+pacific:{t:{en:'Around the World',es:'La vuelta al mundo',fa:'سفر دور جهان'},
+x:{en:'In 1519, Ferdinand Magellan left Spain with five ships to reach Asia by sailing west. He crossed the huge Pacific Ocean but was killed in the Philippines. In 1522, one ship with 18 survivors made it home. It was the first trip around the world.',
+es:'En 1519, Fernando de Magallanes salió de España con cinco barcos para llegar a Asia navegando hacia el oeste. Cruzó el enorme océano Pacífico, pero murió en las Filipinas. En 1522, un barco con 18 sobrevivientes llegó a casa. Fue el primer viaje alrededor del mundo.',
+fa:'در سال ۱۵۱۹، فردیناند ماژلان با پنج کشتی از اسپانیا حرکت کرد تا با سفر به سمت غرب به آسیا برسد. او از اقیانوس بزرگ آرام عبور کرد اما در فیلیپین کشته شد. در سال ۱۵۲۲، یک کشتی با ۱۸ نفر زنده‌مانده به وطن رسید. این اولین سفر دور جهان بود.'},
+q:{en:"What did Magellan's expedition do first?",es:'¿Qué hizo primero la expedición de Magallanes?',fa:'سفر ماژلان اولین بار چه کاری کرد؟'},
+a:[{en:'Sailed all the way around the world',es:'Dio la vuelta completa al mundo',fa:'تمام دور جهان را سفر کرد'},
+{en:'Reached the North Pole',es:'Llegó al Polo Norte',fa:'به قطب شمال رسید'},
+{en:'Found the Spice Islands by land',es:'Encontró las Islas de las Especias por tierra',fa:'از راه خشکه جزایر ادویه را پیدا کرد'}]}
+};
+/* ================= SCREEN TEXT (English / Spanish / Dari) ================= */
+const T={
+sub:{en:'A trading game of the Age of Exploration: mercantilism, colonies and the Asian empires',es:'Un juego de comercio de la Era de la Exploración: mercantilismo, colonias e imperios de Asia',fa:'یک بازی تجارتی دوران اکتشاف: مرکانتیلیزم، مستعمره‌ها و امپراتوری‌های آسیا'},
+yourName:{en:'Your name',es:'Tu nombre',fa:'نام شما'},
+chooseNation:{en:'Choose your country',es:'Elige tu país',fa:'کشور خود را انتخاب کنید'},
+start:{en:'Set sail!',es:'¡A navegar!',fa:'حرکت کنید!'},
+contSave:{en:'Continue saved voyage',es:'Continuar el viaje guardado',fa:'ادامهٔ سفر ذخیره‌شده'},
+needName:{en:'Type your name and pick a country first.',es:'Escribe tu nombre y elige un país primero.',fa:'اول نام خود را بنویسید و یک کشور انتخاب کنید.'},
+goal:{en:'Goal: Become the richest, most respected captain in 75 turns.',es:'Meta: Conviértete en el capitán más rico y respetado en 75 turnos.',fa:'هدف: در ۷۵ نوبت ثروتمندترین و محترم‌ترین کپتان شوید.'},
+turns:{en:'Turns',es:'Turnos',fa:'نوبت‌ها'},
+gold:{en:'Ducats',es:'Ducados',fa:'دوکات'},
+holds:{en:'Cargo',es:'Carga',fa:'بار'},
+cannons:{en:'Cannons',es:'Cañones',fa:'توپ‌ها'},
+favor:{en:'Crown Favor',es:'Favor real',fa:'لطف پادشاه'},
+colonies:{en:'Colonies',es:'Colonias',fa:'مستعمره‌ها'},
+sector:{en:'Sector',es:'Sector',fa:'بخش'},
+ruler:{en:'Ruled by',es:'Gobierna',fa:'حاکم'},
+sells:{en:'Port sells',es:'El puerto vende',fa:'بندر می‌فروشد'},
+buys:{en:'Port buys',es:'El puerto compra',fa:'بندر می‌خرد'},
+nothing:{en:'nothing',es:'nada',fa:'هیچ'},
+noPort:{en:'Open water. No port here.',es:'Mar abierto. Aquí no hay puerto.',fa:'آب آزاد. اینجا بندر نیست.'},
+sailTo:{en:'Sail to',es:'Navegar a',fa:'سفر به'},
+cmdPort:{en:'Port & Trade',es:'Puerto y comercio',fa:'بندر و تجارت'},
+cmdYard:{en:'Shipyard',es:'Astillero',fa:'کشتی‌سازی'},
+cmdColony:{en:'Found a colony',es:'Fundar una colonia',fa:'ساختن مستعمره'},
+cmdCards:{en:'History cards',es:'Tarjetas de historia',fa:'کارت‌های تاریخ'},
+cmdHelp:{en:'How to play',es:'Cómo jugar',fa:'طرز بازی'},
+cmdEnd:{en:'End voyage',es:'Terminar el viaje',fa:'پایان سفر'},
+cargoHd:{en:'Your cargo',es:'Tu carga',fa:'بار شما'},
+empty:{en:'(empty)',es:'(vacía)',fa:'(خالی)'},
+logHd:{en:"Ship's log",es:'Diario del barco',fa:'یادداشت‌های کشتی'},
+warpPh:{en:'Sector #',es:'Sector #',fa:'شمارهٔ بخش'},
+go:{en:'Go',es:'Ir',fa:'برو'},
+notAdj:{en:"You can't sail there from here. Pick a glowing sector.",es:'No puedes navegar allí desde aquí. Elige un sector que brilla.',fa:'از اینجا نمی‌توانید آنجا بروید. یک بخش روشن را انتخاب کنید.'},
+arrived:{en:'You sail to {p}.',es:'Navegas a {p}.',fa:'شما به {p} سفر کردید.'},
+r_home:{en:'Your home port. Safe trading. The Crown takes a 10% tax, but you earn Crown Favor for every colonial good you bring home.',es:'Tu puerto de origen. Comercio seguro. La Corona cobra un impuesto del 10%, pero ganas Favor real por cada producto colonial que traes.',fa:'بندر وطن شما. تجارت امن است. پادشاه ۱۰٪ مالیه می‌گیرد، اما برای هر کالای مستعمره که به وطن می‌آورید، لطف پادشاه به دست می‌آورید.'},
+r_own:{en:"Your country's colony. Safe trading and better prices.",es:'Una colonia de tu país. Comercio seguro y mejores precios.',fa:'مستعمرهٔ کشور شما. تجارت امن و قیمت‌های بهتر.'},
+r_tariff:{en:"A rival country's capital. You may trade, but they charge a 25% tariff (tax) on what you sell.",es:'La capital de un país rival. Puedes comerciar, pero cobran un arancel (impuesto) del 25% sobre lo que vendes.',fa:'پایتخت یک کشور رقیب. می‌توانید تجارت کنید، اما ۲۵٪ تعرفه (مالیه) بر چیزی که می‌فروشید می‌گیرند.'},
+r_smug:{en:"A rival country's colony. Under mercantilism, colonies may trade only with their own home country. Trading here is SMUGGLING. 1 in 4 deals gets caught!",es:'Una colonia de un país rival. Bajo el mercantilismo, las colonias solo pueden comerciar con su propio país. Comerciar aquí es CONTRABANDO. ¡1 de cada 4 tratos es descubierto!',fa:'مستعمرهٔ یک کشور رقیب. در مرکانتیلیزم، مستعمره‌ها فقط با کشور اصلی خود تجارت می‌کنند. تجارت اینجا قاچاق است. از هر ۴ معامله، ۱ گیر می‌آید!'},
+r_ottoman:{en:'Ottoman port. The Sultan taxes trade: you get 20% less when you sell and pay 20% more when you buy.',es:'Puerto otomano. El sultán cobra impuestos: recibes 20% menos al vender y pagas 20% más al comprar.',fa:'بندر عثمانی. سلطان از تجارت مالیه می‌گیرد: وقت فروش ۲۰٪ کمتر می‌گیرید و وقت خرید ۲۰٪ بیشتر می‌پردازید.'},
+r_ming:{en:'Chinese port. China sells silk and porcelain, but buys only Silver & Gold.',es:'Puerto chino. China vende seda y porcelana, pero solo compra plata y oro.',fa:'بندر چینی. چین ابریشم و ظروف چینی می‌فروشد، اما فقط نقره و طلا می‌خرد.'},
+r_japan:{en:'Japan is closed! Only Dutch ships may trade here. Your ship is turned away.',es:'¡Japón está cerrado! Solo los barcos neerlandeses pueden comerciar aquí. Tu barco es rechazado.',fa:'جاپان بسته است! فقط کشتی‌های هالندی اینجا تجارت می‌کنند. کشتی شما رد شد.'},
+r_japanok:{en:'Japan is closed to most foreigners, but as a Dutch captain you may trade at Dejima.',es:'Japón está cerrado a casi todos los extranjeros, pero como capitán neerlandés puedes comerciar en Dejima.',fa:'جاپان به روی بیشتر خارجی‌ها بسته است، اما شما به عنوان کپتان هالندی می‌توانید در دجیما تجارت کنید.'},
+r_local:{en:'A local port. Anyone may trade here.',es:'Un puerto local. Cualquiera puede comerciar aquí.',fa:'یک بندر محلی. هر کسی می‌تواند اینجا تجارت کند.'},
+r_site:{en:'Colony site. No European country has a colony here yet.',es:'Lugar para colonia. Ningún país europeo tiene una colonia aquí todavía.',fa:'جای مستعمره. هنوز هیچ کشور اروپایی اینجا مستعمره ندارد.'},
+buy:{en:'Buy',es:'Comprar',fa:'خریدن'},
+sell:{en:'Sell',es:'Vender',fa:'فروختن'},
+max:{en:'Max',es:'Máx',fa:'همه'},
+have:{en:'You have',es:'Tienes',fa:'شما دارید'},
+price:{en:'Price',es:'Precio',fa:'قیمت'},
+stock:{en:'Port has',es:'El puerto tiene',fa:'بندر دارد'},
+wants:{en:'Port wants',es:'El puerto quiere',fa:'بندر می‌خواهد'},
+noMarket:{en:'No one to trade with here yet.',es:'Aquí todavía no hay con quién comerciar.',fa:'اینجا هنوز کسی برای تجارت نیست.'},
+close:{en:'Close',es:'Cerrar',fa:'بستن'},
+bought:{en:'Bought {q} {c} for {g} ducats.',es:'Compraste {q} de {c} por {g} ducados.',fa:'{q} {c} را به {g} دوکات خریدید.'},
+sold:{en:'Sold {q} {c} for {g} ducats (profit: {p}).',es:'Vendiste {q} de {c} por {g} ducados (ganancia: {p}).',fa:'{q} {c} را به {g} دوکات فروختید (فایده: {p}).'},
+caught:{en:'CAUGHT SMUGGLING! Colonial officers fine you {f} ducats{x}. Mercantilism meant colonies could trade only with their home country.',es:'¡ATRAPADO HACIENDO CONTRABANDO! Los oficiales coloniales te multan con {f} ducados{x}. El mercantilismo significaba que las colonias solo podían comerciar con su propio país.',fa:'در حال قاچاق گیر آمدید! مأموران مستعمره شما را {f} دوکات جریمه کردند{x}. در مرکانتیلیزم، مستعمره‌ها فقط می‌توانستند با کشور اصلی خود تجارت کنند.'},
+seized:{en:' and take your goods',es:' y se llevan tu mercancía',fa:' و کالای شما را گرفتند'},
+noGold:{en:'Not enough ducats.',es:'No tienes suficientes ducados.',fa:'دوکات کافی ندارید.'},
+noRoom:{en:'No room in your cargo hold.',es:'No hay espacio en tu bodega.',fa:'در بارخانهٔ کشتی جای نیست.'},
+noneToSell:{en:'You have none to sell.',es:'No tienes nada para vender.',fa:'چیزی برای فروش ندارید.'},
+portFull:{en:"The port doesn't want more right now. Come back later.",es:'El puerto no quiere más por ahora. Vuelve más tarde.',fa:'بندر فعلاً بیشتر نمی‌خواهد. بعداً برگردید.'},
+soldOut:{en:'Sold out. Come back later.',es:'Agotado. Vuelve más tarde.',fa:'تمام شده. بعداً برگردید.'},
+yardT:{en:'Royal Shipyard',es:'Astillero real',fa:'کشتی‌سازی شاهی'},
+yardOnly:{en:'The shipyard is only at your home port.',es:'El astillero solo está en tu puerto de origen.',fa:'کشتی‌سازی فقط در بندر وطن شماست.'},
+holdsW:{en:'cargo spaces',es:'espacios de carga',fa:'جای بار'},
+buyFor:{en:'Buy for {g}',es:'Comprar por {g}',fa:'خریدن به {g}'},
+yours:{en:'Your ship',es:'Tu barco',fa:'کشتی شما'},
+canBuy:{en:'Buy 1 cannon (120)',es:'Comprar 1 cañón (120)',fa:'خریدن ۱ توپ (۱۲۰)'},
+canMax:{en:'Your ship carries the most cannons it can.',es:'Tu barco ya lleva el máximo de cañones.',fa:'کشتی شما بیشتر توپ گرفته نمی‌تواند.'},
+shipNote:{en:'Bigger ships carry more cargo and more cannons, but they are slower when running from privateers.',es:'Los barcos grandes llevan más carga y más cañones, pero son más lentos al huir de los corsarios.',fa:'کشتی‌های بزرگ‌تر بار و توپ بیشتر می‌برند، اما وقت فرار از دزدان بحری آهسته‌ترند.'},
+newShip:{en:'You now sail a {s}!',es:'¡Ahora navegas en una {s}!',fa:'حالا شما یک {s} دارید!'},
+colT:{en:'Found a colony',es:'Fundar una colonia',fa:'ساختن مستعمره'},
+colX:{en:'Pay 1,200 ducats to start a colony for {n}. Every turn it pays you {i} ducats, and you get safe trading and better prices here. Remember who already lived here.',es:'Paga 1,200 ducados para fundar una colonia para {n}. Cada turno te paga {i} ducados, y aquí tendrás comercio seguro y mejores precios. Recuerda quién ya vivía aquí.',fa:'۱۲۰۰ دوکات بپردازید تا برای {n} یک مستعمره بسازید. هر نوبت {i} دوکات به شما می‌دهد و اینجا تجارت امن و قیمت بهتر دارید. به یاد داشته باشید چه کسانی از قبل اینجا زندگی می‌کردند.'},
+colDo:{en:'Found colony (1,200)',es:'Fundar colonia (1,200)',fa:'ساختن مستعمره (۱۲۰۰)'},
+colDone:{en:'You founded a colony at {p}! It now flies the flag of {n}.',es:'¡Fundaste una colonia en {p}! Ahora tiene la bandera de {n}.',fa:'شما در {p} مستعمره ساختید! حالا بیرق {n} آنجاست.'},
+colNo:{en:'You can only found a colony at a colony site (marked with a dashed ring on the map).',es:'Solo puedes fundar una colonia en un lugar para colonia (marcado con un anillo punteado en el mapa).',fa:'فقط در جای مستعمره (با حلقهٔ نقطه‌دار روی نقشه) می‌توانید مستعمره بسازید.'},
+pirT:{en:'PRIVATEER!',es:'¡CORSARIO!',fa:'دزد بحری!'},
+pirX:{en:'A privateer flying the flag of {f} is chasing you! Privateers were sea raiders with permission from a ruler to attack enemy ships. Their strength: {s}. Your cannons: {c}.',es:'¡Un corsario con la bandera de {f} te persigue! Los corsarios eran atacantes del mar con permiso de un gobernante para atacar barcos enemigos. Su fuerza: {s}. Tus cañones: {c}.',fa:'یک دزد بحری با بیرق {f} شما را دنبال می‌کند! پرایویتیرها حمله‌کنندگان بحری بودند که از یک حاکم اجازهٔ حمله به کشتی‌های دشمن داشتند. قوت آن‌ها: {s}. توپ‌های شما: {c}.'},
+fight:{en:'Fight',es:'Pelear',fa:'جنگیدن'},
+flee:{en:'Try to escape',es:'Intentar escapar',fa:'کوشش برای فرار'},
+pay:{en:'Pay them off ({g})',es:'Pagarles ({g})',fa:'پول دادن ({g})'},
+won:{en:'Victory! You drive them off and take {g} ducats.',es:'¡Victoria! Los ahuyentas y tomas {g} ducados.',fa:'پیروزی! آن‌ها را فراری دادید و {g} دوکات گرفتید.'},
+lost:{en:'Defeat. They take half your cargo{x}.',es:'Derrota. Se llevan la mitad de tu carga{x}.',fa:'شکست. آن‌ها نیم بار شما را گرفتند{x}.'},
+lostCan:{en:' and a cannon',es:' y un cañón',fa:' و یک توپ'},
+escaped:{en:'You escaped!',es:'¡Escapaste!',fa:'فرار کردید!'},
+escFail:{en:'They caught you and took some of your cargo.',es:'Te alcanzaron y se llevaron parte de tu carga.',fa:'شما را گرفتند و بخشی از بار شما را بردند.'},
+paid:{en:'You paid {g} ducats. They sail away.',es:'Pagaste {g} ducados. Se van.',fa:'شما {g} دوکات دادید. آن‌ها رفتند.'},
+stormT:{en:'STORM!',es:'¡TORMENTA!',fa:'طوفان!'},
+stormX:{en:'A storm hits. You lose 1 extra turn waiting for calm seas.',es:'Llega una tormenta. Pierdes 1 turno extra esperando que se calme el mar.',fa:'طوفان آمد. یک نوبت اضافی را برای آرام شدن بحر از دست می‌دهید.'},
+ok:{en:'OK',es:'OK',fa:'خوب'},
+cardTag:{en:'HISTORY CARD',es:'TARJETA DE HISTORIA',fa:'کارت تاریخ'},
+cardQ:{en:'Answer to earn 150 ducats:',es:'Responde y gana 150 ducados:',fa:'جواب بدهید و ۱۵۰ دوکات بگیرید:'},
+right:{en:'Correct! +150 ducats and +5 Crown Favor.',es:'¡Correcto! +150 ducados y +5 de Favor real.',fa:'درست! +۱۵۰ دوکات و +۵ لطف پادشاه.'},
+wrong:{en:'Not quite. The answer is: {a}',es:'No exactamente. La respuesta es: {a}',fa:'نه کاملاً. جواب درست: {a}'},
+cardsT:{en:'Your history cards',es:'Tus tarjetas de historia',fa:'کارت‌های تاریخ شما'},
+cardsNone:{en:'Visit ports to collect history cards.',es:'Visita puertos para reunir tarjetas de historia.',fa:'برای جمع کردن کارت‌های تاریخ به بندرها بروید.'},
+cardsCount:{en:'{n} of {t} cards found. {r} answered correctly.',es:'{n} de {t} tarjetas encontradas. {r} respondidas bien.',fa:'{n} از {t} کارت پیدا شد. {r} جواب درست.'},
+low:{en:'Only {t} turns left! Sell your cargo before the voyage ends.',es:'¡Solo quedan {t} turnos! Vende tu carga antes de que termine el viaje.',fa:'فقط {t} نوبت باقی است! پیش از پایان سفر بار خود را بفروشید.'},
+endAsk:{en:"End your voyage now and write your Captain's Log?",es:'¿Terminar tu viaje ahora y escribir tu bitácora del capitán?',fa:'آیا می‌خواهید سفر را تمام کنید و دفتر یادداشت کپتان را بنویسید؟'},
+yesEnd:{en:'Yes, end it',es:'Sí, terminar',fa:'بلی، تمام کن'},
+keep:{en:'Keep sailing',es:'Seguir navegando',fa:'به سفر ادامه بده'},
+outOfTurns:{en:'Your voyage is over. Time to write your Captain’s Log.',es:'Tu viaje terminó. Es hora de escribir tu bitácora del capitán.',fa:'سفر شما تمام شد. وقت نوشتن دفتر یادداشت کپتان است.'},
+endT:{en:"Captain's Log",es:'Bitácora del capitán',fa:'دفتر یادداشت کپتان'},
+score:{en:'Final score',es:'Puntaje final',fa:'نمرهٔ نهایی'},
+rank:{en:'Rank',es:'Rango',fa:'رتبه'},
+ranks:{en:['Deckhand','Merchant','Captain','Admiral','Merchant Prince'],es:['Grumete','Mercader','Capitán','Almirante','Príncipe mercader'],fa:['کارگر عرشه','تاجر','کپتان','امیرالبحر','شهزادهٔ تاجران']},
+sQuiz:{en:'History questions right',es:'Preguntas de historia correctas',fa:'سؤال‌های تاریخ درست'},
+sCaught:{en:'Times caught smuggling',es:'Veces atrapado con contrabando',fa:'دفعات گیر آمدن در قاچاق'},
+sWon:{en:'Privateer battles won',es:'Batallas contra corsarios ganadas',fa:'جنگ‌های بُرده با دزدان بحری'},
+sTax:{en:'Taxes and tariffs paid',es:'Impuestos y aranceles pagados',fa:'مالیه و تعرفهٔ پرداخت‌شده'},
+sBest:{en:'Best trade',es:'Mejor negocio',fa:'بهترین معامله'},
+sVisited:{en:'Ports visited',es:'Puertos visitados',fa:'بندرهای دیده‌شده'},
+bestFmt:{en:'{c}: bought at {a}, sold at {b}. Profit: {p} ducats',es:'{c}: comprado en {a}, vendido en {b}. Ganancia: {p} ducados',fa:'{c}: از {a} خریده، در {b} فروخته. فایده: {p} دوکات'},
+noneYet:{en:'none yet',es:'ninguno todavía',fa:'هنوز هیچ'},
+reflectHd:{en:'Write 2–3 sentences for each question. Use the sentence starter if it helps.',es:'Escribe 2 o 3 oraciones para cada pregunta. Usa el inicio de oración si te ayuda.',fa:'برای هر سؤال ۲ تا ۳ جمله بنویسید. اگر کمک می‌کند، از آغاز جمله استفاده کنید.'},
+copy:{en:"Copy my Captain's Log",es:'Copiar mi bitácora',fa:'کاپی دفتر یادداشت'},
+copied:{en:'Copied! Now paste it into the Canvas assignment.',es:'¡Copiado! Ahora pégalo en la tarea de Canvas.',fa:'کاپی شد! حالا آن را در وظیفهٔ کانواس بچسبانید.'},
+dl:{en:'Download (.txt)',es:'Descargar (.txt)',fa:'دانلود (.txt)'},
+print:{en:'Print / Save as PDF',es:'Imprimir / Guardar como PDF',fa:'چاپ / ذخیره به PDF'},
+again:{en:'New voyage',es:'Nuevo viaje',fa:'سفر نو'},
+againAsk:{en:'Start over? Your Captain’s Log will be erased. Copy it first!',es:'¿Empezar de nuevo? Tu bitácora se borrará. ¡Cópiala primero!',fa:'از نو شروع شود؟ دفتر یادداشت شما پاک می‌شود. اول آن را کاپی کنید!'},
+needWrite:{en:'Answer all four questions first (at least one full sentence each).',es:'Responde las cuatro preguntas primero (al menos una oración completa cada una).',fa:'اول به هر چهار سؤال جواب بدهید (برای هر کدام دست کم یک جملهٔ کامل).'},
+turnIn:{en:'To turn in: copy your log and paste it into the Canvas assignment, or upload the .txt file.',es:'Para entregar: copia tu bitácora y pégala en la tarea de Canvas, o sube el archivo .txt.',fa:'برای سپردن: دفتر یادداشت را کاپی کنید و در وظیفهٔ کانواس بچسبانید، یا فایل .txt را بار کنید.'},
+legend:{en:['Yours (safe)','Rival colony (smuggling)','Rival capital (tariff)','Asian empire','Local ruler','Colony site','Open sea'],
+ es:['Tuyo (seguro)','Colonia rival (contrabando)','Capital rival (arancel)','Imperio asiático','Gobernante local','Lugar para colonia','Mar abierto'],
+ fa:['از شما (امن)','مستعمرهٔ رقیب (قاچاق)','پایتخت رقیب (تعرفه)','امپراتوری آسیایی','حاکم محلی','جای مستعمره','بحر آزاد']},
+mapTip:{en:'Click a glowing sector to sail there. Each move uses 1 turn.',es:'Haz clic en un sector que brilla para navegar allí. Cada movimiento usa 1 turno.',fa:'روی یک بخش روشن کلیک کنید تا آنجا بروید. هر حرکت ۱ نوبت می‌گیرد.'},
+helpT:{en:'How to play',es:'Cómo jugar',fa:'طرز بازی'},
+help:{en:['Goal: become the richest, most respected captain in 75 turns.','Sailing to a new sector uses 1 turn. Click a glowing sector on the map, a "Sail to" button, or type a sector number.','Buy goods where they are cheap. Sell them where they are expensive. Your cargo space is limited.','Follow the Crown’s rules (mercantilism). Your home port and your own colonies are safe. Trading in a rival’s colony is smuggling, and you might get caught.','The Asian empires make their own rules: the Ottomans tax you, China buys only silver, and Japan lets in only the Dutch.','Read each history card and answer the question for bonus ducats.','At your home port, buy a bigger ship and cannons. Watch out for privateers at sea.','Your score = ducats + colonies + Crown Favor. When the voyage ends, write your Captain’s Log and turn it in.'],
+ es:['Meta: conviértete en el capitán más rico y respetado en 75 turnos.','Navegar a un sector nuevo usa 1 turno. Haz clic en un sector que brilla en el mapa, en un botón "Navegar a", o escribe el número del sector.','Compra mercancías donde son baratas. Véndelas donde son caras. Tu espacio de carga es limitado.','Sigue las reglas de la Corona (mercantilismo). Tu puerto de origen y tus propias colonias son seguros. Comerciar en la colonia de un rival es contrabando, y te pueden atrapar.','Los imperios asiáticos tienen sus propias reglas: los otomanos cobran impuestos, China solo compra plata y Japón solo deja entrar a los neerlandeses.','Lee cada tarjeta de historia y responde la pregunta para ganar ducados extra.','En tu puerto de origen, compra un barco más grande y cañones. Cuidado con los corsarios en el mar.','Tu puntaje = ducados + colonias + Favor real. Cuando termine el viaje, escribe tu bitácora del capitán y entrégala.'],
+ fa:['هدف: در ۷۵ نوبت ثروتمندترین و محترم‌ترین کپتان شوید.','سفر به یک بخش نو ۱ نوبت می‌گیرد. روی یک بخش روشن در نقشه یا دکمهٔ «سفر به» کلیک کنید، یا شمارهٔ بخش را بنویسید.','کالا را جایی بخرید که ارزان است. جایی بفروشید که قیمت است. جای بار شما محدود است.','قانون‌های پادشاه (مرکانتیلیزم) را رعایت کنید. بندر وطن و مستعمره‌های خود شما امن است. تجارت در مستعمرهٔ رقیب قاچاق است و ممکن است گیر بیایید.','امپراتوری‌های آسیا قانون خود را دارند: عثمانی‌ها مالیه می‌گیرند، چین فقط نقره می‌خرد و جاپان فقط هالندی‌ها را راه می‌دهد.','هر کارت تاریخ را بخوانید و به سؤال آن جواب بدهید تا دوکات اضافی بگیرید.','در بندر وطن، کشتی بزرگ‌تر و توپ بخرید. در بحر از دزدان بحری بترسید.','نمرهٔ شما = دوکات + مستعمره‌ها + لطف پادشاه. وقتی سفر تمام شد، دفتر یادداشت کپتان را بنویسید و بسپارید.']},
+R:[
+ {q:{en:'Which trade route made you the most money? Why did it pay so well?',es:'¿Qué ruta comercial te dio más dinero? ¿Por qué pagaba tan bien?',fa:'کدام راه تجارت برای شما بیشترین پول را آورد؟ چرا این‌قدر فایده داشت؟'},
+  s:{en:'The route from ___ to ___ made the most money because…',es:'La ruta de ___ a ___ dio más dinero porque…',fa:'راه از ___ تا ___ بیشترین پول را آورد، چون…'}},
+ {q:{en:"How did mercantilism (the Crown's rules) change the way you traded?",es:'¿Cómo cambió el mercantilismo (las reglas de la Corona) tu forma de comerciar?',fa:'مرکانتیلیزم (قانون‌های پادشاه) طرز تجارت شما را چطور تغییر داد؟'},
+  s:{en:'Mercantilism changed my trading because…',es:'El mercantilismo cambió mi forma de comerciar porque…',fa:'مرکانتیلیزم تجارت مرا تغییر داد، چون…'}},
+ {q:{en:'Pick one Asian empire you met (Ottoman, Safavid, Mughal, Ming China or Tokugawa Japan). How did it control trade with Europeans?',es:'Elige un imperio asiático que encontraste (otomano, safávida, mogol, China Ming o Japón Tokugawa). ¿Cómo controlaba el comercio con los europeos?',fa:'یک امپراتوری آسیایی را که دیدید انتخاب کنید (عثمانی، صفوی، مغل، چین مینگ یا جاپان توکوگاوا). این امپراتوری تجارت با اروپایی‌ها را چطور کنترول می‌کرد؟'},
+  s:{en:'The ___ Empire controlled trade by…',es:'El Imperio ___ controlaba el comercio…',fa:'امپراتوری ___ تجارت را این‌طور کنترول می‌کرد…'}},
+ {q:{en:'This trade made some Europeans rich. Who paid the price for it? Give one example from the game.',es:'Este comercio hizo ricos a algunos europeos. ¿Quién pagó el precio? Da un ejemplo del juego.',fa:'این تجارت بعضی اروپایی‌ها را ثروتمند کرد. چه کسانی بهای آن را پرداختند؟ یک مثال از بازی بدهید.'},
+  s:{en:'One group who paid the price was ___ because…',es:'Un grupo que pagó el precio fue ___ porque…',fa:'یک گروهی که بهای آن را پرداخت ___ بود، چون…'}}
+]
+};
+const SHIPS=[
+ {n:{en:'Caravel',es:'Carabela',fa:'کاراول'},holds:25,can:4,cost:0,flee:0.6},
+ {n:{en:'Carrack',es:'Carraca',fa:'کراک'},holds:50,can:8,cost:1500,flee:0.5},
+ {n:{en:'Galleon',es:'Galeón',fa:'گالیون'},holds:80,can:12,cost:4000,flee:0.4}
+];
+/* ================= GAME ENGINE ================= */
+const MAXT=75, STK=60, COLONY_COST=1200, CARD_GOLD=150, SAVE='tw1500_save_v1';
+let LANG='en', S=null, modalFn=null, muted=false, pickNation=null;
+const $=id=>document.getElementById(id);
+const L=o=>o?(o[LANG]!==undefined?o[LANG]:o.en):'';
+const t=(k,v)=>{let s=L(T[k]);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rnd(a,b+1));
+
+/* ---------- sound ---------- */
+let AC=null;
+function tone(f1,f2,dur,type,vol){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f2||f1,AC.currentTime+dur);
+ g.gain.setValueAtTime(vol||0.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);}catch(e){}}
+const SND={move:()=>tone(220,90,0.35,'triangle',0.07),coin:()=>{tone(900,1300,0.08,'square',0.04);setTimeout(()=>tone(1300,1700,0.1,'square',0.04),70)},
+ alarm:()=>{tone(700,400,0.25,'sawtooth',0.06);setTimeout(()=>tone(700,400,0.25,'sawtooth',0.06),280)},good:()=>{tone(523,523,0.1);setTimeout(()=>tone(784,784,0.18),100)},
+ bad:()=>tone(200,120,0.3,'sawtooth',0.06),click:()=>tone(600,800,0.05,'sine',0.04)};
+
+/* ---------- save ---------- */
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));}catch(e){}}
+function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVE)||'null');return d&&d.v===1?d:null;}catch(e){return null;}}
+function clearSave(){try{localStorage.removeItem(SAVE);}catch(e){}}
+
+/* ---------- state ---------- */
+function newGame(name,nation){
+ const N=NATIONS[nation];
+ S={v:1,name,nation,gold:N.cash,turns:MAXT,sector:N.home,ship:0,cannons:N.can,favor:0,
+  cargo:{},cost:{},from:{},own:{},visited:{},seen:{},quiz:{},ord:{},market:{},jit:{},
+  stats:{tax:0,caught:0,won:0,best:null,profit:0},log:[],refl:['','','',''],ended:false,lowWarned:false};
+ COMM.forEach(c=>{S.cargo[c]=0;S.cost[c]=0;});
+ Object.values(SEC).forEach(s=>{S.market[s.id]={};S.jit[s.id]={};COMM.forEach(c=>{S.market[s.id][c]=STK;S.jit[s.id][c]=rnd(0.9,1.1);});});
+ S.visited[S.sector]=1;
+}
+const owner=s=>S.own[s.id]||s.o;
+const isColonyMine=s=>!!S.own[s.id];
+function mkt(s){if(s.sea)return null;if(s.site&&isColonyMine(s))return{s:s.site.s,b:s.site.b};return{s:s.s,b:s.b};}
+function used(){return COMM.reduce((a,c)=>a+S.cargo[c],0);}
+function holds(){return SHIPS[S.ship].holds;}
+
+function rule(s){
+ const o=owner(s),me=S.nation;
+ if(s.sea)return{none:1};
+ if(o==='tokugawa'&&me!=='dutch')return{closed:1,msg:'r_japan',cls:'r'};
+ const r={sm:1,bm:1,msg:'r_local',cls:'n'};
+ if(o===me){if(s.home===me){r.sm=0.9;r.home=1;r.msg='r_home';}else{r.sm=1.05;r.bm=0.95;r.msg='r_own';}r.cls='g';}
+ else if(EURO.includes(o)){if(s.home){r.sm=0.75;r.tariff=1;r.msg='r_tariff';r.cls='y';}else{r.smug=1;r.msg='r_smug';r.cls='r';}}
+ else if(o==='ottoman'){r.sm=0.8;r.bm=1.2;r.tariff=1;r.msg='r_ottoman';r.cls='y';}
+ else if(o==='ming'){r.msg='r_ming';r.cls='y';}
+ else if(o==='tokugawa'){r.msg='r_japanok';r.cls='g';}
+ else if(s.site){r.msg='r_site';r.cls='n';}
+ return r;
+}
+function pBuy(s,c){const m=mkt(s),r=rule(s);return Math.max(1,Math.round(m.s[c]*S.jit[s.id][c]*(1+0.6*(1-S.market[s.id][c]/STK))*r.bm));}
+function pSell(s,c){const m=mkt(s),r=rule(s);return Math.max(1,Math.round(m.b[c]*S.jit[s.id][c]*(0.4+0.6*S.market[s.id][c]/STK)*r.sm));}
+
+function lg(k,v,c){const e={k,v:v||{},c:c||''};S.log.unshift(e);if(S.log.length>40)S.log.length=40;return e;}
+function rv(v){if(v&&typeof v==='object'){if(v.sec)return '<b>'+esc(L(SEC[v.sec].n))+'</b>';if(v.com)return L(CN[v.com]);if(v.nat)return L(NATIONS[v.nat].n);if(v.ship!==undefined)return L(SHIPS[v.ship].n);if(v.key)return t(v.key);return '';}return v;}
+function E(e){if(!e)return '';if(typeof e==='string')return e;if(e.k==='_card')return '<span class="'+(e.v.ok?'g':'y')+'">'+(e.v.ok?'✔ ':'✘ ')+esc(L(CARDS[e.v.card].t))+'</span>';const o={};for(const k in e.v)o[k]=rv(e.v[k]);return '<span class="'+e.c+'">'+t(e.k,o)+'</span>';}
+
+/* ---------- turn tick ---------- */
+function tick(){
+ Object.values(SEC).forEach(s=>COMM.forEach(c=>{S.market[s.id][c]=Math.min(STK,S.market[s.id][c]+4);if(Math.random()<0.35)S.jit[s.id][c]=rnd(0.88,1.12);}));
+ Object.keys(S.own).forEach(id=>{S.gold+=SEC[id].site.income;});
+}
+
+/* ---------- movement ---------- */
+function moveTo(id){
+ id=+id;if(!SEC[id]||S.ended)return;
+ if(!SEC[S.sector].links.includes(id)){lg('notAdj',0,'r');render();return;}
+ if(S.turns<=0)return;
+ S.turns--;S.sector=id;tick();SND.move();
+ const s=SEC[id];S.visited[id]=1;
+ lg('arrived',{p:{sec:id}});
+ if(S.turns<=10&&!S.lowWarned&&S.turns>0){S.lowWarned=true;lg('low',{t:S.turns},'y');}
+ save();render();
+ /* events, then history card */
+ const atHome=s.home===S.nation;
+ const pirChance=s.sea?0.16:(atHome?0:0.05);
+ const r=Math.random();
+ if(r<pirChance&&S.turns>0)return pirate(()=>arrive(s));
+ if(s.sea&&r<pirChance+0.06&&S.turns>1)return storm(()=>arrive(s));
+ arrive(s);
+}
+function arrive(s){
+ if(s.card&&!S.seen[s.card]){S.seen[s.card]=1;save();return showCard(s.card);}
+ checkEnd();
+}
+
+/* ---------- events ---------- */
+function pirate(next){
+ SND.alarm();
+ const rivals=EURO.filter(n=>n!==S.nation);
+ const flag=rivals[ri(0,rivals.length-1)];
+ const str=ri(1,6)+Math.floor((MAXT-S.turns)/20);
+ const toll=Math.max(50,Math.round(S.gold*0.1));
+ let result=null;
+ modalFn=()=>{
+  let h='<div class="tag r">⚔ '+t('pirT')+'</div><h2>'+t('pirT')+'</h2><p>'+t('pirX',{f:L(OWN[flag]),s:'<b class="r">'+str+'</b>',c:'<b class="g">'+S.cannons+'</b>'})+'</p>';
+  if(!result){h+='<div class="opts"><button class="warn" data-a="fight">⚔ '+t('fight')+'</button><button data-a="flee">⛵ '+t('flee')+'</button><button data-a="pay">💰 '+t('pay',{g:fmt(Math.min(toll,S.gold))})+'</button></div>';}
+  else{h+='<p class="msg">'+E(result)+'</p><button class="pri" data-a="done">'+t('ok')+'</button>';}
+  return h;};
+ openModal(e=>{
+  const a=e.target.closest('button')&&e.target.closest('button').dataset.a;if(!a)return;
+  if(a==='done'){closeModal();return next();}
+  if(a==='fight'){const pow=S.cannons+ri(0,4)+S.ship;
+   if(pow>=str){const g=ri(80,250)+str*20;S.gold+=g;S.stats.won++;SND.good();result=lg('won',{g:fmt(g)},'g');}
+   else{const lc=S.cannons>0;loseCargo(0.5);if(lc)S.cannons--;SND.bad();result=lg('lost',{x:lc?{key:'lostCan'}:''},'r');}}
+  if(a==='flee'){if(Math.random()<SHIPS[S.ship].flee){SND.good();result=lg('escaped',0,'g');}
+   else{loseCargo(0.3);SND.bad();result=lg('escFail',0,'r');}}
+  if(a==='pay'){const g=Math.min(toll,S.gold);S.gold-=g;result=lg('paid',{g:fmt(g)},'y');}
+  save();render();refreshModal();
+ });
+}
+function loseCargo(f){COMM.forEach(c=>{const q=Math.ceil(S.cargo[c]*f);if(q>0){const avg=S.cost[c]/S.cargo[c];S.cost[c]-=avg*q;S.cargo[c]-=q;}});}
+function storm(next){
+ SND.bad();S.turns=Math.max(0,S.turns-1);tick();lg('stormX',0,'y');save();render();
+ modalFn=()=>'<div class="tag y">🌊</div><h2>'+t('stormT')+'</h2><p>'+t('stormX')+'</p><button class="pri" data-a="ok">'+t('ok')+'</button>';
+ openModal(e=>{if(e.target.closest('[data-a="ok"]')){closeModal();next();}});
+}
+
+/* ---------- history cards ---------- */
+function order(id){if(!S.ord[id]){const a=[0,1,2];for(let i=2;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}S.ord[id]=a;}return S.ord[id];}
+function showCard(id,review){
+ const C=CARDS[id];order(id);
+ modalFn=()=>{
+  const ans=S.quiz[id];
+  let h='<div class="tag">📜 '+t('cardTag')+'</div><h2>'+esc(L(C.t))+'</h2><p>'+esc(L(C.x))+'</p><p><b class="c">'+(ans?'':t('cardQ')+' ')+'</b><b>'+esc(L(C.q))+'</b></p><div class="opts">';
+  S.ord[id].forEach(i=>{let cls='';if(ans){if(i===0)cls='right';else if(i===ans.pick)cls='wrongc';}
+   h+='<button data-i="'+i+'" class="'+cls+'" '+(ans?'disabled':'')+'>'+esc(L(C.a[i]))+'</button>';});
+  h+='</div>';
+  if(ans)h+='<p class="msg '+(ans.ok?'g':'y')+'">'+(ans.ok?t('right'):t('wrong',{a:esc(L(C.a[0]))}))+'</p><button class="pri" data-a="close">'+t('continue')+'</button>';
+  return h;};
+ openModal(e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='close'){closeModal();if(review)return showCards();return checkEnd();}
+  if(b.dataset.i!==undefined&&!S.quiz[id]){const i=+b.dataset.i,ok=i===0;S.quiz[id]={pick:i,ok};
+   if(ok){S.gold+=CARD_GOLD;S.favor+=5;SND.good();}else SND.bad();
+   lg('_card',{card:id,ok});save();render();refreshModal();}
+ });
+}
+T.continue={en:'Continue',es:'Continuar',fa:'ادامه'};
+function showCards(){
+ const ids=Object.keys(CARDS).filter(k=>S.seen[k]);
+ modalFn=()=>{
+  const r=ids.filter(k=>S.quiz[k]&&S.quiz[k].ok).length;
+  let h='<h2>📜 '+t('cardsT')+'</h2><p class="c">'+t('cardsCount',{n:ids.length,t:Object.keys(CARDS).length,r})+'</p>';
+  if(!ids.length)h+='<p>'+t('cardsNone')+'</p>';
+  h+='<div class="opts">'+ids.map(k=>'<button data-k="'+k+'">'+(S.quiz[k]?(S.quiz[k].ok?'✔ ':'✘ '):'• ')+esc(L(CARDS[k].t))+'</button>').join('')+'</div><button class="pri" data-a="close">'+t('close')+'</button>';
+  return h;};
+ openModal(e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='close')return closeModal();if(b.dataset.k)showCard(b.dataset.k,true);});
+}
+
+/* ---------- trading ---------- */
+let tradeMsg='';
+function showPort(){
+ const s=SEC[S.sector];tradeMsg='';
+ modalFn=()=>{
+  const r=rule(s),m=mkt(s);
+  let h='<div class="tag">⚓ '+t('sector')+' '+s.id+'</div><h2>'+esc(L(s.n))+'</h2><div class="rule '+r.cls+'">'+t(r.msg||'noPort')+'</div>';
+  if(r.closed||!m){return h+'<p></p><button class="pri" data-a="close">'+t('close')+'</button>';}
+  const rows=COMM.filter(c=>m.s[c]!==undefined||m.b[c]!==undefined);
+  if(!rows.length)h+='<p>'+t('noMarket')+'</p>';
+  else{
+   h+='<p class="k">'+t('gold')+': <b class="y">'+fmt(S.gold)+'</b> · '+t('holds')+': <b>'+used()+'/'+holds()+'</b></p><table class="mk"><tr><th></th><th>'+t('have')+'</th><th>'+t('buy')+'</th><th>'+t('sell')+'</th></tr>';
+   rows.forEach(c=>{
+    h+='<tr><td><span class="dot" style="background:'+CCOL[c]+'"></span><b>'+L(CN[c])+'</b><br><small class="k">'+L(CNOTE[c])+'</small></td><td>'+S.cargo[c]+'</td><td>';
+    if(m.s[c]!==undefined){const st=S.market[s.id][c];h+='<div>'+t('price')+': <b class="y">'+pBuy(s,c)+'</b> <small class="k">('+t('stock')+' '+st+')</small></div><div class="mkrow"><input type="number" min="1" id="qb_'+c+'" value="'+Math.max(0,maxBuy(s,c))+'"><button data-b="'+c+'">'+t('buy')+'</button></div>';}
+    else h+='<span class="k">–</span>';
+    h+='</td><td>';
+    if(m.b[c]!==undefined){const st=S.market[s.id][c];h+='<div>'+t('price')+': <b class="g">'+pSell(s,c)+'</b> <small class="k">('+t('wants')+' '+st+')</small></div><div class="mkrow"><input type="number" min="1" id="qs_'+c+'" value="'+Math.min(S.cargo[c],st)+'"><button data-s="'+c+'">'+t('sell')+'</button></div>';}
+    else h+='<span class="k">–</span>';
+    h+='</td></tr>';});
+   h+='</table>';}
+  h+='<div class="msg" id="tmsg">'+E(tradeMsg)+'</div><button class="pri" data-a="close">'+t('close')+'</button>';
+  return h;};
+ openModal(e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='close'){closeModal();return checkEnd();}
+  if(b.dataset.b){const q=parseInt(($('qb_'+b.dataset.b)||{}).value,10)||0;doBuy(s,b.dataset.b,q);}
+  if(b.dataset.s){const q=parseInt(($('qs_'+b.dataset.s)||{}).value,10)||0;doSell(s,b.dataset.s,q);}
+ });
+}
+function maxBuy(s,c){const p=pBuy(s,c);return Math.max(0,Math.min(S.market[s.id][c],holds()-used(),Math.floor(S.gold/p)));}
+function smuggleCheck(s,c,q,selling){
+ if(!rule(s).smug||Math.random()>=0.25)return false;
+ const f=Math.min(S.gold,Math.max(100,Math.round(S.gold*0.2)));S.gold-=f;S.stats.caught++;
+ if(selling){const avg=S.cost[c]/S.cargo[c];S.cost[c]-=avg*q;S.cargo[c]-=q;}
+ SND.alarm();tradeMsg=lg('caught',{f:fmt(f),x:selling?{key:'seized'}:''},'r');return true;
+}
+function doBuy(s,c,q){
+ const p=pBuy(s,c),st=S.market[s.id][c];
+ if(st<=0)tradeMsg={k:'soldOut',v:{},c:'r'};
+ else if(holds()-used()<=0)tradeMsg={k:'noRoom',v:{},c:'r'};
+ else if(S.gold<p)tradeMsg={k:'noGold',v:{},c:'r'};
+ else if(q<=0)return;
+ else{q=Math.min(q,st,holds()-used(),Math.floor(S.gold/p));
+  if(!smuggleCheck(s,c,q,false)){const g=p*q;S.gold-=g;S.cargo[c]+=q;S.cost[c]+=g;S.from[c]=s.id;S.market[s.id][c]-=q;
+   if(rule(s).bm>1)S.stats.tax+=Math.round(g-g/rule(s).bm);
+   SND.coin();tradeMsg=lg('bought',{q,c:{com:c},g:fmt(g)},'c');}}
+ save();render();refreshModal();
+}
+function doSell(s,c,q){
+ const p=pSell(s,c),st=S.market[s.id][c],r=rule(s);
+ if(S.cargo[c]<=0)tradeMsg={k:'noneToSell',v:{},c:'r'};
+ else if(st<=0)tradeMsg={k:'portFull',v:{},c:'r'};
+ else if(q<=0)return;
+ else{q=Math.min(q,S.cargo[c],st);
+  if(!smuggleCheck(s,c,q,true)){
+   const g=p*q,avg=S.cost[c]/S.cargo[c],profit=Math.round(g-avg*q);
+   S.cost[c]-=avg*q;S.cargo[c]-=q;S.gold+=g;S.market[s.id][c]-=q;S.stats.profit+=profit;
+   if(r.sm<1)S.stats.tax+=Math.round(g/r.sm-g);
+   if(r.home&&c!=='goods')S.favor+=q;
+   if(S.from[c]&&(!S.stats.best||profit>S.stats.best.p))S.stats.best={c,a:S.from[c],b:s.id,p:profit};
+   SND.coin();tradeMsg=lg('sold',{q,c:{com:c},g:fmt(g),p:fmt(profit)},'g');}}
+ save();render();refreshModal();
+}
+
+/* ---------- shipyard ---------- */
+function showYard(){
+ const s=SEC[S.sector];
+ modalFn=()=>{
+  let h='<div class="tag">🔨</div><h2>'+t('yardT')+'</h2>';
+  if(s.home!==S.nation)return h+'<p>'+t('yardOnly')+'</p><button class="pri" data-a="close">'+t('close')+'</button>';
+  h+='<p class="k">'+t('shipNote')+'</p><p>'+t('gold')+': <b class="y">'+fmt(S.gold)+'</b></p><div class="opts">';
+  SHIPS.forEach((sh,i)=>{h+='<button data-ship="'+i+'" '+(i<=S.ship||S.gold<sh.cost?'disabled':'')+'>⛵ <b>'+L(sh.n)+'</b>: '+sh.holds+' '+t('holdsW')+', '+sh.can+' '+t('cannons').toLowerCase()+' — '+(i===S.ship?t('yours'):(i<S.ship?'✔':t('buyFor',{g:fmt(sh.cost)})))+'</button>';});
+  const full=S.cannons>=SHIPS[S.ship].can;
+  h+='<button data-can="1" '+(full||S.gold<120?'disabled':'')+'>💣 '+t('canBuy')+' — '+t('cannons')+': '+S.cannons+'/'+SHIPS[S.ship].can+'</button></div>';
+  if(full)h+='<p class="k">'+t('canMax')+'</p>';
+  return h+'<button class="pri" data-a="close">'+t('close')+'</button>';};
+ openModal(e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.a==='close')return closeModal();
+  if(b.dataset.ship){const i=+b.dataset.ship;S.gold-=SHIPS[i].cost;S.ship=i;SND.good();lg('newShip',{s:{ship:i}},'g');}
+  if(b.dataset.can){S.gold-=120;S.cannons++;SND.coin();}
+  save();render();refreshModal();});
+}
+
+/* ---------- colonies ---------- */
+function showColony(){
+ const s=SEC[S.sector];
+ modalFn=()=>{
+  let h='<div class="tag">🏴</div><h2>'+t('colT')+'</h2>';
+  if(!s.site||isColonyMine(s))return h+'<p>'+t('colNo')+'</p><button class="pri" data-a="close">'+t('close')+'</button>';
+  h+='<p><b>'+esc(L(s.n))+'</b> · '+t('ruler')+': '+L(OWN[s.o])+'</p><p>'+t('colX',{n:L(NATIONS[S.nation].n),i:s.site.income})+'</p>';
+  h+='<div class="opts"><button class="pri" data-a="found" '+(S.gold<COLONY_COST?'disabled':'')+'>🏴 '+t('colDo')+'</button></div>';
+  if(S.gold<COLONY_COST)h+='<p class="r">'+t('noGold')+'</p>';
+  return h+'<button data-a="close">'+t('close')+'</button>';};
+ openModal(e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.a==='close')return closeModal();
+  if(b.dataset.a==='found'){S.gold-=COLONY_COST;S.own[s.id]=S.nation;SND.good();lg('colDone',{p:{sec:s.id},n:{nat:S.nation}},'g');save();render();closeModal();}});
+}
+
+/* ---------- modal ---------- */
+let modalHandler=null;
+function openModal(handler){modalHandler=handler;$('overlay').classList.add('on');refreshModal();}
+function refreshModal(){if(!modalFn)return;$('modal').innerHTML=modalFn();}
+function closeModal(){$('overlay').classList.remove('on');modalFn=null;modalHandler=null;render();}
+$('modal').addEventListener('click',e=>{if(modalHandler)modalHandler(e);});
+
+function checkEnd(){if(S&&S.turns<=0&&!S.ended&&!modalFn){
+ modalFn=()=>'<h2>⌛ '+t('endT')+'</h2><p>'+t('outOfTurns')+'</p><button class="pri" data-a="ok">'+t('continue')+'</button>';
+ openModal(e=>{if(e.target.closest('[data-a="ok"]')){closeModal();endGame();}});}}
+function askEnd(){
+ modalFn=()=>'<h2>'+t('cmdEnd')+'</h2><p>'+t('endAsk')+'</p><div class="opts"><button class="warn" data-a="y">'+t('yesEnd')+'</button><button data-a="n">'+t('keep')+'</button></div>';
+ openModal(e=>{const b=e.target.closest('button');if(!b)return;closeModal();if(b.dataset.a==='y')endGame();});
+}
+function showHelp(){
+ modalFn=()=>'<h2>❓ '+t('helpT')+'</h2><ol>'+L(T.help).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><button class="pri" data-a="close">'+t('close')+'</button>';
+ openModal(e=>{if(e.target.closest('[data-a="close"]'))closeModal();});
+}
+
+/* ---------- drawing ---------- */
+function nodeColor(s){
+ if(s.sea)return'#5d6f8f';
+ const o=owner(s);
+ if(o===S.nation)return'#3ddc84';
+ if(EURO.includes(o))return s.home?'#ffd75e':'#ff6b6b';
+ if(ASIAN.includes(o))return'#e08cff';
+ if(s.site)return'#ffffff';
+ return'#4fd1c5';
+}
+function drawMap(){
+ const cur=SEC[S.sector],adj=cur.links;
+ let h='<svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="map">';
+ LAND.forEach(p=>h+='<polygon class="land" points="'+p+'"/>');
+ REGIONS.forEach(([x,y,n])=>h+='<text class="region" x="'+x+'" y="'+y+'" text-anchor="middle">'+esc(L(n))+'</text>');
+ LINKS.forEach(([a,b])=>{const A=SEC[a],B=SEC[b];const on=(a===cur.id||b===cur.id)?' adj':'';
+  if(Math.abs(A.x-B.x)>500){const L1=A.x<B.x?A:B,R1=A.x<B.x?B:A;h+='<line class="edge'+on+'" x1="'+L1.x+'" y1="'+L1.y+'" x2="0" y2="'+(L1.y+10)+'"/><line class="edge'+on+'" x1="1000" y1="'+(R1.y-5)+'" x2="'+R1.x+'" y2="'+R1.y+'"/>';}
+  else h+='<line class="edge'+on+'" x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'"/>';});
+ Object.values(SEC).forEach(s=>{
+  const isCur=s.id===cur.id,isAdj=adj.includes(s.id),col=nodeColor(s),r=s.sea?5:7;
+  let dx=10,dy=4,anc='start';
+  if(s.lab==='l'){dx=-10;anc='end';}if(s.lab==='t'){dx=0;dy=-12;anc='middle';}if(s.lab==='b'){dx=0;dy=20;anc='middle';}
+  h+='<g class="node'+(isCur?' cur':'')+(isAdj?' adj':'')+'" data-id="'+s.id+'">';
+  if(isAdj)h+='<circle class="pulse" cx="'+s.x+'" cy="'+s.y+'" r="8"/>';
+  if(isCur)h+='<circle cx="'+s.x+'" cy="'+s.y+'" r="13" fill="none" stroke="#ffd75e" stroke-width="3"/>';
+  if(s.site&&!isColonyMine(s))h+='<circle cx="'+s.x+'" cy="'+s.y+'" r="11" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>';
+  h+='<circle cx="'+s.x+'" cy="'+s.y+'" r="'+r+'" fill="'+col+'" stroke="#000" stroke-width="1.5"/>';
+  h+='<circle cx="'+s.x+'" cy="'+s.y+'" r="16" fill="transparent"/>';
+  h+='<text x="'+(s.x+dx)+'" y="'+(s.y+dy)+'" text-anchor="'+anc+'"'+(s.sea?' font-style="italic"':'')+'>'+s.id+' '+esc(L(s.n))+'</text></g>';});
+ h+='</svg>';
+ $('mapWrap').innerHTML=h;
+ const lg=L(T.legend),cols=['#3ddc84','#ff6b6b','#ffd75e','#e08cff','#4fd1c5','#ffffff','#5d6f8f'];
+ $('legend').innerHTML='<span>🧭 '+t('mapTip')+'</span>'+lg.map((x,i)=>'<span><i style="background:'+cols[i]+'"></i>'+x+'</span>').join('');
+}
+$('mapWrap').addEventListener('click',e=>{const g=e.target.closest('.node');if(g&&!modalFn)moveTo(g.dataset.id);});
+
+function render(){
+ if(!S||!S.v||S.ended)return;
+ const s=SEC[S.sector],r=rule(s),m=mkt(s);
+ $('status').innerHTML=
+  '<span class="chip">'+esc(S.name)+' · <b style="color:'+NATIONS[S.nation].col+'">'+L(NATIONS[S.nation].n)+'</b></span>'+
+  '<span class="chip'+(S.turns<=10?' low':'')+'">⏳ '+t('turns')+': <b>'+S.turns+'</b></span>'+
+  '<span class="chip">💰 '+t('gold')+': <b>'+fmt(S.gold)+'</b></span>'+
+  '<span class="chip">⛵ '+L(SHIPS[S.ship].n)+' · '+t('holds')+': <b>'+used()+'/'+holds()+'</b></span>'+
+  '<span class="chip">💣 '+t('cannons')+': <b>'+S.cannons+'</b></span>'+
+  '<span class="chip">👑 '+t('favor')+': <b>'+S.favor+'</b></span>'+
+  '<span class="chip">🏴 '+t('colonies')+': <b>'+Object.keys(S.own).length+'</b></span>';
+ drawMap();
+ let p='<div class="hd">'+t('sector')+' '+s.id+': '+esc(L(s.n))+'</div><div><span class="k">'+t('ruler')+':</span> '+L(OWN[owner(s)])+'</div>';
+ if(m){const lst=o=>{const k=COMM.filter(c=>o[c]!==undefined);return k.length?k.map(c=>'<span style="color:'+CCOL[c]+'">'+L(CN[c])+'</span>').join(', '):'<span class="k">'+t('nothing')+'</span>';};
+  if(!r.closed)p+='<div><span class="k">'+t('sells')+':</span> '+lst(m.s)+'</div><div><span class="k">'+t('buys')+':</span> '+lst(m.b)+'</div>';}
+ p+='<div class="rule '+(r.cls||'n')+'">'+(r.none?t('noPort'):t(r.msg))+'</div>';
+ p+='<div class="warps"><span class="k">'+t('sailTo')+':</span>'+s.links.map(id=>'<button data-w="'+id+'" title="'+esc(L(SEC[id].n))+'">'+id+'</button>').join('')+
+  '<input id="warpIn" type="number" min="1" max="36" placeholder="'+t('warpPh')+'" style="width:110px"><button id="warpGo">'+t('go')+'</button></div>';
+ $('secPanel').innerHTML=p;
+ const home=s.home===S.nation,site=s.site&&!isColonyMine(s);
+ $('cmds').innerHTML=
+  (m&&!r.none?'<button class="pri" data-c="port">⚓ '+t('cmdPort')+'</button>':'')+
+  (home?'<button data-c="yard">🔨 '+t('cmdYard')+'</button>':'')+
+  (site?'<button data-c="colony">🏴 '+t('cmdColony')+'</button>':'')+
+  '<button data-c="cards">📜 '+t('cmdCards')+'</button><button data-c="help">❓ '+t('cmdHelp')+'</button><button class="warn" data-c="end">⏹ '+t('cmdEnd')+'</button>';
+ const cg=COMM.filter(c=>S.cargo[c]>0);
+ $('cargo').innerHTML='<div class="hd" style="display:block">'+t('cargoHd')+' ('+used()+'/'+holds()+')</div>'+(cg.length?cg.map(c=>'<div><span><span class="dot" style="background:'+CCOL[c]+'"></span>'+L(CN[c])+'</span><b>'+S.cargo[c]+'</b></div>').join(''):'<div class="k">'+t('empty')+'</div>');
+ $('log').innerHTML='<div class="hd" style="display:block;color:var(--yl);font-weight:bold">'+t('logHd')+'</div>'+S.log.map(x=>'<p>'+E(x)+'</p>').join('');
+}
+$('secPanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||modalFn)return;
+ if(b.dataset.w)moveTo(b.dataset.w);if(b.id==='warpGo')moveTo($('warpIn').value);});
+$('secPanel').addEventListener('keydown',e=>{if(e.target.id==='warpIn'&&e.key==='Enter'&&!modalFn)moveTo(e.target.value);});
+$('cmds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||modalFn)return;SND.click();
+ ({port:showPort,yard:showYard,colony:showColony,cards:showCards,help:showHelp,end:askEnd})[b.dataset.c]();});
+document.addEventListener('keydown',e=>{
+ if(!S||S.ended||!$('game').classList.contains('on'))return;
+ if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+ if(modalFn){if(e.key==='Escape'&&!$('modal').querySelector('[data-a="fight"]')&&!$('modal').querySelector('.opts button[data-i]:not([disabled])'))closeModal();return;}
+ const k=e.key.toLowerCase();
+ if(k==='p'&&mkt(SEC[S.sector]))showPort();else if(k==='s'&&SEC[S.sector].home===S.nation)showYard();
+ else if(k==='c')showCards();else if(k==='h'||k==='?')showHelp();
+});
+
+/* ---------- start screen ---------- */
+const ART=
+" _______ ____      _    ____  _____   __        _____ _   _ ____  ____  \n"+
+"|__   __|  _ \\    / \\  |  _ \\| ____|  \\ \\      / /_ _| \\ | |  _ \\/ ___| \n"+
+"   | |  | |_) |  / _ \\ | | | |  _|     \\ \\ /\\ / / | ||  \\| | | | \\___ \\ \n"+
+"   | |  |  _ <  / ___ \\| |_| | |___     \\ V  V /  | || |\\  | |_| |___) |\n"+
+"   |_|  |_| \\_\\/_/   \\_\\____/|_____|     \\_/\\_/  |___|_| \\_|____/|____/ \n"+
+"                    ~~~~~~~~~~ 1 5 0 0 ~~~~~~~~~~";
+function renderStart(){
+ const sv=loadSave();
+ let h='<div class="ascii">'+esc(ART)+'</div><p style="text-align:center" class="c">'+t('sub')+'</p>';
+ h+='<div class="box"><label><b>'+t('yourName')+'</b><br><input id="nm" maxlength="40" style="width:100%;max-width:360px" value="'+esc(($('nm')||{}).value||'')+'"></label></div>';
+ h+='<div class="box"><b>'+t('chooseNation')+'</b><div class="nations" style="margin-top:8px">'+
+  Object.keys(NATIONS).map(k=>'<button class="nation'+(pickNation===k?' on':'')+'" data-n="'+k+'" style="border-color:'+NATIONS[k].col+'"><b style="color:'+NATIONS[k].col+'">'+L(NATIONS[k].n)+'</b>'+L(NATIONS[k].d)+'</button>').join('')+'</div></div>';
+ h+='<p class="y">'+t('goal')+'</p><p id="startMsg" class="r"></p><div class="cmds"><button class="pri" id="go">⛵ '+t('start')+'</button>'+
+  (sv&&!sv.ended?'<button id="cont">↺ '+t('contSave')+' ('+esc(sv.name)+')</button>':'')+'<button id="hlp">❓ '+t('cmdHelp')+'</button></div>';
+ $('startScreen').innerHTML=h;
+}
+$('startScreen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SND.click();
+ if(b.dataset.n){pickNation=b.dataset.n;renderStart();}
+ if(b.id==='hlp'){showHelp();}
+ if(b.id==='cont'){S=loadSave();show('game');render();checkEnd();}
+ if(b.id==='go'){const nm=$('nm').value.trim();if(!nm||!pickNation){$('startMsg').textContent=t('needName');return;}
+  newGame(nm,pickNation);save();show('game');render();S.seen.merc=1;showCard('merc');}
+});
+function show(id){['startScreen','game','endScreen'].forEach(x=>$(x).classList.toggle('on',x===id));window.scrollTo(0,0);}
+
+/* ---------- end / Captain's Log ---------- */
+function cargoValue(){return COMM.reduce((a,c)=>a+S.cost[c]*0.5,0);}
+function scoreOf(){const col=Object.keys(S.own).length;return Math.round(S.gold+col*800+S.favor*5+cargoValue());}
+function rankOf(sc){const i=sc<2500?0:sc<6000?1:sc<12000?2:sc<25000?3:4;return L(T.ranks)[i];}
+function endGame(){S.ended=true;save();show('endScreen');renderEnd();}
+function bestTxt(){const b=S.stats.best;if(!b)return t('noneYet');return t('bestFmt',{c:L(CN[b.c]),a:L(SEC[b.a].n),b:L(SEC[b.b].n),p:fmt(b.p)});}
+function renderEnd(){
+ const sc=scoreOf(),qk=Object.keys(S.quiz),qr=qk.filter(k=>S.quiz[k].ok).length;
+ let h='<h1 class="y">📖 '+t('endT')+'</h1><div class="box"><div class="big">'+esc(S.name)+' · '+L(NATIONS[S.nation].n)+'</div><p>'+t('score')+': <b class="big">'+fmt(sc)+'</b> · '+t('rank')+': <b class="big">'+rankOf(sc)+'</b></p>'+
+  '<div class="stats">'+
+  '<div>'+t('gold')+'<b>'+fmt(S.gold)+'</b></div><div>'+t('colonies')+'<b>'+Object.keys(S.own).length+'</b></div><div>'+t('favor')+'<b>'+S.favor+'</b></div>'+
+  '<div>'+t('sQuiz')+'<b>'+qr+' / '+qk.length+'</b></div><div>'+t('sVisited')+'<b>'+Object.keys(S.visited).length+'</b></div><div>'+t('sTax')+'<b>'+fmt(S.stats.tax)+'</b></div>'+
+  '<div>'+t('sCaught')+'<b>'+S.stats.caught+'</b></div><div>'+t('sWon')+'<b>'+S.stats.won+'</b></div><div>'+t('sBest')+'<b style="font-size:15px">'+esc(bestTxt())+'</b></div></div></div>';
+ h+='<div class="box"><p class="c">'+t('reflectHd')+'</p>'+T.R.map((r,i)=>'<div class="rq"><label for="rf'+i+'">'+(i+1)+'. '+esc(L(r.q))+'</label><div class="starter">✏ '+esc(L(r.s))+'</div><textarea id="rf'+i+'">'+esc(S.refl[i]||'')+'</textarea></div>').join('')+'</div>';
+ h+='<p class="k">'+t('turnIn')+'</p><p class="msg" id="endMsg"></p><div class="cmds noprint"><button class="pri" id="cp">📋 '+t('copy')+'</button><button id="dl">⬇ '+t('dl')+'</button><button id="pr">🖨 '+t('print')+'</button><button id="ag">⛵ '+t('again')+'</button></div>';
+ $('endScreen').innerHTML=h;
+}
+$('endScreen').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('rf')){S.refl[+e.target.id.slice(2)]=e.target.value;save();}});
+function exportText(){
+ const sc=scoreOf(),qk=Object.keys(S.quiz),qr=qk.filter(k=>S.quiz[k].ok).length,en=x=>x.en;
+ let o="TRADE WINDS 1500 - CAPTAIN'S LOG\n================================\n";
+ o+='Name: '+S.name+'\nCountry: '+en(NATIONS[S.nation].n)+'\nDate: '+new Date().toLocaleDateString('en-US')+'\nLanguage used: '+LANG+'\n\n';
+ o+='Final score: '+fmt(sc)+'   Rank: '+T.ranks.en[sc<2500?0:sc<6000?1:sc<12000?2:sc<25000?3:4]+'\n';
+ o+='Ducats: '+fmt(S.gold)+' | Colonies: '+Object.keys(S.own).map(id=>SEC[id].n.en).join(', ')+(Object.keys(S.own).length?'':'none')+' | Crown Favor: '+S.favor+'\n';
+ o+='Turns used: '+(MAXT-S.turns)+' of '+MAXT+' | Ports visited: '+Object.keys(S.visited).length+'\n';
+ o+='Taxes and tariffs paid: '+fmt(S.stats.tax)+' | Caught smuggling: '+S.stats.caught+' | Privateer battles won: '+S.stats.won+'\n';
+ const b=S.stats.best;o+='Best trade: '+(b?CN[b.c].en+' bought at '+SEC[b.a].n.en+', sold at '+SEC[b.b].n.en+', profit '+fmt(b.p):'none')+'\n\n';
+ o+='HISTORY QUESTIONS: '+qr+' of '+qk.length+' correct\n';
+ qk.forEach(k=>{o+=(S.quiz[k].ok?'  [right] ':'  [wrong] ')+CARDS[k].t.en+' - '+CARDS[k].q.en+'\n';});
+ o+='\nREFLECTION\n';
+ T.R.forEach((r,i)=>{o+='\n'+(i+1)+'. '+r.q.en+(LANG!=='en'?'\n   ('+r.q[LANG]+')':'')+'\n'+(S.refl[i]||'').trim()+'\n';});
+ return o;
+}
+function reflOK(){T.R.forEach((r,i)=>S.refl[i]=$('rf'+i).value);save();return S.refl.every(x=>x.trim().split(/\s+/).length>=4);}
+$('endScreen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const msg=$('endMsg');
+ if(b.id==='ag'){if(confirm(t('againAsk'))){clearSave();S=null;pickNation=null;show('startScreen');renderStart();}return;}
+ if(b.id==='pr'){window.print();return;}
+ if(!reflOK()){msg.className='msg r';msg.textContent=t('needWrite');return;}
+ const txt=exportText();msg.textContent='';
+ if(b.id==='cp'){const done=()=>{msg.className='msg g';msg.textContent=t('copied');SND.good();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done));else fallbackCopy(txt,done);}
+ if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download='Captains-Log-'+S.name.replace(/[^\w\-]+/g,'_')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+});
+function fallbackCopy(txt,done){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+
+/* ---------- language + boot ---------- */
+function setLang(l){LANG=l;document.documentElement.lang=l==='fa'?'fa-AF':l;document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',l==='fa');
+ document.querySelectorAll('.langs [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ try{localStorage.setItem('tw1500_lang',l);}catch(e){}
+ if($('startScreen').classList.contains('on'))renderStart();
+ if(S&&S.v&&!S.ended)render();
+ if(S&&S.ended&&$('endScreen').classList.contains('on')){T.R.forEach((r,i)=>{const el=$('rf'+i);if(el)S.refl[i]=el.value;});renderEnd();}
+ refreshModal();}
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='mute'){muted=!muted;b.textContent=muted?'🔇':'🔊';return;}if(b.dataset.l)setLang(b.dataset.l);});
+(function boot(){let l='en';try{l=localStorage.getItem('tw1500_lang')||'en';}catch(e){}
+ const sv=loadSave();if(sv&&sv.ended){S=sv;setLang(l);show('endScreen');renderEnd();return;}
+ setLang(l);renderStart();})();
+</script>
+</body>
+</html>

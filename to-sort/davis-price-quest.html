@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davis and the Price Tag: The Quest</title>
+<meta name="description" content="A top-down walking game that teaches supply and demand, with Spanish, Dari, and Arabic support.">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light dark;
+  --bg: #e9ecf8; --bar: #dfe3f4; --panel: #ffffff; --panel2: #f1f3fb; --text: #182038; --muted: #56607f;
+  --line: #c3c9e2; --accent: #ffb703; --accent-ink: #2a1c00; --teal: #1b8f83; --good: #1d8a52; --bad: #c23b4d;
+  --goodbg: #dff5e8; --badbg: #fbe3e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12172b; --bar: #0d1122; --panel: #1b2342; --panel2: #232d54; --text: #eef1ff; --muted: #a2abd0;
+    --line: #34406e; --teal: #2ec4b6; --good: #6ee7a3; --bad: #ff8a9a; --goodbg: #17382b; --badbg: #40202a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12172b; --bar: #0d1122; --panel: #1b2342; --panel2: #232d54; --text: #eef1ff; --muted: #a2abd0;
+  --line: #34406e; --teal: #2ec4b6; --good: #6ee7a3; --bad: #ff8a9a; --goodbg: #17382b; --badbg: #40202a;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); min-height: 100%;
+  font-family: ui-rounded, "Avenir Next", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+  line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.langbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 9px 14px; background: var(--bar); border-bottom: 1px solid var(--line);
+}
+.langbar .lbl { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.langbar .fixed { padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--panel2); border: 1px solid var(--line); }
+.lang {
+  padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; min-height: 36px;
+  background: transparent; border: 1.5px solid var(--line);
+}
+@media (max-width: 480px) {
+  .langbar { gap: 6px; padding: 8px 10px; }
+  .lang, .langbar .fixed { padding: 6px 11px; font-size: 13px; }
+  .lw { display: none; }
+}
+.lang[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 12px 14px 28px; }
+.hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 15px; }
+.hud .chip { padding: 5px 11px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.hud .town { font-weight: 700; flex: 1 1 140px; }
+.hud .sub, .sub { font-weight: 400; font-size: 0.85em; color: var(--muted); }
+.hud button {
+  padding: 6px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); min-height: 36px;
+}
+.hud button:hover { border-color: var(--accent); }
+
+.stage {
+  position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden;
+  background: #1a1f3a; border: 3px solid var(--text);
+}
+#cv { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.over {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding: clamp(14px, 4vw, 34px); background: rgba(18, 23, 43, 0.93); color: #eef1ff; overflow: auto;
+}
+.over h1 { margin: 0; font-size: clamp(22px, 4.6vw, 38px); line-height: 1.15; color: #ffd166; }
+.over .lead, .over p { margin: 0; }
+.over .tr { color: #c9d0f2; }
+.over .ctl { font-size: 14px; color: #c9d0f2; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.btns button { padding: 11px 20px; border-radius: 12px; border: 2px solid #eef1ff; background: transparent; color: #eef1ff; font-weight: 700; min-height: 44px; }
+.btns button.primary { background: #ffb703; border-color: #ffb703; color: #2a1c00; }
+.stats { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.hide { display: none !important; }
+.toast {
+  position: absolute; right: 10px; top: 10px; padding: 5px 12px; border-radius: 999px; background: #ffb703; color: #2a1c00;
+  font-weight: 800; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.toast.on { opacity: 1; transform: none; }
+
+.play { display: block; }
+@media (min-width: 900px) {
+  .play { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 14px; align-items: start; }
+  .play .panel { margin-top: 0; min-height: 300px; }
+}
+.panel {
+  margin-top: 12px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; min-height: 150px; position: relative;
+}
+.panel .speaker { font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+.en { font-size: 17px; }
+.tr { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--panel2); font-size: 16px; }
+.tr[dir="rtl"] { font-size: 18px; line-height: 1.85; text-align: right; }
+.tr[lang="es"] { font-style: italic; }
+.goal .tag { display: inline-block; font-weight: 800; color: var(--teal); margin-bottom: 2px; }
+.hintline { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+.hintline .en { font-size: 14px; }
+.hintline .tr { font-size: 14px; }
+.next {
+  display: block; margin: 12px 0 0 auto; padding: 9px 18px; border-radius: 10px; font-weight: 800; min-height: 40px;
+  background: var(--accent); color: var(--accent-ink); border: none;
+}
+.duelhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hearts { font-size: 18px; letter-spacing: 2px; }
+.qcount { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+.q { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 12px; border-radius: 10px;
+  background: var(--panel2); border: 1.5px solid var(--line); font-size: 16px;
+}
+.opt b { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; background: var(--bg); font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; opacity: .85; }
+.opt.good { border-color: var(--good); background: var(--goodbg); }
+.opt.bad { border-color: var(--bad); background: var(--badbg); }
+.banner { margin-top: 12px; padding: 8px 12px; border-radius: 10px; font-weight: 700; }
+.banner.ok { background: var(--goodbg); color: var(--good); }
+.banner.bad { background: var(--badbg); color: var(--bad); }
+.banner .tr { background: transparent; padding: 2px 0; font-weight: 600; }
+.gain { margin-top: 2px; font-weight: 800; }
+.why { margin-top: 10px; font-size: 16px; }
+
+.pad { display: none; margin-top: 14px; justify-content: space-between; align-items: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse), (max-width: 700px) { .pad { display: flex; } }
+.dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 4px; }
+.dpad button, .abtn {
+  border: 2px solid var(--line); background: var(--panel); border-radius: 14px; font-size: 24px; font-weight: 800; touch-action: none;
+}
+.dpad button.down, .abtn:active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dpad .up { grid-column: 2; grid-row: 1; } .dpad .left { grid-column: 1; grid-row: 2; }
+.dpad .right { grid-column: 3; grid-row: 2; } .dpad .dn { grid-column: 2; grid-row: 3; }
+.abtn { width: 86px; height: 86px; border-radius: 50%; font-size: 30px; }
+
+.modal { position: fixed; inset: 0; z-index: 40; background: rgba(8, 11, 24, 0.7); display: flex; justify-content: center; align-items: flex-start; overflow: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.sheet { width: 100%; max-width: 720px; background: var(--panel); border-radius: 14px; padding: 16px 18px 20px; border: 1.5px solid var(--line); }
+.sheethead { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--panel); padding-bottom: 8px; }
+.sheethead h2 { margin: 0; font-size: 22px; }
+.sheethead button { padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel2); min-height: 38px; }
+.term { padding: 10px 0; border-top: 1px solid var(--line); }
+.term h3 { margin: 0 0 2px; font-size: 17px; color: var(--teal); }
+
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="langbar" id="langbar" role="group" aria-label="Language choices">
+  <span class="lbl">&#127760;<span class="lw"> Language</span></span>
+  <span class="fixed">English</span>
+  <button class="lang" id="l-es" type="button" aria-pressed="false" lang="es">Español</button>
+  <button class="lang" id="l-fa" type="button" aria-pressed="false" lang="fa">دری</button>
+  <button class="lang" id="l-ar" type="button" aria-pressed="false" lang="ar">العربية</button>
+</header>
+
+<main class="wrap">
+  <div class="hud">
+    <span class="chip" id="hud-coins"></span>
+    <span class="chip" id="hud-duels"></span>
+    <span class="town" id="hud-town"></span>
+    <button type="button" id="btn-notebook"></button>
+    <button type="button" id="btn-sound" aria-label="Sound"></button>
+  </div>
+
+  <div class="play">
+  <div class="stage">
+    <canvas id="cv" width="240" height="160" role="img" aria-label="Top-down map of the market town where Davis walks"></canvas>
+    <div class="toast" id="toast" aria-hidden="true"></div>
+    <div class="over" id="title-card"></div>
+    <div class="over hide" id="end-card"></div>
+  </div>
+
+  <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <div class="pad" id="pad">
+    <div class="dpad">
+      <button type="button" class="up" data-dir="up" aria-label="Up">&#9650;</button>
+      <button type="button" class="left" data-dir="left" aria-label="Left">&#9664;</button>
+      <button type="button" class="right" data-dir="right" aria-label="Right">&#9654;</button>
+      <button type="button" class="dn" data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <button type="button" class="abtn" id="btn-a" aria-label="Talk or continue">A</button>
+  </div>
+</main>
+
+<div class="modal hide" id="modal"></div>
+
+<script>
+/* Every translated entry is [English, Español, دری, العربية]. */
+const U = {
+  title: ["Davis and the Price Tag: The Quest", "Davis y la Etiqueta de Precio: La Misión", "دیویس و برچسب قیمت: ماجرا", "ديفيس وبطاقة السعر: المهمة"],
+  intro: ["Walk through three market towns. Talk to people. Win Price Duels to learn supply and demand.",
+    "Camina por tres pueblos con mercado. Habla con la gente. Gana Duelos de Precios para aprender la oferta y la demanda.",
+    "در سه شهرک بازاری قدم بزنید. با مردم صحبت کنید. دوئل‌های قیمت را ببرید تا عرضه و تقاضا را یاد بگیرید.",
+    "تجوّل في ثلاث بلدات سوق. تحدّث إلى الناس. اربح مبارزات الأسعار لتتعلم العرض والطلب."],
+  controls: ["Walk with the arrow keys or WASD. Talk or read with Space. Open the notebook with N.",
+    "Camina con las flechas o WASD. Habla o lee con Espacio. Abre el cuaderno con N.",
+    "با کلیدهای جهت یا WASD حرکت کنید. با Space صحبت کنید یا بخوانید. کتابچه را با N باز کنید.",
+    "امشِ بالأسهم أو WASD. تحدّث أو اقرأ بمفتاح Space. افتح الدفتر بمفتاح N."],
+  controlsTouch: ["Use the arrow pad to walk and the A button to talk or read.",
+    "Usa el pad de flechas para caminar y el botón A para hablar o leer.",
+    "از صفحهٔ فلش‌ها برای حرکت و از دکمهٔ A برای صحبت یا خواندن استفاده کنید.",
+    "استخدم لوحة الأسهم للمشي وزر A للتحدث أو القراءة."],
+  start: ["Start the quest", "Comenzar la misión", "شروع ماجرا", "ابدأ المهمة"],
+  cont: ["Continue the quest", "Continuar la misión", "ادامهٔ ماجرا", "تابع المهمة"],
+  restart: ["Start over", "Empezar de nuevo", "از نو شروع کنید", "ابدأ من جديد"],
+  coins: ["Coins", "Monedas", "سکه‌ها", "العملات"],
+  duels: ["Duels won", "Duelos ganados", "دوئل‌های برده‌شده", "المبارزات المربوحة"],
+  notebook: ["Notebook", "Cuaderno", "کتابچه", "الدفتر"],
+  duelName: ["Price Duel", "Duelo de Precios", "دوئل قیمت", "مبارزة الأسعار"],
+  next: ["Continue", "Continuar", "ادامه", "متابعة"],
+  right: ["Correct!", "¡Correcto!", "درست!", "صحيح!"],
+  wrong: ["Not quite. Try again later in this duel.", "Casi. Inténtalo otra vez más adelante en este duelo.", "درست نیست. بعداً در همین دوئل دوباره امتحان کنید.", "ليس تمامًا. حاول مرة أخرى لاحقًا في هذه المبارزة."],
+  outOfHearts: ["Out of hearts! Read the Notebook, then start this duel again.", "¡Sin corazones! Lee el Cuaderno y empieza este duelo de nuevo.", "دل‌ها تمام شد! کتابچه را بخوانید و این دوئل را دوباره شروع کنید.", "نفدت القلوب! اقرأ الدفتر ثم ابدأ هذه المبارزة من جديد."],
+  gate: ["The road is blocked. Win every duel in this town first.", "El camino está bloqueado. Gana todos los duelos de este pueblo primero.", "راه بسته است. اول همهٔ دوئل‌های این شهرک را ببرید.", "الطريق مغلق. اربح كل مبارزات هذه البلدة أولًا."],
+  cleared: ["Town cleared! The road east is open.", "¡Pueblo completado! El camino al este está abierto.", "شهرک تکمیل شد! راه شرق باز است.", "اكتملت البلدة! الطريق شرقًا مفتوح."],
+  bossWait: ["Come back after you beat everyone else in town.", "Vuelve cuando hayas vencido a todos los demás del pueblo.", "وقتی همهٔ دیگران را در این شهرک شکست دادید برگردید.", "عُد بعد أن تهزم كل من في هذه البلدة."],
+  question: ["Question", "Pregunta", "پرسش", "سؤال"],
+  hearts: ["Hearts", "Corazones", "دل‌ها", "القلوب"],
+  hint: ["Walk up to someone and press Space.", "Acércate a alguien y pulsa Espacio.", "نزدیک کسی بروید و Space را بزنید.", "اقترب من أحدهم واضغط Space."],
+  hintTouch: ["Walk up to someone and press A.", "Acércate a alguien y pulsa A.", "نزدیک کسی بروید و A را بزنید.", "اقترب من أحدهم واضغط A."],
+  goal: ["Goal", "Meta", "هدف", "الهدف"],
+  keepExploring: ["Keep exploring", "Seguir explorando", "به گشت‌وگار ادامه دهید", "واصل الاستكشاف"],
+  endTitle: ["Quest complete!", "¡Misión cumplida!", "ماجرا تکمیل شد!", "اكتملت المهمة!"],
+  end: ["Davis closes the notebook and heads home to tell the eleven: prices share information, but a balanced price is not always a fair price.",
+    "Davis cierra la libreta y vuelve a casa para contarles a los once: los precios comparten información, pero un precio equilibrado no siempre es un precio justo.",
+    "دیویس کتابچه را می‌بندد و به وطن برمی‌گردد تا به آن یازده نفر بگوید: قیمت‌ها معلومات را رد و بدل می‌کنند، اما قیمت متعادل همیشه عادلانه نیست.",
+    "يغلق ديفيس دفتره ويعود إلى بلده ليخبر الأحد عشر: الأسعار تتبادل المعلومات، لكن السعر المتوازن ليس دائمًا سعرًا عادلًا."],
+  firstTry: ["Questions right on the first try", "Preguntas correctas al primer intento", "پرسش‌های درست در بار اول", "أسئلة صحيحة من المحاولة الأولى"],
+  sound: ["Sound", "Sonido", "صدا", "الصوت"],
+  close: ["Close", "Cerrar", "بستن", "إغلاق"],
+  duelWon: ["Duel won!", "¡Duelo ganado!", "دوئل برده شد!", "ربحت المبارزة!"]
+};
+
+const GOALS = {
+  t1: ["Goal: win a duel with Rosa, Kai, and Maria.", "Meta: gana un duelo con Rosa, Kai y María.", "هدف: با روزا، کای و ماریا دوئل کنید و ببرید.", "الهدف: اربح مبارزة مع روزا وكاي وماريا."],
+  t2: ["Goal: win a duel with Lena, Omar, and Sam.", "Meta: gana un duelo con Lena, Omar y Sam.", "هدف: با لینا، عمر و سام دوئل کنید و ببرید.", "الهدف: اربح مبارزة مع لينا وعمر وسام."],
+  t3: ["Goal: beat the Clerk, then the Mayor.", "Meta: vence al empleado y luego al alcalde.", "هدف: کارمند و بعد شاروال را شکست دهید.", "الهدف: اهزم الموظف ثم العمدة."],
+  done: ["Goal complete! Walk east.", "¡Meta cumplida! Camina hacia el este.", "هدف تکمیل شد! به سمت شرق بروید.", "تحقق الهدف! امشِ شرقًا."]
+};
+
+const TOWN = {
+  t1: ["Coffee Town", "Pueblo Café", "شهرک قهوه", "بلدة القهوة"],
+  t2: ["Bakery Town", "Pueblo Panadero", "شهرک نانوایان", "بلدة المخابز"],
+  t3: ["Town Hall", "Ayuntamiento", "شاروالی", "دار البلدية"]
+};
+
+/* Dialogue, in the order a student meets it */
+const T = {
+  g1: [
+    ["Welcome to Coffee Town. Here the buyers decide. Watch how people react to prices.",
+     "Bienvenido a Pueblo Café. Aquí deciden los compradores. Mira cómo reacciona la gente a los precios.",
+     "به شهرک قهوه خوش آمدید. اینجا خریداران تصمیم می‌گیرند. ببینید مردم به قیمت‌ها چه واکنشی نشان می‌دهند.",
+     "مرحبًا بك في بلدة القهوة. هنا المشترون هم من يقرر. شاهد كيف يتصرف الناس تجاه الأسعار."],
+    ["Law of demand: when the price goes up, people buy less. The demand curve slopes DOWN.",
+     "Ley de la demanda: si el precio sube, la gente compra menos. La curva de demanda BAJA.",
+     "قانون تقاضا: وقتی قیمت بالا می‌رود، مردم کمتر می‌خرند. منحنی تقاضا پایین می‌رود.",
+     "قانون الطلب: عندما يرتفع السعر يشتري الناس أقل. منحنى الطلب ينحدر إلى الأسفل."],
+    ["A price change slides ALONG the curve. Income, tastes, population, or related goods shift the WHOLE curve.",
+     "Un cambio de precio te desliza POR la curva. El ingreso, los gustos, la población o los bienes relacionados mueven TODA la curva.",
+     "تغییر قیمت روی همان منحنی می‌لغزد. درآمد، سلیقه، نفوس یا کالاهای مرتبط تمام منحنی را جابه‌جا می‌کنند.",
+     "تغيّر السعر ينقلك على المنحنى نفسه. الدخل أو الأذواق أو عدد السكان أو السلع المرتبطة تنقل المنحنى كله."],
+    ["Talk to Rosa, Kai, and Maria. Win a Price Duel with each one, and the road east opens.",
+     "Habla con Rosa, Kai y María. Gana un Duelo de Precios con cada uno y el camino al este se abrirá.",
+     "با روزا، کای و ماریا صحبت کنید. با هر کدام یک دوئل قیمت ببرید، بعد راه شرق باز می‌شود.",
+     "تحدّث إلى روزا وكاي وماريا. اربح مبارزة أسعار مع كل واحد، وبعدها يُفتح الطريق شرقًا."]
+  ],
+  rosaPre: [["I just raised my latte from $2 to $4. Do you know what happens next? Let's duel!",
+    "Acabo de subir mi café con leche de $2 a $4. ¿Sabes qué pasa ahora? ¡A duelo!",
+    "من همین حالا قیمت لاته را از 2 دالر به 4 دالر بالا بردم. می‌دانید بعدش چه می‌شود؟ بیایید دوئل کنیم!",
+    "رفعت للتو سعر اللاتيه من 2 دولار إلى 4 دولارات. هل تعرف ماذا سيحدث الآن؟ لنتبارز!"]],
+  rosaWin: [["You read the curve well. Take this coin purse!",
+    "Lees bien la curva. ¡Toma este monedero!",
+    "منحنی را خوب خواندید. این کیسهٔ سکه را بگیرید!",
+    "قرأت المنحنى جيدًا. خذ كيس العملات هذا!"]],
+  kaiPre: [["My consoles and my games, my tea and my coffee... which goods go together? Duel me!",
+    "Mis consolas y mis juegos, mi té y mi café... ¿qué bienes van juntos? ¡Duelo!",
+    "کنسول‌ها و بازی‌هایم، چای و قهوه‌ام... کدام کالاها با هم می‌روند؟ با من دوئل کنید!",
+    "أجهزتي وألعابي، شاي وقهوتي... أي السلع تسير معًا؟ تبارز معي!"]],
+  kaiWin: [["Nice! You know your complements and substitutes.",
+    "¡Bien! Conoces los bienes complementarios y los sustitutos.",
+    "عالی! شما کالاهای مکمل و جایگزین را می‌شناسید.",
+    "رائع! أنت تعرف السلع المكمِّلة والبديلة."]],
+  mariaPre: [["I got a raise, so I changed what I buy. Do you know why? Duel me!",
+    "Me dieron un aumento y cambié lo que compro. ¿Sabes por qué? ¡Duelo!",
+    "معاشم بالا رفت و چیزهایی که می‌خرم را عوض کردم. می‌دانید چرا؟ با من دوئل کنید!",
+    "حصلت على زيادة في الراتب فغيّرت ما أشتريه. هل تعرف لماذا؟ تبارز معي!"]],
+  mariaWin: [["Income changes everything I buy. Well done!",
+    "El ingreso cambia todo lo que compro. ¡Bien hecho!",
+    "درآمد همهٔ چیزهایی را که می‌خرم تغییر می‌دهد. آفرین!",
+    "الدخل يغيّر كل ما أشتريه. أحسنت!"]],
+  s1a: [["Notice: Latte $2 to $4. Customers buy fewer lattes. Quantity demanded falls along the curve.",
+    "Aviso: café con leche de $2 a $4. Los clientes compran menos. La cantidad demandada baja a lo largo de la curva.",
+    "اعلان: لاته از 2 دالر به 4 دالر. مشتریان کمتر می‌خرند. مقدار تقاضا روی منحنی پایین می‌آید.",
+    "إعلان: اللاتيه من 2 إلى 4 دولارات. الزبائن يشترون أقل. تنخفض الكمية المطلوبة على امتداد المنحنى."]],
+  s1b: [["Tip: D for demand, D for down.",
+    "Consejo: D de demanda, D de «down» (hacia abajo).",
+    "نکته: D برای demand، D برای down (پایین).",
+    "نصيحة: D للطلب (demand)، وD للأسفل (down)."]],
+
+  g2: [
+    ["Bakery Town! Here the sellers decide how much to make. They follow the profit.",
+     "¡Pueblo Panadero! Aquí los vendedores deciden cuánto producir. Siguen la ganancia.",
+     "شهرک نانوایان! اینجا فروشندگان تصمیم می‌گیرند چقدر تولید کنند. آنها دنبال سود می‌روند.",
+     "بلدة المخابز! هنا يقرر البائعون كم ينتجون. إنهم يتبعون الربح."],
+    ["Law of supply: when the price goes up, producers make MORE. The supply curve slopes UP.",
+     "Ley de la oferta: si el precio sube, los productores hacen MÁS. La curva de oferta SUBE.",
+     "قانون عرضه: وقتی قیمت بالا می‌رود، تولیدکنندگان بیشتر تولید می‌کنند. منحنی عرضه بالا می‌رود.",
+     "قانون العرض: عندما يرتفع السعر ينتج المنتجون أكثر. منحنى العرض يرتفع إلى الأعلى."],
+    ["Where the curves cross is equilibrium. A price ABOVE it makes a surplus. A price BELOW it makes a shortage.",
+     "Donde se cruzan las curvas está el equilibrio. Un precio POR ENCIMA crea un excedente. Un precio POR DEBAJO crea una escasez.",
+     "جایی که منحنی‌ها یکدیگر را قطع می‌کنند تعادل است. قیمت بالاتر از آن مازاد می‌سازد. قیمت پایین‌تر از آن کمبود می‌سازد.",
+     "حيث يتقاطع المنحنيان يكون التوازن. السعر فوقه يصنع فائضًا. والسعر تحته يصنع نقصًا."],
+    ["Beat Lena the baker, Omar at the ticket booth, and Sam at the robot workshop.",
+     "Vence a Lena la panadera, a Omar en la taquilla y a Sam en el taller de robots.",
+     "لینا نانوا، عمر در دفتر تکت و سام در کارگاه روبات‌ها را شکست دهید.",
+     "اهزم لينا الخبّازة وعمر في شباك التذاكر وسام في ورشة الروبوتات."]
+  ],
+  lenaPre: [["The more bread sells for, the more I bake. But my kitchen is tiny! Duel me!",
+    "Cuanto más caro se vende el pan, más horneo. ¡Pero mi cocina es diminuta! ¡Duelo!",
+    "هر چه نان گران‌تر فروخته شود، بیشتر می‌پزم. اما آشپزخانهٔ من خیلی کوچک است! با من دوئل کنید!",
+    "كلما ارتفع سعر الخبز خبزت أكثر. لكن مطبخي صغير جدًا! تبارز معي!"]],
+  lenaWin: [["You understand supply. The bread is on me!",
+    "Entiendes la oferta. ¡El pan va por mi cuenta!",
+    "شما عرضه را می‌فهمید. نان از طرف من!",
+    "أنت تفهم العرض. الخبز على حسابي!"]],
+  omarPre: [["I sold 1000 tickets at $50. Then I got greedy. Can you tell me what goes wrong? Duel!",
+    "Vendí 1000 entradas a $50. Luego me puse ambicioso. ¿Puedes decirme qué sale mal? ¡Duelo!",
+    "1000 تکت را به قیمت 50 دالر فروختم. بعد طمع کردم. می‌توانید بگویید چه چیزی خراب می‌شود؟ دوئل!",
+    "بعت 1000 تذكرة بسعر 50 دولارًا. ثم طمعت. هل تستطيع أن تخبرني ما الذي يسوء؟ مبارزة!"]],
+  omarWin: [["Equilibrium, surplus, shortage. You've got it!",
+    "Equilibrio, excedente, escasez. ¡Lo tienes!",
+    "تعادل، مازاد، کمبود. شما آن را یاد گرفتید!",
+    "التوازن والفائض والنقص. لقد أتقنتها!"]],
+  samPre: [["New robots make sneakers faster and cheaper. What does that do to supply? Duel me!",
+    "Unos robots nuevos hacen zapatillas más rápido y más barato. ¿Qué le pasa a la oferta? ¡Duelo!",
+    "روبات‌های جدید بوت ورزشی را سریع‌تر و ارزان‌تر می‌سازند. این چه تأثیری بر عرضه دارد؟ با من دوئل کنید!",
+    "روبوتات جديدة تصنع الأحذية الرياضية أسرع وأرخص. ماذا يفعل ذلك بالعرض؟ تبارز معي!"]],
+  samWin: [["Technology, taxes, costs: you can shift any curve!",
+    "Tecnología, impuestos, costos: ¡puedes desplazar cualquier curva!",
+    "تکنالوژی، مالیات، هزینه‌ها: شما می‌توانید هر منحنی را جابه‌جا کنید!",
+    "التكنولوجيا والضرائب والتكاليف: يمكنك نقل أي منحنى!"]],
+  s2a: [["Bakery: when the price of bread goes up, more loaves get baked. When it goes down, fewer bakers stay.",
+    "Panadería: si sube el precio del pan, se hornean más barras. Si baja, se quedan menos panaderos.",
+    "نانوایی: وقتی قیمت نان بالا می‌رود، نان بیشتر پخته می‌شود. وقتی پایین می‌آید، نانوایان کمتر می‌مانند.",
+    "المخبز: عندما يرتفع سعر الخبز تُخبز أرغفة أكثر. وعندما ينخفض يبقى خبّازون أقل."]],
+  s2b: [["Tip: draw an X. Demand goes down, supply goes up. Then find where the price sits.",
+    "Consejo: dibuja una X. La demanda baja y la oferta sube. Luego busca dónde está el precio.",
+    "نکته: یک X بکشید. تقاضا پایین می‌رود و عرضه بالا. بعد ببینید قیمت کجا قرار دارد.",
+    "نصيحة: ارسم حرف X. الطلب ينزل والعرض يصعد. ثم اعرف أين يقع السعر."]],
+
+  g3: [
+    ["Town Hall. Governments sometimes control prices. They have two tools: ceilings and floors.",
+     "El Ayuntamiento. A veces los gobiernos controlan los precios. Tienen dos herramientas: precios máximos y mínimos.",
+     "شاروالی. حکومت‌ها گاهی قیمت‌ها را کنترول می‌کنند. دو ابزار دارند: سقف و کف قیمت.",
+     "دار البلدية. تتحكم الحكومات أحيانًا في الأسعار. ولها أداتان: السقف والحد الأدنى."],
+    ["A price ceiling is a legal MAXIMUM, like rent control. A price floor is a legal MINIMUM, like the minimum wage.",
+     "Un precio máximo es un MÁXIMO legal, como el control de alquileres. Un precio mínimo es un MÍNIMO legal, como el salario mínimo.",
+     "سقف قیمت یک حداکثر قانونی است، مثل کنترول کرایه. کف قیمت یک حداقل قانونی است، مثل حداقل معاش.",
+     "سقف السعر حدّ أقصى قانوني، مثل تحديد الإيجارات. والحد الأدنى للسعر حدّ أدنى قانوني، مثل الحد الأدنى للأجور."],
+    ["A ceiling set BELOW equilibrium makes a shortage. Beat the Clerk, then face the Mayor!",
+     "Un precio máximo POR DEBAJO del equilibrio crea escasez. ¡Vence al empleado y luego enfrenta al alcalde!",
+     "سقف قیمتی که پایین‌تر از تعادل باشد کمبود می‌سازد. کارمند را شکست دهید، بعد با شاروال روبه‌رو شوید!",
+     "سقف السعر الأقل من التوازن يصنع نقصًا. اهزم الموظف ثم واجه العمدة!"]
+  ],
+  clerkPre: [["Gas lines, rent caps, cheap bread... I know every price rule. Duel me!",
+    "Filas de gasolina, límites al alquiler, pan barato... conozco todas las reglas de precios. ¡Duelo!",
+    "صف پطرول، سقف کرایه، نان ارزان... من همهٔ قوانین قیمت را می‌شناسم. با من دوئل کنید!",
+    "طوابير البنزين وسقوف الإيجارات والخبز الرخيص... أعرف كل قواعد الأسعار. تبارز معي!"]],
+  clerkWin: [["You know why ceilings exist, and what they cost. Go ahead, the Mayor is waiting.",
+    "Sabes por qué existen los precios máximos y qué cuestan. Adelante, el alcalde te espera.",
+    "شما می‌دانید سقف قیمت چرا وجود دارد و چه هزینه‌ای دارد. بروید، شاروال منتظر است.",
+    "أنت تعرف لماذا توجد سقوف الأسعار وما ثمنها. تفضّل، العمدة بانتظارك."]],
+  mayorPre: [["I made a rule: bread costs at most $2. Everyone cheered! Now prove me wrong. Final duel!",
+    "Hice una regla: el pan cuesta como máximo $2. ¡Todos aplaudieron! Ahora demuéstrame que me equivoco. ¡Duelo final!",
+    "من یک قانون گذاشتم: نان حداکثر 2 دالر قیمت داشته باشد. همه خوش شدند! حالا ثابت کنید که اشتباه می‌کنم. دوئل آخر!",
+    "وضعت قاعدة: لا يزيد سعر الخبز عن 2 دولار. هلّل الجميع! الآن أثبت أنني مخطئ. المبارزة الأخيرة!"]],
+  mayorWin: [["The shelves are empty... A low price only helps the people who get to buy. You were right.",
+    "Los estantes están vacíos... Un precio bajo solo ayuda a quienes logran comprar. Tenías razón.",
+    "قفسه‌ها خالی است... قیمت پایین فقط به کسانی کمک می‌کند که موفق به خریدن می‌شوند. حق با شما بود.",
+    "الرفوف فارغة... السعر المنخفض لا يفيد إلا من يتمكن من الشراء. كنت محقًا."]],
+  s3a: [["Town Hall: a price ceiling is a legal MAXIMUM. A price floor is a legal MINIMUM.",
+    "Ayuntamiento: un precio máximo es un MÁXIMO legal. Un precio mínimo es un MÍNIMO legal.",
+    "شاروالی: سقف قیمت یک حداکثر قانونی است. کف قیمت یک حداقل قانونی است.",
+    "دار البلدية: سقف السعر حدّ أقصى قانوني. والحد الأدنى للسعر حدّ أدنى قانوني."]],
+  s3b: [["Tip: if two answers say opposite things, \"all of the above\" cannot be right.",
+    "Consejo: si dos respuestas dicen cosas opuestas, «todas las anteriores» no puede ser correcta.",
+    "نکته: اگر دو گزینه خلاف هم بگویند، «همهٔ گزینه‌ها» نمی‌تواند درست باشد.",
+    "نصيحة: إذا قالت إجابتان شيئين متناقضين فلا يمكن أن تكون «كل ما سبق» صحيحة."]],
+  s3c: [["The bakery shelves are empty. The bread cost $2, but there was not enough for everyone.",
+    "Los estantes de la panadería están vacíos. El pan costaba $2, pero no alcanzó para todos.",
+    "قفسه‌های نانوایی خالی است. نان 2 دالر بود، اما برای همه کافی نبود.",
+    "رفوف المخبز فارغة. كان الخبز بسعر 2 دولار، لكنه لم يكفِ الجميع."]]
+};
+
+/* Shown after each answer, in whichever languages the student turned on */
+const HINT = {
+  schedule: ["A schedule is a table of prices and quantities. It does not list the factors that shift demand or supply.",
+    "Una tabla (schedule) muestra precios y cantidades. No enumera los factores que desplazan la demanda o la oferta.",
+    "جدول (schedule) یک جدول قیمت‌ها و مقدارهاست. عواملی را که تقاضا یا عرضه را جابه‌جا می‌کنند فهرست نمی‌کند.",
+    "الجدول (schedule) هو جدول للأسعار والكميات. ولا يسرد العوامل التي تنقل الطلب أو العرض."],
+  lawDemand: ["Law of demand: lower price, people buy MORE. Higher price, people buy LESS.",
+    "Ley de la demanda: precio más bajo, la gente compra MÁS. Precio más alto, compra MENOS.",
+    "قانون تقاضا: قیمت پایین‌تر، مردم بیشتر می‌خرند. قیمت بالاتر، کمتر می‌خرند.",
+    "قانون الطلب: سعر أقل، يشتري الناس أكثر. سعر أعلى، يشترون أقل."],
+  complements: ["Complements are used together (hot dogs and buns), so their demand moves in the SAME direction.",
+    "Los bienes complementarios se usan juntos (salchichas y panes), así que su demanda se mueve en el MISMO sentido.",
+    "کالاهای مکمل با هم استفاده می‌شوند (هات‌داگ و نان)، پس تقاضای آنها در یک جهت حرکت می‌کند.",
+    "السلع المكمِّلة تُستخدم معًا (النقانق والخبز)، لذلك يتحرك الطلب عليها في الاتجاه نفسه."],
+  substitutes: ["Substitutes replace each other (coffee and tea). If one gets expensive, demand for the other goes UP.",
+    "Los sustitutos se reemplazan entre sí (café y té). Si uno se encarece, la demanda del otro SUBE.",
+    "کالاهای جایگزین جای هم را می‌گیرند (قهوه و چای). اگر یکی گران شود، تقاضا برای دیگری بالا می‌رود.",
+    "السلع البديلة يحل بعضها محل بعض (القهوة والشاي). إذا غلا أحدها ارتفع الطلب على الآخر."],
+  necessity: ["Necessities like medicine have inelastic demand: people keep buying even when the price rises.",
+    "Las necesidades, como las medicinas, tienen demanda inelástica: la gente sigue comprando aunque suba el precio.",
+    "ضروریات مثل دوا تقاضای بی‌کشش دارند: مردم حتی وقتی قیمت بالا می‌رود می‌خرند.",
+    "الضروريات مثل الدواء طلبها غير مرن: يواصل الناس الشراء حتى عند ارتفاع السعر."],
+  inferior: ["An inferior good is one you buy LESS of when your income rises (like instant noodles).",
+    "Un bien inferior es uno que compras MENOS cuando sube tu ingreso (como los fideos instantáneos).",
+    "کالای پست کالایی است که وقتی درآمدتان بالا می‌رود کمتر از آن می‌خرید (مثل نودل فوری).",
+    "السلعة الدنيا هي التي تشتري منها أقل عندما يرتفع دخلك (مثل النودلز سريعة التحضير)."],
+  arith: ["Subtract: 800 minus 500.", "Resta: 800 menos 500.", "تفریق کنید: 800 منفی 500.", "اطرح: 800 ناقص 500."],
+  moveAlong: ["Only a change in the good's OWN price slides you along the curve. Everything else shifts the whole curve.",
+    "Solo un cambio en el precio PROPIO del bien te desliza por la curva. Todo lo demás desplaza toda la curva.",
+    "فقط تغییر در قیمت خود کالا شما را روی منحنی می‌لغزاند. هر چیز دیگر تمام منحنی را جابه‌جا می‌کند.",
+    "فقط تغيّر سعر السلعة نفسها ينقلك على المنحنى. وكل شيء آخر ينقل المنحنى كله."],
+  lawSupply: ["Law of supply: price goes UP, producers make MORE. Price goes down, some make less or leave.",
+    "Ley de la oferta: si el precio SUBE, los productores hacen MÁS. Si baja, algunos hacen menos o se van.",
+    "قانون عرضه: قیمت بالا می‌رود، تولیدکنندگان بیشتر تولید می‌کنند. قیمت پایین می‌آید، بعضی کمتر تولید می‌کنند یا می‌روند.",
+    "قانون العرض: يرتفع السعر فينتج المنتجون أكثر. وينخفض فينتج بعضهم أقل أو يغادر."],
+  demandCurve: ["The demand curve slopes DOWN from left to right. D for demand, D for down.",
+    "La curva de demanda BAJA de izquierda a derecha. D de demanda, D de «down».",
+    "منحنی تقاضا از چپ به راست پایین می‌رود. D برای demand، D برای down.",
+    "منحنى الطلب ينحدر إلى الأسفل من اليسار إلى اليمين. D للطلب وD للأسفل."],
+  profit: ["The profit motive is the main reason businesses decide what to produce.",
+    "El motivo de ganancia es la razón principal por la que las empresas deciden qué producir.",
+    "انگیزهٔ سود دلیل اصلی تصمیم کسب‌وکارها برای تولید است.",
+    "دافع الربح هو السبب الرئيسي لقرارات الشركات بشأن ما تنتجه."],
+  equilibrium: ["Equilibrium is where quantity demanded equals quantity supplied. Free prices move toward it.",
+    "El equilibrio es donde la cantidad demandada es igual a la ofrecida. Los precios libres se mueven hacia él.",
+    "تعادل جایی است که مقدار تقاضا با مقدار عرضه برابر است. قیمت‌های آزاد به سوی آن حرکت می‌کنند.",
+    "التوازن هو حيث تتساوى الكمية المطلوبة مع الكمية المعروضة. والأسعار الحرة تتجه نحوه."],
+  ceiling: ["A price ceiling is a legal MAXIMUM price. It is used to keep essential goods affordable.",
+    "Un precio máximo es un precio MÁXIMO legal. Se usa para mantener accesibles los bienes esenciales.",
+    "سقف قیمت یک حداکثر قیمت قانونی است. برای ارزان نگه داشتن کالاهای ضروری استفاده می‌شود.",
+    "سقف السعر هو حدّ أقصى قانوني للسعر. يُستخدم لإبقاء السلع الأساسية في المتناول."],
+  shortagePrice: ["In a shortage, buyers want more than exists, so the price rises until the market balances.",
+    "En una escasez, los compradores quieren más de lo que hay, así que el precio sube hasta que el mercado se equilibra.",
+    "در کمبود، خریداران بیشتر از موجودی می‌خواهند، پس قیمت بالا می‌رود تا بازار متعادل شود.",
+    "في حالة النقص يريد المشترون أكثر مما هو موجود، فيرتفع السعر حتى يتوازن السوق."],
+  surplus: ["Above equilibrium: buyers want less, sellers offer more, goods pile up. That is a surplus.",
+    "Por encima del equilibrio: los compradores quieren menos, los vendedores ofrecen más y los productos se acumulan. Eso es un excedente.",
+    "بالاتر از تعادل: خریداران کمتر می‌خواهند، فروشندگان بیشتر عرضه می‌کنند و جنس‌ها جمع می‌شوند. این مازاد است.",
+    "فوق التوازن: يريد المشترون أقل ويعرض البائعون أكثر وتتكدس البضائع. هذا هو الفائض."],
+  supplyShift: ["Better technology lowers costs and shifts supply RIGHT. Higher taxes or costs shift it LEFT.",
+    "Mejor tecnología baja los costos y desplaza la oferta a la DERECHA. Impuestos o costos más altos la desplazan a la IZQUIERDA.",
+    "تکنالوژی بهتر هزینه‌ها را کم می‌کند و عرضه را به راست جابه‌جا می‌کند. مالیات یا هزینهٔ بیشتر آن را به چپ جابه‌جا می‌کند.",
+    "التكنولوجيا الأفضل تخفض التكاليف وتنقل العرض إلى اليمين. والضرائب أو التكاليف الأعلى تنقله إلى اليسار."],
+  diminishing: ["Diminishing marginal returns: with the same kitchen, each new worker adds LESS than the last.",
+    "Rendimientos marginales decrecientes: con la misma cocina, cada nuevo trabajador agrega MENOS que el anterior.",
+    "بازده نهایی کاهنده: با همان آشپزخانه، هر کارگر تازه کمتر از قبلی اضافه می‌کند.",
+    "تناقص العوائد الحدية: مع المطبخ نفسه، يضيف كل عامل جديد أقل من سابقه."],
+  supplyCurve: ["The supply curve slopes UP from left to right. Only the good's OWN price slides along it.",
+    "La curva de oferta SUBE de izquierda a derecha. Solo el precio PROPIO del bien te desliza por ella.",
+    "منحنی عرضه از چپ به راست بالا می‌رود. فقط قیمت خود کالا روی آن می‌لغزاند.",
+    "منحنى العرض يرتفع من اليسار إلى اليمين. فقط سعر السلعة نفسها ينقلك عليه."],
+  priceControls: ["Ceilings and floors are the government's price controls.",
+    "Los precios máximos y mínimos son los controles de precios del gobierno.",
+    "سقف و کف قیمت کنترول‌های قیمت حکومت هستند.",
+    "السقوف والحدود الدنيا هي ضوابط الأسعار الحكومية."],
+  ceilingShortage: ["A ceiling set BELOW equilibrium makes the good cheap, so buyers want more than sellers offer: a shortage.",
+    "Un precio máximo POR DEBAJO del equilibrio abarata el bien, así que los compradores quieren más de lo que se ofrece: escasez.",
+    "سقف قیمتی که پایین‌تر از تعادل باشد کالا را ارزان می‌کند، پس خریداران بیشتر از عرضه می‌خواهند: کمبود.",
+    "سقف السعر الأقل من التوازن يجعل السلعة رخيصة، فيريد المشترون أكثر مما يعرضه البائعون: نقص."],
+  ceilingEssential: ["Ceilings go on goods that are essential but too expensive for some people.",
+    "Los precios máximos se ponen a bienes esenciales que son demasiado caros para algunas personas.",
+    "سقف قیمت برای کالاهایی گذاشته می‌شود که ضروری‌اند اما برای بعضی مردم بسیار گران.",
+    "تُوضع السقوف على السلع الأساسية التي تغلو على بعض الناس."]
+};
+
+/* Notebook: [term, English, Español, دری, العربية] */
+const TERMS = [
+  ["Law of demand", "When the price goes up, people buy less.", "Cuando el precio sube, la gente compra menos.", "وقتی قیمت بالا می‌رود، مردم کمتر می‌خرند.", "عندما يرتفع السعر يشتري الناس أقل."],
+  ["Demand curve", "A line on a graph that shows how much people buy at each price. It always slopes down from left to right.", "Una línea en un gráfico que muestra cuánto compra la gente a cada precio. Siempre baja de izquierda a derecha.", "خطی در گراف که نشان می‌دهد مردم در هر قیمت چقدر می‌خرند. همیشه از چپ به راست پایین می‌رود.", "خط في الرسم البياني يبيّن كم يشتري الناس عند كل سعر. وهو ينحدر دائمًا من اليسار إلى اليمين."],
+  ["Quantity demanded", "How much people buy at ONE price. When the price changes, you move along the same curve.", "Cuánto compra la gente a UN solo precio. Cuando cambia el precio, te mueves por la misma curva.", "مقداری که مردم در یک قیمت می‌خرند. وقتی قیمت تغییر می‌کند، روی همان منحنی حرکت می‌کنید.", "كمية ما يشتريه الناس عند سعر واحد. وعندما يتغير السعر تتحرك على المنحنى نفسه."],
+  ["Substitutes", "Goods that can replace each other, like coffee and tea.", "Bienes que se pueden reemplazar entre sí, como el café y el té.", "کالاهایی که می‌توانند جای همدیگر را بگیرند، مثل قهوه و چای.", "سلع يمكن أن يحل بعضها محل بعض، مثل القهوة والشاي."],
+  ["Complements", "Goods used together, like hot dogs and buns.", "Bienes que se usan juntos, como las salchichas y sus panes.", "کالاهایی که با هم استفاده می‌شوند، مثل هات‌داگ و نان آن.", "سلع تُستخدم معًا، مثل النقانق وخبزها."],
+  ["Inelastic demand", "Buyers keep buying even when the price rises. Necessities like medicine are usually inelastic.", "Los compradores siguen comprando aunque suba el precio. Las necesidades, como las medicinas, suelen ser inelásticas.", "خریداران حتی وقتی قیمت بالا می‌رود هم به خریدن ادامه می‌دهند. ضروریات مثل دوا معمولاً بی‌کشش‌اند.", "يواصل المشترون الشراء حتى عندما يرتفع السعر. الضروريات مثل الدواء عادةً غير مرنة."],
+  ["Law of supply", "When the price goes up, producers make more. The supply curve slopes up.", "Cuando el precio sube, los productores hacen más. La curva de oferta sube.", "وقتی قیمت بالا می‌رود، تولیدکنندگان بیشتر تولید می‌کنند. منحنی عرضه بالا می‌رود.", "عندما يرتفع السعر ينتج المنتجون أكثر. منحنى العرض يرتفع."],
+  ["Diminishing marginal returns", "Each new worker adds less output than the worker before.", "Cada nuevo trabajador agrega menos producción que el anterior.", "هر کارگر تازه نسبت به کارگر قبلی تولید کمتری اضافه می‌کند.", "كل عامل جديد يضيف إنتاجًا أقل من العامل الذي قبله."],
+  ["Equilibrium", "The price where the amount buyers want equals the amount sellers offer.", "El precio donde lo que quieren los compradores es igual a lo que ofrecen los vendedores.", "قیمتی که در آن مقدار خواستهٔ خریداران با مقدار عرضهٔ فروشندگان برابر است.", "السعر الذي تتساوى عنده الكمية التي يريدها المشترون مع الكمية التي يعرضها البائعون."],
+  ["Surplus", "Too much supply. It happens when the price is ABOVE equilibrium.", "Demasiada oferta. Ocurre cuando el precio está POR ENCIMA del equilibrio.", "عرضهٔ بیش از حد. وقتی پیش می‌آید که قیمت بالاتر از تعادل باشد.", "عرض زائد. يحدث عندما يكون السعر فوق سعر التوازن."],
+  ["Shortage", "Too little supply. It happens when the price is BELOW equilibrium.", "Muy poca oferta. Ocurre cuando el precio está POR DEBAJO del equilibrio.", "عرضهٔ بسیار کم. وقتی پیش می‌آید که قیمت پایین‌تر از تعادل باشد.", "عرض قليل جدًا. يحدث عندما يكون السعر تحت سعر التوازن."],
+  ["Price ceiling", "A legal MAXIMUM price, like rent control. It is meant to keep essential goods affordable.", "Un precio MÁXIMO legal, como el control de alquileres. Sirve para mantener accesibles los bienes esenciales.", "یک حداکثر قیمت قانونی، مثل کنترول کرایهٔ خانه. هدفش این است که کالاهای ضروری ارزان بماند.", "حدّ أقصى قانوني للسعر، مثل تحديد الإيجارات. الهدف منه إبقاء السلع الأساسية في متناول الناس."],
+  ["Price floor", "A legal MINIMUM price, like the minimum wage.", "Un precio MÍNIMO legal, como el salario mínimo.", "یک حداقل قیمت قانونی، مثل حداقل معاش.", "سعر أدنى قانوني، مثل الحد الأدنى للأجور."]
+];
+
+/* The 35 practice questions from the Unit 2 study guide.
+   [id, question, options, correct index, hint key, why]  (ns = keep option order) */
+const QRAW = [
+  [1, "Why would an economist make a market demand schedule?", ["to predict how buyers will change what they buy when prices change", "to show how the weather changes demand", "to list the costs of making a good", "to show how much sellers will supply"], 0, "schedule", "A demand schedule predicts how buying changes as prices change."],
+  [2, "Which is an example of the law of demand?", ["The price of tacos rises when demand for tacos rises.", "People buy more tacos when the price of tacos drops.", "People buy fewer tacos when the supply of tacos drops.", "People buy more tacos when the price of tacos rises."], 1, "lawDemand", "Lower price, more bought: that is the law of demand."],
+  [3, "If prices go up and your income stays the same, what happens?", ["You buy more goods.", "Companies make more goods.", "You buy fewer goods.", "Nothing changes."], 2, "lawDemand", "Higher prices with the same income means you can afford less."],
+  [4, "Demand for game consoles goes up. What happens to demand for video games?", ["It goes up, because they are complements.", "It goes down, because they are complements.", "It goes down, because they are substitutes.", "It stays the same."], 0, "complements", "Consoles and games are used together, so demand moves together."],
+  [5, "How does seeing a good as a necessity affect whether a person buys it?", ["People stop buying necessities when the price rises.", "Any good that becomes expensive turns into a luxury.", "People keep buying a necessity even when its price rises.", "Demand for luxuries never changes."], 2, "necessity", "People buy necessities even when prices rise."],
+  [6, "Why is the demand for insulin inelastic?", ["There are many substitutes for insulin.", "Insulin is a luxury.", "Insulin is very cheap.", "Insulin is a necessity with no good substitutes."], 3, "necessity", "Necessities with no substitutes have inelastic demand."],
+  [7, "Maria gets a raise and switches from store-brand cereal to a name brand. For Maria, store-brand cereal is:", ["a normal good", "a complement", "an inferior good", "market demand"], 2, "inferior", "A good you buy less of when income rises is an inferior good."],
+  [8, "At $10, a store sold 800 hats. After demand fell, the store sold 500 hats at the same $10 price. How many fewer hats were sold?", ["200", "300", "500", "800"], 1, "arith", "800 minus 500 is 300 fewer hats."],
+  [9, "A coffee shop raises the price of a latte from $2 to $4. What happens on the demand curve?", ["Demand shifts to the left.", "Demand shifts to the right.", "Quantity demanded decreases.", "Quantity demanded increases."], 2, "moveAlong", "A price change moves along the curve; quantity demanded falls."],
+  [10, "When the price of a product goes down, what do producers usually do?", ["Existing producers expand, and new producers join.", "Some producers make less, and some leave the market.", "Producers keep making the same amount.", "New firms replace the old ones."], 1, "lawSupply", "Lower prices mean less profit, so producers cut back or leave."],
+  [11, "What does a supply schedule show?", ["the factors that could change supply", "how much is supplied at only one price", "how much consumers want to buy", "how much of a good is supplied at different prices"], 3, "schedule", "A schedule lists quantities at several prices, not the factors."],
+  [12, "Which best describes a demand curve?", ["It slopes downward from left to right.", "It slopes upward from left to right.", "It is always a flat line.", "It rises when supply falls."], 0, "demandCurve", "Demand slopes down: D for demand, D for down."],
+  [13, "What mainly drives a business's decisions about what to produce?", ["government rules", "available natural resources", "the public's need for better goods", "the desire to earn a profit"], 3, "profit", "The profit motive drives production decisions."],
+  [14, "When a market is out of equilibrium and prices can change freely, what happens?", ["The shortage or surplus lasts forever.", "Market forces push the price toward equilibrium.", "Sellers waste their resources.", "The government sets a new price."], 1, "equilibrium", "Flexible prices move the market back toward equilibrium."],
+  [15, "Why does a government use a price ceiling like rent control?", ["to stop businesses from making profits", "to keep essential goods affordable", "to reduce demand for housing", "to prevent inflation"], 1, "ceiling", "Price ceilings keep essential goods affordable."],
+  [16, "When there is a shortage of a good, what usually happens to its price?", ["It drops until the shortage ends.", "It stays the same.", "The government lowers it.", "It rises until quantity demanded equals quantity supplied."], 3, "shortagePrice", "In a shortage, price rises until the market balances."],
+  [17, "A market is at equilibrium when:", ["quantity demanded equals quantity supplied", "price equals the cost of production", "sellers begin cutting prices", "unsold goods pile up"], 0, "equilibrium", "Equilibrium is where quantity demanded equals quantity supplied."],
+  [18, "Governments usually put price ceilings on goods that are:", ["luxuries", "already cheap", "essential but too expensive for some people", "common but not necessary"], 2, "ceilingEssential", "Ceilings go on essential goods that are too costly for some people."],
+  [19, "Concert tickets are in equilibrium at $50, and 1,000 tickets sell. The promoter raises the price to $70 but still prints 1,000 tickets. What will likely happen?", ["a shortage of tickets", "a surplus of unsold tickets", "demand for tickets goes up", "supply of tickets goes down"], 1, "surplus", "A price above equilibrium means fewer buyers, so tickets go unsold."],
+  [20, "Which could shift the supply curve of a good to the right?", ["higher taxes on the good", "a shortage of raw materials", "a new machine that makes the good faster and cheaper", "higher wages for workers"], 2, "supplyShift", "Better technology lowers costs, so supply shifts right."],
+  [21, "On a supply and demand graph, where is a surplus?", ["below the equilibrium point", "above the equilibrium point", "at the equilibrium point", "to the left of the equilibrium point"], 1, "surplus", "A surplus happens at prices above equilibrium."],
+  [22, "New robots let a company make sneakers faster and cheaper. What happens?", ["The demand curve shifts right.", "The supply curve shifts left.", "The supply curve shifts right.", "The demand curve shifts left."], 2, "supplyShift", "New technology increases supply, shifting the curve right."],
+  [23, "Which are ways the government controls prices in markets?", ["shortages and surpluses", "price ceilings and price floors", "equilibrium price and equilibrium point", "subsidies and disequilibrium"], 1, "priceControls", "Ceilings and floors are government price controls."],
+  [24, "The government raises taxes on a bakery. What happens?", ["It costs more to make bread, so supply goes down.", "It costs more to make bread, so supply goes up.", "It costs less to make bread, so supply goes up.", "It costs less to make bread, so supply goes down."], 0, "supplyShift", "Taxes raise costs, so supply goes down."],
+  [25, "Hot dogs go on sale. What happens to demand for hot dogs and hot dog buns?", ["Demand goes up for both.", "Demand goes up for hot dogs and down for buns.", "Demand goes down for hot dogs and up for buns.", "Demand goes down for both."], 0, "complements", "Hot dogs and buns are complements, so demand for both rises."],
+  [26, "A bakery keeps hiring workers but keeps the same small kitchen. What does diminishing marginal returns predict?", ["Each new worker adds more bread than the last.", "Output always doubles with each new worker.", "The bakery can hire as many workers as it wants.", "Each new worker adds less bread than the worker before."], 3, "diminishing", "Each extra worker adds less when space and tools stay the same."],
+  [27, "Which does NOT shift the entire demand curve?", ["a change in income", "a change in population", "a change in the good's own price", "a change in what consumers expect"], 2, "moveAlong", "A change in price only moves along the curve."],
+  [28, "What is a substitute good?", ["a good used together with another good", "a good that can replace another good", "a good bought only when you have extra money", "a good given away for free"], 1, "substitutes", "A substitute can replace another good."],
+  [29, "The law of supply says:", ["producers supply more as the price goes down", "producers supply more no matter what the price is", "all of the above", "producers supply more as the price goes up"], 3, "lawSupply", "Higher price, more supplied. A and B contradict D, so C is wrong.", true],
+  [30, "What are complementary goods?", ["goods that replace each other", "goods whose demand moves in opposite directions", "goods that are usually bought together", "free goods given as a reward"], 2, "complements", "Complements are bought together."],
+  [31, "Which causes a movement ALONG the demand curve instead of a shift?", ["Buyers' incomes rise.", "The population grows.", "A new trend makes the good popular.", "The price of the good changes."], 3, "moveAlong", "Only a price change moves along the curve; the others shift it."],
+  [32, "A city sets a maximum price of $2 for bread, but the equilibrium price is $3. What will happen?", ["a shortage of bread", "a surplus of bread", "the market stays at equilibrium", "demand for bread falls"], 0, "ceilingShortage", "A price ceiling below equilibrium creates a shortage."],
+  [33, "The price of coffee rises sharply. What happens to the demand for tea?", ["It falls, because they are complements.", "It falls, because they are substitutes.", "It stays the same.", "It rises, because they are substitutes."], 3, "substitutes", "Coffee and tea are substitutes, so people switch to tea."],
+  [34, "Which best describes a supply curve?", ["It slopes upward from left to right.", "It slopes downward from left to right.", "It is a flat line.", "It is a straight up-and-down line."], 0, "supplyCurve", "Supply slopes up: producers make more at higher prices."],
+  [35, "Which does NOT shift the entire supply curve?", ["new technology", "higher taxes", "a change in the cost of materials", "a change in the good's own price"], 3, "supplyCurve", "A change in the good's own price moves along the supply curve."]
+];
+const Q = {};
+QRAW.forEach(r => { Q[r[0]] = { q: r[1], o: r[2], a: r[3], c: r[4], w: r[5], ns: !!r[6] }; });
+
+"use strict";
+/* ============================================================
+   Davis and the Price Tag: The Quest — engine
+   ============================================================ */
+const TS = 16, VW = 15, VH = 10, MOVE_MS = 150;
+const SOLID = new Set("TWRSFXGHD~".split(""));
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const $ = (s) => document.querySelector(s);
+const cv = $("#cv"), ctx = cv.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+/* ---------------- save ---------------- */
+const KEY = "davis-price-quest-v1";
+function fresh() {
+  return { map: "t1", x: 2, y: 6, dir: "right", won: {}, coins: 0, qstat: {},
+           lang: { es: false, fa: false, ar: false }, started: false, guide: {}, ended: false, mute: false };
+}
+let S = fresh();
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { S = Object.assign(fresh(), JSON.parse(raw)); S.lang = Object.assign({ es: false, fa: false, ar: false }, S.lang); }
+} catch (e) { /* storage blocked: play without saving */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* fine */ } }
+
+/* ---------------- maps ---------------- */
+function grid(w, h) { const g = []; for (let y = 0; y < h; y++) g.push(Array(w).fill(".")); return g; }
+function rect(g, x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (g[j] && g[j][i] !== undefined) g[j][i] = c; }
+function put(g, pts, c) { pts.forEach(([x, y]) => { g[y][x] = c; }); }
+function baseTown() {
+  const g = grid(20, 14);
+  rect(g, 0, 0, 20, 1, "T"); rect(g, 0, 13, 20, 1, "T"); rect(g, 0, 0, 1, 14, "T"); rect(g, 19, 0, 1, 14, "T");
+  rect(g, 1, 6, 18, 2, "=");
+  return g;
+}
+const MAPS = {};
+(function () {
+  const g1 = baseTown();
+  rect(g1, 19, 6, 1, 2, "=");
+  rect(g1, 5, 4, 3, 1, "S");
+  rect(g1, 12, 2, 5, 1, "R"); rect(g1, 12, 3, 5, 1, "W");
+  rect(g1, 9, 10, 3, 1, "S"); put(g1, [[8, 10], [12, 10]], "X");
+  put(g1, [[3, 5], [16, 5]], "G");
+  rect(g1, 15, 10, 3, 3, "~");
+  put(g1, [[2, 2], [5, 1], [17, 3], [4, 11], [7, 12], [11, 12], [14, 8], [18, 9], [9, 4], [10, 3]], "f");
+  put(g1, [[1, 2], [18, 2], [2, 12], [17, 12], [6, 1], [8, 1], [2, 10], [3, 10], [4, 10], [18, 11]], "T");
+  MAPS.t1 = g1;
+
+  const g2 = baseTown();
+  rect(g2, 0, 6, 1, 2, "="); rect(g2, 19, 6, 1, 2, "=");
+  rect(g2, 5, 2, 4, 1, "R"); rect(g2, 5, 3, 4, 1, "W");
+  rect(g2, 12, 3, 3, 1, "S");
+  rect(g2, 8, 10, 5, 1, "R"); rect(g2, 8, 11, 5, 1, "W");
+  put(g2, [[7, 9], [13, 9]], "X");
+  put(g2, [[3, 5], [16, 5]], "G");
+  rect(g2, 15, 10, 3, 3, "~");
+  put(g2, [[2, 2], [10, 2], [17, 3], [3, 11], [6, 12], [14, 12], [18, 9], [11, 4]], "f");
+  put(g2, [[1, 2], [18, 2], [2, 12], [17, 12], [2, 10], [3, 10], [16, 1], [3, 1]], "T");
+  MAPS.t2 = g2;
+
+  const g3 = baseTown();
+  rect(g3, 0, 6, 1, 2, "=");
+  rect(g3, 6, 1, 8, 1, "R"); rect(g3, 6, 2, 8, 2, "H"); put(g3, [[9, 3], [10, 3]], "D");
+  rect(g3, 9, 4, 2, 2, "=");
+  put(g3, [[3, 4], [4, 4]], "X");
+  rect(g3, 14, 10, 3, 1, "S");
+  put(g3, [[7, 5], [13, 5], [15, 9]], "G");
+  put(g3, [[2, 2], [16, 3], [4, 11], [8, 12], [11, 11], [18, 9], [12, 4]], "f");
+  put(g3, [[1, 2], [18, 2], [2, 12], [17, 12], [2, 10], [3, 10], [17, 5], [2, 5]], "T");
+  MAPS.t3 = g3;
+})();
+
+const EXITS = {
+  t1: [{ x: 19, y: 6, to: "t2", tx: 1, ty: 6, gate: true }, { x: 19, y: 7, to: "t2", tx: 1, ty: 7, gate: true }],
+  t2: [{ x: 0, y: 6, to: "t1", tx: 18, ty: 6 }, { x: 0, y: 7, to: "t1", tx: 18, ty: 7 },
+       { x: 19, y: 6, to: "t3", tx: 1, ty: 6, gate: true }, { x: 19, y: 7, to: "t3", tx: 1, ty: 7, gate: true }],
+  t3: [{ x: 0, y: 6, to: "t2", tx: 18, ty: 6 }, { x: 0, y: 7, to: "t2", tx: 18, ty: 7 }]
+};
+
+const C = (skin, hair, shirt, pants, hat) => ({ skin, hair, shirt, pants, hat });
+const NPCS = {
+  t1: [
+    { id: "mina1", kind: "guide", name: "Mina, guide", x: 3, y: 8, dir: "up", c: C("#f2c9a0", "#3b2a20", "#e76f51", "#33415c"), lines: T.g1 },
+    { id: "rosa", kind: "duel", name: "Rosa, coffee cart", x: 6, y: 5, dir: "down", c: C("#c68863", "#2b1b14", "#f4f1de", "#7a4e2d"), pre: T.rosaPre, win: T.rosaWin, qs: [2, 3, 9, 12, 31] },
+    { id: "kai", kind: "duel", name: "Kai, game shop", x: 14, y: 4, dir: "down", c: C("#8d5a3b", "#1b1b1b", "#6a4c93", "#2d3142"), pre: T.kaiPre, win: T.kaiWin, qs: [4, 25, 28, 30, 33] },
+    { id: "maria", kind: "duel", name: "Maria, grocery", x: 10, y: 9, dir: "up", c: C("#e0ac86", "#7b3f1d", "#f4a261", "#264653"), pre: T.mariaPre, win: T.mariaWin, qs: [1, 5, 6, 7, 8, 27] }
+  ],
+  t2: [
+    { id: "mina2", kind: "guide", name: "Mina, guide", x: 3, y: 8, dir: "up", c: C("#f2c9a0", "#3b2a20", "#e76f51", "#33415c"), lines: T.g2 },
+    { id: "lena", kind: "duel", name: "Lena, baker", x: 6, y: 4, dir: "down", c: C("#f2c9a0", "#d9a441", "#ffffff", "#9c6644", "#ffffff"), pre: T.lenaPre, win: T.lenaWin, qs: [10, 13, 26, 29, 34, 35] },
+    { id: "omar", kind: "duel", name: "Omar, ticket booth", x: 13, y: 4, dir: "down", c: C("#b98560", "#222222", "#2a9d8f", "#3d405b"), pre: T.omarPre, win: T.omarWin, qs: [14, 16, 17, 19, 21] },
+    { id: "sam", kind: "duel", name: "Sam, robot workshop", x: 10, y: 9, dir: "up", c: C("#d9a37a", "#444444", "#e9c46a", "#264653", "#e76f51"), pre: T.samPre, win: T.samWin, qs: [20, 22, 24] }
+  ],
+  t3: [
+    { id: "mina3", kind: "guide", name: "Mina, guide", x: 2, y: 8, dir: "up", c: C("#f2c9a0", "#3b2a20", "#e76f51", "#33415c"), lines: T.g3 },
+    { id: "clerk", kind: "duel", name: "Clerk, gas station", x: 4, y: 5, dir: "down", c: C("#f2c9a0", "#555555", "#8ecae6", "#2b2d42", "#023047"), pre: T.clerkPre, win: T.clerkWin, qs: [15, 18, 23] },
+    { id: "mayor", kind: "boss", name: "The Mayor", x: 10, y: 4, dir: "down", c: C("#c68863", "#dddddd", "#7b2cbf", "#222222", "#ffd166"), pre: T.mayorPre, win: T.mayorWin, qs: [32, 11, 9, 19, 20, 33] }
+  ]
+};
+const SIGNS = {
+  t1: { "3,5": T.s1a, "16,5": T.s1b },
+  t2: { "3,5": T.s2a, "16,5": T.s2b },
+  t3: { "7,5": T.s3a, "13,5": T.s3b, "15,9": T.s3c }
+};
+
+/* ---------------- helpers ---------------- */
+const LK = [["es", 1, "ltr"], ["fa", 2, "rtl"], ["ar", 3, "rtl"]];
+function active() { return LK.filter(([k]) => S.lang[k]); }
+function trHTML(e) {
+  return active().map(([k, i, d]) => e[i] ? '<div class="tr" lang="' + k + '" dir="' + d + '">' + e[i] + "</div>" : "").join("");
+}
+function lineHTML(e) { return '<div class="en">' + e[0] + "</div>" + trHTML(e); }
+function inline(e) { const t = active().map(([, i]) => e[i]).filter(Boolean); return e[0] + (t.length ? ' <span class="sub">' + t.join(" / ") + "</span>" : ""); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isTouch = () => matchMedia("(pointer: coarse)").matches;
+const duelNpcs = (m) => NPCS[m].filter((n) => n.kind !== "guide");
+const townCleared = (m) => duelNpcs(m).every((n) => S.won[n.id]);
+const npcAt = (m, x, y) => NPCS[m].find((n) => n.x === x && n.y === y);
+function totalDuels() { return Object.keys(NPCS).reduce((a, m) => a + duelNpcs(m).length, 0); }
+function wonCount() { return Object.keys(S.won).filter((k) => S.won[k]).length; }
+
+/* ---------------- sound ---------------- */
+let AC = null;
+function tone(f, d, type, vol, when) {
+  if (S.mute) return;
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + (when || 0);
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.02);
+  } catch (e) { /* no audio */ }
+}
+function sfx(n) {
+  if (n === "talk") tone(520, 0.05, "square", 0.025);
+  else if (n === "correct") { tone(660, 0.1, "triangle", 0.06); tone(880, 0.16, "triangle", 0.06, 0.09); }
+  else if (n === "wrong") tone(180, 0.22, "sawtooth", 0.04);
+  else if (n === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, "triangle", 0.06, i * 0.09));
+  else if (n === "door") { tone(300, 0.1, "triangle", 0.05); tone(420, 0.14, "triangle", 0.05, 0.08); }
+}
+
+/* ---------------- game state ---------------- */
+const P = { px: 0, py: 0, moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, dir: "right", flip: 0 };
+const ui = { mode: "title", dlg: null, duel: null, modal: false };
+let fade = 0, gateCool = 0, toastT = 0;
+const held = [];
+let queued = null;  // a quick tap still moves one tile even if released before the next frame
+
+function placePlayer() { P.px = S.x * TS; P.py = S.y * TS; P.dir = S.dir; P.moving = false; }
+
+/* ---------------- dialogue ---------------- */
+function say(speaker, lines, done) {
+  ui.mode = "dialog"; ui.dlg = { speaker, lines, i: 0, done }; sfx("talk"); renderPanel();
+}
+function advance() {
+  const d = ui.dlg; if (!d) return;
+  d.i++;
+  if (d.i >= d.lines.length) { ui.mode = "free"; ui.dlg = null; renderPanel(); if (d.done) d.done(); }
+  else { sfx("talk"); renderPanel(); }
+}
+function front() { const d = DIRS[P.dir]; return [S.x + d[0], S.y + d[1]]; }
+function interact() {
+  const [fx, fy] = front();
+  const n = npcAt(S.map, fx, fy);
+  if (n) {
+    n.dir = { up: "down", down: "up", left: "right", right: "left" }[P.dir];
+    if (n.kind === "guide") { S.guide[n.id] = true; save(); say(n.name, n.lines); return; }
+    if (S.won[n.id]) { say(n.name, n.win); return; }
+    if (n.kind === "boss") {
+      const others = duelNpcs(S.map).filter((m) => m.id !== n.id);
+      if (!others.every((m) => S.won[m.id])) { say(n.name, [U.bossWait]); return; }
+    }
+    say(n.name, n.pre, () => startDuel(n));
+    return;
+  }
+  const sg = (SIGNS[S.map] || {})[fx + "," + fy];
+  if (sg) say("Sign", sg);
+}
+
+/* ---------------- duels ---------------- */
+function startDuel(npc) {
+  ui.mode = "duel";
+  ui.duel = { npc, all: npc.qs.slice(), queue: npc.qs.slice(), hearts: 3, cur: null, order: [], answered: false, pick: -1, right: false, reset: false };
+  nextQ();
+}
+function nextQ() {
+  const d = ui.duel;
+  if (!d.queue.length) { winDuel(); return; }
+  const id = d.queue[0], q = Q[id];
+  d.cur = id; d.order = q.o.map((_, i) => i);
+  if (!q.ns) shuffle(d.order);
+  d.answered = false; d.pick = -1;
+  renderPanel();
+}
+function choose(k) {
+  const d = ui.duel; if (!d || d.answered || k < 0 || k >= d.order.length) return;
+  const q = Q[d.cur], orig = d.order[k];
+  const st = S.qstat[d.cur] || (S.qstat[d.cur] = { tries: 0, solved: false, first: false });
+  st.tries++; d.pick = k; d.answered = true; d.reset = false; d.gain = 0;
+  if (orig === q.a) {
+    d.right = true; d.queue.shift();
+    if (!st.solved) { st.solved = true; st.first = st.tries === 1; d.gain = st.first ? 10 : 5; S.coins += d.gain; }
+    sfx("correct");
+  } else {
+    d.right = false; d.hearts--; d.queue.push(d.queue.shift()); sfx("wrong");
+  }
+  save(); renderHud(); renderPanel();
+}
+function duelContinue() {
+  const d = ui.duel; if (!d || !d.answered) return;
+  if (!d.right && d.hearts <= 0) { d.hearts = 3; d.queue = d.all.slice(); d.reset = true; }
+  nextQ();
+}
+function winDuel() {
+  const npc = ui.duel.npc;
+  S.won[npc.id] = true; S.coins += 25; save(); sfx("win");
+  ui.duel = null; ui.mode = "free"; renderHud(); toast("+25");
+  say(npc.name, npc.win, () => {
+    if (npc.kind === "boss") { S.ended = true; save(); showEnding(); return; }
+    if (townCleared(S.map)) { sfx("door"); say("Road", [U.cleared]); }
+  });
+}
+
+/* ---------------- movement ---------------- */
+function tileAt(x, y) { return (MAPS[S.map][y] || [])[x]; }
+function blocked(x, y) {
+  const t = tileAt(x, y);
+  if (t === undefined || SOLID.has(t)) return true;
+  return !!npcAt(S.map, x, y);
+}
+function exitAt(x, y) { return (EXITS[S.map] || []).find((e) => e.x === x && e.y === y); }
+function tryMove(dir, now) {
+  P.dir = dir; S.dir = dir;
+  const d = DIRS[dir], nx = S.x + d[0], ny = S.y + d[1];
+  if (blocked(nx, ny)) return;
+  const ex = exitAt(nx, ny);
+  if (ex && ex.gate && !townCleared(S.map)) {
+    if (now > gateCool) { gateCool = now + 1200; say("Road", [U.gate]); }
+    return;
+  }
+  P.moving = true; P.t = 0; P.fx = S.x; P.fy = S.y; P.tx = nx; P.ty = ny;
+}
+function finishMove() {
+  S.x = P.tx; S.y = P.ty; P.px = S.x * TS; P.py = S.y * TS; P.moving = false; P.flip ^= 1;
+  const ex = exitAt(S.x, S.y);
+  if (ex) { S.map = ex.to; S.x = ex.tx; S.y = ex.ty; placePlayer(); fade = 1; sfx("door"); renderHud(); renderPanel(); }
+  save();
+}
+function update(dt, now) {
+  if (fade > 0) fade = Math.max(0, fade - dt / 400);
+  if (P.moving) {
+    P.t += dt / MOVE_MS;
+    if (P.t >= 1) finishMove();
+    else { P.px = (P.fx + (P.tx - P.fx) * P.t) * TS; P.py = (P.fy + (P.ty - P.fy) * P.t) * TS; }
+  }
+  if (!P.moving && ui.mode === "free" && !ui.modal) {
+    const want = held.length ? held[held.length - 1] : (queued && now - queued.t < 160 ? queued.d : null);
+    queued = null;
+    if (want) tryMove(want, now);
+  }
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $("#toast").classList.remove("on"); }
+}
+
+/* ---------------- drawing ---------------- */
+function R(c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
+function grass(px, py, tx, ty) {
+  const r = ((tx * 73 + ty * 31) ^ (tx * ty)) % 7;
+  R("#6cc069", px, py, 16, 16);
+  if (r === 0 || r === 5) R("#5aae57", px + 3, py + 5, 2, 1);
+  if (r === 2) R("#7ed07a", px + 9, py + 10, 2, 1);
+  if (r === 3) R("#5aae57", px + 11, py + 3, 1, 2);
+}
+function drawTile(ch, px, py, tx, ty, tm) {
+  if (".fTGSFX".indexOf(ch) >= 0) grass(px, py, tx, ty);
+  switch (ch) {
+    case "f": {
+      const cols = ["#ff6b9d", "#ffd23f", "#ffffff", "#c77dff"], c = cols[(tx + ty) % 4], sw = Math.sin(tm / 500 + tx) > 0 ? 1 : 0;
+      R(c, px + 4 + sw, py + 5, 2, 2); R("#fff2a8", px + 5 + sw, py + 6, 1, 1);
+      R(cols[(tx * 2 + ty) % 4], px + 10, py + 10, 2, 2); break;
+    }
+    case "=": {
+      R("#e3cf9a", px, py, 16, 16);
+      if ((tx + ty) % 3 === 0) R("#cdb67e", px + 4, py + 6, 2, 1);
+      if ((tx * 2 + ty) % 4 === 0) R("#cdb67e", px + 10, py + 11, 3, 1);
+      break;
+    }
+    case "~": {
+      R("#3f9bd8", px, py, 16, 16);
+      const o = Math.floor(tm / 280 + tx * 3) % 12;
+      R("#7cc4ef", px + o, py + 4 + (ty % 2) * 5, 3, 1); R("#2f86c2", px + ((o + 6) % 12), py + 11, 3, 1);
+      break;
+    }
+    case "T":
+      R("rgba(0,0,0,.18)", px + 2, py + 13, 12, 3);
+      R("#7a4e2d", px + 6, py + 10, 4, 6); R("#2f8f4a", px + 2, py + 1, 12, 10); R("#3fa65c", px + 4, py, 8, 3); R("#58c077", px + 4, py + 3, 3, 2); R("#277a3e", px + 9, py + 7, 4, 3);
+      break;
+    case "W":
+      R("#f1e2b8", px, py, 16, 16); R("#d9c690", px, py + 7, 16, 1); R("#d9c690", px + 7, py, 1, 7); R("#d9c690", px + 3, py + 8, 1, 8);
+      if (tx % 2 === 0) { R("#7a4e2d", px + 4, py + 3, 8, 8); R("#7cc4ef", px + 5, py + 4, 6, 6); R("#b6e1f7", px + 5, py + 4, 2, 2); }
+      break;
+    case "R":
+      R("#c4553f", px, py, 16, 16); R("#d96a52", px, py + 3, 16, 2); R("#a8402d", px, py + 8, 16, 2); R("#d96a52", px, py + 11, 16, 2); R("#a8402d", px, py + 15, 16, 1);
+      break;
+    case "H":
+      R("#cfd3de", px, py, 16, 16); R("#aeb4c4", px, py + 7, 16, 1); R("#aeb4c4", px + (ty % 2 ? 4 : 11), py, 1, 7); R("#aeb4c4", px + (ty % 2 ? 11 : 4), py + 8, 1, 8);
+      break;
+    case "D":
+      R("#cfd3de", px, py, 16, 16); R("#6b3f24", px + 1, py + 1, 14, 15); R("#4e2c19", px + 7, py + 1, 2, 15); R("#e0b84a", px + 5, py + 9, 2, 2); R("#e0b84a", px + 9, py + 9, 2, 2);
+      break;
+    case "S":
+      R("#8a5a34", px, py + 8, 16, 8); R("#a8713f", px, py + 8, 16, 2); R("#6e4626", px, py + 15, 16, 1);
+      for (let i = 0; i < 4; i++) R(i % 2 ? "#ffffff" : "#e85d75", px + i * 4, py, 4, 8);
+      R("rgba(0,0,0,.15)", px, py + 7, 16, 1);
+      break;
+    case "F":
+      R("#a8713f", px, py + 5, 16, 2); R("#a8713f", px, py + 10, 16, 2); R("#8a5a34", px + 2, py + 3, 3, 12); R("#8a5a34", px + 11, py + 3, 3, 12);
+      break;
+    case "X":
+      R("rgba(0,0,0,.18)", px + 1, py + 14, 14, 2);
+      R("#b98547", px + 1, py + 3, 14, 12); R("#7a5430", px + 1, py + 3, 14, 1); R("#7a5430", px + 1, py + 14, 14, 1); R("#7a5430", px + 1, py + 3, 1, 12); R("#7a5430", px + 14, py + 3, 1, 12); R("#9b6d37", px + 3, py + 8, 10, 1);
+      break;
+    case "G":
+      R("#7a4e2d", px + 7, py + 8, 2, 8); R("#7a4e2d", px + 1, py + 1, 14, 9); R("#e8c880", px + 2, py + 2, 12, 7); R("#7a4e2d", px + 4, py + 4, 8, 1); R("#7a4e2d", px + 4, py + 6, 6, 1);
+      break;
+    default: break;
+  }
+}
+function drawChar(c, px, py, dir, step, bob) {
+  const y = py + (bob || 0);
+  R("rgba(0,0,0,.25)", px + 3, py + 14, 10, 2);
+  const lo = step ? 1 : 0;
+  R(c.pants, px + 5, y + 10, 2, 4 - lo); R(c.pants, px + 9, y + 10, 2, 3 + lo);
+  R("#222", px + 5, y + 14 - lo, 2, 1); R("#222", px + 9, y + 13 + lo, 2, 1);
+  R(c.shirt, px + 4, y + 6, 8, 5); R(c.shirt, px + 3, y + 7, 1, 3); R(c.shirt, px + 12, y + 7, 1, 3);
+  R(c.skin, px + 3, y + 10, 1, 1); R(c.skin, px + 12, y + 10, 1, 1);
+  R(c.skin, px + 4, y + 1, 8, 6);
+  if (dir === "up") R(c.hair, px + 4, y + 1, 8, 6);
+  else {
+    R(c.hair, px + 4, y + 1, 8, 2);
+    if (dir === "left") { R(c.hair, px + 8, y + 3, 4, 3); R("#222", px + 5, y + 4, 1, 2); }
+    else if (dir === "right") { R(c.hair, px + 4, y + 3, 4, 3); R("#222", px + 10, y + 4, 1, 2); }
+    else { R(c.hair, px + 4, y + 3, 1, 2); R(c.hair, px + 11, y + 3, 1, 2); R("#222", px + 6, y + 4, 1, 2); R("#222", px + 9, y + 4, 1, 2); }
+  }
+  if (c.hat) { R(c.hat, px + 3, y, 10, 2); R(c.hat, px + 5, y - 2, 6, 2); }
+}
+function marker(x, y, kind, tm) {
+  const b = Math.round(Math.sin(tm / 260) * 1);
+  if (kind === "!") { R("#ffd23f", x + 5, y - 10 + b, 6, 8); R("#222", x + 7, y - 9 + b, 2, 4); R("#222", x + 7, y - 4 + b, 2, 1); }
+  else if (kind === "i") { R("#4cc9f0", x + 5, y - 10 + b, 6, 8); R("#fff", x + 7, y - 9 + b, 2, 1); R("#fff", x + 7, y - 7 + b, 2, 4); }
+  else if (kind === "ok") { R("#3ddc84", x + 5, y - 9, 6, 6); R("#fff", x + 6, y - 6, 1, 1); R("#fff", x + 7, y - 5, 1, 1); R("#fff", x + 8, y - 6, 1, 1); R("#fff", x + 9, y - 7, 1, 1); }
+}
+function draw(tm) {
+  const map = MAPS[S.map], mw = map[0].length * TS, mh = map.length * TS;
+  let cx = P.px + 8 - (VW * TS) / 2, cy = P.py + 8 - (VH * TS) / 2;
+  cx = Math.max(0, Math.min(cx, mw - VW * TS)); cy = Math.max(0, Math.min(cy, mh - VH * TS));
+  cx = Math.round(cx); cy = Math.round(cy);
+  ctx.save(); ctx.translate(-cx, -cy);
+  const x0 = Math.floor(cx / TS), y0 = Math.floor(cy / TS);
+  for (let y = y0; y <= y0 + VH; y++) for (let x = x0; x <= x0 + VW; x++) {
+    const ch = (map[y] || [])[x]; if (ch) drawTile(ch, x * TS, y * TS, x, y, tm);
+  }
+  const ents = NPCS[S.map].map((n) => ({ y: n.y * TS, n })).concat([{ y: P.py, p: true }]).sort((a, b) => a.y - b.y);
+  ents.forEach((e) => {
+    if (e.p) drawChar(C("#c68863", "#1b1b1b", "#2A9D8F", "#264653"), Math.round(P.px), Math.round(P.py), P.dir, P.moving ? (P.t > 0.5 ? 1 : 0) + 0 : 0, 0);
+    else {
+      const n = e.n, px = n.x * TS, py = n.y * TS;
+      drawChar(n.c, px, py, n.dir, 0, Math.round(Math.sin(tm / 600 + n.x) * 0.5));
+      if (n.kind === "guide") { if (!S.guide[n.id]) marker(px, py, "i", tm); }
+      else marker(px, py, S.won[n.id] ? "ok" : "!", tm);
+    }
+  });
+  ctx.restore();
+  if (fade > 0) { ctx.fillStyle = "rgba(20,24,40," + fade.toFixed(2) + ")"; ctx.fillRect(0, 0, cv.width, cv.height); }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last); last = now;
+  update(dt, now); draw(now);
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- HUD, panel, overlays ---------------- */
+function toast(t) { const el = $("#toast"); el.textContent = t + " " + "\u{1FA99}"; el.classList.add("on"); toastT = 1400; }
+function renderHud() {
+  $("#hud-coins").innerHTML = "\u{1FA99} <b>" + S.coins + "</b>";
+  $("#hud-duels").innerHTML = "\u2694\uFE0F <b>" + wonCount() + "/" + totalDuels() + "</b>";
+  $("#hud-town").innerHTML = inline(TOWN[S.map]);
+  $("#btn-notebook").innerHTML = "\u{1F4D3} " + inline(U.notebook);
+  $("#btn-sound").textContent = S.mute ? "\u{1F507}" : "\u{1F50A}";
+  $("#btn-sound").setAttribute("aria-label", U.sound[0] + (S.mute ? " (off)" : " (on)"));
+}
+function renderPanel() {
+  const el = $("#panel");
+  if (ui.mode === "title" || ui.mode === "ending") { el.innerHTML = ""; el.classList.add("hide"); return; }
+  el.classList.remove("hide");
+  if (ui.mode === "free") {
+    const g = townCleared(S.map) && S.map !== "t3" ? GOALS.done : GOALS[S.map];
+    el.innerHTML = '<div class="goal"><span class="tag">' + inline(U.goal) + "</span>" + lineHTML(g) + "</div>" +
+      '<div class="hintline">' + lineHTML(isTouch() ? U.hintTouch : U.hint) + "</div>";
+    return;
+  }
+  if (ui.mode === "dialog") {
+    const d = ui.dlg, e = d.lines[d.i];
+    el.innerHTML = '<div class="speaker">' + d.speaker + "</div>" + lineHTML(e) +
+      '<button class="next" id="btn-next" type="button">' + (isTouch() ? "A" : "Space") + " \u25B8</button>";
+    return;
+  }
+  if (ui.mode === "duel") {
+    const d = ui.duel, q = Q[d.cur], done = d.all.length - d.queue.length, qn = (d.answered && d.right) ? done : done + 1;
+    let h = '<div class="duelhead"><span class="speaker">' + inline(U.duelName) + ": " + d.npc.name + "</span>" +
+      '<span class="hearts" aria-label="' + U.hearts[0] + '">' + "\u2764\uFE0F".repeat(d.hearts) + "\u{1F5A4}".repeat(3 - d.hearts) + "</span></div>" +
+      '<div class="qcount">' + U.question[0] + " " + qn + "/" + d.all.length + "</div>";
+    if (d.reset) h += '<div class="banner bad">' + lineHTML(U.outOfHearts) + "</div>";
+    h += '<div class="q">' + q.q + "</div><div class=\"opts\">";
+    d.order.forEach((oi, k) => {
+      let cls = "opt";
+      if (d.answered) { if (k === d.pick) cls += d.right ? " good" : " bad"; }
+      h += '<button type="button" class="' + cls + '" data-k="' + k + '"' + (d.answered ? " disabled" : "") + "><b>" + "ABCD"[k] + "</b><span>" + q.o[oi] + "</span></button>";
+    });
+    h += "</div>";
+    if (d.answered) {
+      h += '<div class="banner ' + (d.right ? "ok" : "bad") + '">' + lineHTML(d.right ? U.right : U.wrong) +
+        (d.gain ? '<div class="gain">+' + d.gain + " \u{1FA99}</div>" : "") + "</div>" +
+        '<div class="why">' + q.w + "</div>" + trHTML(HINT[q.c]) +
+        '<button class="next" id="btn-next" type="button">' + U.next[0] + (isTouch() ? " (A)" : " (Space)") + " \u25B8</button>";
+    }
+    el.innerHTML = h;
+  }
+}
+function renderTitle() {
+  const t = $("#title-card");
+  if (ui.mode !== "title") { t.classList.add("hide"); return; }
+  t.classList.remove("hide");
+  const hasSave = S.started;
+  t.innerHTML = '<h1>' + inline(U.title) + "</h1><p class=\"lead\">" + lineHTML(U.intro) + "</p>" +
+    '<p class="ctl">' + lineHTML(isTouch() ? U.controlsTouch : U.controls) + "</p>" +
+    '<div class="btns"><button type="button" class="primary" id="btn-start">' + inline(hasSave ? U.cont : U.start) + "</button>" +
+    (hasSave ? '<button type="button" id="btn-restart">' + inline(U.restart) + "</button>" : "") + "</div>";
+}
+function showEnding() {
+  ui.mode = "ending"; renderPanel();
+  const firsts = Object.values(S.qstat).filter((s) => s.solved && s.first).length;
+  const e = $("#end-card"); e.classList.remove("hide");
+  e.innerHTML = "<h1>" + inline(U.endTitle) + "</h1>" + lineHTML(U.end) +
+    '<ul class="stats"><li>\u{1FA99} ' + inline(U.coins) + ": <b>" + S.coins + "</b></li><li>\u2694\uFE0F " + inline(U.duels) + ": <b>" + wonCount() + "/" + totalDuels() + "</b></li><li>\u2705 " + inline(U.firstTry) + ": <b>" + firsts + "/35</b></li></ul>" +
+    '<div class="btns"><button type="button" class="primary" id="btn-keep">' + inline(U.keepExploring) + '</button><button type="button" id="btn-again">' + inline(U.restart) + "</button></div>";
+}
+function renderNotebook() {
+  const m = $("#modal");
+  if (!ui.modal) { m.classList.add("hide"); m.innerHTML = ""; return; }
+  m.classList.remove("hide");
+  m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + U.notebook[0] + '"><div class="sheethead"><h2>\u{1F4D3} ' + inline(U.notebook) + '</h2><button type="button" id="btn-closenb">' + U.close[0] + " (Esc)</button></div>" +
+    TERMS.map((t) => '<div class="term"><h3>' + t[0] + '</h3><div class="en">' + t[1] + "</div>" + active().map(([k, i, d]) => '<div class="tr" lang="' + k + '" dir="' + d + '">' + t[i + 1] + "</div>").join("") + "</div>").join("") + "</div>";
+  const c = $("#btn-closenb"); if (c) c.focus();
+}
+function setNotebook(on) { ui.modal = on; renderNotebook(); }
+function renderLangs() {
+  [["es", "#l-es"], ["fa", "#l-fa"], ["ar", "#l-ar"]].forEach(([k, id]) => $(id).setAttribute("aria-pressed", S.lang[k] ? "true" : "false"));
+}
+function renderAll() { renderLangs(); renderHud(); renderPanel(); renderTitle(); renderNotebook(); if (S.ended && ui.mode === "ending") showEnding(); }
+
+/* ---------------- flow ---------------- */
+function startGame() {
+  S.started = true; ui.mode = "free"; $("#end-card").classList.add("hide"); placePlayer(); fade = 1; save(); renderAll();
+  if (!S.guide.mina1 && S.map === "t1" && !Object.keys(S.won).length) { /* the guide's "i" marker invites the first talk */ }
+}
+function resetGame() {
+  const keep = { lang: S.lang, mute: S.mute };
+  S = Object.assign(fresh(), keep); save(); ui.mode = "title"; ui.dlg = null; ui.duel = null;
+  $("#end-card").classList.add("hide"); placePlayer(); renderAll();
+}
+
+/* ---------------- input ---------------- */
+function action() {
+  if (ui.modal) return;
+  if (ui.mode === "title") { startGame(); return; }
+  if (ui.mode === "dialog") { advance(); return; }
+  if (ui.mode === "duel") { duelContinue(); return; }
+  if (ui.mode === "free" && !P.moving) interact();
+}
+const KEYDIR = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (ui.modal) { if (k === "Escape" || k === "n" || k === "N") { setNotebook(false); e.preventDefault(); } return; }
+  if (k === "n" || k === "N") { if (ui.mode !== "title") setNotebook(true); return; }
+  if (ui.mode === "duel" && ui.duel && !ui.duel.answered) {
+    const idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k.toLowerCase());
+    if (idx >= 0) { choose(idx); e.preventDefault(); return; }
+  }
+  if (k === " " || k === "Enter" || k === "e" || k === "E") {
+    if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "btn-next") { /* let a focused button act */ return; }
+    e.preventDefault(); if (!e.repeat) action(); return;
+  }
+  const dir = KEYDIR[k];
+  if (dir) { e.preventDefault(); const i = held.indexOf(dir); if (i >= 0) held.splice(i, 1); held.push(dir); queued = { d: dir, t: performance.now() }; }
+});
+addEventListener("keyup", (e) => { const dir = KEYDIR[e.key]; if (dir) { const i = held.indexOf(dir); if (i >= 0) held.splice(i, 1); } });
+addEventListener("blur", () => { held.length = 0; });
+
+document.querySelectorAll("[data-dir]").forEach((b) => {
+  const d = b.dataset.dir;
+  const on = (e) => { e.preventDefault(); const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); held.push(d); queued = { d, t: performance.now() }; b.classList.add("down"); };
+  const off = (e) => { e.preventDefault(); const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); b.classList.remove("down"); };
+  b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
+});
+$("#btn-a").addEventListener("pointerdown", (e) => { e.preventDefault(); action(); });
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, #panel, canvas"); if (!t) return;
+  if (t.tagName === "BUTTON" && e.detail > 0) setTimeout(() => t.blur(), 0);
+  if (t.id === "btn-start") startGame();
+  else if (t.id === "btn-restart" || t.id === "btn-again") resetGame();
+  else if (t.id === "btn-keep") { $("#end-card").classList.add("hide"); ui.mode = "free"; renderPanel(); }
+  else if (t.id === "btn-notebook") setNotebook(true);
+  else if (t.id === "btn-closenb") setNotebook(false);
+  else if (t.id === "btn-sound") { S.mute = !S.mute; save(); renderHud(); }
+  else if (t.id === "btn-next") action();
+  else if (t.classList && t.classList.contains("opt")) choose(+t.dataset.k);
+  else if (t.id === "panel" && ui.mode === "dialog") advance();
+  else if (t.id === "l-es" || t.id === "l-fa" || t.id === "l-ar") {
+    const k = t.id.slice(2); S.lang[k] = !S.lang[k]; save(); renderAll();
+  }
+});
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") setNotebook(false); });
+
+/* ---------------- boot ---------------- */
+placePlayer();
+renderAll();
+requestAnimationFrame(frame);
+window.__game = { get S() { return S; }, ui, P, MAPS, NPCS, SIGNS, EXITS, SOLID, Q, townCleared, startGame, choose, action, interact };
+
+</script>
+</body>
+</html>
