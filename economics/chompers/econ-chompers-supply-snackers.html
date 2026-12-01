@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Supply Snackers</title>
+<meta name="theme-color" content="#05070d">
+<style>
+:root{--bg:#05070d;--panel:#0d1424;--grid:#2d5bff;--cell:#0a1022;--text:#e8f0ff;--dim:#8fa0c0;--lime:#7dff6b;--gold:#ffd447;--red:#ff4d5e;--teal:#3fe0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit}
+.top{width:100%;max-width:980px;padding:10px 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top a{color:var(--dim);text-decoration:none;font-size:.85rem}
+.hud{display:flex;gap:16px;font-size:.95rem;flex-wrap:wrap}
+.hud b{color:var(--gold)}
+#lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--lime);margin-left:3px;vertical-align:-2px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+.rule{width:100%;max-width:980px;margin:4px 12px 8px;padding:10px 14px;border:3px solid var(--grid);border-radius:6px;background:var(--panel);text-align:center;font-size:1.15rem}
+.rule small{display:block;color:var(--dim);font-size:.75rem;letter-spacing:.15em}
+.rule b{color:var(--lime)}
+#board{position:relative;width:min(980px,calc(100vw - 16px));aspect-ratio:6/5;max-height:calc(100vh - 230px);border:4px solid var(--grid);border-radius:6px;background:var(--grid);
+  display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:4px}
+@supports not (aspect-ratio:1){#board{height:70vh}}
+.cell{background:var(--cell);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 4px 4px;font-size:clamp(.62rem,1.75vw,1.02rem);line-height:1.2;
+  color:#dfe8ff;word-break:break-word;cursor:pointer;position:relative}
+.cell.eaten{color:transparent}
+.cell.flash{animation:fl .35s}
+@keyframes fl{0%{background:#7dff6b}100%{background:var(--cell)}}
+.sprite{position:absolute;pointer-events:none;transition:left .12s linear,top .12s linear;display:flex;align-items:center;justify-content:center;z-index:5}
+.sprite{align-items:flex-start;justify-content:flex-start;padding:3px}.sprite.enemy{justify-content:flex-end}
+.sprite svg{width:60%;max-width:92px;min-width:36px;height:auto;overflow:visible;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.cell.here{outline:3px solid var(--lime);outline-offset:-3px;color:#fff;background:#10213f}
+/* sprite animations: bob, blink, chomp, spin, float, ouch, turn */
+.sprite svg .body{animation:bob 1.1s ease-in-out infinite}
+.sprite svg .eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+.sprite svg .mouth{transform-box:fill-box;transform-origin:50% 0}
+#player.chomp svg .mouth{animation:ch .22s 2}
+.sprite svg .orbit{animation:spin 2.2s linear infinite;transform-origin:50px 50px}
+.sprite svg .note{animation:float 1.6s ease-in-out infinite}
+#player.left svg{transform:scaleX(-1)}
+#player.ouch svg{animation:shake .45s;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4)) sepia(1) saturate(6) hue-rotate(-40deg)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translate(2px,-5px) rotate(8deg)}}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes ch{50%{transform:scaleY(.15)}}
+.pad{display:none;margin:8px 0 14px;gap:8px;align-items:center}
+.pad .arrows{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}
+.pad button{background:var(--panel);border:2px solid var(--grid);color:var(--text);border-radius:10px;font-size:1.3rem}
+.pad .chompbtn{width:110px;height:114px;font-size:1.05rem;font-weight:800;background:#123b14;border-color:var(--lime);color:var(--lime)}
+@media (hover:none),(max-width:820px){.pad{display:flex}}
+.help{color:var(--dim);font-size:.78rem;margin:6px 0 12px;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(3,5,10,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.show{display:flex}
+.box{background:var(--panel);border:4px solid var(--grid);border-radius:10px;max-width:640px;width:100%;padding:22px;text-align:center;max-height:92vh;overflow:auto}
+.box h1{font-size:clamp(1.8rem,7vw,3rem);color:var(--lime);letter-spacing:.06em;text-shadow:3px 3px 0 #1b3a8f}
+.box h2{color:var(--gold);margin-bottom:8px}
+.box p{margin:8px 0;line-height:1.5}
+.box .big{font-size:1.3rem}
+.btn{display:inline-block;margin:6px;padding:12px 20px;border-radius:8px;border:3px solid var(--lime);background:#123b14;color:var(--lime);font-weight:800;font-size:1rem;cursor:pointer;min-height:46px}
+.btn.alt{border-color:var(--grid);background:transparent;color:var(--text)}
+.choice{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.choice button{padding:10px 14px;border-radius:8px;border:2px solid var(--grid);background:transparent;color:var(--text);cursor:pointer;min-height:44px;font-weight:700}
+.choice button.on{background:var(--grid);color:#fff}
+.oops{border-color:var(--red)}
+.oops h2{color:var(--red)}
+.item{display:inline-block;padding:4px 10px;border:2px solid var(--gold);border-radius:6px;color:var(--gold);font-weight:800;margin:4px 0}
+.misses{text-align:left;margin:10px 0;font-size:.9rem}
+.misses li{margin:6px 0 6px 18px}
+.keys{color:var(--dim);font-size:.85rem}
+#mute{position:fixed;right:10px;bottom:10px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid var(--grid);background:var(--panel);color:#fff;font-size:1.1rem;cursor:pointer}
+#dump{display:none;width:100%;min-height:140px;margin-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="https://acps.instructure.com/courses/141352/modules" target="_top">← APA Econ</a>
+  <div class="hud"><span>SCORE <b id="score">0</b></span><span>LEVEL <b id="level">1</b></span><span>LEFT <b id="left">0</b></span><span id="lives">LIVES</span></div>
+  <button id="pauseBtn" class="btn alt" style="min-height:36px;padding:6px 12px;margin:0">II Pause</button>
+</div>
+<div class="rule" id="rule"><small>CHOMP EVERY…</small><b id="ruleText">—</b></div>
+<div id="board"></div>
+<div class="pad" id="pad">
+  <div class="arrows">
+    <span></span><button data-d="up" aria-label="Up">▲</button><span></span>
+    <button data-d="left" aria-label="Left">◀</button><button data-d="down" aria-label="Down">▼</button><button data-d="right" aria-label="Right">▶</button>
+  </div>
+  <button class="chompbtn" id="chompBtn">CHOMP</button>
+</div>
+<p class="help">Arrow keys or WASD to move · SPACE to chomp · P to pause · or tap a square next to you to move, tap your own square to chomp</p>
+
+<div class="overlay show" id="ov"><div class="box" id="ovBox"></div></div>
+<button id="mute" title="Sound on/off">🔊</button>
+
+<script>
+/* ===== Game settings and rule deck (the only parts that change per topic) ===== */
+const CONFIG = {"title": "Supply Snackers", "subtitle": "APA Econ & Personal Finance · Unit 1: Economics", "key": "apa-econ-u1", "enemyPlural": "Shortages", "enemyCaught": "A Shortage got you!", "enemyBlurb": "A shortage happens when people want more of something than there is. Keep moving!", "modes": [{"key": "all", "label": "All of Unit 1"}, {"key": "1", "label": "Part 1: Basic economic ideas"}, {"key": "2", "label": "Part 2: Economic systems"}, {"key": "3", "label": "Part 3: The market system"}]};
+const RULES = [
+  // ---------- Part 1: Basic Economic Concepts ----------
+  { id: "u1-scarce", part: 1, title: "examples of SCARCITY",
+    yes: [
+      ["only 10 seats, 30 kids", "more people want seats than there are"],
+      ["1 laptop, 3 kids", "not enough laptops for everyone"],
+      ["$20 for 3 things", "not enough money for all you want"],
+      ["water low in a drought", "less water than people need"],
+      ["only 24 hours a day", "time is limited too"],
+      ["50 tickets, 500 fans", "more fans than tickets"],
+      ["1 nurse, 12 patients", "not enough workers for the job"],
+      ["oil runs low", "oil is limited and people want a lot"],
+      ["40 riders, 30 seats", "more riders than seats"],
+      ["limited land to build", "land is limited, wants are not"]
+    ],
+    no: [
+      ["unlimited resources", "scarcity means resources are LIMITED"],
+      ["wants are limited", "people’s wants never end"],
+      ["10 seats, 5 kids", "there are more seats than kids"],
+      ["free air to breathe", "there is plenty for everyone"],
+      ["$50 for a $10 meal", "you have more than enough money"],
+      ["more stuff than wants", "this is the opposite of scarcity"],
+      ["plenty for everyone", "nothing is limited here"],
+      ["30 laptops, 25 kids", "there are enough laptops for all"]
+    ] },
+
+  { id: "u1-needs", part: 1, title: "NEEDS (not wants)",
+    yes: [
+      ["food", "you need it to live"],
+      ["clean water", "you need it to live"],
+      ["a place to live", "shelter keeps you safe"],
+      ["a winter coat", "keeps you warm and safe"],
+      ["basic clothes", "you need them every day"],
+      ["medicine when sick", "you need it to get well"],
+      ["electricity for heat", "keeps your home warm"],
+      ["soap", "keeps you clean and healthy"],
+      ["shoes", "you need them to walk safely"]
+    ],
+    no: [
+      ["new video game", "fun, but you can live without it"],
+      ["designer sneakers", "plain shoes do the same job"],
+      ["concert tickets", "fun, but not needed to live"],
+      ["candy", "a treat, not something you need"],
+      ["a gold chain", "jewelry is a want"],
+      ["the newest phone", "an older phone still works"],
+      ["a big-screen TV", "nice to have, not needed"],
+      ["fast food every day", "you need food, not THIS food"],
+      ["a second jacket", "one coat already keeps you warm"]
+    ] },
+
+  { id: "u1-choice", part: 1, title: "TRUE facts about CHOICES",
+    yes: [
+      ["trade-off = give up 1", "you give up one choice to get another"],
+      ["every choice costs", "you always give something up"],
+      ["opp. cost = next best", "the next best choice you gave up"],
+      ["giving up the 2nd best", "that is your opportunity cost"],
+      ["scarcity → choices", "limited stuff means we must choose"],
+      ["time has a cost too", "using time on one thing costs another"],
+      ["study, skip a party", "the party is what you gave up"],
+      ["buy shoes, skip a game", "the game is your opportunity cost"],
+      ["work, not sleep in", "the sleep is what you gave up"]
+    ],
+    no: [
+      ["opp. cost = the price", "it is what you GIVE UP, not the price"],
+      ["opp. cost = every one", "only the NEXT BEST one you gave up"],
+      ["free = no cost at all", "you still give up time or a choice"],
+      ["trade-off = get both", "a trade-off means you give one up"],
+      ["only money has a cost", "time and choices have costs too"],
+      ["opp. cost = 1st choice", "it is the choice you did NOT pick"],
+      ["choices are not needed", "scarcity forces us to choose"],
+      ["opp. cost = worst one", "it is the NEXT BEST, not the worst"]
+    ] },
+
+  { id: "u1-res", part: 1, title: "TRUE facts about RESOURCES",
+    yes: [
+      ["teacher = human res.", "a teacher is a person doing work"],
+      ["natural: oil in ground", "it comes from nature"],
+      ["tractor = capital", "a tool made by people to make things"],
+      ["land = natural res.", "land comes from nature"],
+      ["labor = human res.", "work done by people"],
+      ["factory = capital", "a building used to make goods"],
+      ["entrepreneurs risk $", "they can lose the money they put in"],
+      ["4 kinds of resources", "natural, human, capital, entrepreneurship"],
+      ["inflation ≠ resource", "inflation is rising prices, not a resource"],
+      ["resources are limited", "that is why we have scarcity"]
+    ],
+    no: [
+      ["teacher = natural res.", "a teacher is a HUMAN resource"],
+      ["oil = human resource", "oil comes from nature: NATURAL"],
+      ["inflation = resource", "inflation is rising prices, not a resource"],
+      ["tractor = natural res.", "people made it: CAPITAL"],
+      ["labor = capital", "work by people is HUMAN"],
+      ["land = human resource", "land comes from nature: NATURAL"],
+      ["owners never risk $", "business owners can lose money"],
+      ["resources: unlimited", "resources are LIMITED"],
+      ["factory = human res.", "a building used to make goods is CAPITAL"]
+    ] },
+
+  { id: "u1-human", part: 1, title: "HUMAN resources",
+    yes: [
+      ["a teacher", "a person using skill to work"],
+      ["a nurse", "a person doing work"],
+      ["a cook", "a person doing work"],
+      ["a truck driver", "a person doing work"],
+      ["a farm worker", "a person doing work"],
+      ["a mechanic’s skill", "skill a person uses to work"],
+      ["a cashier", "a person doing work"],
+      ["a builder", "a person doing work"],
+      ["a factory worker", "a person doing work"]
+    ],
+    no: [
+      ["oil underground", "from nature: NATURAL resource"],
+      ["a tractor", "a tool people made: CAPITAL resource"],
+      ["a forest", "from nature: NATURAL resource"],
+      ["a factory building", "a building used to make goods: CAPITAL"],
+      ["a river", "from nature: NATURAL resource"],
+      ["an oven in a bakery", "a tool: CAPITAL resource"],
+      ["a computer at work", "a tool: CAPITAL resource"],
+      ["farm land", "from nature: NATURAL resource"],
+      ["inflation", "rising prices are not a resource"]
+    ] },
+
+  { id: "u1-serv", part: 1, title: "SERVICES (not goods)",
+    yes: [
+      ["a haircut", "work someone does for you"],
+      ["a doctor visit", "work someone does for you"],
+      ["car repair", "work someone does for you"],
+      ["a bus ride", "you pay for the trip, not a thing"],
+      ["teaching a class", "work someone does for you"],
+      ["cleaning a house", "work someone does for you"],
+      ["a dentist cleaning", "work someone does for you"],
+      ["delivering a package", "the delivery is work, not a thing"],
+      ["babysitting", "work someone does for you"]
+    ],
+    no: [
+      ["a pair of shoes", "a thing you can touch: a GOOD"],
+      ["a bike", "a thing you can touch: a GOOD"],
+      ["a loaf of bread", "a thing you can touch: a GOOD"],
+      ["a phone", "a thing you can touch: a GOOD"],
+      ["a box of cereal", "a thing you can touch: a GOOD"],
+      ["a textbook", "a thing you can touch: a GOOD"],
+      ["a car", "a thing you can touch: a GOOD"],
+      ["a shirt", "a thing you can touch: a GOOD"],
+      ["a bottle of shampoo", "a thing you can touch: a GOOD"]
+    ] },
+
+  // ---------- Part 2: Economic Systems & Decision-Making ----------
+  { id: "u1-cmd", part: 2, title: "TRUE facts about COMMAND economies",
+    yes: [
+      ["government decides", "the government makes the big choices"],
+      ["gov sets the prices", "planners pick prices, not buyers"],
+      ["gov owns factories", "the state owns most businesses"],
+      ["gov picks your job", "planners decide who does what"],
+      ["North Korea", "a clear example of a command economy"],
+      ["often inefficient", "plans often make too much or too little"],
+      ["planners lack info", "they can’t know what everyone wants"],
+      ["few choices to buy", "the government picks what is made"],
+      ["little competition", "the state runs most businesses"]
+    ],
+    no: [
+      ["customs decide", "that is a TRADITIONAL economy"],
+      ["supply & demand guide", "that is a MARKET economy"],
+      ["the US", "the US is a MIXED economy"],
+      ["buyers set prices", "in command, the government does"],
+      ["lots of competition", "the state runs most businesses"],
+      ["very efficient", "plans often make too much or too little"],
+      ["do what parents did", "that is a TRADITIONAL economy"],
+      ["planners know it all", "planners lack information"],
+      ["blend of systems", "that is a MIXED economy"]
+    ] },
+
+  { id: "u1-trad", part: 2, title: "TRUE facts about TRADITIONAL economies",
+    yes: [
+      ["customs decide", "people follow customs and traditions"],
+      ["do what parents did", "jobs follow the family"],
+      ["jobs passed down", "children do the same work as parents"],
+      ["hunt, fish, and farm", "people make what they need to live"],
+      ["little change", "life stays about the same for years"],
+      ["trade goods (barter)", "people swap things, often with no money"],
+      ["small groups", "often found in small villages"],
+      ["elders guide choices", "customs from elders guide work"]
+    ],
+    no: [
+      ["government decides", "that is a COMMAND economy"],
+      ["supply & demand guide", "that is a MARKET economy"],
+      ["lots of new tech", "traditional life changes slowly"],
+      ["gov sets the prices", "that is a COMMAND economy"],
+      ["blend of systems", "that is a MIXED economy"],
+      ["big factories", "traditional work is small and simple"],
+      ["pick any job you want", "jobs usually follow the family"],
+      ["planners decide", "that is a COMMAND economy"]
+    ] },
+
+  { id: "u1-mkt", part: 2, title: "TRUE facts about MARKET economies",
+    yes: [
+      ["supply & demand guide", "buyers and sellers set prices"],
+      ["people decide", "buyers and sellers make the choices"],
+      ["businesses compete", "competition is a big part of markets"],
+      ["private property", "people own land and businesses"],
+      ["buyers have choices", "you pick what to buy"],
+      ["profit motive", "businesses try to earn money"],
+      ["prices set by market", "not set by the government"],
+      ["pick your own job", "you choose where to work"]
+    ],
+    no: [
+      ["government decides", "that is a COMMAND economy"],
+      ["customs decide", "that is a TRADITIONAL economy"],
+      ["gov sets all prices", "that is a COMMAND economy"],
+      ["gov owns all business", "that is a COMMAND economy"],
+      ["jobs passed down", "that is a TRADITIONAL economy"],
+      ["no competition", "markets have lots of competition"],
+      ["North Korea", "North Korea is a COMMAND economy"],
+      ["planners pick jobs", "that is a COMMAND economy"]
+    ] },
+
+  { id: "u1-match", part: 2, title: "economies matched RIGHT",
+    yes: [
+      ["command: gov decides", "the government makes the choices"],
+      ["traditional: customs", "customs and traditions decide"],
+      ["market: S & D guide", "supply and demand guide choices"],
+      ["mixed: a blend", "part market, part government"],
+      ["North Korea: command", "the government decides almost all"],
+      ["US: mixed", "markets plus government rules"],
+      ["market: buyers choose", "buyers and sellers decide"],
+      ["command: planners", "government planners decide"],
+      ["traditional: barter", "people often swap goods"]
+    ],
+    no: [
+      ["US: command", "the US is MIXED"],
+      ["North Korea: market", "North Korea is COMMAND"],
+      ["command: customs", "customs = TRADITIONAL"],
+      ["market: gov decides", "government decides = COMMAND"],
+      ["traditional: S & D", "supply & demand = MARKET"],
+      ["mixed: gov does all", "mixed = market + government"],
+      ["US: traditional", "the US is MIXED"],
+      ["command: buyers decide", "buyers deciding = MARKET"],
+      ["market: jobs passed on", "jobs passed down = TRADITIONAL"]
+    ] },
+
+  { id: "u1-mixed", part: 2, title: "TRUE facts about MIXED economies",
+    yes: [
+      ["a blend of systems", "part market, part government"],
+      ["the US is mixed", "markets plus government rules"],
+      ["gov makes safety rules", "the government sets some rules"],
+      ["businesses compete", "the market part is still there"],
+      ["gov builds roads", "the government does some jobs"],
+      ["minimum wage laws", "a government rule in a market"],
+      ["buyers still choose", "the market part is still there"],
+      ["most countries today", "almost every country is mixed"],
+      ["public schools", "the government runs some services"]
+    ],
+    no: [
+      ["gov decides everything", "that is COMMAND"],
+      ["no government rules", "mixed has some government rules"],
+      ["only customs decide", "that is TRADITIONAL"],
+      ["North Korea", "North Korea is COMMAND"],
+      ["gov owns all business", "that is COMMAND"],
+      ["no competition", "mixed still has competition"],
+      ["only the market rules", "mixed adds government rules"],
+      ["jobs passed down", "that is TRADITIONAL"]
+    ] },
+
+  { id: "u1-incent", part: 2, title: "INCENTIVES (rewards or punishments)",
+    yes: [
+      ["bonus for more sales", "a reward that makes you work harder"],
+      ["speeding ticket", "a punishment that makes you slow down"],
+      ["50% off sale", "a reward that gets you to buy"],
+      ["late fee", "a punishment that makes you pay on time"],
+      ["extra credit", "a reward that makes you do more work"],
+      ["a pay raise", "a reward for good work"],
+      ["parking fine", "a punishment that changes where you park"],
+      ["coupon: $2 off", "a reward that gets you to buy"],
+      ["free fries with a meal", "a reward that gets you to buy"],
+      ["profit", "a reward that gets businesses to make things"]
+    ],
+    no: [
+      ["rain on Tuesday", "weather is not a reward or punishment"],
+      ["oil underground", "a natural resource, not an incentive"],
+      ["a tractor", "a capital resource, not an incentive"],
+      ["scarcity", "limited resources, not a reward"],
+      ["a need: water", "a need, not a reward or punishment"],
+      ["a haircut", "a service, not a reward or punishment"],
+      ["the US economy", "an economic system, not an incentive"],
+      ["a factory worker", "a human resource, not an incentive"]
+    ] },
+
+  // ---------- Part 3: The Market System ----------
+  { id: "u1-prod", part: 3, title: "PRODUCERS (not consumers)",
+    yes: [
+      ["farmer grows corn", "makes a good"],
+      ["baker makes bread", "makes a good"],
+      ["barber cuts hair", "gives a service"],
+      ["factory makes cars", "makes a good"],
+      ["mechanic fixes cars", "gives a service"],
+      ["chef cooks meals", "makes food to sell"],
+      ["tailor sews a dress", "makes a good"],
+      ["nurse helps patients", "gives a service"],
+      ["builder builds a house", "makes a good"]
+    ],
+    no: [
+      ["you buy shoes", "buying = CONSUMER"],
+      ["kid eats lunch", "using it up = CONSUMER"],
+      ["mom buys groceries", "buying = CONSUMER"],
+      ["you get a haircut", "using a service = CONSUMER"],
+      ["family rides a bus", "using a service = CONSUMER"],
+      ["you play a video game", "using a good = CONSUMER"],
+      ["teen buys a phone", "buying = CONSUMER"],
+      ["you see a doctor", "using a service = CONSUMER"],
+      ["dad pays for gas", "buying = CONSUMER"]
+    ] },
+
+  { id: "u1-comp", part: 3, title: "TRUE facts about COMPETITION",
+    yes: [
+      ["leads to lower prices", "sellers cut prices to win buyers"],
+      ["drives new ideas", "businesses invent to stay ahead"],
+      ["better quality", "sellers improve to win buyers"],
+      ["more choices", "many sellers means more to pick from"],
+      ["sellers try to win you", "they want your money"],
+      ["drives innovation", "businesses make new and better things"],
+      ["helps consumers", "lower prices and better stuff"],
+      ["part of market systems", "many sellers compete in markets"]
+    ],
+    no: [
+      ["raises prices", "competition pushes prices DOWN"],
+      ["fewer choices", "competition gives MORE choices"],
+      ["stops new ideas", "competition drives new ideas"],
+      ["worse quality", "sellers improve to win buyers"],
+      ["one seller only", "competition needs many sellers"],
+      ["hurts consumers", "competition helps buyers"],
+      ["gov sets all prices", "that is a COMMAND economy"],
+      ["sellers don’t care", "sellers must work to win you"]
+    ] },
+
+  { id: "u1-laws", part: 3, title: "TRUE laws of SUPPLY and DEMAND",
+    yes: [
+      ["price ↑ → buy less", "law of demand"],
+      ["price ↓ → buy more", "law of demand"],
+      ["price ↑ → make more", "law of supply"],
+      ["price ↓ → make less", "law of supply"],
+      ["sale → buyers buy more", "lower price, more demanded"],
+      ["high price: offer more", "sellers offer more at high prices"],
+      ["cheap: buyers buy more", "lower price, more demanded"],
+      ["low price: make less", "less reason for sellers to make it"],
+      ["demand: buyers", "demand is about consumers"],
+      ["supply: sellers", "supply is about producers"]
+    ],
+    no: [
+      ["price ↑ → buy more", "buyers buy LESS when price goes up"],
+      ["price ↓ → buy less", "buyers buy MORE when price goes down"],
+      ["price ↑ → make less", "sellers make MORE when price goes up"],
+      ["price ↓ → make more", "sellers make LESS when price goes down"],
+      ["demand: sellers", "demand is about BUYERS"],
+      ["supply: buyers", "supply is about SELLERS"],
+      ["sale → buyers buy less", "lower prices make buyers buy MORE"],
+      ["high price: offer less", "sellers offer MORE at high prices"]
+    ] },
+
+  { id: "u1-shiftd", part: 3, title: "things that SHIFT the DEMAND curve",
+    yes: [
+      ["it becomes a fad", "more people want it at every price"],
+      ["people earn more", "buyers can afford more"],
+      ["more buyers in town", "more people want to buy"],
+      ["a big ad campaign", "makes more people want it"],
+      ["it goes out of style", "fewer people want it"],
+      ["people earn less", "buyers can afford less"],
+      ["people like it more", "more people want it at every price"],
+      ["fewer buyers in town", "fewer people want to buy"],
+      ["a health scare", "people stop wanting it"]
+    ],
+    no: [
+      ["its own price drops", "that moves ALONG the curve, no shift"],
+      ["its own price rises", "that moves ALONG the curve, no shift"],
+      ["sellers get new tools", "that shifts SUPPLY"],
+      ["cost of parts rises", "that shifts SUPPLY"],
+      ["more sellers open", "that shifts SUPPLY"],
+      ["drought hurts the crop", "that shifts SUPPLY"],
+      ["new tech cuts costs", "that shifts SUPPLY"],
+      ["fewer sellers", "that shifts SUPPLY"]
+    ] },
+
+  { id: "u1-short", part: 3, title: "signs of a SHORTAGE (not a surplus)",
+    yes: [
+      ["sold out shelves", "buyers want more than sellers have"],
+      ["long lines to buy", "more buyers than goods"],
+      ["price set too low", "low price, so buyers want too much"],
+      ["more wanted than made", "demand is bigger than supply"],
+      ["wanted > made", "people want more than there is"],
+      ["waiting lists", "not enough to go around"],
+      ["“out of stock” signs", "buyers want more than sellers have"],
+      ["buyers can’t find it", "not enough to go around"]
+    ],
+    no: [
+      ["piles of unsold stuff", "too much left over: SURPLUS"],
+      ["price set too high", "high price leaves extra: SURPLUS"],
+      ["big clearance sale", "selling off extra: SURPLUS"],
+      ["made > wanted", "more made than wanted: SURPLUS"],
+      ["more made than wanted", "too much left over: SURPLUS"],
+      ["stores cut prices", "they have extra to sell off: SURPLUS"],
+      ["full shelves, few buy", "too much left over: SURPLUS"],
+      ["made = wanted", "that is EQUILIBRIUM"]
+    ] },
+
+  { id: "u1-equil", part: 3, title: "TRUE facts about EQUILIBRIUM PRICE",
+    yes: [
+      ["made = wanted", "amount made equals amount wanted"],
+      ["no shortage or surplus", "buyers and sellers match"],
+      ["where the curves cross", "supply and demand meet there"],
+      ["the market price", "where buyers and sellers agree"],
+      ["shortage → price ↑", "prices rise toward equilibrium"],
+      ["surplus → price ↓", "prices fall toward equilibrium"],
+      ["set by supply & demand", "the market finds it, not the gov"],
+      ["buyers & sellers agree", "both are happy at this price"]
+    ],
+    no: [
+      ["made > wanted", "that is a SURPLUS"],
+      ["wanted > made", "that is a SHORTAGE"],
+      ["set by the government", "the market finds it"],
+      ["shortage → price ↓", "a shortage pushes price UP"],
+      ["surplus → price ↑", "a surplus pushes price DOWN"],
+      ["the highest price", "it is where made = wanted, not the top"],
+      ["the lowest price", "it is where made = wanted, not the bottom"],
+      ["lots left unsold", "that is a SURPLUS"]
+    ] }
+];
+
+/* ===== Sound (Web Audio) ===== */
+let ac = null, muted = false;
+try { muted = localStorage.getItem(CONFIG.key + "-muted") === "1"; } catch (e) {}
+function A(){ if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === "suspended") ac.resume(); return ac; }
+function beep(type, f1, f2, dur, vol, delay){
+  if (muted) return; const a = A(); if (!a) return;
+  const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const S = {
+  step(){ beep("square", 220, 0, .04, .03); },
+  chomp(){ beep("square", 520, 260, .09, .06); beep("square", 700, 350, .09, .05, .1); },
+  wrong(){ beep("sawtooth", 300, 90, .5, .07); },
+  hit(){ for (let i = 0; i < 4; i++) beep("square", 600 - i * 120, 0, .08, .06, i * .09); },
+  level(){ [523, 659, 784, 1047].forEach((f, i) => beep("square", f, 0, .12, .05, i * .12)); },
+  spawn(){ beep("triangle", 120, 400, .3, .05); },
+  over(){ [392, 330, 262, 196].forEach((f, i) => beep("triangle", f, 0, .25, .07, i * .25)); }
+};
+const muteBtn = document.getElementById("mute");
+muteBtn.textContent = muted ? "🔇" : "🔊";
+muteBtn.onclick = () => { muted = !muted; muteBtn.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem(CONFIG.key + "-muted", muted ? "1" : "0"); } catch (e) {} };
+
+/* ===== Sprites (original drawings) ===== */
+const CHOMPER = '<svg viewBox="0 0 100 100"><defs><radialGradient id="gA" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d4ffad"/><stop offset=".5" stop-color="#6fe85a"/><stop offset="1" stop-color="#2a9425"/></radialGradient></defs>' +
+ '<ellipse cx="50" cy="95" rx="26" ry="4" fill="#000" opacity=".35"/>' +
+ '<g class="body"><ellipse cx="37" cy="88" rx="9" ry="5.5" fill="#2a9425" stroke="#123f0f" stroke-width="3"/><ellipse cx="63" cy="88" rx="9" ry="5.5" fill="#2a9425" stroke="#123f0f" stroke-width="3"/>' +
+ '<circle cx="50" cy="52" r="38" fill="url(#gA)" stroke="#123f0f" stroke-width="4.5"/>' +
+ '<ellipse cx="35" cy="28" rx="11" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 35 28)"/>' +
+ '<g class="eyes"><ellipse cx="38" cy="41" rx="9" ry="10.5" fill="#fff" stroke="#123f0f" stroke-width="2.5"/><ellipse cx="62" cy="41" rx="9" ry="10.5" fill="#fff" stroke="#123f0f" stroke-width="2.5"/>' +
+ '<circle cx="40" cy="43" r="5" fill="#111"/><circle cx="64" cy="43" r="5" fill="#111"/><circle cx="42" cy="40.5" r="1.8" fill="#fff"/><circle cx="66" cy="40.5" r="1.8" fill="#fff"/></g>' +
+ '<ellipse cx="25" cy="57" rx="5.5" ry="3.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="75" cy="57" rx="5.5" ry="3.2" fill="#ff8fa3" opacity=".75"/>' +
+ '<g class="mouth"><path d="M29,60 Q50,92 71,60 Q50,66 29,60 Z" fill="#5a0d1c" stroke="#123f0f" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="76" rx="9" ry="5" fill="#ff6b81"/>' +
+ '<path d="M40,62.5 l3.5,6 l3.5,-5.2 Z M53,63.3 l3.5,5.2 l3.5,-6 Z" fill="#fff"/></g></g></svg>';
+const RADICAL = '<svg viewBox="0 0 100 100"><defs><radialGradient id="gS1" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".55" stop-color="#d79a55"/><stop offset="1" stop-color="#8a5520"/></radialGradient></defs><ellipse cx="50" cy="95" rx="24" ry="4" fill="#000" opacity=".35"/><g class="body"><polygon points="14,34 50,24 86,34 86,84 50,94 14,84" fill="url(#gS1)" stroke="#4e2c0c" stroke-width="4" stroke-linejoin="round"/><path d="M14,34 L50,44 L86,34 M50,44 L50,94" stroke="#4e2c0c" stroke-width="3" fill="none"/><polygon points="14,34 4,22 40,13 50,24" fill="#e6b06f" stroke="#4e2c0c" stroke-width="3" stroke-linejoin="round"/><polygon points="86,34 96,22 60,13 50,24" fill="#c98a4a" stroke="#4e2c0c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="26" cy="50" rx="6" ry="3.5" fill="#fff" opacity=".5" transform="rotate(-20 26 50)"/><path d="M21,50 L36,56 M79,50 L64,56" stroke="#3a1f05" stroke-width="4.5" stroke-linecap="round"/><g class="eyes"><ellipse cx="30" cy="62" rx="7" ry="7" fill="#fff" stroke="#111" stroke-width="2"/><ellipse cx="70" cy="62" rx="7" ry="7" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="32" cy="63.5" r="3.6" fill="#111"/><circle cx="72" cy="63.5" r="3.6" fill="#111"/><circle cx="33.4" cy="61.5" r="1.3" fill="#fff"/><circle cx="73.4" cy="61.5" r="1.3" fill="#fff"/></g><path d="M36,82 Q42,76 50,80 Q58,76 64,82" stroke="#3a1f05" stroke-width="3.5" fill="none" stroke-linecap="round"/></g><g class="note"><rect x="64" y="-6" width="34" height="18" rx="5" fill="#ff4d5e" stroke="#7a0f1b" stroke-width="2"/><text x="81" y="8" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">0 LEFT</text></g></svg>';
+
+/* ===== Game state ===== */
+const COLS = 6, ROWS = 5;
+const board = document.getElementById("board");
+let cells = [], grid = [], player = { c: 0, r: 0 }, enemies = [], deck = [], rule = null;
+let level = 1, score = 0, lives = 3, left = 0, state = "menu", mode = "all", practice = false;
+let misses = [], enemyTimer = null, spawnTimer = null, best = 0, correctTotal = 0, wrongTotal = 0;
+try { best = +localStorage.getItem(CONFIG.key + "-best") || 0; } catch (e) {}
+
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  const d = document.createElement("div"); d.className = "cell"; d.dataset.c = c; d.dataset.r = r;
+  d.addEventListener("pointerdown", e => { e.preventDefault(); tapCell(c, r); });
+  board.appendChild(d); cells.push(d);
+}
+const pEl = document.createElement("div"); pEl.className = "sprite"; pEl.id = "player"; pEl.innerHTML = CHOMPER; board.appendChild(pEl);
+
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function cellAt(c, r){ return cells[r * COLS + c]; }
+function place(el, c, r){
+  const b = board.getBoundingClientRect(), w = (b.width - 8 - 5 * 4) / COLS, h = (b.height - 8 - 4 * 4) / ROWS;
+  el.style.width = w + "px"; el.style.height = h + "px"; el.style.left = (c * (w + 4)) + "px"; el.style.top = (r * (h + 4)) + "px";
+}
+window.addEventListener("resize", () => { place(pEl, player.c, player.r); enemies.forEach(e => place(e.el, e.c, e.r)); });
+
+function mark(){ cells.forEach((d, i) => d.classList.toggle("here", i === player.r * COLS + player.c)); }
+function hud(){
+  document.getElementById("score").textContent = score; document.getElementById("level").textContent = level;
+  document.getElementById("left").textContent = left;
+  document.getElementById("lives").innerHTML = "LIVES " + "<span></span>".repeat(Math.max(0, lives));
+}
+function modeName(k){ const m = CONFIG.modes.find(x => x.key === k); return m ? m.label : k; }
+function buildDeck(){
+  deck = shuffle(RULES.filter(r => mode === "all" || String(r.part) === mode).slice());
+}
+function newLevel(){
+  if (!deck.length) buildDeck();
+  rule = deck.shift();
+  document.getElementById("ruleText").textContent = rule.title;
+  const nYes = Math.min(14, 9 + Math.floor(level / 3)), total = COLS * ROWS;
+  const yes = [], no = [];
+  while (yes.length < nYes) yes.push(...shuffle(rule.yes.slice()));
+  while (no.length < total - nYes) no.push(...shuffle(rule.no.slice()));
+  grid = shuffle(yes.slice(0, nYes).map(x => ({ t: x[0], note: x[1], ok: true })).concat(no.slice(0, total - nYes).map(x => ({ t: x[0], note: x[1], ok: false }))));
+  grid.forEach((g, i) => { g.eaten = false; cells[i].textContent = g.t; cells[i].className = "cell"; });
+  left = nYes; player = { c: 0, r: 0 }; place(pEl, 0, 0); mark();
+  clearEnemies(); hud();
+}
+function clearEnemies(){ enemies.forEach(e => e.el.remove()); enemies = []; clearInterval(enemyTimer); clearTimeout(spawnTimer); }
+function startEnemies(){
+  clearInterval(enemyTimer); clearTimeout(spawnTimer);
+  if (practice) return;
+  const maxE = 1 + Math.floor((level - 1) / 3);
+  const spawnNext = () => { if (state !== "play") return; if (enemies.length < maxE) spawn(); spawnTimer = setTimeout(spawnNext, Math.max(3500, 9000 - level * 400)); };
+  spawnTimer = setTimeout(spawnNext, Math.max(3000, 7000 - level * 300));
+  enemyTimer = setInterval(moveEnemies, Math.max(450, 1150 - level * 55));
+}
+function spawn(){
+  const side = Math.floor(Math.random() * 4);
+  let c, r;
+  if (side === 0) { c = 0; r = Math.floor(Math.random() * ROWS); } else if (side === 1) { c = COLS - 1; r = Math.floor(Math.random() * ROWS); }
+  else if (side === 2) { r = 0; c = Math.floor(Math.random() * COLS); } else { r = ROWS - 1; c = Math.floor(Math.random() * COLS); }
+  if (Math.abs(c - player.c) + Math.abs(r - player.r) < 3) { c = COLS - 1 - player.c; r = ROWS - 1 - player.r; }
+  const el = document.createElement("div"); el.className = "sprite enemy"; el.innerHTML = RADICAL; board.appendChild(el);
+  enemies.push({ c, r, el }); place(el, c, r); S.spawn();
+}
+function moveEnemies(){
+  if (state !== "play") return;
+  enemies.forEach(e => {
+    let dc = 0, dr = 0;
+    if (Math.random() < .6) { const ddc = player.c - e.c, ddr = player.r - e.r; if (Math.abs(ddc) > Math.abs(ddr)) dc = Math.sign(ddc); else dr = Math.sign(ddr); }
+    else { [[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random() * 4)].forEach((v, i) => { if (i === 0) dc = v; else dr = v; }); }
+    e.c = Math.max(0, Math.min(COLS - 1, e.c + dc)); e.r = Math.max(0, Math.min(ROWS - 1, e.r + dr)); place(e.el, e.c, e.r);
+  });
+  checkHit();
+}
+function checkHit(){
+  if (state !== "play") return;
+  if (enemies.some(e => e.c === player.c && e.r === player.r)) {
+    S.hit(); ouch(); lives--; hud(); clearEnemies();
+    if (lives <= 0) return gameOver();
+    showBox('<div class="box oops"><h2>' + CONFIG.enemyCaught + "</h2><p>" + CONFIG.enemyBlurb + '</p><p class="big">Lives left: ' + lives + "</p>" +
+      '<button class="btn" id="okBtn">Keep going</button></div>', () => { state = "play"; startEnemies(); });
+  }
+}
+function move(dir){
+  if (state !== "play") return;
+  const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+  const c = player.c + d[0], r = player.r + d[1];
+  if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return;
+  player.c = c; player.r = r; if (d[0]) pEl.classList.toggle("left", d[0] < 0); place(pEl, c, r); mark(); S.step(); checkHit();
+}
+function ouch(){ pEl.classList.remove("ouch"); void pEl.offsetWidth; pEl.classList.add("ouch"); setTimeout(() => pEl.classList.remove("ouch"), 500); }
+function chomp(){
+  if (state !== "play") return;
+  const i = player.r * COLS + player.c, g = grid[i];
+  if (g.eaten) return;
+  pEl.classList.remove("chomp"); void pEl.offsetWidth; pEl.classList.add("chomp");
+  if (g.ok) {
+    g.eaten = true; cells[i].classList.add("eaten", "flash"); score += 5 * level; correctTotal++; left--; S.chomp(); hud();
+    if (left === 0) levelDone();
+  } else {
+    S.wrong(); ouch(); lives--; wrongTotal++; hud(); clearEnemies();
+    misses.push({ rule: rule.title, item: g.t, why: g.note });
+    if (lives <= 0) {
+      state = "pause";
+      return showBox('<div class="box oops"><h2>Not a match</h2><p><span class="item">' + g.t + '</span></p><p class="big">' + g.note + '</p><p>Rule: chomp every ' + rule.title + '</p><button class="btn" id="okBtn">See my results</button></div>', gameOver);
+    }
+    showBox('<div class="box oops"><h2>Not a match</h2><p><span class="item">' + g.t + '</span></p><p class="big">' + g.note + "</p><p>Rule: chomp every " + rule.title + "</p><p>Lives left: " + lives + "</p>" +
+      '<button class="btn" id="okBtn">Got it</button></div>', () => { state = "play"; startEnemies(); });
+  }
+}
+function tapCell(c, r){
+  A();
+  if (state !== "play") return;
+  if (c === player.c && r === player.r) return chomp();
+  const dc = c - player.c, dr = r - player.r;
+  if (Math.abs(dc) + Math.abs(dr) === 1) move(dc === 1 ? "right" : dc === -1 ? "left" : dr === 1 ? "down" : "up");
+  else if (Math.abs(dc) >= Math.abs(dr)) move(dc > 0 ? "right" : "left"); else move(dr > 0 ? "down" : "up");
+}
+function levelDone(){
+  state = "pause"; clearEnemies(); S.level();
+  const bonus = 10 * level; score += bonus; hud();
+  showBox('<div class="box"><h2>Level ' + level + ' cleared!</h2><p>You found every ' + rule.title + ".</p><p class=\"big\">Bonus +" + bonus + "</p>" +
+    '<button class="btn" id="okBtn">Next level →</button></div>', () => { level++; if (level % 4 === 0 && lives < 5) { lives++; } newLevel(); preview(); });
+}
+function preview(){
+  state = "pause";
+  showBox('<div class="box"><h2>Level ' + level + "</h2><p>Chomp every</p><p class=\"big\" style=\"color:var(--lime)\">" + rule.title + "</p>" +
+    (practice ? "<p class=\"keys\">Practice mode: no " + CONFIG.enemyPlural + ".</p>" : "<p class=\"keys\">Watch out for " + CONFIG.enemyPlural + ". A wrong chomp costs a life.</p>") +
+    '<button class="btn" id="okBtn">Go!</button></div>', () => { state = "play"; startEnemies(); });
+}
+function gameOver(){
+  state = "over"; clearEnemies(); S.over();
+  if (score > best) { best = score; try { localStorage.setItem(CONFIG.key + "-best", best); } catch (e) {} }
+  const list = misses.length ? "<ul class=\"misses\">" + misses.map(m => "<li><b>" + m.item + "</b> — " + m.why + " <span class=\"keys\">(" + m.rule + ")</span></li>").join("") + "</ul>"
+    : "<p>No wrong chomps at all.</p>";
+  showBox('<div class="box"><h2>Game over</h2><p class="big">Score ' + score + " · reached level " + level + "</p><p>Best on this device: " + best + "</p>" +
+    "<p>Right chomps: " + correctTotal + " · wrong chomps: " + wrongTotal + "</p><h2 style=\"margin-top:12px\">Review your misses</h2>" + list +
+    '<button class="btn" id="againBtn">Play again</button><button class="btn alt" id="copyBtn">Copy my results</button><button class="btn alt" id="menuBtn">Menu</button><textarea id="dump" readonly></textarea></div>');
+  document.getElementById("againBtn").onclick = () => startGame();
+  document.getElementById("menuBtn").onclick = menu;
+  document.getElementById("copyBtn").onclick = function(){
+    const t = [CONFIG.title + " — " + new Date().toLocaleString(), "Mode: " + modeName(mode) + (practice ? " (practice)" : ""),
+      "Score " + score + ", reached level " + level, "Right chomps " + correctTotal + ", wrong chomps " + wrongTotal, "", "Misses:"].concat(misses.map(m => "- " + m.item + " (" + m.rule + "): " + m.why)).join("\n");
+    const b = this, box = document.getElementById("dump");
+    const manual = () => { box.style.display = "block"; box.value = t; box.select(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied ✓"; }, manual); else manual();
+  };
+}
+function showBox(html, onOk){
+  const ov = document.getElementById("ov"); document.getElementById("ovBox").outerHTML = '<div id="ovBox">' + html + "</div>";
+  ov.classList.add("show");
+  const ok = document.getElementById("okBtn");
+  if (ok) { ok.focus(); ok.onclick = () => { ov.classList.remove("show"); if (onOk) onOk(); }; }
+}
+function startGame(){
+  A(); level = 1; score = 0; lives = 3; misses = []; correctTotal = 0; wrongTotal = 0; buildDeck(); newLevel(); preview();
+}
+function menu(){
+  state = "menu"; clearEnemies();
+  showBox('<div class="box"><h1>' + CONFIG.title.toUpperCase() + "</h1><p>" + CONFIG.subtitle + "</p>" +
+    '<p>Move your Chomper around the board and chomp every square that fits the rule. A wrong chomp costs a life. ' +
+    CONFIG.enemyPlural + " roam the board — don't let one land on you.</p>" +
+    '<p class="keys">Arrow keys or WASD to move · SPACE to chomp · P to pause<br>On a tablet or phone: use the buttons, or tap a square next to you.</p>' +
+    '<p style="margin-top:10px"><b>Which part of the unit?</b></p><div class="choice" id="modes">' +
+    CONFIG.modes.map(m => '<button data-m="' + m.key + '">' + m.label + "</button>").join("") + "</div>" +
+    '<div class="choice" id="pr"><button data-p="0">' + CONFIG.enemyPlural + ' on</button><button data-p="1">Practice (no ' + CONFIG.enemyPlural.toLowerCase() + ")</button></div>" +
+    "<p class=\"keys\">Best score on this device: " + best + "</p>" +
+    '<button class="btn" id="okBtn">Start</button></div>', startGame);
+  const setM = () => { document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+    document.querySelectorAll("#pr button").forEach(b => b.classList.toggle("on", (b.dataset.p === "1") === practice)); };
+  document.querySelectorAll("#modes button").forEach(b => b.onclick = () => { mode = b.dataset.m; setM(); });
+  document.querySelectorAll("#pr button").forEach(b => b.onclick = () => { practice = b.dataset.p === "1"; setM(); });
+  setM();
+}
+function togglePause(){
+  if (state === "play") { state = "pause"; clearInterval(enemyTimer); clearTimeout(spawnTimer);
+    showBox('<div class="box"><h2>Paused</h2><p>Chomp every <b style="color:var(--lime)">' + rule.title + "</b></p>" + '<button class="btn" id="okBtn">Resume</button></div>', () => {
+      state = "play"; if (!practice) { enemyTimer = setInterval(moveEnemies, Math.max(450, 1150 - level * 55)); const maxE = 1 + Math.floor((level - 1) / 3);
+        const spawnNext = () => { if (state !== "play") return; if (enemies.length < maxE) spawn(); spawnTimer = setTimeout(spawnNext, Math.max(3500, 9000 - level * 400)); };
+        spawnTimer = setTimeout(spawnNext, 4000); } });
+  }
+}
+document.getElementById("pauseBtn").onclick = togglePause;
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (document.getElementById("ov").classList.contains("show")) {
+    if ((k === "enter" || k === " ") && document.getElementById("okBtn")) { e.preventDefault(); document.getElementById("okBtn").click(); }
+    return;
+  }
+  const map = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right" };
+  if (map[k]) { e.preventDefault(); move(map[k]); }
+  else if (k === " " || k === "enter") { e.preventDefault(); chomp(); }
+  else if (k === "p" || k === "escape") togglePause();
+});
+document.querySelectorAll(".pad [data-d]").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); A(); move(b.dataset.d); }));
+document.getElementById("chompBtn").addEventListener("pointerdown", e => { e.preventDefault(); A(); chomp(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) togglePause(); });
+
+hud(); menu();
+</script>
+</body>
+</html>
