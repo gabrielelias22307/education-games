@@ -4,26 +4,17 @@ Copies of my classroom games. Each game is a web page that opens in any browser.
 
 **Play the games here:** https://gabrielelias22307.github.io/education-games/
 
-Total: 442 game pages.
+442 games in 59 collections.
 
-| Subject | Link |
+| Kind of game | Collections |
 | --- | --- |
-| Geography | [Open the list](https://gabrielelias22307.github.io/education-games/#geography) |
-| Government | [Open the list](https://gabrielelias22307.github.io/education-games/#government) |
-| Economics | [Open the list](https://gabrielelias22307.github.io/education-games/#economics) |
-| Personal Finance | [Open the list](https://gabrielelias22307.github.io/education-games/#personal-finance) |
-| World History I | [Open the list](https://gabrielelias22307.github.io/education-games/#world-history-1) |
-| World History II | [Open the list](https://gabrielelias22307.github.io/education-games/#world-history-2) |
-| US and Virginia History | [Open the list](https://gabrielelias22307.github.io/education-games/#us-history) |
-| World Religions | [Open the list](https://gabrielelias22307.github.io/education-games/#world-religions) |
-| AP World | [Open the list](https://gabrielelias22307.github.io/education-games/#ap-world) |
-| AP Human Geography | [Open the list](https://gabrielelias22307.github.io/education-games/#ap-human-geography) |
-| Psychology | [Open the list](https://gabrielelias22307.github.io/education-games/#psychology) |
-| Science | [Open the list](https://gabrielelias22307.github.io/education-games/#science) |
-| English | [Open the list](https://gabrielelias22307.github.io/education-games/#english) |
-| Math | [Open the list](https://gabrielelias22307.github.io/education-games/#math) |
-| Not sorted yet | [Open the list](https://gabrielelias22307.github.io/education-games/#to-sort) |
-
-## Not in this folder
+| [Walk and explore](https://gabrielelias22307.github.io/education-games/#walk) | Worldwalker, Civicwalker, Coinwalker, Trailwalker, Timewalker, HistoryWalker, Davis and the Price Tag: The Quest, Davis and the Road to Freedom, Davis: Timewalker, The Tablet of Ur |
+| [Davis story journeys](https://gabrielelias22307.github.io/education-games/#story) | Davis Journeys: World Regions, Davis Geography: 8 Unit Course, Davis Journeys: Who Decides?, Davis Journeys: World Religions, Davis: First Paycheck, Davis and the Dispatches, Davis in Seahaven, Davis on the Campaign Trail, Elias and Mullins on Pandora |
+| [Decision simulations](https://gabrielelias22307.github.io/education-games/#decide) | Academy Simulations: World History I, Academy Simulations: World History I, easier reading, Academy Simulations: World History II, Academy Simulations: US History, Academy Simulations: Government, Academy Simulations: Geography, Balance of Power, Cold War: Choose Your Side, On The Brink, Trade Winds 1500, Monsoon Merchants, Sail West! The Magellan Voyage, Vendor Wars, Life of Pi: Fishing |
+| [Vocab games](https://gabrielelias22307.github.io/education-games/#words) | Vocab Quests, Geography Vocab Games, AP World Vocab Challenges, AP Psych Vocab Challenges, World History I Vocab, Congress Words |
+| [Arcade and chase](https://gabrielelias22307.github.io/education-games/#arcade) | Economics Chompers, Math Chompers, Brain Chompers, Clock Out!, Chasing Tatiana Titan, Escape Volta, Geo Quest, History Quest, Map Test Drill |
+| [Read and play](https://gabrielelias22307.github.io/education-games/#read) | Geography Read and Play, AP Psych Read and Play, AP World: The Global Tapestry |
+| [Speak and record](https://gabrielelias22307.github.io/education-games/#speak) | Voice Recorder Projects, Renaissance and Reformation Recording Projects |
+| [Study sets](https://gabrielelias22307.github.io/education-games/#study) | AP Human Geography Study Suite, AP Human Geography Study Suite, second copy, Augustine's Quest, AP Human Geography Speed Review, AP Human Geography Cram, Brain Cases and Picture Cards, AP Psych Unit 3: Social Psychology |
 
 No student names, grades, or parent emails belong here.
