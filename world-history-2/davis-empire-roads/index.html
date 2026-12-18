@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davis: Unit 4 slice · Delhi 1886</title>
+<link rel="stylesheet" href="engine/style.css">
+</head>
+<body>
+<div id="frame">
+  <div id="stage">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+
+    <!-- top bar: place name and goal -->
+    <div id="topbar">
+      <div id="place"></div>
+      <div id="goal"></div>
+    </div>
+    <div id="artbadge" title="Press P to show the picture slot names"></div>
+
+    <!-- talk box -->
+    <div id="talk" class="hidden">
+      <div id="talkface"></div>
+      <div id="talkbody">
+        <div id="talkname"></div>
+        <div id="talktext"></div>
+        <div id="talkchoices"></div>
+        <div id="talkmore">▶ click or press Enter</div>
+      </div>
+    </div>
+
+    <!-- bottom bar (Timewalker style). Shown on the cozy map and in landmark scenes -->
+    <div id="bar">
+      <button id="bLook" class="bb" title="Look (L)"><span>👁</span>Look</button>
+      <div id="inv"></div>
+      <button id="bSwing" class="bb" title="Swing your satchel (Space)"><span>👜</span>Swing</button>
+      <button id="bHint" class="bb" title="Hint (H)"><span>💡</span>Hint</button>
+      <button id="bShow" class="bb" title="Show what you can click"><span>✨</span>Show</button>
+      <button id="bNotes" class="bb" title="Journal (J)"><span>📓</span>Journal</button>
+      <button id="bMenu" class="bb" title="Menu (Esc)"><span>☰</span>Menu</button>
+    </div>
+
+    <div id="tag" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <!-- full-screen layers: flashback, journal, menu, title -->
+    <div id="flash" class="layer hidden"></div>
+    <div id="panel" class="layer hidden"></div>
+    <div id="title" class="layer"></div>
+  </div>
+</div>
+
+<script src="engine/core.js"></script>
+<script src="engine/music.js"></script>
+<script src="content/asset-bounds.js"></script>
+<script src="engine/art.js"></script>
+<script src="engine/worldmap.js"></script>
+<script src="engine/topdown.js"></script>
+<script src="engine/sidescroll.js"></script>
+<script src="engine/flashback.js"></script>
+<script src="content/assets.js"></script>
+<script src="content/manchester-assets.js"></script>
+<script src="content/teahills-assets.js"></script>
+<script src="content/goldcoast-assets.js"></script>
+<script src="content/congo-assets.js"></script>
+<script src="content/unit4.js"></script>
+<script src="content/manchester.js"></script>
+<script src="content/teahills.js"></script>
+<script src="content/goldcoast.js"></script>
+<script src="content/congo.js"></script>
+<script src="content/locales.js"></script>
+<script src="content/ui-locales.js"></script>
+<script src="content/tea-locales.js"></script>
+<script src="content/manchester-locales.js"></script>
+<script src="content/teahills-locales.js"></script>
+<script src="content/goldcoast-locales.js"></script>
+<script src="content/congo-locales.js"></script>
+<script src="engine/accessibility.js"></script>
+<script src="engine/i18n.js"></script>
+<script src="engine/start.js"></script>
+</body>
+</html>

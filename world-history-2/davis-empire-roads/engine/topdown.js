@@ -1,0 +1,330 @@
+/* Davis Unit 4 slice · cozy top-down maps (Worldwalker style): walk, talk, swing at enemies, walk through doors.
+   A map is G.makeTopdown(def):
+     def.art          picture slot for the whole painted map (drawn at def.w x def.h)
+     def.rects        [{t, x, y, w, h, label, look}] in tiles of 40 px. Types decide walls and the placeholder drawing:
+                      g grass · r road · c floor · p platform (walkable)
+                      b building · t trees · w water · f fence · k railway · s stall · z desk · W wall · x invisible wall (solid)
+     def.npcs         [{id, name, x, y, dir, pal, opts, spr, talk(), look, mark()}] (x, y in tiles)
+     def.foes         [{type: 'soot' | 'monkey' | 'rat', x, y}]  (picture slots spr-<type>.png and spr-<type>-frames.png)
+     def.charH        how tall people are drawn on this map (default 56)
+     def.zones        [{x, y, w, h, fn, name}] walking in runs fn (doors, exits)
+   Enemies never take hearts: a hit knocks Davis back and slows him for a moment (see FLAG in the notes). */
+(function () {
+  const G = window.G, T = 40;
+  const FOE_HP = { monkey: 2 }; // hits to chase each enemy type off (others take 1)
+  const SOLID = new Set(['b', 't', 'w', 'f', 'k', 's', 'z', 'W', 'x']);
+
+  G.makeTopdown = function (def) {
+    const cols = Math.ceil(def.w / T), rows = Math.ceil(def.h / T);
+    let grid, bake = null, D, foes, cam = [0, 0], inZone = new Set(), target = null, puffs = [];
+    const tile = (tx, ty) => (tx < 0 || ty < 0 || tx >= cols || ty >= rows) ? 'x' : grid[ty][tx];
+
+    function build() {
+      grid = Array.from({ length: rows }, () => Array(cols).fill('g'));
+      def.rects.forEach(r => { for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) if (grid[y] && x < cols) grid[y][x] = r.t; });
+    }
+    function npcSolidAt(px, py) {
+      return def.npcs.some(n => !n.hidden && Math.hypot(n.px - px, n.py - py) < 18);
+    }
+    function free(px, py) {
+      for (const [ox, oy] of [[-9, -5], [9, -5], [-9, 4], [9, 4]]) {
+        if (SOLID.has(tile(Math.floor((px + ox) / T), Math.floor((py + oy) / T)))) return false;
+      }
+      return !npcSolidAt(px, py);
+    }
+    function moveBy(dx, dy) {
+      if (dx && free(D.x + dx, D.y)) D.x += dx;
+      if (dy && free(D.x, D.y + dy)) D.y += dy;
+    }
+    // Route clicks around buildings; never require a touchpad user to steer around every corner.
+    function routeTo(x, y, npc) {
+      const sx = Math.floor(D.x / T), sy = Math.floor(D.y / T);
+      const key = (x, y) => y * cols + x;
+      const start = key(sx, sy), prev = new Map([[start, null]]), queue = [[sx, sy]];
+      let end = null, best = Infinity;
+      for (let i = 0; i < queue.length; i++) {
+        const [tx, ty] = queue[i], px = tx * T + T / 2, py = ty * T + T / 2;
+        const distance = Math.hypot(px - x, py - y);
+        if (distance < best) { best = distance; end = key(tx, ty); }
+        if (npc ? distance < (npc.reach || 52) - 4 : distance < T / 2) { end = key(tx, ty); break; }
+        for (const [dx, dy] of [[0,-1],[1,0],[0,1],[-1,0]]) {
+          const nx = tx + dx, ny = ty + dy, id = key(nx, ny);
+          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows || prev.has(id) || !free(nx * T + T/2, ny * T + T/2)) continue;
+          prev.set(id, key(tx, ty)); queue.push([nx, ny]);
+        }
+      }
+      if (end == null || (npc && best > (npc.reach || 52))) { G.toast('Try approaching from the path.'); return null; }
+      const path = [];
+      for (let at = end; at != null && at !== start; at = prev.get(at)) path.unshift({x:(at % cols)*T+T/2, y:Math.floor(at/cols)*T+T/2});
+      if (free(sx*T+T/2,sy*T+T/2)) path.unshift({x:sx*T+T/2,y:sy*T+T/2});
+      if (!npc && free(x, y) && best < T) path.push({x,y});
+      return {x,y,npc,path};
+    }
+    function nearNpc(r) {
+      let best = null, bd = Infinity;
+      def.npcs.forEach(n => { if (n.hidden) return; const d = Math.hypot(n.px - D.x, n.py - D.y); if (d < (n.reach || r || 52) && d < bd) { bd = d; best = n; } });
+      return best;
+    }
+    function talkTo(n) {
+      target = null;
+      if (Math.abs(n.px - D.x) > Math.abs(n.py - D.y)) D.dir = n.px > D.x ? 'right' : 'left'; else D.dir = n.py > D.y ? 'down' : 'up';
+      if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: n.look || n.name }]); return; }
+      const selected = G.S.sel;
+      if (selected) { G.S.sel = null; G.drawInv(); if (n.use) { if (n.use(selected)) return; } else if (n.accepts && n.accepts.includes(selected)) return n.talk(n); G.say([{who:'Davis',text:'That item does not help here. Your item is still in your satchel.'}]); return; }
+      n.talk(n);
+    }
+    function swing() {
+      if (D.swing > 0) return;
+      D.swing = 0.28; G.sfx('swing');
+      const f = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[D.dir];
+      const hx = D.x + f[0] * 26, hy = D.y - 14 + f[1] * 26;
+      foes.forEach(e => {
+        if (e.dead > 0) return;
+        if (Math.hypot(e.x - hx, e.y - 14 - hy) < 34) {
+          e.hp--; e.hurt = 0.25; e.vx = f[0] * 260; e.vy = f[1] * 260; G.sfx('hit');
+          if (e.hp <= 0) {
+            e.dead = 14; G.S.f.foesChased = (G.S.f.foesChased || 0) + 1; G.S.f['chased_' + e.type] = (G.S.f['chased_' + e.type] || 0) + 1;
+            for (let i = 0; i < 10; i++) puffs.push({ x: e.x, y: e.y - 16, vx: (Math.random() - .5) * 120, vy: (Math.random() - .8) * 120, t: .6 });
+          }
+        }
+      });
+    }
+    function ouch(e) {
+      if (D.inv > 0) return;
+      const dx = D.x - e.x, dy = D.y - e.y, L = Math.hypot(dx, dy) || 1;
+      D.kx = dx / L * 300; D.ky = dy / L * 300; D.slow = 2.5; D.inv = 1.6; G.sfx('ouch');
+      if (!G.S.f.toldOuch) { G.S.f.toldOuch = 1; G.save(); G.toast(def.ouchText || 'Ouch! That slowed you down. Press Space (or 👜 Swing) to chase them off.', 4200); }
+    }
+
+    function updateCamera() { cam[0] = Math.max(0, Math.min(def.w - 960, D.x - 480)); cam[1] = Math.max(0, Math.min(def.h - 540, D.y - 290)); }
+    const scene = {
+      def,
+      enter(spawn) {
+        if (!grid) build();
+        def.npcs.forEach(n => { n.px = n.x * T + T / 2; n.py = n.y * T + T - 4; });
+        const p = (spawn && def.spawns[spawn]) || G.S.pos[def.id] || def.spawns.start;
+        D = { x: p[0], y: p[1], dir: p[2] || 'down', step: 0, swing: 0, slow: 0, inv: 0, kx: 0, ky: 0 };
+        if (!free(D.x,D.y)) { let found = false; for (let r=1;r<Math.max(cols,rows)&&!found;r++) for (let y=Math.max(0,Math.floor(D.y/T)-r);y<Math.min(rows,Math.floor(D.y/T)+r+1)&&!found;y++) for (let x=Math.max(0,Math.floor(D.x/T)-r);x<Math.min(cols,Math.floor(D.x/T)+r+1);x++) if (free(x*T+T/2,y*T+T/2)) {D.x=x*T+T/2;D.y=y*T+T/2;found=true;break;} }
+        foes = (def.foes || []).map(f => ({ type: f.type, x: f.x * T + 20, y: f.y * T + 30, hx: f.x * T + 20, hy: f.y * T + 30, hp: (FOE_HP[f.type] || 1), dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
+        inZone = new Set(def.zones.filter(z => inside(z)).map(z => z)); target = null;
+        G.setPlace(def.name); G.bar(true); G.song(def.song);
+        G.setGoal(def.goal ? def.goal() : '');
+        updateCamera();
+        if (def.onEnter) def.onEnter(spawn);
+      },
+      leave() { G.S.pos[def.id] = [Math.round(D.x), Math.round(D.y), D.dir]; G.save(); },
+      update(dt) {
+        if (def.onUpdate) def.onUpdate(dt, D);
+        D.swing = Math.max(0, D.swing - dt); D.slow = Math.max(0, D.slow - dt); D.inv = Math.max(0, D.inv - dt);
+        // knock-back
+        if (D.kx || D.ky) { moveBy(D.kx * dt, D.ky * dt); D.kx *= Math.pow(.002, dt); D.ky *= Math.pow(.002, dt); if (Math.hypot(D.kx, D.ky) < 10) D.kx = D.ky = 0; }
+        if (G.cut) return;
+        // walking
+        const sp = (D.slow > 0 ? 70 : 150) * dt;
+        let mx = 0, my = 0;
+        const k = Object.assign({}, G.keys, G.touchKeys);
+        if (k.ArrowLeft || k.a) mx -= 1; if (k.ArrowRight || k.d) mx += 1;
+        if (k.ArrowUp || k.w) my -= 1; if (k.ArrowDown || k.s) my += 1;
+        if (mx || my) target = null;
+        else if (target) {
+          const npc = target.npc;
+          if (npc && Math.hypot(npc.px - D.x, npc.py - D.y) < (npc.reach || 52)) { target = null; talkTo(npc); }
+          else {
+            const next = target.path && target.path[0] || target;
+            const dx = next.x - D.x, dy = next.y - D.y, L = Math.hypot(dx, dy);
+            if (L < 4) { if (target.path && target.path.length > 1) target.path.shift(); else target = null; }
+            else { mx = dx / L; my = dy / L; }
+          }
+        }
+        if (mx || my) {
+          const L = Math.hypot(mx, my); mx /= L; my /= L;
+          const bx = D.x, by = D.y;
+          moveBy(mx * sp, my * sp);
+          if (target && Math.hypot(D.x - bx, D.y - by) < sp * .2) target = null;
+          D.dir = Math.abs(mx) > Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
+          D.step += dt;
+        } else D.step = 0;
+        // zones (doors, exits)
+        def.zones.forEach(z => {
+          const now = inside(z);
+          if (now && !inZone.has(z)) { inZone.add(z); z.fn(z); }
+          if (!now) inZone.delete(z);
+        });
+        // enemies
+        foes.forEach(e => {
+          if (e.dead > 0) { e.dead -= dt; if (e.dead <= 0) { e.x = e.hx; e.y = e.hy; e.hp = (FOE_HP[e.type] || 1); } return; }
+          e.hurt = Math.max(0, e.hurt - dt);
+          const dx = D.x - e.x, dy = D.y - e.y, L = Math.hypot(dx, dy) || 1;
+          let vx = e.vx, vy = e.vy; e.vx *= Math.pow(.01, dt); e.vy *= Math.pow(.01, dt);
+          if (e.type === 'soot') { // floats over anything; drifts toward Davis when close
+            e.ang += dt * .8;
+            if (L < 230) { vx += dx / L * 55; vy += dy / L * 55; }
+            else { vx += Math.cos(e.ang) * 30 + (e.hx - e.x) * .3; vy += Math.sin(e.ang * 1.3) * 30 + (e.hy - e.y) * .3; }
+            e.x += vx * dt; e.y += vy * dt;
+          } else { // monkey: wanders, then dashes
+            e.cd -= dt;
+            if (e.dash > 0) { e.dash -= dt; vx += e.dx * 230; vy += e.dy * 230; }
+            else if (e.wt > 0) { e.wt = Math.max(0, e.wt - dt); if (!e.wt) e.dash = .55; }
+            else if (L < 170 && e.cd <= 0) { e.wt = .5; e.cd = 2.7; e.dx = dx / L; e.dy = dy / L; }
+            else { e.ang += (Math.random() - .5) * dt * 4; vx += Math.cos(e.ang) * 40 + (e.hx - e.x) * .4; vy += Math.sin(e.ang) * 40 + (e.hy - e.y) * .4; }
+            const nx = e.x + vx * dt, ny = e.y + vy * dt;
+            if (!SOLID.has(tile(Math.floor(nx / T), Math.floor(e.y / T)))) e.x = nx; else e.ang += 2;
+            if (!SOLID.has(tile(Math.floor(e.x / T), Math.floor(ny / T)))) e.y = ny; else e.ang += 2;
+          }
+          if (Math.hypot(D.x - e.x, D.y - e.y) < 24 && !e.hurt) ouch(e);
+        });
+        puffs.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.t -= dt; }); puffs = puffs.filter(p => p.t > 0);
+        // camera
+        cam[0] = Math.max(0, Math.min(def.w - 960, D.x - 480));
+        cam[1] = Math.max(0, Math.min(def.h - 540, D.y - 290));
+      },
+      key(k) {
+        if (k === ' ') return swing();
+        if (k === 'e' || k === 'Enter') { const n = nearNpc(); if (n) talkTo(n); else if (def.onUse) def.onUse(D); }
+      },
+      click(x, y) {
+        const wx = x + cam[0], wy = y + cam[1];
+        // enemies: swing if near
+        const foe = foes.find(e => e.dead <= 0 && Math.hypot(e.x - wx, e.y - 20 - wy) < 26);
+        if (foe && Math.hypot(foe.x - D.x, foe.y - D.y) < 70) {
+          const dx = foe.x - D.x, dy = foe.y - D.y;
+          D.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+          return swing();
+        }
+        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || (def.charH || 56)*.75)/2) && wy > n.py - (n.sh || def.charH || 56) - 4 && wy < n.py + 8);
+        if (n) { if (Math.hypot(n.px - D.x, n.py - D.y) < (n.reach || 52)) talkTo(n); else target = routeTo(n.px, n.py, n); return; }
+        if (G.mode === 'look') {
+          const r = def.rects.find(r => r.look && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+          G.setMode(null);
+          if (r) G.say([{ who: 'Davis', text: r.look }]);
+          return;
+        }
+        target = routeTo(wx, wy);
+      },
+      move(x, y) {
+        const wx = x + cam[0], wy = y + cam[1];
+        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || (def.charH || 56)*.75)/2) && wy > n.py - (n.sh || def.charH || 56) - 4 && wy < n.py + 8);
+        if (n) return G.showTag(n.name, x, y);
+        const r = def.rects.find(r => r.label && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+        if (r) return G.showTag(r.label, x, y);
+        G.hideTag();
+      },
+      draw(c) {
+        const art = def.eveningArt && (def.eveningWhen ? def.eveningWhen() : G.S.f.fbDone) ? def.eveningArt : def.art;
+        const im = G.img(art);
+        c.save(); c.translate(-cam[0], -cam[1]);
+        if (im) c.drawImage(im, 0, 0, def.w, def.h);
+        else { if (!bake) bake = bakeMap(def, grid, cols, rows); c.drawImage(bake, 0, 0, def.w, def.h); }
+        if (G.showWalls) { c.fillStyle = 'rgba(255,0,0,.3)'; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (SOLID.has(grid[y][x])) c.fillRect(x * T, y * T, T, T); }
+        if (def.drawUnder) def.drawUnder(c, G.t);
+        // people, enemies and Davis, back to front
+        const list = [];
+        def.npcs.forEach(n => { if (!n.hidden) list.push({ y: n.py, f: () => drawNpc(c, n) }); });
+        foes.forEach(e => { if (e.dead <= 0) list.push({ y: e.y, f: () => { c.save(); c.translate(e.x + (e.wt > 0 ? Math.sin(G.t * 45) * 3 : 0), e.y); if (e.wt > 0) { c.strokeStyle = '#ffd94a'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, 25, 12, 0, 0, 7); c.stroke(); c.fillStyle = '#ffd94a'; c.font = 'bold 22px system-ui'; c.textAlign = 'center'; c.fillText('!', 0, -62); } const sheet = 'spr-' + e.type + '-frames.png'; if (G.img(sheet) && G.drawSheet) G.drawSheet(c, sheet, 2, e.type !== 'soot' ? (e.dash > 0 ? 1 : 0) : Math.floor(G.t * 3) % 2, 0, 0, 48); else G.sprite(c, 'spr-' + e.type + '.png', 0, 0, 44, 48, k => G.drawFoe(k, e.type, G.t + e.ang, e.hurt > 0)); c.restore(); } }); });
+        list.push({ y: D.y, f: () => drawDavis(c) });
+        list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+        puffs.forEach(p => { c.fillStyle = `rgba(60,60,70,${p.t})`; c.beginPath(); c.arc(p.x, p.y, 6 + (0.6 - p.t) * 14, 0, 7); c.fill(); });
+        if (def.drawOver) def.drawOver(c, G.t);
+        // sparkles on things you can talk to (Show button)
+        if (G.showUntil > G.t) def.npcs.forEach(n => { if (!n.hidden) star(c, n.px, n.py - (n.sh || def.charH || 56) - 14); });
+        c.restore();
+        if (G.drawGuide) G.drawGuide(c, cam[0], cam[1]);
+        // prompt
+        const n = !G.busy() && nearNpc();
+        if (n) { c.font = 'bold 14px Georgia'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(30,20,10,.85)'; c.fillStyle = '#fff8e6';
+          c.strokeText('E · talk to ' + n.name, n.px - cam[0], n.py - cam[1] + 20); c.fillText('E · talk to ' + n.name, n.px - cam[0], n.py - cam[1] + 20); }
+        G.slotLabel(c, art, 480, 524);
+      },
+      // for tests and scripted scenes
+      get davis() { return D; }, get foes() { return foes; }, place(x, y, dir) { D.x = x; D.y = y; if (dir) D.dir = dir; updateCamera(); },
+      walkable: (px, py) => free(px, py),
+      setTile(x, y, t) { if (!grid) build(); grid[y][x] = t; },
+      go(x, y) { target = routeTo(x, y); }
+    };
+    function inside(z) { return D && D.x >= z.x * T && D.x < (z.x + z.w) * T && D.y >= z.y * T && D.y < (z.y + z.h) * T; }
+    function star(c, x, y) {
+      const a = (G.t * 6) % 6.28; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#ffe14a';
+      c.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 4 : 11; c.lineTo(Math.cos(i * .785) * r, Math.sin(i * .785) * r); } c.fill(); c.restore();
+    }
+    function drawNpc(c, n) {
+      G.sprite(c, n.spr, n.px, n.py, n.sw || (def.charH || 56) * 40 / 56, n.sh || def.charH || 56, n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
+      if (n.mark && n.mark()) {
+        const y = n.py - (n.sh || def.charH || 56) - 14 + Math.sin(G.t * 4) * 3;
+        c.fillStyle = '#ffd94a'; G.rr(c, n.px - 8, y - 12, 16, 22, 4); c.fill(); c.strokeStyle = '#7a4a10'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#7a2a10'; c.font = 'bold 16px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', n.px, y);
+      }
+    }
+    function drawDavis(c) {
+      if (D.inv > 0 && Math.floor(D.inv * 12) % 2) c.globalAlpha = .5;
+      const slot = 'spr-davis-' + D.dir + '.png';
+      const sheetSlot = 'spr-davis-' + D.dir + '-walk.png';
+      const CH = def.charH || 56; // character height on this map
+      if (G.img(sheetSlot) && G.drawSheet && D.step > 0) G.drawSheet(c, sheetSlot, 4, Math.floor(D.step * 9) % 4, D.x, D.y, CH);
+      else G.sprite(c, slot, D.x, D.y, CH * 40 / 56, CH, k => G.chibi(k, G.PAL.davis, D.dir, D.step, { bag: true }));
+      c.globalAlpha = 1;
+      if (D.swing > 0) { // satchel swing arc
+        const f = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 }[D.dir], p = 1 - D.swing / .28;
+        c.strokeStyle = 'rgba(255,240,200,.9)'; c.lineWidth = 5; c.beginPath(); c.arc(D.x, D.y - 18, 30, f - 1 + p * .6, f + .2 + p * .8); c.stroke();
+        const a = f - 1 + p * 2; c.fillStyle = '#7b4a22'; G.rr(c, D.x + Math.cos(a) * 30 - 7, D.y - 18 + Math.sin(a) * 30 - 7, 14, 14, 3); c.fill();
+      }
+      if (D.slow > 0) { // dizzy stars
+        for (let i = 0; i < 3; i++) { const a = G.t * 5 + i * 2.1; c.fillStyle = '#ffe14a'; c.font = '12px serif'; c.textAlign = 'center'; c.fillText('★', D.x + Math.cos(a) * 14, D.y - 64 + Math.sin(a) * 4); }
+      }
+    }
+    return scene;
+  };
+
+  /* ---------- placeholder painting of a map, made once from its rects ---------- */
+  function bakeMap(def, grid, cols, rows) {
+    const k = document.createElement('canvas'); k.width = def.w; k.height = def.h; const c = k.getContext('2d');
+    const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+    // grass everywhere
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      c.fillStyle = (x + y) % 2 ? '#7cbf5a' : '#76b955'; c.fillRect(x * T, y * T, T, T);
+      if (rnd(x, y) > .7) { c.fillStyle = '#5e9e45'; c.fillRect(x * T + rnd(y, x) * 30, y * T + rnd(x + 1, y) * 30, 4, 6); }
+      if (rnd(x + 3, y) > .93) { c.fillStyle = ['#f6e05a', '#f08aa0', '#fff'][Math.floor(rnd(y, x + 2) * 3)]; c.beginPath(); c.arc(x * T + 20, y * T + 20, 3, 0, 7); c.fill(); }
+    }
+    def.rects.forEach(r => {
+      const X = r.x * T, Y = r.y * T, W = r.w * T, H = r.h * T;
+      switch (r.t) {
+        case 'r': c.fillStyle = '#d9bf8a'; c.fillRect(X, Y, W, H); c.fillStyle = '#cdb07a';
+          for (let i = 0; i < r.w * r.h; i++) c.fillRect(X + rnd(i, r.x) * W, Y + rnd(r.y, i) * H, 5, 3); break;
+        case 'c': for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) { c.fillStyle = (y % 2) ? '#c99a63' : '#c0915b'; c.fillRect(X + x * T, Y + y * T, T, T); c.fillStyle = '#a97c49'; c.fillRect(X + x * T, Y + y * T + T - 2, T, 2); } break;
+        case 'p': c.fillStyle = '#9b8a72'; c.fillRect(X, Y, W, H); c.fillStyle = '#86765f'; for (let y = Y; y < Y + H; y += 10) c.fillRect(X, y, W, 1); break;
+        case 'w': c.fillStyle = '#4f9fd0'; c.fillRect(X, Y, W, H); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2;
+          for (let y = Y + 12; y < Y + H; y += 22) for (let x = X + (y % 44 ? 0 : 20); x < X + W; x += 44) { c.beginPath(); c.arc(x, y, 8, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); } break;
+        case 't': for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) {
+          const cx = X + x * T + 20, cy = Y + y * T + 20;
+          c.fillStyle = '#6b4423'; c.fillRect(cx - 4, cy + 4, 8, 14);
+          c.fillStyle = '#3f8a3c'; c.beginPath(); c.arc(cx, cy - 2, 19, 0, 7); c.fill();
+          c.fillStyle = '#4fa24a'; c.beginPath(); c.arc(cx - 5, cy - 7, 10, 0, 7); c.fill();
+        } break;
+        case 'f': c.fillStyle = '#8a6a43'; c.fillRect(X + (r.w === 1 ? 16 : 0), Y + (r.h === 1 ? 18 : 0), r.w === 1 ? 8 : W, r.h === 1 ? 6 : H);
+          for (let i = 0; i <= Math.max(r.w, r.h); i++) { c.fillStyle = '#6b4c2a'; if (r.w === 1) c.fillRect(X + 14, Y + i * T - 4, 12, 10); else c.fillRect(X + i * T - 4, Y + 14, 10, 16); } break;
+        case 'k': c.fillStyle = '#8f8270'; c.fillRect(X, Y, W, H); c.fillStyle = '#5a3d22';
+          for (let y = Y + 4; y < Y + H; y += 14) c.fillRect(X + 4, y, W - 8, 6);
+          c.fillStyle = '#c7c7cf'; c.fillRect(X + 10, Y, 4, H); c.fillRect(X + W - 14, Y, 4, H); break;
+        case 'b': {
+          const wallH = Math.min(H * .45, 60);
+          c.fillStyle = r.wall || '#e8d2a8'; c.fillRect(X, Y + H - wallH, W, wallH);
+          c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(X, Y + H - wallH, W, 6);
+          c.fillStyle = r.roof || '#b5543a'; c.fillRect(X - 6, Y, W + 12, H - wallH);
+          c.fillStyle = 'rgba(255,255,255,.12)'; for (let y = Y + 8; y < Y + H - wallH; y += 14) c.fillRect(X - 6, y, W + 12, 3);
+          // windows
+          for (let x = X + 24; x < X + W - 30; x += 56) { c.fillStyle = '#4a6b8a'; c.fillRect(x, Y + H - wallH + 16, 22, 22); c.fillStyle = '#f2e6c4'; c.fillRect(x + 10, Y + H - wallH + 16, 2, 22); }
+          if (r.label) { c.font = 'bold 18px Georgia'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,248,230,.95)'; c.fillText(r.label, X + W / 2, Y + (H - wallH) / 2 + 6); }
+          break;
+        }
+        case 'D': c.fillStyle = '#5a3a1a'; G.rr(c, X + 4, Y - 26, W - 8, H + 22, 8); c.fill(); c.fillStyle = '#2a1a0a'; c.fillRect(X + 10, Y - 18, W - 20, H + 12);
+          c.fillStyle = '#ffd94a'; c.font = '13px Georgia'; c.textAlign = 'center'; c.fillText('▲', X + W / 2, Y + H - 4); break;
+        case 's': { c.fillStyle = '#8a6a43'; c.fillRect(X + 4, Y + H - 20, W - 8, 18);
+          for (let i = 0; i < r.w * 2; i++) { c.fillStyle = i % 2 ? '#f2e6c4' : (r.col || '#d2452f'); c.fillRect(X + i * 20, Y, 20, H - 22); }
+          if (r.label) { c.font = 'bold 13px Georgia'; c.textAlign = 'center'; c.fillStyle = '#2b2116'; c.fillText(r.label, X + W / 2, Y + H - 6); } break; }
+        case 'z': c.fillStyle = '#8a5a30'; c.fillRect(X + 2, Y + 4, W - 4, H - 8); c.fillStyle = '#a97040'; c.fillRect(X + 2, Y + 4, W - 4, 8); break;
+        case 'W': c.fillStyle = '#d8cbb0'; c.fillRect(X, Y, W, H); c.fillStyle = '#b8a888'; c.fillRect(X, Y + H - 6, W, 6); break;
+      }
+      if (r.paint) r.paint(c, X, Y, W, H);
+    });
+    return k;
+  }
+})();

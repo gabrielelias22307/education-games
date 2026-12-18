@@ -1,0 +1,4 @@
+Extract the entire ZIP first, then open index.html in Chrome.
+The game works offline. EN, ES, and Dari controls are at the top left.
+Journal and Menu can export student work for Canvas.
+Full-resolution artwork and development files remain in the main project folder.

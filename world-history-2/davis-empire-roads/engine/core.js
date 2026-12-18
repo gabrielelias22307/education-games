@@ -1,0 +1,319 @@
+/* Davis Unit 4 slice · core: stage scaling, input, pictures, saving, talk box, inventory, sound, scene switching.
+   Every scene (world map, cozy map, landmark, flashback) is an object with
+   enter(arg), leave(), update(dt), draw(c), click(x, y), move(x, y), key(k). */
+(function () {
+  const G = window.G = { W: 960, H: 540, Q: 2, scenes: {}, scene: null, sceneName: '', t: 0 };
+  const $ = id => document.getElementById(id);
+  G.$ = $; G.tr = text => String(text);
+  const cv = $('cv'), c = cv.getContext('2d');
+  G.c = c;
+
+  /* ---------- fit the 960 x 600 stage to the window ---------- */
+  function fit() {
+    const s = Math.min(innerWidth / 960, innerHeight / 600);
+    $('stage').style.transform = 'scale(' + s + ')';
+    G.scale = s;
+  }
+  addEventListener('resize', fit); fit();
+
+  /* ---------- pictures: every picture has a slot (a file name in assets/).
+     If the file is there it is used; if not, the game draws a marked placeholder. ---------- */
+  G.imgs = {}; G.missing = new Set(); G.showSlots = false;
+  G.loadAll = function (names, done) {
+    let left = names.length; if (!left) return done();
+    names.forEach(n => {
+      const im = new Image(); im.slot = n; let retried = false;
+      im.onload = () => { G.imgs[n] = im; if (--left === 0) done(); };
+      im.onerror = () => { if (!retried && G.PLAY_ASSETS && G.PLAY_ASSETS[n]) { retried = true; im.src = 'assets/' + n; return; } G.missing.add(n); if (--left === 0) done(); };
+      im.src = G.PLAY_ASSETS && G.PLAY_ASSETS[n] || 'assets/' + n;
+    });
+  };
+  G.img = n => G.imgs[n] || null;
+  G.updateBadge = function () {
+    const m = G.missing.size, all = (G.ASSETS || []).length;
+    $('artbadge').textContent = m ? `Placeholder art: ${m} of ${all} pictures still to make · P shows slot names` : '';
+  };
+  // draw a slot name on top of a placeholder (only when P is on)
+  G.slotLabel = function (c, name, x, y) {
+    if (!G.showSlots) return;
+    c.save(); c.font = 'bold 11px system-ui, sans-serif';
+    const w = c.measureText(name).width + 10;
+    c.fillStyle = '#ffd94a'; c.strokeStyle = '#8a5a00'; c.setLineDash([3, 2]);
+    c.fillRect(x - w / 2, y - 9, w, 18); c.strokeRect(x - w / 2, y - 9, w, 18);
+    c.fillStyle = '#2b2116'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(name, x, y);
+    c.restore();
+  };
+
+  /* ---------- saving ---------- */
+  const KEY = 'davis-u4-slice-v1';
+  const fresh = () => ({ scene: 'hub', inv: [], sel: null, f: {}, words: [], notes: [], journal: [], node: 'alex',
+    pos: {}, music: true, fbBest: null });
+  G.S = fresh();
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) G.S = Object.assign(fresh(), s); } catch (e) { }
+  G.save = function () { try { localStorage.setItem(KEY, JSON.stringify(G.S)); } catch (e) { } };
+  G.reset = function () { localStorage.removeItem(KEY); location.reload(); };
+
+  /* ---------- items and words (items are the era's vocabulary words and technology) ---------- */
+  G.ITEMS = {}; // filled by content
+  G.has = id => G.S.inv.includes(id);
+  G.give = function (id, quiet) {
+    if (!G.has(id)) G.S.inv.push(id);
+    const it = G.ITEMS[id];
+    if (it && it.word && !G.S.words.includes(id)) G.S.words.push(id);
+    G.save(); G.drawInv(); G.sfx('item');
+    if (!quiet && it) G.toast(`${it.icon} You got: ${it.name}` + (it.word ? ` · new word: ${it.word}` : ''));
+  };
+  G.take = function (id) { G.S.inv = G.S.inv.filter(x => x !== id); if (G.S.sel === id) G.S.sel = null; G.save(); G.drawInv(); };
+  G.note = function (text) { if (!G.S.notes.includes(text)) { G.S.notes.push(text); G.save(); } };
+  G.flag = (k, v) => { if (v === undefined) return !!G.S.f[k]; G.S.f[k] = v; G.save(); };
+
+  G.itemIcon = function (id, size) {
+    const it = G.ITEMS[id], im = it && G.img(it.img);
+    if (im) return `<img src="${im.src}" alt="">`;
+    return `<span style="font-size:${size || 22}px">${it ? it.icon : '?'}</span>`;
+  };
+  G.drawInv = function () {
+    const box = $('inv');
+    if (!G.S.inv.length) { box.innerHTML = '<span class="empty">Your satchel is empty.</span>'; return; }
+    box.innerHTML = G.S.inv.map(id => `<button type="button" class="it${G.S.sel === id ? ' sel' : ''}" aria-pressed="${G.S.sel === id}" data-id="${id}" title="${G.ITEMS[id] ? G.ITEMS[id].name : id}">${G.itemIcon(id)}</button>`).join('') +
+      `<span id="invhint">${G.S.sel ? 'Using: ' + G.ITEMS[G.S.sel].name + ' · click who or what to use it on' : ''}</span>`;
+    box.querySelectorAll('.it').forEach(el => el.onclick = e => {
+      e.stopPropagation();
+      const id = el.dataset.id;
+      if (G.mode === 'look') { G.lookItem(id); return; }
+      G.S.sel = G.S.sel === id ? null : id; G.drawInv();
+      if (e.detail === 0) box.querySelector('[data-id="'+id+'"]')?.focus();
+    });
+  };
+  G.lookItem = function (id) {
+    const it = G.ITEMS[id]; G.setMode(null);
+    G.say([{ who: 'Davis', text: it.look + (it.word ? `<br><span class="muted">Word: <b>${it.word}</b>: ${it.def}</span>` : '') }]);
+  };
+
+  /* ---------- talk box ---------- */
+  let talkQ = null, talkDone = null, talkChoices = null;
+  G.talking = () => !!talkQ || !!talkChoices;
+  G.busy = () => G.talking() || !$('panel').classList.contains('hidden') || !$('flash').classList.contains('hidden') || !$('title').classList.contains('hidden') || !!G.cut;
+  G.FACES = {}; // who -> function(canvas) or image slot name; filled by art.js/content
+  function face(who) {
+    const box = $('talkface'); box.innerHTML = ''; box.style.backgroundImage = '';
+    const f = G.FACES[who];
+    if (!f) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    if (typeof f === 'string' && G.img(f)) { box.style.backgroundImage = `url("${G.img(f).src}")`; return; }
+    const k = document.createElement('canvas'); k.width = 192; k.height = 192; box.appendChild(k);
+    const kc = k.getContext('2d'); kc.scale(2, 2);
+    G.drawFace(kc, who);
+  }
+  function showLine() {
+    const l = talkQ[0];
+    $('talk').classList.remove('hidden');
+    $('talkname').textContent = l.who || '';
+    $('talktext').innerHTML = G.tr(l.text);
+    $('talkchoices').innerHTML = ''; $('talkmore').style.display = '';
+    face(l.who);
+    G.sfx('talk');
+  }
+  // lines: [{who, text}] ; done: called after the last one
+  G.say = function (lines, done) {
+    if (!Array.isArray(lines)) lines = [lines];
+    talkQ = lines.slice(); talkDone = done || null; talkChoices = null;
+    showLine();
+  };
+  G.next = function () {
+    if (talkChoices) return;
+    if (!talkQ) return;
+    talkQ.shift();
+    if (talkQ.length) return showLine();
+    talkQ = null; $('talk').classList.add('hidden');
+    const d = talkDone; talkDone = null; if (d) d();
+  };
+  // a question with buttons: opts [{text, fn}]
+  G.choose = function (who, text, opts) {
+    talkQ = null; talkChoices = opts;
+    $('talk').classList.remove('hidden');
+    $('talkname').textContent = who || ''; $('talktext').innerHTML = G.tr(text || '');
+    $('talkmore').style.display = 'none'; face(who);
+    const box = $('talkchoices'); box.innerHTML = '';
+    opts.forEach((o, i) => {
+      const b = document.createElement('button'); b.className = 'choice' + (o.done ? ' done' : ''); b.innerHTML = G.tr((i + 1) + '. ' + o.text);
+      b.onclick = e => { e.stopPropagation(); talkChoices = null; $('talk').classList.add('hidden'); o.fn(); };
+      box.appendChild(b);
+    });
+  };
+  $('talk').addEventListener('click', e => { e.stopPropagation(); G.next(); });
+
+  let toastT = 0;
+  G.toast = function (text, ms) {
+    const t = $('toast'); t.innerHTML = G.tr(text); t.classList.remove('hidden');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), ms || 3200);
+  };
+  G.setPlace = t => { $('place').textContent = t || ''; };
+  G.setGoal = t => { $('goal').innerHTML = t ? '🎯 ' + G.tr(t) : ''; };
+  G.bar = on => { $('bar').style.visibility = on ? 'visible' : 'hidden'; };
+
+  // a card on the dark panel: html, buttons [{text, fn, alt}]
+  G.panel = function (html, btns) {
+    const p = $('panel'); p.classList.remove('hidden');
+    p.innerHTML = `<div class="card">${G.tr(html)}<div class="btns"></div></div>`;
+    const row = p.querySelector('.btns');
+    (btns || [{ text: 'Close' }]).forEach(b => {
+      const el = document.createElement('button'); el.className = 'btn' + (b.alt ? ' alt' : ''); el.textContent = b.text;
+      el.onclick = e => { e.stopPropagation(); if (!b.keep) G.closePanel(); if (b.fn) b.fn(); };
+      row.appendChild(el);
+    });
+  };
+  G.closePanel = () => { $('panel').classList.add('hidden'); $('panel').innerHTML = ''; };
+
+  /* ---------- sound effects (made in code) and music (Worldwalker's music.js) ---------- */
+  window.WW = { ac: null, save: G.S, store: () => G.save() };
+  G.wakeAudio = function () {
+    if (!WW.ac) { try { WW.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+    if (WW.ac && WW.ac.state === 'suspended') WW.ac.resume();
+    if (WW.music) WW.music.wake();
+  };
+  G.song = name => { if (WW.music) { if (name) WW.music.play(name); else WW.music.stop(); } };
+  const FX = {
+    talk: [[660, .04, 'square', .03]], item: [[784, .08, 'triangle', .12], [1046, .12, 'triangle', .12]],
+    swing: [[300, .07, 'sawtooth', .04]], hit: [[200, .06, 'square', .08], [120, .1, 'square', .06]],
+    ouch: [[220, .1, 'triangle', .14], [160, .16, 'triangle', .12]], door: [[392, .08, 'triangle', .1], [523, .1, 'triangle', .1]],
+    no: [[180, .12, 'square', .05]], step: [[90, .03, 'triangle', .05]], right: [[660, .08, 'triangle', .12], [880, .14, 'triangle', .12]]
+  };
+  G.sfx = function (n) {
+    const ac = WW.ac; if (!ac || !G.S.music || !FX[n] || G.scene?.isQuiet?.()) return;
+    let t = ac.currentTime;
+    FX[n].forEach(([f, d, type, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02); t += d * .8;
+    });
+  };
+
+  /* ---------- scenes ---------- */
+  G.go = function (name, arg) {
+    if (G.scene && G.scene.leave) G.scene.leave();
+    G.keys = {}; G.touchKeys = {};
+    if (G.stopSpeech) G.stopSpeech();
+    G.closePanel(); $('talk').classList.add('hidden'); talkQ = null; talkChoices = null;
+    G.S.sel = null; G.setMode(null);
+    G.sceneName = name; G.scene = G.scenes[name];
+    if (name !== 'flashback') { G.S.scene = name; G.save(); }
+    G.drawInv();
+    G.scene.enter(arg);
+  };
+
+  /* ---------- modes (Look) ---------- */
+  G.mode = null;
+  G.setMode = function (m) { G.mode = m; $('bLook').classList.toggle('on', m === 'look'); $('cv').style.cursor = m === 'look' ? 'help' : 'pointer'; };
+
+  /* ---------- input ---------- */
+  G.keys = {};
+  function stagePoint(e) {
+    const r = cv.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width * 960, (e.clientY - r.top) / r.height * 540];
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') e.preventDefault();
+    G.wakeAudio();
+    if (G.talking()) { G.next(); return; }
+    if (G.busy()) return;
+    const [x, y] = stagePoint(e);
+    if (G.scene && G.scene.click) G.scene.click(x, y);
+  });
+  cv.addEventListener('mousemove', e => {
+    const [x, y] = stagePoint(e); G.mouse = [x, y];
+    if (G.scene && G.scene.move && !G.busy()) G.scene.move(x, y); else G.hideTag();
+  });
+  cv.addEventListener('mouseleave', () => G.hideTag());
+  G.showTag = function (text, x, y) {
+    const t = $('tag'); t.textContent = text; t.classList.remove('hidden');
+    t.style.left = Math.min(860, x + 14) + 'px'; t.style.top = Math.max(4, y - 28) + 'px';
+  };
+  G.hideTag = () => $('tag').classList.add('hidden');
+
+  addEventListener('keydown', e => {
+    G.wakeAudio();
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === 'Escape' && !$('panel').classList.contains('hidden')) { G.closePanel(); return; }
+    if (k === 'Tab') {
+      const root = !$('panel').classList.contains('hidden') ? $('panel') : !$('flash').classList.contains('hidden') ? $('flash') : !$('talk').classList.contains('hidden') ? $('talk') : !$('title').classList.contains('hidden') ? $('title') : null;
+      if (root) {
+        const buttons = [...root.querySelectorAll('button,textarea,input,select,a[href],[tabindex]'),...($('languages')?.querySelectorAll('button') || [])].filter(b => !b.disabled && b.tabIndex >= 0 && b.offsetParent !== null);
+        if (buttons.length) { e.preventDefault(); const at = buttons.indexOf(document.activeElement); const next = at < 0 ? (e.shiftKey ? buttons.length - 1 : 0) : (at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length; buttons[next].focus(); }
+        return;
+      }
+    }
+    if (e.target.matches('textarea, input, select')) return;
+    if (e.target.closest('button') && e.target.offsetParent !== null && (k === 'Enter' || k === ' ')) return;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    if (G.talking()) {
+      if (talkChoices && /^[1-9]$/.test(k)) { const o = talkChoices[+k - 1]; if (o) { talkChoices = null; $('talk').classList.add('hidden'); o.fn(); } return; }
+      if (k === 'Enter' || k === ' ' || k === 'e') G.next();
+      return;
+    }
+    if (!$('panel').classList.contains('hidden')) return;
+    if (!$('flash').classList.contains('hidden')) { if (G.fbKey) G.fbKey(k); return; }
+    if (!$('title').classList.contains('hidden')) { if (k === 'Enter' || k === ' ') G.startGame(); return; }
+    if (k === 'p') { G.showSlots = !G.showSlots; return; }
+    if (k === 'c' && e.shiftKey) { G.showWalls = !G.showWalls; return; } // Shift+C: show walls (for lining up new map art)
+    if (k === 'h') return G.hint();
+    if (k === 'j') return G.journal();
+    if (k === 'Escape') return G.menu();
+    if (k === 'l') return G.setMode(G.mode === 'look' ? null : 'look');
+    G.keys[k] = true;
+    if (G.scene && G.scene.key && !G.busy()) G.scene.key(k);
+  });
+  addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; G.keys[k] = false; });
+  addEventListener('blur', () => { G.keys = {}; });
+
+  $('artbadge').onclick = () => { G.showSlots = !G.showSlots; };
+  $('bLook').onclick = () => G.setMode(G.mode === 'look' ? null : 'look');
+  $('bHint').onclick = () => G.hint();
+  $('bShow').onclick = () => { G.showUntil = G.t + 2.5; };
+  $('bNotes').onclick = () => G.journal();
+  $('bMenu').onclick = () => G.menu();
+  $('bSwing').onclick = () => { if (G.scene && G.scene.key && !G.busy()) G.scene.key(' '); };
+
+  /* ---------- journal: words (items), journal pages, notes ---------- */
+  G.journal = function () {
+    const words = G.S.words.map(id => { const it = G.ITEMS[id]; return `<div class="word"><div class="ic">${G.itemIcon(id, 24)}</div><div><b>${it.word}</b> · ${it.def}<br><span class="muted">${it.name}</span></div></div>`; }).join('')
+      || '<p class="muted">Items you find carry the words of the era. None yet.</p>';
+    const pages = G.S.journal.map(p => `<h3>📄 ${p.title}</h3>${p.html}`).join('') || '<p class="muted">Finish a storyteller’s flashback to add a page.</p>';
+    const notes = G.S.notes.map(n => `<li>${n}</li>`).join('') || '<li class="muted">Nothing yet.</li>';
+    G.panel(`<h2>📓 Davis’s journal</h2><h3>Words of the era</h3>${words}${pages}<h3>Notes</h3><ul>${notes}</ul>`, [{text: 'Export my work', fn: () => G.exportWork()}, {text: 'Close'}]);
+  };
+  G.menu = function () {
+    G.panel(`<h2>☰ Menu</h2>
+      <p>Music and sound: <b>${G.S.music ? 'on' : 'off'}</b>. Picture slot names (P): <b>${G.showSlots ? 'shown' : 'hidden'}</b>.</p>
+      <p class="muted">Arrow keys or WASD walk. E or Enter talks. Space swings the satchel. L looks, H gives a hint, J opens the journal.</p>
+      <h3>Teacher: jump to a part</h3>`,
+      [{ text: G.S.largeText ? 'Standard text' : 'Larger text', fn: () => { G.S.largeText = !G.S.largeText; G.applySettings(); G.save(); } },
+        { text: G.S.touch ? 'Hide touch controls' : 'Show touch controls', fn: () => { G.S.touch = !G.S.touch; G.applySettings(); G.save(); } },
+        { text: 'Export my work', fn: () => G.exportWork() },
+        { text: G.S.music ? 'Sound off' : 'Sound on', fn: () => { WW.music.toggle(); } },
+        { text: G.showSlots ? 'Hide slot names' : 'Show slot names', fn: () => { G.showSlots = !G.showSlots; } },
+        { text: 'Alexandria', alt: true, fn: () => G.go('hub') },
+        { text: 'World map', alt: true, fn: () => G.go('world') },
+        { text: 'Delhi', alt: true, fn: () => G.go('delhi') },
+        { text: 'Bazaar', alt: true, fn: () => G.go('bazaar') },
+        { text: 'Tea Hills', alt: true, fn: () => G.go('tea') },
+        { text: 'Flashback', alt: true, fn: () => G.teacherFlashback() },
+        { text: 'Start over', alt: true, fn: () => G.panel('<h2>Start over?</h2><p>This clears everything saved in this browser.</p>', [{ text: 'Yes, start over', fn: G.reset }, { text: 'No', alt: true }]) },
+        { text: 'Close' }]);
+  };
+
+  /* ---------- frame loop ---------- */
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
+    c.setTransform(G.Q, 0, 0, G.Q, 0, 0);
+    c.clearRect(0, 0, 960, 540);
+    if (G.updateControls) G.updateControls();
+    if (G.scene) {
+      if (!G.busy() || G.cut) G.scene.update(dt);
+      G.scene.draw(c);
+    }
+    requestAnimationFrame(frame);
+  }
+  G.run = () => requestAnimationFrame(frame);
+})();

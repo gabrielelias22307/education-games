@@ -1,0 +1,148 @@
+/* Shared controls and student work. Lesson-specific routes and text live in content/. */
+(function () {
+  const G = window.G, $ = G.$;
+  const plain = html => { const el = document.createElement('div'); el.innerHTML = html || ''; return el.textContent.trim(); };
+  const escape = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  G.touchKeys = {};
+  if (G.S.touch == null) G.S.touch = matchMedia('(pointer: coarse)').matches;
+  G.applySettings = function () {
+    document.body.classList.toggle('large-text', !!G.S.largeText);
+    document.body.classList.toggle('touch-enabled', !!G.S.touch);
+  };
+  G.applySettings();
+
+  const controls = document.createElement('div'); controls.id = 'touchControls';
+  controls.setAttribute('aria-label', 'Movement controls');
+  controls.innerHTML = '<div class="dpad"><button data-key="ArrowUp" aria-label="Walk up">▲</button><button data-key="ArrowLeft" aria-label="Walk left">◀</button><button data-key="ArrowDown" aria-label="Walk down">▼</button><button data-key="ArrowRight" aria-label="Walk right">▶</button></div><button class="touchTalk" data-key="e" aria-label="Talk or enter">Talk / Enter</button>';
+  $('stage').appendChild(controls);
+  const pointers = new Map();
+  controls.querySelectorAll('button').forEach(button => {
+    const key = button.dataset.key;
+    button.addEventListener('pointerdown', e => {
+      e.stopPropagation(); G.wakeAudio();
+      if (key === 'e') return;
+      e.preventDefault();
+      if (G.busy()) return;
+      button.setPointerCapture(e.pointerId); pointers.set(e.pointerId, key); G.touchKeys[key] = true;
+      if (G.scene && G.scene.key) G.scene.key(key);
+    });
+    button.addEventListener('click', e => {
+      e.preventDefault();e.stopPropagation();
+      if(key === 'e' && !G.busy() && G.scene && G.scene.key)G.scene.key(key);
+    });
+    const release = e => { const key = pointers.get(e.pointerId); pointers.delete(e.pointerId); if (![...pointers.values()].includes(key)) delete G.touchKeys[key]; };
+    button.addEventListener('pointerup', release); button.addEventListener('pointercancel', release); button.addEventListener('lostpointercapture', release);
+  });
+  const clear = () => { pointers.clear(); G.touchKeys = {}; G.keys = {}; };
+  addEventListener('blur', clear); document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
+  const updateControls = () => {
+    const on = !G.busy() && (!!(G.scene && G.scene.davis) || G.sceneName === 'world');
+    controls.classList.toggle('hidden', !on);
+  };
+  G.updateControls = updateControls;
+
+  let speechRequest = 0, cancelVoiceWait = null;
+  G.stopSpeech = () => {
+    speechRequest++;
+    if (cancelVoiceWait) cancelVoiceWait();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  };
+  G.readAloud = function (text) {
+    G.stopSpeech();
+    const unavailable = () => G.toast('No voice for this language is available on this device. You can keep reading the text.');
+    if (!('speechSynthesis' in window)) { unavailable(); return; }
+    const request = speechRequest, lang = document.documentElement.lang || 'en';
+    const family = code => code.toLowerCase().split(/[-_]/)[0];
+    const matches = voice => family(voice.lang) === family(lang) || (family(lang) === 'fa' && family(voice.lang) === 'prs');
+    function speak() {
+      if (request !== speechRequest) return;
+      const voices = speechSynthesis.getVoices().filter(matches);
+      voices.sort((a,b) => rank(b)-rank(a));
+      function rank(v) { return (v.lang.toLowerCase() === lang.toLowerCase() ? 4 : 0) + (/^(fa|prs)[-_]af$/i.test(v.lang) && family(lang) === 'fa' ? 8 : 0) + (v.default ? 2 : 0) + (v.localService ? 1 : 0); }
+      if (!voices.length) { unavailable(); return; }
+      const u = new SpeechSynthesisUtterance(plain(text)); u.voice = voices[0]; u.lang = voices[0].lang; u.rate = .9;
+      u.onerror = e => { if (request === speechRequest && !['canceled','interrupted'].includes(e.error)) unavailable(); };
+      speechSynthesis.speak(u);
+    }
+    if (speechSynthesis.getVoices().length) { speak(); return; }
+    const changed = () => { if (!speechSynthesis.getVoices().length) return; cleanup(); speak(); };
+    const timer = setTimeout(() => { cleanup(); speak(); }, 1200);
+    function cleanup() { clearTimeout(timer); speechSynthesis.removeEventListener('voiceschanged', changed); cancelVoiceWait = null; }
+    cancelVoiceWait = cleanup;
+    speechSynthesis.addEventListener('voiceschanged', changed);
+  };
+  addEventListener('pagehide', G.stopSpeech);
+
+  function speaker(host, source) {
+    const b = document.createElement('button'); b.className = 'speaker'; b.textContent = '🔊 Read'; b.setAttribute('aria-label', 'Read this text aloud');
+    b.onclick = e => { e.stopPropagation(); G.readAloud(source()); }; host.appendChild(b);
+  }
+  speaker($('talkbody'), () => $('talkname').textContent + '. ' + $('talktext').innerHTML);
+  const speechWatch = new MutationObserver(() => {
+    G.stopSpeech();
+    const box = $('fbbox'); if (box && !box.querySelector('.speaker')) speaker(box, () => $('fbname').textContent + '. ' + $('fbtext').innerHTML);
+    const card = $('fbcard'); if (card && !card.querySelector('.speaker')) speaker(card.querySelector('.card'), () => card.querySelector('.card').innerText.replace('🔊 Read',''));
+  });
+  speechWatch.observe($('flash'), {childList:true, subtree:true});
+  new MutationObserver(G.stopSpeech).observe($('talktext'), {childList:true});
+
+  G.exportText = function (pending) {
+    const r = G.S.lastCheck, checks = Object.values(G.S.checks || {});
+    const rows = ['Davis · Unit 4: Industry, Nations and Empires', ''];
+    if (checks.length) checks.forEach(k => rows.push(k.title + ' · quick check: best ' + k.firstTry + '/' + k.total + ' correct on the first try; all questions corrected to complete.'));
+    else rows.push('Quick check: ' + (r ? r.firstTry + '/' + r.total + ' correct on the first try; all questions corrected to complete.' : 'Not completed yet.'),
+      'Best first-try score: ' + (G.S.fbBest == null ? 'Not completed yet.' : G.S.fbBest + '/' + (r ? r.total : 5)));
+    rows.push('', 'Questions I asked Davis to ask:');
+    rows.push(...(G.S.questions || []).map(x => '• ' + x.q));
+    if (!(G.S.questions || []).length) rows.push('None recorded yet.');
+    rows.push('', 'Words of the era:');
+    G.S.words.forEach(id => { const it = G.ITEMS[id]; if (it) rows.push(it.word + ': ' + it.def); });
+    rows.push('', 'Journal:');
+    G.S.journal.forEach(p => rows.push(p.title, plain(G.tr(p.html).replace(/<\/li>/g,'</li>\n')))); // translate before tags are stripped
+    if (pending && !G.S.journal.some(p => pending.recap.title.startsWith(p.title))) rows.push(pending.recap.title, ...pending.recap.ideas.map(t => plain(G.tr(t))));
+    rows.push('', 'Notes:', ...G.S.notes.map(plain));
+    return rows.join('\n');
+  };
+  G.exportWork = function (pending) {
+    const text = G.exportText(pending);
+    G.panel('<h2>Export my work</h2><p>Copy this record into your Canvas submission, or download it as a text file.</p><textarea id="workText" aria-label="Student work record" readonly>' + escape(text) + '</textarea><p id="copyStatus" role="status"></p>', [
+      {text:'Copy', keep:true, fn: async () => {
+        const area = $('workText'); area.select(); area.focus();
+        try { await navigator.clipboard.writeText(text); $('copyStatus').textContent = 'Copied. Paste it into your assignment.'; }
+        catch (_) { $('copyStatus').textContent = 'Text selected. Press Ctrl+C (or Command+C) to copy.'; }
+      }},
+      {text:'Download .txt', keep:true, fn: () => { const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'})); const a = document.createElement('a'); a.href = url; a.download = 'davis-unit4-work.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }},
+      {text:'Close'}
+    ]);
+  };
+  // Keep the export above the flashback when opened on the completion card.
+  $('panel').style.zIndex = 20;
+
+  let itemTimer;
+  const itemCard = document.createElement('div'); itemCard.id = 'itemCard'; itemCard.className = 'hidden'; itemCard.setAttribute('role','status'); $('stage').appendChild(itemCard);
+  const give = G.give;
+  G.give = function (id, quiet) {
+    const fresh = !G.has(id); give(id, quiet); if (!fresh || quiet) return;
+    const it = G.ITEMS[id]; if (!it) return;
+    itemCard.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div><b>' + escape(it.name) + '</b><br>' + (it.word ? '<strong>' + escape(it.word) + '</strong> · ' + escape(it.def) : escape(it.look)) + '</div><button aria-label="Dismiss item card">×</button>';
+    itemCard.classList.remove('hidden'); clearTimeout(itemTimer); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), 6500);
+    itemCard.querySelector('button').onclick = () => itemCard.classList.add('hidden');
+  };
+
+  G.drawGuide = function (c, cx, cy) {
+    if (G.busy() || !G.guideTarget) return;
+    const target = G.guideTarget(); if (!target) return;
+    const x = target.x - cx, y = target.y - cy;
+    const onscreen = x > 55 && x < 905 && y > 65 && y < 470;
+    const px = Math.max(48, Math.min(912, x)), py = Math.max(70, Math.min(470, y));
+    c.save(); c.translate(px, py - (onscreen ? 48 : 0));
+    c.fillStyle = '#ffd94a'; c.strokeStyle = '#352414'; c.lineWidth = 3;
+    if (onscreen) { c.translate(0, Math.sin(G.t * 3) * 3); c.beginPath(); c.moveTo(-9,-7); c.lineTo(9,-7); c.lineTo(0,7); c.closePath(); c.fill(); c.stroke(); }
+    else { c.rotate(Math.atan2(y - py, x - px)); c.beginPath(); c.moveTo(12,0); c.lineTo(-8,-9); c.lineTo(-8,9); c.closePath(); c.fill(); c.stroke(); }
+    c.restore(); c.save(); c.font = 'bold 13px system-ui'; c.textAlign = px > 820 ? 'right' : px < 140 ? 'left' : 'center'; c.strokeStyle = '#21170f'; c.lineWidth = 4; c.fillStyle = '#fff6d5';
+    c.strokeText(target.label, px, py - (onscreen ? 65 : 19)); c.fillText(target.label, px, py - (onscreen ? 65 : 19)); c.restore();
+  };
+  // Save a current walking position on refresh, without saving transient combat state.
+  function checkpoint() { if (G.scene && G.scene.davis) { const d = G.scene.davis; G.S.pos[G.scene.def.id] = d.y == null ? [Math.round(d.x)] : [Math.round(d.x),Math.round(d.y),d.dir]; G.save(); } }
+  addEventListener('pagehide', checkpoint); setInterval(checkpoint, 5000);
+})();
