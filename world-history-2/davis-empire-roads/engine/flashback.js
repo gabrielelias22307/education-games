@@ -13,8 +13,8 @@
   }
 
   function pic(slot, band) {
-    const im = G.img(slot);
-    $('fbpic').innerHTML = im ? `<div class="img" style="background-image:url(${im.src})"></div>`
+    const im = G.img(slot), src = im && im.src || G.PLAY_ASSETS && G.PLAY_ASSETS[slot];
+    $('fbpic').innerHTML = src ? `<div class="img" style="background-image:url(${src})"></div>`
       : `<div class="ph" style="background:linear-gradient(135deg,#3a2a5a,#8a4a6a 55%,#e0a060)">
            <div style="text-align:center;color:#fff3e0;font:15px Georgia;max-width:560px;padding:0 20px">
              <div style="font-size:42px;margin-bottom:6px">🎞️</div>
@@ -89,7 +89,7 @@
     el.querySelectorAll('.choice').forEach(b => b.onclick = e => {
       e.stopPropagation();
       const i = +b.dataset.i, ok = i === q.ok;
-      if (ok) { G.sfx('right'); if (!wrongOnce.has(qi)) firstTry++; checkQ.shift(); }
+      if (ok) { if (G.onQuizCorrect) G.onQuizCorrect(); G.sfx('right'); if (!wrongOnce.has(qi)) firstTry++; checkQ.shift(); }
       else { G.sfx('no'); wrongOnce.add(qi); checkQ.push(checkQ.shift()); }
       feedback = {qi, answer:i, number:n}; showFeedback();
     });

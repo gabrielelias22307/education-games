@@ -175,7 +175,7 @@ const C={
   "fb": {
     "id": "congo",
     "who": "Mama Nsimba",
-    "song": "realm7",
+    "song": "flashback",
     "backTo": "Congo River",
     "beats": [
       {
@@ -433,7 +433,7 @@ const rects=[
  {t:'w',x:0,y:27,w:48,h:5},{t:'D',x:37,y:25,w:2,h:1,label:C.boatDoor},
  {t:'x',x:0,y:3,w:1,h:13},{t:'x',x:0,y:19,w:1,h:8}
 ];
-G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm6',charH:78,w:1920,h:1280,rects,goal:()=>goals[step()],
+G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm4',charH:78,w:1920,h:1280,rects,goal:()=>goals[step()],
  spawns:{start:[60,700,'right'],west:[60,700,'right'],boat:[1520,980,'up']},
  foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:26,y:26}],
  zones:[{x:0,y:16,w:1,h:3,fn:()=>{S.node='congo';G.go('world');}},{x:37,y:25,w:2,h:1,fn:()=>G.go('boat','fresh')}],
@@ -444,7 +444,7 @@ G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',evenin
  ],onEnter(){S.node='congo';if(f('congoFbPending')&&!f('congoDone'))return startFlashback();if(!f('seenCongo')){set('seenCongo');say('Davis',[C.arrive]);}}
 });
 const painted=(file,x,h=184)=>(c)=>G.sprite(c,file,x,500,h*.62,h,k=>G.sidePerson(k,{skin:'#68432d',hair:'#221b18',top:'#4b6375',bottom:'#4b4438'},h,0,{}));
-G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png','boat-3.png'],panelW:810,groundY:500,davisH:190,startX:140,minX:60,maxX:2360,song:'realm6',goal:()=>goals[step()],lookAround:C.boat,noUse:()=>C.wrongPlace,
+G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png','boat-3.png'],panelW:810,groundY:500,davisH:190,startX:140,minX:60,maxX:2360,song:'realm4',goal:()=>goals[step()],lookAround:C.boat,noUse:()=>C.wrongPlace,
  barriers:[{at:1610,open:()=>f('congoHoldOpen'),onBlock:()=>say('Clerk',[C.clerkNeed])}],
  hotspots:[
  {id:'exit',name:C.exitBoat,x:0,y:140,w:100,h:380,at:70,act:()=>G.go('congo','boat'),look:C.exitBoat},

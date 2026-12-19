@@ -11,9 +11,11 @@
   G.makeSide = function (def) {
     const totalW = def.panels.length * def.panelW;
     let D, cam = 0, pending = null, hoverHs = null, quiet = false;
+    const motion = G.makeMotionTrack(true);
     const regionAt = x => (def.regions || []).find(r => x >= r.from && x < r.to);
     const vis = h => !h.hidden || !h.hidden();
-    const hsAt = (wx, wy) => def.hotspots.filter(vis).reverse().find(h => wx >= h.x && wx <= h.x + h.w && wy >= h.y && wy <= h.y + h.h);
+    const contains=(b,x,y)=>x>=b.x && x<=b.x+b.w && y>=b.y && y<=b.y+b.h;
+    const hsAt = (wx, wy) => def.hotspots.filter(vis).reverse().find(h=>h.actorBounds && contains(h.actorBounds,wx,wy)) || def.hotspots.filter(vis).reverse().find(h => contains(h,wx,wy));
 
     function act(h) {
       if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: typeof h.look === 'function' ? h.look() : h.look }]); return; }
@@ -29,38 +31,46 @@
     }
     function walkTo(x, then) {
       D.tx = Math.max(def.minX, Math.min(def.maxX, x)); pending = then || null;
+      if (!regionAt(D.x)?.quiet && !regionAt(D.tx)?.quiet) motion.target(D.tx, def.groundY);
       if (Math.abs(D.tx - D.x) < 6) { D.tx = null; const p = pending; pending = null; if (p) p(); }
     }
 
     const scene = {
       def,
       enter(arg) {
-        D = { x: arg === 'right' ? def.maxX - 40 : def.startX, tx: null, face: 1, walk: 0 };
-        if (G.S.pos[def.id] && arg !== 'fresh') D.x = G.S.pos[def.id][0];
+        D = { y:def.groundY, x: arg === 'right' ? def.maxX - 40 : def.startX, tx: null, face: 1, walk: 0 };
+        if (G.S.pos[def.id] && arg !== 'fresh') {D.x=G.S.pos[def.id][0];D.y=Math.max(def.groundY-48,Math.min(def.groundY+14,G.S.pos[def.id][1] || def.groundY));}
         cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
         quiet = !!regionAt(D.x)?.quiet;
+        motion.reset(D.x,def.groundY);
         G.setPlace(def.name); G.bar(true); G.song(quiet ? null : def.song);
         G.setGoal(def.goal ? def.goal() : '');
         if (def.onEnter) def.onEnter();
       },
-      leave() { G.S.pos[def.id] = [Math.round(D.x)]; G.save(); },
+      leave() { G.S.pos[def.id] = [Math.round(D.x),Math.round(D.y)]; G.save(); },
       update(dt) {
-        const beforeX = D.x;
+        const beforeX = D.x, beforeY=D.y;
         const k = Object.assign({}, G.keys, G.touchKeys);
         let dir = 0;
         if (k.ArrowLeft || k.a) dir = -1; else if (k.ArrowRight || k.d) dir = 1;
-        if (dir) { D.tx = null; pending = null; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * 190 * dt)); D.face = dir; D.walk += dt * 9; }
+        const vertical = k.ArrowUp || k.w ? -1 : k.ArrowDown || k.s ? 1 : 0;
+        if(vertical){D.ty=null;D.y=Math.max(def.groundY-48,Math.min(def.groundY+14,D.y+vertical*75*dt));D.walk+=dt;}
+        if (dir) { D.tx = null; pending = null; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * 190 * dt)); D.face = dir; D.walk += dt; }
         else if (D.tx != null) {
           const d = D.tx - D.x, s = 190 * dt;
-          D.face = d > 0 ? 1 : -1; D.walk += dt * 9;
+          D.face = d > 0 ? 1 : -1; D.walk += dt;
           if (Math.abs(d) <= s) { D.x = D.tx; D.tx = null; D.walk = 0; const p = pending; pending = null; if (p) p(); }
           else D.x += Math.sign(d) * s;
-        } else D.walk = 0;
+        } else if(!vertical) D.walk = 0;
         for(const b of (def.barriers || [])) {
           if ((!b.open || !b.open()) && beforeX <= b.at && D.x > b.at) {D.x=b.at;D.tx=null;pending=null;G.keys={};G.touchKeys={};if(b.onBlock)b.onBlock();}
         }
         const nowQuiet=!!regionAt(D.x)?.quiet;if(nowQuiet!==quiet){quiet=nowQuiet;G.song(quiet?null:def.song);}
         cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
+        if(D.ty!=null && !vertical){const dy=D.ty-D.y; D.y+=Math.sign(dy)*Math.min(Math.abs(dy),75*dt); if(Math.abs(dy)<1)D.ty=null;else D.walk+=dt;}
+        if (Math.hypot(D.x-beforeX,D.y-beforeY) < .01) D.walk = 0;
+        motion.move(D.x,D.y,D.walk > 0,quiet);
+        if (dir) motion.clearTarget();
         if (def.onUpdate) def.onUpdate(dt, D);
       },
       key(k) {
@@ -76,7 +86,7 @@
         if (h) { walkTo(h.at, () => { D.face = (h.x + h.w / 2) >= D.x ? 1 : -1; act(h); }); return; }
         if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: def.lookAround }]); return; }
         if (G.S.sel) { G.S.sel = null; G.drawInv(); }
-        walkTo(wx);
+        walkTo(wx); D.ty=Math.max(def.groundY-48,Math.min(def.groundY+14,y));
       },
       move(x, y) {
         const h = hsAt(x + cam, y); hoverHs = h;
@@ -91,9 +101,22 @@
           else { c.save(); c.beginPath(); c.rect(x0, 0, def.panelW, 540); c.clip(); def.paint(c, i, x0); c.restore(); }
           G.slotLabel(c, slot, x0 + def.panelW / 2, 20);
         });
-        // things and people, then Davis (in front)
-        def.hotspots.filter(vis).forEach(h => { if (h.draw) h.draw(c, G.t); });
-        G.sprite(c, 'spr-davis-side.png', D.x, def.groundY, def.davisH * .62, def.davisH, k => G.sideDavis(k, def.davisH, D.walk), D.face < 0);
+        G.drawSceneMotion(c,def);
+        motion.draw(c,quiet);
+        // Scenery first; people sorted by foot position so crossing depth reads naturally.
+        G.sideActorQueue=[];
+        def.hotspots.filter(vis).forEach(h=>{if(h.draw){G.sideActorHotspot=h;h.draw(c,G.t);}});
+        G.sideActorHotspot=null;
+        const playerHeight=def.davisH*(1+(D.y-def.groundY)*.0022);
+        G.sideActorQueue.push({y:D.y,draw(){
+          G.groundShadow(c,D.x,D.y,playerHeight);
+          if(D.walk>0 && G.motionEnabled() && !G.busy() && G.img('spr-davis-side-walk.png')){
+            c.save();c.translate(D.x,D.y);if(D.face<0)c.scale(-1,1);
+            G.drawSheet(c,'spr-davis-side-walk.png',4,Math.floor(D.walk*8)%4,0,0,playerHeight);c.restore();
+          }else G.idleSprite(c,'spr-davis-side.png',D.x,D.y,playerHeight*.62,playerHeight,k=>G.sideDavis(k,playerHeight,0),D.face<0);
+        }});
+        const actors=G.sideActorQueue;G.sideActorQueue=null;
+        actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
         if (!quiet && G.showUntil > G.t) def.hotspots.filter(vis).forEach(h => {
           const x = h.x + h.w / 2, y = h.y + Math.min(30, h.h / 2), a = (G.t * 6) % 6.28;
           c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#ffe14a';
@@ -107,8 +130,14 @@
         if (cam > 10) c.fillText('◀', 22, 300);
         if (cam < totalW - 970) c.fillText('▶', 938, 300);
       },
+      respawn() {
+        D.x=def.startX; D.y=def.groundY; D.tx=null; D.ty=null; D.walk=0; pending=null;
+        cam=Math.max(0,Math.min(totalW-960,D.x-480));
+        quiet=!!regionAt(D.x)?.quiet; motion.reset(D.x,D.y);
+        G.S.pos[def.id]=[Math.round(D.x),Math.round(D.y)];
+      },
       isQuiet: () => !!regionAt(D.x)?.quiet,
-      get davis() { return D; }, walkTo, act
+      get davis() { return D; }, get cam() { return cam; }, totalW, walkTo, act
     };
     return scene;
   };

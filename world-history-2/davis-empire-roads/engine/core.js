@@ -226,8 +226,9 @@
   });
   cv.addEventListener('mouseleave', () => G.hideTag());
   G.showTag = function (text, x, y) {
-    const t = $('tag'); t.textContent = text; t.classList.remove('hidden');
-    t.style.left = Math.min(860, x + 14) + 'px'; t.style.top = Math.max(4, y - 28) + 'px';
+    const t = $('tag'); t.textContent = G.tr(text); t.classList.remove('hidden');
+    const box=G.tooltipBox(x,y,t.offsetWidth,t.offsetHeight,G.W,G.H);
+    t.style.left=box.left+'px';t.style.top=box.top+'px';
   };
   G.hideTag = () => $('tag').classList.add('hidden');
 

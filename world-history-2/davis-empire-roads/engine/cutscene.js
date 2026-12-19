@@ -1,0 +1,118 @@
+/* Davis Unit 4 · cut-scene player (2026-12-19).
+   G.cutscene(id, done, opts) plays the still pictures listed in G.CUTSCENES[id] (content/cutscenes.js):
+   a slow pan and cross-fade per still, the caption in the caption strip (translated with G.tr, Read button),
+   Skip (button or Escape), Enter / Space / click for the next still.
+   A still whose PNG is not in assets/ yet is drawn as a glowing terrarium stand-in, so scenes work before the art exists.
+   Press P (picture slot names) to see which file each stand-in is waiting for.
+   Cut-scenes are skipped automatically under browser automation (navigator.webdriver) so the existing
+   Playwright tests are unaffected (index.html?nocutscenes also turns them off); set window.__forceCutscenes = true in a test to play them. */
+(function () {
+  const G = window.G, $ = id => document.getElementById(id);
+  G.CUTSCENES = G.CUTSCENES || {};
+
+  const box = document.createElement('div'); box.id = 'cs'; box.className = 'hidden';
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cut-scene');
+  box.innerHTML = `<div class="cs-layer a"></div><div class="cs-layer b"></div><div class="cs-plants"></div>
+    <div class="cs-slot"></div>
+    <button type="button" class="cs-skip">Skip ⏭</button>
+    <div class="cs-cap"><p></p><div class="cs-row"><button type="button" class="cs-read">🔊 Read</button><span class="cs-more">▶ click or press Enter</span><button type="button" class="btn cs-go hidden">Continue</button></div></div>`;
+  $('stage').appendChild(box);
+  const layers = [box.querySelector('.cs-layer.a'), box.querySelector('.cs-layer.b')];
+  const cap = box.querySelector('.cs-cap p'), plantsEl = box.querySelector('.cs-plants'), slotEl = box.querySelector('.cs-slot');
+  const goBtn = box.querySelector('.cs-go'), more = box.querySelector('.cs-more');
+  let cur = null, timer = null, front = 0;
+
+  G.csOpen = () => !!cur;
+  const busy = G.busy; G.busy = () => busy() || !!cur;
+  G.csSeen = id => !!(G.S.csSeen && G.S.csSeen[id]);
+  G.csEnabled = () => window.__forceCutscenes || (!navigator.webdriver && !/[?&]nocutscenes/.test(location.search) && G.S.cutscenes !== false);
+
+  // quiet loader for every still and plant named in G.CUTSCENES (missing files are simply stand-ins)
+  G.csLoad = function () {
+    const names = new Set();
+    Object.values(G.CUTSCENES).forEach(d => d.shots.forEach(s => s.img && names.add(s.img)));
+    (G.CS_PLANTS || []).forEach(p => names.add('terr-plant-' + p + '.png'));
+    names.forEach(n => {
+      if (G.imgs[n]) return;
+      const im = new Image(); im.slot = n; let retried = false;
+      im.onload = () => { G.imgs[n] = im; };
+      im.onerror = () => { if (!retried && G.PLAY_ASSETS && G.PLAY_ASSETS[n]) { retried = true; im.src = 'assets/' + n; } };
+      im.src = (G.PLAY_ASSETS && G.PLAY_ASSETS[n]) || 'assets/' + n;
+    });
+  };
+
+  function standIn(el, shot) {
+    el.style.backgroundImage = '';
+    el.className = el.className.replace(/ ?cs-stand-\w+/g, '') + ' cs-stand cs-stand-' + (shot.mood || 'glow');
+    el.innerHTML = '<div class="jar"><i></i><i></i><i></i></div>';
+  }
+  function showShot(shot, i) {
+    const el = layers[front = 1 - front], old = layers[1 - front];
+    const im = shot.img && G.img(shot.img);
+    el.innerHTML = '';
+    el.className = 'cs-layer ' + (front ? 'b' : 'a');
+    if (im) el.style.backgroundImage = `url("${im.src}")`; else standIn(el, shot);
+    const pan = G.motionEnabled && !G.motionEnabled() ? 'still' : (shot.pan || ['in', 'left', 'right', 'out'][i % 4]);
+    void el.offsetWidth; el.classList.add('on', 'pan-' + pan);
+    el.style.animationDuration = (shot.hold || 6) + 2 + 's';
+    old.classList.remove('on');
+    slotEl.textContent = !im && shot.img ? 'picture coming: ' + shot.img : '';
+    slotEl.classList.toggle('hidden', !G.showSlots || !!im);
+    // terrarium plants: one for each finished place, the new one grows in
+    plantsEl.innerHTML = '';
+    if (shot.plants) (G.CS_PLANTS || []).filter(p => G.S.f[G.PLACES[p].done] || p === shot.newPlant).forEach(p => {
+      const pim = G.img('terr-plant-' + p + '.png'), d = document.createElement('div');
+      d.className = 'plant p-' + p + (p === shot.newPlant ? ' grow' : '');
+      if (pim) d.innerHTML = `<img src="${pim.src}" alt="">`; else d.innerHTML = '<span class="sprout"></span>';
+      plantsEl.appendChild(d);
+    });
+    const text = typeof shot.cap === 'function' ? shot.cap() : shot.cap;
+    cap.textContent = G.tr(text || '');
+    cap.dataset.en = text || '';
+    if (G.stopSpeech) G.stopSpeech();
+    goBtn.classList.toggle('hidden', !shot.wait);
+    more.classList.toggle('hidden', !!shot.wait);
+    clearTimeout(timer);
+    if (!shot.wait) timer = setTimeout(next, (shot.hold || Math.max(4.5, (text || '').split(/\s+/).length * .38)) * 1000);
+    if (G.sfx && i > 0) G.sfx('whoosh');
+  }
+  function next() {
+    if (!cur) return;
+    cur.i++;
+    if (cur.i >= cur.shots.length) return end();
+    showShot(cur.shots[cur.i], cur.i);
+  }
+  function end() {
+    if (!cur) return;
+    clearTimeout(timer); if (G.stopSpeech) G.stopSpeech();
+    const { id, done } = cur; cur = null;
+    G.S.csSeen = G.S.csSeen || {}; G.S.csSeen[id] = 1; G.save();
+    box.classList.add('hidden'); layers.forEach(l => l.classList.remove('on'));
+    if (done) done();
+  }
+  G.cutscene = function (id, done, opts) {
+    const def = G.CUTSCENES[id];
+    if (!def || cur || (!G.csEnabled() && !(opts && opts.replay))) { if (done) done(); return; }
+    G.csLoad();
+    G.keys = {}; G.touchKeys = {};
+    if (G.closePanel) G.closePanel();
+    cur = { id, done, i: 0, shots: def.shots };
+    box.querySelector('.cs-skip').textContent = G.tr('Skip ⏭'); goBtn.textContent = G.tr('Continue');
+    box.querySelector('.cs-read').textContent = '🔊 ' + G.tr('Read'); more.textContent = '▶ ' + G.tr('click or press Enter');
+    box.classList.remove('hidden');
+    if (G.sfx) G.sfx('whoosh');
+    showShot(def.shots[0], 0);
+  };
+  G.cutsceneSkip = end;
+
+  box.querySelector('.cs-skip').onclick = e => { e.stopPropagation(); end(); };
+  goBtn.onclick = e => { e.stopPropagation(); next(); };
+  box.querySelector('.cs-read').onclick = e => { e.stopPropagation(); if (G.readAloud) G.readAloud(cap.textContent); };
+  box.addEventListener('click', () => { if (cur && !cur.shots[cur.i].wait) next(); });
+  addEventListener('keydown', e => {
+    if (!cur) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.key === 'Escape') end();
+    else if (e.key === 'Enter' || e.key === ' ') next();
+  }, true);
+})();

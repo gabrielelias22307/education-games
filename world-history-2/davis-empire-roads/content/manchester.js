@@ -42,20 +42,22 @@
       if (!f('gotCotton')) return !f('metBarge') ? 'barge' : ratsLeft() ? 'rats' : 'bargeBack';
       if (!f('millIn')) return 'pike';
       if (!f('engineFixed')) return 'engine';
+      if (!f('beltFixed') && !f('gotSlip')) return 'belts';
       if (!f('gotSlip')) return 'annie';
       return 'bring';
     }
     return 'done';
   }
   const GOALS = {
-    martha: 'Find the storyteller in Manchester. Try the older woman by the workers’ houses.',
-    barge: 'The mill gate is shut to strangers. Find a reason to go in: try the canal wharf.',
-    rats: () => ratsLeft() > 1 ? 'Chase two rats away from the cotton bales on the wharf.' : 'Chase one more rat away from the cotton bales on the wharf.',
-    bargeBack: 'Tell the bargeman the rats are gone.',
-    pike: 'Take the raw cotton to Mr. Pike at the mill gate.',
-    engine: 'The machines are shaking. Take the oil can to the engine house.',
-    annie: 'Give Annie her dinner pail in the spinning room.',
-    bring: 'Bring Annie’s fines slip back to Martha.',
+    martha: 'Somebody in Manchester has a story. Look around the workers’ houses.',
+    barge: 'The mill gate is shut to strangers. Find a reason to go in.',
+    rats: () => ratsLeft() > 1 ? 'Pests are chewing the cotton on the wharf. (2 left)' : 'Pests are chewing the cotton on the wharf. (1 left)',
+    bargeBack: 'The wharf is clear. Someone will be pleased.',
+    pike: 'Now you have business at the mill.',
+    engine: 'The whole mill is shaking. Find out why.',
+    belts: 'The spinning mules have stopped. Help get the power flowing again.',
+    annie: 'Annie still hasn’t had her dinner.',
+    bring: 'Martha is waiting for news of Annie.',
     done: 'Manchester is done. The road to Berlin is open on the world map.'
   };
   const goalText = () => { const g = GOALS[step()]; return typeof g === 'function' ? g() : g; };
@@ -67,6 +69,7 @@
     bargeBack: ['The rats are gone. Someone will be pleased.', 'The bargeman is by the bales on the wharf.', 'Talk to the bargeman again. He will give you a sack of cotton for the mill.'],
     pike: ['Mills always need more cotton.', 'Go into the mill through the big door at the top of the map. Mr. Pike stands at the gate.', 'In the mill yard, pick the raw cotton sack in your satchel, then click Mr. Pike.'],
     engine: ['Every machine in the mill is driven by one engine.', 'The engine house is in the middle of the mill scene.', 'Pick the oil can in your satchel, then click the steam engine (or Mr. Hughes).'],
+    belts: ['The engine runs, but the power isn’t reaching the machines.', 'The line shaft runs along the ceiling past the engine. Mr. Hughes knows how it works.', 'Click the line shaft (or talk to Mr. Hughes), then put the steps in order: from the coal to the spinning mules.'],
     annie: ['Annie has not eaten since six this morning.', 'The spinning room is at the far right of the mill.', 'Pick the dinner pail in your satchel, then click Annie.'],
     bring: ['Martha will want to know how Annie is.', 'Leave the mill and go to Martha by the terraces.', 'Walk out of the mill on the left, then talk to Martha. She will take the slip.'],
     done: ['Your journal has a new page.', 'The exit is at the left end of the main street.', 'Walk off the left edge of the street, then pick Berlin on the world map.']
@@ -79,7 +82,7 @@
     bring: { x: 7 * T + 20, y: 25 * T + 36, label: 'Martha' },
     done: { x: 30, y: 15 * T + 20, label: 'World map' }
   };
-  const MILL_SPOTS = { pike: 'pike', engine: 'engine', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
+  const MILL_SPOTS = { pike: 'pike', engine: 'engine', belts: 'shaft', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
 
   const prevGuide = G.guideTarget;
   G.guideTarget = function () {
@@ -149,7 +152,7 @@
     { t: 'r', x: 1, y: 25, w: 14, h: 2 }
   ];
   const man = G.makeTopdown({
-    id: 'manchester', name: 'Manchester, England · 1842', art: 'map-manchester.png', eveningArt: 'map-manchester-evening.png', eveningWhen: () => f('manDone'), song: 'realm3', charH: 76,
+    id: 'manchester', name: 'Manchester, England · 1842', art: 'map-manchester.png', eveningArt: 'map-manchester-evening.png', eveningWhen: () => f('manDone'), song: 'manchester', charH: 76,
     w: 1920, h: 1280, rects,
     spawns: { start: [1 * T + 20, 15 * T + 20, 'right'], west: [1 * T + 20, 15 * T + 20, 'right'], mill: [24 * T + 40, 12 * T + 10, 'down'] },
     foes: [{ type: 'rat', x: 22, y: 25 }, { type: 'rat', x: 27, y: 26 }, { type: 'rat', x: 40, y: 26 }, { type: 'soot', x: 13, y: 12 }, { type: 'soot', x: 38, y: 12 }],
@@ -232,7 +235,7 @@
   const person = (who, x, h = 180, flip = true) => c => G.sprite(c, 'spr-' + who + '-side.png', x, GY, h * .62, h,
     k => { if (flip) k.scale(-1, 1); G.sidePerson(k, pals[who][0], h, 0, pals[who][1]); });
   const millDef = {
-    id: 'mill', name: 'Hartley’s Cotton Mill · Manchester, 1842', song: 'realm4',
+    id: 'mill', name: 'Hartley’s Cotton Mill · Manchester, 1842', song: 'mill',
     panels: ['mill-1.png', 'mill-2.png', 'mill-3.png'], panelW: PW, groundY: GY, davisH: 190, startX: 140, minX: 60, maxX: 2360,
     goal: goalText,
     get lookAround() { return f('millIn') ? 'Belts, wheels and spinning machines as far as I can see. The noise is so loud people talk with their hands.' : 'A walled yard, a clock tower and a gate. Nobody gets in without business here.'; },
@@ -276,7 +279,8 @@
       { id: 'hughes', name: 'Mr. Hughes, the engine man', x: 1320, y: 300, w: 80, h: 200, at: 1270, draw: person('hughes', 1360),
         look: 'The engine man, in a leather apron, covered in grease and coal dust.', act: talkHughes, use: id => useOil(id) },
       { id: 'shaft', name: 'Line shaft and belts', x: 1420, y: 40, w: 190, h: 160, at: 1500,
-        look: 'An iron shaft runs along the ceiling. Leather belts drop from it to every machine. When the engine turns, everything turns.' },
+        look: 'An iron shaft runs along the ceiling. Leather belts drop from it to every machine. When the engine turns, everything turns.',
+        act: () => f('engineFixed') && !f('beltFixed') ? G.powerPuzzle() : say([['Davis', f('beltFixed') ? 'Every belt is spinning. Clack-clack-clack.' : 'The shaft shudders with the engine. Something has to be fixed first.']]) },
       { id: 'mules', name: 'Spinning mules', x: 1640, y: 200, w: 300, h: 260, at: 1780, hidden: () => !f('millIn'),
         look: 'Spinning mules: each machine spins hundreds of threads at once. One spinner and a few children run a pair of them.' },
       { id: 'annie', name: 'Annie', x: 1990, y: 330, w: 70, h: 170, at: 1940, draw: person('annie', 2025, 150),
@@ -284,6 +288,7 @@
         use: id => {
           if (id !== 'pail') return false;
           if (!f('engineFixed')) { say([['Annie', 'Not now! The threads keep snapping. If I stop, I’m fined. Can’t someone fix that shaking?']]); return true; }
+          if (!f('beltFixed')) { say([['Annie', 'The mules have stopped dead and the overseer’s shouting. The belt’s off the shaft! Mr. Hughes can fix it.']]); return true; }
           G.take('pail'); set('gotSlip');
           say([['Annie', 'My dinner! Gran sent you? Thank you!'],
             ['Annie', 'The engine’s quiet now, so the threads aren’t snapping and the overseer’s calmed down. I can eat at one.'],
@@ -302,7 +307,8 @@
     G.take('oilcan'); set('engineFixed');
     say([['Mr. Hughes', 'The oil! Pass it here, lad.'],
       ['Mr. Hughes', '…There. Hear that? Smooth as a hymn. When this engine shakes, the shaft shakes, and every thread upstairs snaps.'],
-      ['Mr. Hughes', 'Mr. Watt’s engine: coal boils the water, steam pushes the piston, the beam rocks, the flywheel turns. One engine, a thousand spindles.']],
+      ['Mr. Hughes', 'But she shook so hard the main belt jumped off the line shaft. The spinning room upstairs has stopped dead.'],
+      ['Mr. Hughes', 'I’ll climb up and fix it. First, show me you understand the mill. Tell me how the power gets from the coal to Annie’s machine. Click the line shaft when you’re ready.']],
       () => { refreshGoal(); G.note('One steam engine turned a line shaft that drove every machine in the mill.'); });
     return true;
   }
@@ -313,6 +319,7 @@
       ['Mr. Pike', 'No business, no entry. If you were bringing cotton, now, that would be business.']]);
   }
   function talkHughes() {
+    if (f('engineFixed') && !f('beltFixed')) return G.powerPuzzle();
     if (f('engineFixed')) return say([['Mr. Hughes', 'My son’s apprenticed at the locomotive works. Same idea as this engine, but on wheels. That’s the future, lad.']]);
     say([['Mr. Hughes', G.has('oilcan') ? 'Is that oil? Give it here, quick!' : 'She’s squealing for oil and Pike’s got the can.'],
       ['Mr. Hughes', 'Before engines, mills had to sit beside fast rivers to turn a water wheel. Steam means you can build a mill anywhere there’s coal.']]);
@@ -320,7 +327,7 @@
   function talkAnnie() {
     if (f('gotSlip')) return say([['Annie', 'Tell Gran I’m all right. Twelve hours, then home. Under the new law I’m only meant to work nine, but who’s counting?']]);
     say([['Annie', 'Can’t talk, I’ll be fined! I’m a piecer: when a thread breaks, I tie it while the machine’s still moving.'],
-      ['Annie', f('engineFixed') ? 'It’s calmer now. Have you got something for me?' : 'And the whole room is shaking today. The threads won’t stop snapping.']]);
+      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']]);
   }
   function talkOverseer() {
     say([['Overseer', f('engineFixed') ? 'Machines are running smooth. Good. Back to work, everyone.' : 'Broken threads, broken threads! Every one costs Mr. Hartley money.'],
@@ -371,7 +378,7 @@
 
   /* ---------- Martha's flashback ---------- */
   const MARTHA_FB = {
-    id: 'manchester', who: 'Martha', song: 'realm7', backTo: 'Manchester',
+    id: 'manchester', who: 'Martha', song: 'flashback', backTo: 'Manchester',
     beats: [
       { img: 'fb-martha-1.png', band: 'A Lancashire village, about 1797 · Martha as a little girl',
         lines: ['When I was small, we lived in a village. Mam spun thread at a wheel by the fire, and Dad wove it into cloth on a loom in our cottage.',

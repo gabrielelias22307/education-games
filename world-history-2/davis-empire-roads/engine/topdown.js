@@ -24,7 +24,7 @@
       def.rects.forEach(r => { for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) if (grid[y] && x < cols) grid[y][x] = r.t; });
     }
     function npcSolidAt(px, py) {
-      return def.npcs.some(n => !n.hidden && Math.hypot(n.px - px, n.py - py) < 18);
+      return def.npcs.some(n => !n.hidden && !n.door && Math.hypot(n.px - px, n.py - py) < 18);
     }
     function free(px, py) {
       for (const [ox, oy] of [[-9, -5], [9, -5], [-9, 4], [9, 4]]) {
@@ -62,13 +62,14 @@
     }
     function nearNpc(r) {
       let best = null, bd = Infinity;
-      def.npcs.forEach(n => { if (n.hidden) return; const d = Math.hypot(n.px - D.x, n.py - D.y); if (d < (n.reach || r || 52) && d < bd) { bd = d; best = n; } });
+      def.npcs.forEach(n => { if (n.hidden) return; const d = Math.hypot(n.px - D.x, n.py - D.y); const rank = d + (n.door ? 1000 : 0); if (d < (n.reach || r || 52) && rank < bd) { bd = rank; best = n; } });
       return best;
     }
     function talkTo(n) {
       target = null;
       if (Math.abs(n.px - D.x) > Math.abs(n.py - D.y)) D.dir = n.px > D.x ? 'right' : 'left'; else D.dir = n.py > D.y ? 'down' : 'up';
       if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: n.look || n.name }]); return; }
+      if (n.door) { n.talk(n); return; }
       const selected = G.S.sel;
       if (selected) { G.S.sel = null; G.drawInv(); if (n.use) { if (n.use(selected)) return; } else if (n.accepts && n.accepts.includes(selected)) return n.talk(n); G.say([{who:'Davis',text:'That item does not help here. Your item is still in your satchel.'}]); return; }
       n.talk(n);
@@ -84,6 +85,7 @@
           e.hp--; e.hurt = 0.25; e.vx = f[0] * 260; e.vy = f[1] * 260; G.sfx('hit');
           if (e.hp <= 0) {
             e.dead = 14; G.S.f.foesChased = (G.S.f.foesChased || 0) + 1; G.S.f['chased_' + e.type] = (G.S.f['chased_' + e.type] || 0) + 1;
+            if (G.onFoeChased) G.onFoeChased(e, scene);
             for (let i = 0; i < 10; i++) puffs.push({ x: e.x, y: e.y - 16, vx: (Math.random() - .5) * 120, vy: (Math.random() - .8) * 120, t: .6 });
           }
         }
@@ -92,11 +94,14 @@
     function ouch(e) {
       if (D.inv > 0) return;
       const dx = D.x - e.x, dy = D.y - e.y, L = Math.hypot(dx, dy) || 1;
-      D.kx = dx / L * 300; D.ky = dy / L * 300; D.slow = 2.5; D.inv = 1.6; G.sfx('ouch');
+      D.kx = dx / L * 300; D.ky = dy / L * 300; D.inv = 1.6;
+      if (G.onHurt) { D.slow = .8; G.onHurt(e.type, scene); return; } // hearts (engine/fun.js)
+      D.slow = 2.5; G.sfx('ouch');
       if (!G.S.f.toldOuch) { G.S.f.toldOuch = 1; G.save(); G.toast(def.ouchText || 'Ouch! That slowed you down. Press Space (or 👜 Swing) to chase them off.', 4200); }
     }
 
     function updateCamera() { cam[0] = Math.max(0, Math.min(def.w - 960, D.x - 480)); cam[1] = Math.max(0, Math.min(def.h - 540, D.y - 290)); }
+    const motion = G.makeMotionTrack(false);
     const scene = {
       def,
       enter(spawn) {
@@ -106,6 +111,7 @@
         D = { x: p[0], y: p[1], dir: p[2] || 'down', step: 0, swing: 0, slow: 0, inv: 0, kx: 0, ky: 0 };
         if (!free(D.x,D.y)) { let found = false; for (let r=1;r<Math.max(cols,rows)&&!found;r++) for (let y=Math.max(0,Math.floor(D.y/T)-r);y<Math.min(rows,Math.floor(D.y/T)+r+1)&&!found;y++) for (let x=Math.max(0,Math.floor(D.x/T)-r);x<Math.min(cols,Math.floor(D.x/T)+r+1);x++) if (free(x*T+T/2,y*T+T/2)) {D.x=x*T+T/2;D.y=y*T+T/2;found=true;break;} }
         foes = (def.foes || []).map(f => ({ type: f.type, x: f.x * T + 20, y: f.y * T + 30, hx: f.x * T + 20, hy: f.y * T + 30, hp: (FOE_HP[f.type] || 1), dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
+        motion.reset(D.x,D.y);
         inZone = new Set(def.zones.filter(z => inside(z)).map(z => z)); target = null;
         G.setPlace(def.name); G.bar(true); G.song(def.song);
         G.setGoal(def.goal ? def.goal() : '');
@@ -142,8 +148,11 @@
           moveBy(mx * sp, my * sp);
           if (target && Math.hypot(D.x - bx, D.y - by) < sp * .2) target = null;
           D.dir = Math.abs(mx) > Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
-          D.step += dt;
+          const travelled = Math.hypot(D.x-bx,D.y-by);
+          D.step = travelled > .01 ? D.step + travelled / 150 : 0;
         } else D.step = 0;
+        motion.move(D.x,D.y,D.step > 0,false);
+        if (k.ArrowLeft || k.a || k.ArrowRight || k.d || k.ArrowUp || k.w || k.ArrowDown || k.s) motion.clearTarget();
         // zones (doors, exits)
         def.zones.forEach(z => {
           const now = inside(z);
@@ -200,6 +209,7 @@
           return;
         }
         target = routeTo(wx, wy);
+        if (target) motion.target(target.x,target.y);
       },
       move(x, y) {
         const wx = x + cam[0], wy = y + cam[1];
@@ -217,6 +227,8 @@
         else { if (!bake) bake = bakeMap(def, grid, cols, rows); c.drawImage(bake, 0, 0, def.w, def.h); }
         if (G.showWalls) { c.fillStyle = 'rgba(255,0,0,.3)'; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (SOLID.has(grid[y][x])) c.fillRect(x * T, y * T, T, T); }
         if (def.drawUnder) def.drawUnder(c, G.t);
+        G.drawSceneMotion(c,def);
+        motion.draw(c,false);
         // people, enemies and Davis, back to front
         const list = [];
         def.npcs.forEach(n => { if (!n.hidden) list.push({ y: n.py, f: () => drawNpc(c, n) }); });
@@ -232,12 +244,20 @@
         // prompt
         const n = !G.busy() && nearNpc();
         if (n) { c.font = 'bold 14px Georgia'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(30,20,10,.85)'; c.fillStyle = '#fff8e6';
-          c.strokeText('E · talk to ' + n.name, n.px - cam[0], n.py - cam[1] + 20); c.fillText('E · talk to ' + n.name, n.px - cam[0], n.py - cam[1] + 20); }
+          c.strokeText((n.door ? G.tr('E · enter ') : 'E · talk to ') + G.tr(n.name), n.px - cam[0], n.py - cam[1] + 20); c.fillText((n.door ? G.tr('E · enter ') : 'E · talk to ') + G.tr(n.name), n.px - cam[0], n.py - cam[1] + 20); }
         G.slotLabel(c, art, 480, 524);
       },
       // for tests and scripted scenes
       get davis() { return D; }, get foes() { return foes; }, place(x, y, dir) { D.x = x; D.y = y; if (dir) D.dir = dir; updateCamera(); },
+      respawn() {
+        const p=def.spawns.west || def.spawns.start;
+        D.x=p[0]; D.y=p[1]; D.dir=p[2] || 'down'; D.kx=D.ky=0; D.slow=D.swing=0; D.inv=1.6;
+        target=null; inZone=new Set(def.zones.filter(z=>inside(z))); motion.reset(D.x,D.y); updateCamera();
+        G.S.pos[def.id]=[Math.round(D.x),Math.round(D.y),D.dir];
+      },
       walkable: (px, py) => free(px, py),
+      tileAt: (px, py) => grid ? tile(Math.floor(px / T), Math.floor(py / T)) : 'g',
+      get cam() { return cam; },
       setTile(x, y, t) { if (!grid) build(); grid[y][x] = t; },
       go(x, y) { target = routeTo(x, y); }
     };
@@ -247,11 +267,20 @@
       c.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 4 : 11; c.lineTo(Math.cos(i * .785) * r, Math.sin(i * .785) * r); } c.fill(); c.restore();
     }
     function drawNpc(c, n) {
-      G.sprite(c, n.spr, n.px, n.py, n.sw || (def.charH || 56) * 40 / 56, n.sh || def.charH || 56, n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
+      if (n.door) {
+        c.save(); c.strokeStyle = '#f1d17c'; c.lineWidth = 2;
+        c.fillStyle = 'rgba(33,23,15,.65)';
+        G.rr(c,n.px-17,n.py-33,34,26,5); c.fill(); c.stroke();
+        c.fillStyle = '#ffe6a3'; c.font = 'bold 20px Georgia'; c.textAlign = 'center';
+        c.fillText('↪',n.px,n.py-13); c.restore(); return;
+      }
+      G.idleSprite(c, n.spr, n.px, n.py, n.sw || (def.charH || 56) * 40 / 56, n.sh || def.charH || 56, n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
       if (n.mark && n.mark()) {
-        const y = n.py - (n.sh || def.charH || 56) - 14 + Math.sin(G.t * 4) * 3;
-        c.fillStyle = '#ffd94a'; G.rr(c, n.px - 8, y - 12, 16, 22, 4); c.fill(); c.strokeStyle = '#7a4a10'; c.lineWidth = 2; c.stroke();
-        c.fillStyle = '#7a2a10'; c.font = 'bold 16px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', n.px, y);
+        const pose = G.npcPose(n.spr,n.px,n.py,n.sh || def.charH || 56,false);
+        const px=n.px+(pose ? pose.offsetX : 0), py=n.py+(pose ? pose.offsetY : 0);
+        const y = py - (n.sh || def.charH || 56) - 14 + Math.sin(G.t * 4) * 3;
+        c.fillStyle = '#ffd94a'; G.rr(c, px - 8, y - 12, 16, 22, 4); c.fill(); c.strokeStyle = '#7a4a10'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#7a2a10'; c.font = 'bold 16px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', px, y);
       }
     }
     function drawDavis(c) {
@@ -259,7 +288,8 @@
       const slot = 'spr-davis-' + D.dir + '.png';
       const sheetSlot = 'spr-davis-' + D.dir + '-walk.png';
       const CH = def.charH || 56; // character height on this map
-      if (G.img(sheetSlot) && G.drawSheet && D.step > 0) G.drawSheet(c, sheetSlot, 4, Math.floor(D.step * 9) % 4, D.x, D.y, CH);
+      G.groundShadow(c,D.x,D.y,CH);
+      if (G.img(sheetSlot) && G.drawSheet && D.step > 0 && G.motionEnabled() && !G.busy()) G.drawSheet(c, sheetSlot, 4, Math.floor(D.step * 9) % 4, D.x, D.y, CH);
       else G.sprite(c, slot, D.x, D.y, CH * 40 / 56, CH, k => G.chibi(k, G.PAL.davis, D.dir, D.step, { bag: true }));
       c.globalAlpha = 1;
       if (D.swing > 0) { // satchel swing arc

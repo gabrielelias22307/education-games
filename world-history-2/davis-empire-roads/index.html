@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Davis: Unit 4 slice · Delhi 1886</title>
+<title>Davis and the Empire Roads</title>
 <link rel="stylesheet" href="engine/style.css">
 </head>
 <body>
@@ -31,13 +31,13 @@
 
     <!-- bottom bar (Timewalker style). Shown on the cozy map and in landmark scenes -->
     <div id="bar">
-      <button id="bLook" class="bb" title="Look (L)"><span>👁</span>Look</button>
+      <button id="bLook" class="bb" title="Look (L)"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 16s4-8 13-8 13 8 13 8-4 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="5"/><circle cx="17" cy="14" r="1" fill="currentColor"/></svg></span>Look</button>
       <div id="inv"></div>
-      <button id="bSwing" class="bb" title="Swing your satchel (Space)"><span>👜</span>Swing</button>
-      <button id="bHint" class="bb" title="Hint (H)"><span>💡</span>Hint</button>
-      <button id="bShow" class="bb" title="Show what you can click"><span>✨</span>Show</button>
-      <button id="bNotes" class="bb" title="Journal (J)"><span>📓</span>Journal</button>
-      <button id="bMenu" class="bb" title="Menu (Esc)"><span>☰</span>Menu</button>
+      <button id="bSwing" class="bb" title="Swing your satchel (Space)"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 12h16l3 15H5l3-15Z" fill="currentColor" fill-opacity=".13"/><path d="M12 12V9a4 4 0 0 1 8 0v3M7 18h18M14 17h4v5h-4z"/><path class="swing-trail" d="M3 9c-1-4 3-7 7-6M2 12l1-3 3 1"/></svg></span>Swing</button>
+      <button id="bHint" class="bb" title="Hint (H)"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 21c0-4-4-5-4-10a9 9 0 0 1 18 0c0 5-4 6-4 10Z" fill="currentColor" fill-opacity=".15"/><path d="M12 25h8M13 28h6M14 21l-2-8 4 3 4-3-2 8"/><path class="hint-rays" d="M2 10H0M4 3 2 1M30 10h2M28 3l2-2"/></svg></span>Hint</button>
+      <button id="bShow" class="bb" title="Show what you can click"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path class="spark-main" d="m15 2 3 10 10 3-10 3-3 11-3-11-10-3 10-3Z" fill="currentColor" fill-opacity=".2"/><path d="m26 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM5 23l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg></span>Show</button>
+      <button id="bNotes" class="bb" title="Journal (J)"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 4h18a2 2 0 0 1 2 2v23H7a3 3 0 0 1-3-3V7a3 3 0 0 1 1-3Z" fill="currentColor" fill-opacity=".12"/><path d="M9 4v21M7 25h18M13 10h8M13 14h8M13 18h5M19 4v7l-2-2-2 2V4"/></svg></span>Journal</button>
+      <button id="bMenu" class="bb" title="Menu (Esc)"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 1 3h6l1-3 4 2-1 3 3 4 3-1 1 5-3 1-2 5 2 3-4 3-2-2-5 1-1 3-5-1v-3l-4-3-3 1-2-4 3-2v-5l-2-2 3-4 3 1 3-2Z"/><circle cx="16" cy="16" r="4"/></svg></span>Menu</button>
     </div>
 
     <div id="tag" class="hidden"></div>
@@ -51,9 +51,12 @@
 </div>
 
 <script src="engine/core.js"></script>
+<script src="engine/ui-layout.js"></script>
 <script src="engine/music.js"></script>
 <script src="content/asset-bounds.js"></script>
 <script src="engine/art.js"></script>
+<script src="engine/motion.js"></script>
+<script src="engine/scene-motion.js"></script>
 <script src="engine/worldmap.js"></script>
 <script src="engine/topdown.js"></script>
 <script src="engine/sidescroll.js"></script>
@@ -63,8 +66,12 @@
 <script src="content/teahills-assets.js"></script>
 <script src="content/goldcoast-assets.js"></script>
 <script src="content/congo-assets.js"></script>
+<script src="content/motion-assets.js"></script>
+<script src="content/england-room-assets.js"></script>
+<script src="content/fun-b-assets.js"></script>
 <script src="content/unit4.js"></script>
 <script src="content/manchester.js"></script>
+<script src="content/england-rooms.js"></script>
 <script src="content/teahills.js"></script>
 <script src="content/goldcoast.js"></script>
 <script src="content/congo.js"></script>
@@ -76,6 +83,12 @@
 <script src="content/goldcoast-locales.js"></script>
 <script src="content/congo-locales.js"></script>
 <script src="engine/accessibility.js"></script>
+<script src="engine/fun.js"></script>
+<script src="content/fun-art.js"></script>
+<script src="engine/cutscene.js"></script>
+<script src="content/manchester-fun.js"></script>
+<script src="content/cutscenes.js"></script>
+<script src="content/fun-locales.js"></script>
 <script src="engine/i18n.js"></script>
 <script src="engine/start.js"></script>
 </body>

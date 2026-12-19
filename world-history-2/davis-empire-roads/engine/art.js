@@ -9,8 +9,10 @@
     const im = G.img(slot);
     if (im) { // keep the picture's shape: fit its trimmed height to h
       const t = G.trim(im), dw = h * t.w / t.h;
-      c.save(); c.translate(x, y); if (flip) c.scale(-1, 1);
-      c.drawImage(im, t.x, t.y, t.w, t.h, -dw / 2, -h, dw, h); c.restore();
+      if (!(G.drawNpcMotion && G.drawNpcMotion(c,slot,im,t,dw,h,x,y,flip))) {
+        c.save(); c.translate(x, y); if (flip) c.scale(-1, 1);
+        c.drawImage(im, t.x, t.y, t.w, t.h, -dw / 2, -h, dw, h); c.restore();
+      }
     } else {
       c.save(); c.translate(x, y); if (flip) c.scale(-1, 1); fallback(c); c.restore();
     }

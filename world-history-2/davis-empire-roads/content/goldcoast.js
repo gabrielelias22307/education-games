@@ -182,7 +182,7 @@ const C={
   "fb": {
     "id": "goldcoast",
     "who": "Nana Ama",
-    "song": "realm7",
+    "song": "flashback",
     "backTo": "Gold Coast",
     "beats": [
       {
@@ -478,7 +478,7 @@ const rects=[
  {t:'w',x:0,y:29,w:48,h:3,label:C.beach,look:C.beach},
  {t:'x',x:0,y:3,w:1,h:11},{t:'x',x:0,y:17,w:1,h:12}
 ];
-G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast.png',eveningArt:'map-goldcoast-evening.png',eveningWhen:()=>f('gcDone'),song:'realm6',charH:78,w:1920,h:1280,rects,
+G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast.png',eveningArt:'map-goldcoast-evening.png',eveningWhen:()=>f('gcDone'),song:'realm4',charH:78,w:1920,h:1280,rects,
  spawns:{start:[60,620,'right'],west:[60,620,'right'],castle:[1560,490,'down']},
  foes:[{type:'mosquito',x:19,y:13},{type:'mosquito',x:34,y:23},{type:'crab',x:8,y:26},{type:'crab',x:33,y:26}],goal:()=>goals[step()],
  zones:[{x:0,y:14,w:1,h:3,fn:()=>{S.node='goldcoast';G.go('world');}},{x:38,y:10,w:2,h:1,fn:()=>G.go('castle','fresh')}],
@@ -489,7 +489,7 @@ G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast
  ],onEnter(){S.node='goldcoast';if(f('gcFbPending')&&!f('gcDone'))return startFlashback();if(!f('seenGc')){set('seenGc');say('Davis',[C.arrive]);}}
 });
 const painted=(file,x,h=184)=>(c)=>G.sprite(c,file,x,500,h*.62,h,k=>G.sidePerson(k,{skin:'#70462b',hair:'#211a17',top:'#4b4c51',bottom:'#33383b'},h,0,{}));
-G.scenes.castle=G.makeSide({id:'castle',name:C.castle,panels:['castle-1.png','castle-2.png','castle-3.png'],panelW:810,groundY:500,davisH:190,startX:140,minX:60,maxX:2360,song:'realm6',goal:()=>goals[step()],lookAround:C.castle,noUse:()=>C.wrongPlace,
+G.scenes.castle=G.makeSide({id:'castle',name:C.castle,panels:['castle-1.png','castle-2.png','castle-3.png'],panelW:810,groundY:500,davisH:190,startX:140,minX:60,maxX:2360,song:'realm4',goal:()=>goals[step()],lookAround:C.castle,noUse:()=>C.wrongPlace,
  barriers:[{at:790,open:()=>f('gcCocoaDelivered'),onBlock:()=>say('Davis',[C.gateBlocked])}],
  regions:[{from:1620,to:2430,quiet:true,noUse:C.memorialNoUse}],
  hotspots:[
