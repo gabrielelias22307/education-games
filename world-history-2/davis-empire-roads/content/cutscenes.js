@@ -32,19 +32,19 @@
   G.CS_PLANTS.forEach(p => {
     CS['arrive-' + p] = { title: 'Arriving: ' + PLACE_NAME[p], shots: [
       { img: 'cs-arrive-' + p + '-1.png', cap: GLASS[p], pan: 'in' },
-      { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog' }
+      { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed' }
     ] };
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
       { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking.' },
-      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', cap: 'Something from ' + PLACE_NAME[p] + ' came back with me.', hold: 5.5 }
+      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: 'Something from ' + PLACE_NAME[p] + ' came back with me.', hold: 5.5 }
     ] };
   });
   const quiet = { img: 'cs-quiet.png', mood: 'dim', pan: 'still', wait: true, cap: 'Some places are for remembering. Take a moment before you go on.' };
-  CS['quiet-goldcoast'] = { title: 'A quiet glass (Cape Coast Castle)', shots: [quiet] };
-  CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', shots: [quiet] };
+  CS['quiet-goldcoast'] = { title: 'A quiet glass (Cape Coast Castle)', sound: 'glass', song: false, shots: [quiet] };
+  CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', sound: 'glass', song: false, shots: [quiet] };
   CS.end = { title: 'The roads keep going', shots: [
     { img: 'cs-end-1.png', cap: 'Where did these come from, Davis?' },
-    { img: 'cs-end-2.png', cap: 'Berlin. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6 }
+    { img: 'cs-end-2.png', cap: 'Berlin. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
   ] };
 
   /* ---------- when they play ---------- */
@@ -61,7 +61,9 @@
       if (allDone() && !G.csSeen('end')) queue.push('end');
     }
     if (pTo && pTo !== pFrom && !G.csSeen('arrive-' + pTo)) queue.push('arrive-' + pTo);
-    if (!queue.length || !G.csEnabled()) return go(name, arg);
+    // a trip through the terrarium (hub -> map, map -> a place) gets its travel sound when no scene plays
+    const trip = (from === 'hub' && name === 'world') || (from === 'world' && pTo);
+    if (!queue.length || !G.csEnabled()) { if (trip && G.sfx) G.sfx('travel'); return go(name, arg); }
     const play = () => { const id = queue.shift(); if (!id) return go(name, arg); G.cutscene(id, play); };
     play();
   };

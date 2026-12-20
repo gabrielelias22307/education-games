@@ -122,6 +122,17 @@
             A3+C4+E4 - - - - - - - | F3+A3+C4 - - - - - - - | G3+B3+D4 - - - - - - - | C4+E4+G4 - - - - - - -`,
       drums: ''
     },
+    // the terrarium scenes: a glass music box on the Dispatches chime (C E G C), slow and a little strange
+    terrarium: {
+      bpm: 66, lead: 'tri', bassType: 'piano', gain: 1.6,
+      melody: `C6 . G5 . E5 . G5 . | C6 - - - B5 . G5 . | A5 . E5 . C5 . E5 . | A5 - - - G5 - - . |
+               F5 . A5 . C6 . A5 . | G5 . E5 . C5 - - . | D5 . G5 . B5 . D6 . | C6 - - - - - . .`,
+      bass: `C3 - - - - - - - | E2 - - - - - - - | A2 - - - - - - - | E3 - - - - - - - |
+             F2 - - - - - - - | C3 - - - - - - - | G2 - - - - - - - | C3 - - - - - - -`,
+      pad: `C4+E4+G4 - - - - - - - | E3+G#3+B3 - - - - - - - | A3+C4+E4 - - - - - - - | E4+G4+B4 - - - - - - - |
+            F3+A3+C4 - - - - - - - | C4+E4+G4 - - - - - - - | G3+B3+D4 - - - - - - - | C4+E4+G4 - - - - - - -`,
+      drums: ''
+    },
     // a place is finished (plays once)
     fanfare: {
       bpm: 140, lead: 'fiddle', once: true,

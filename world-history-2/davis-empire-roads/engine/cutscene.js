@@ -74,7 +74,7 @@
     more.classList.toggle('hidden', !!shot.wait);
     clearTimeout(timer);
     if (!shot.wait) timer = setTimeout(next, (shot.hold || Math.max(4.5, (text || '').split(/\s+/).length * .38)) * 1000);
-    if (G.sfx && i > 0) G.sfx('whoosh');
+    if (G.sfx && i > 0) G.sfx(shot.sound || 'glass');
   }
   function next() {
     if (!cur) return;
@@ -85,7 +85,8 @@
   function end() {
     if (!cur) return;
     clearTimeout(timer); if (G.stopSpeech) G.stopSpeech();
-    const { id, done } = cur; cur = null;
+    const { id, done, song } = cur; cur = null;
+    if (WW.music) { if (song) WW.music.play(song); else WW.music.stop(); }
     G.S.csSeen = G.S.csSeen || {}; G.S.csSeen[id] = 1; G.save();
     box.classList.add('hidden'); layers.forEach(l => l.classList.remove('on'));
     if (done) done();
@@ -100,7 +101,9 @@
     box.querySelector('.cs-skip').textContent = G.tr('Skip ⏭'); goBtn.textContent = G.tr('Continue');
     box.querySelector('.cs-read').textContent = '🔊 ' + G.tr('Read'); more.textContent = '▶ ' + G.tr('click or press Enter');
     box.classList.remove('hidden');
-    if (G.sfx) G.sfx('whoosh');
+    // sound: each scene names its start sound (content/cutscenes.js); the music box plays underneath, then the place's song comes back
+    if (G.sfx) G.sfx(def.sound || 'terrarium');
+    if (WW.music) { cur.song = WW.music.playing; if (def.song === false) WW.music.stop(); else WW.music.play(def.song || 'terrarium'); }
     showShot(def.shots[0], 0);
   };
   G.cutsceneSkip = end;

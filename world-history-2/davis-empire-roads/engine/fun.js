@@ -86,7 +86,18 @@
     event: t => { tone('triangle', 392, t, .14, .07); tone('triangle', 523, t + .12, .25, .07); },
     thief: t => { tone('sine', 1500, t, .1, .05, { to: 2400 }); tone('sine', 2400, t + .12, .12, .05, { to: 1500 }); },
     buy: t => { FX.coin(t); FX.item(t + .15); },
-    click: t => tone('sine', 900, t, .03, .04)
+    click: t => tone('sine', 900, t, .03, .04),
+    // the terrarium carries Davis through time. Built from the earlier Davis games' sounds:
+    // Davis and the Dispatches' glass chimes (C5 E5 G5 C6) and Davis: Timewalker's portal (ten rising tones, each 1.19 times higher)
+    terrarium: t => {
+      tone('sine', 110, t, 2.6, .05, { a: .7 }); tone('sine', 164.8, t + .25, 2.3, .03, { a: .7 }); // the glass starts to hum
+      for (let i = 0; i < 10; i++) tone('sine', 220 * Math.pow(1.19, i), t + .35 + i * .09, .9, .032); // the portal rises
+      noise(t + .25, 1.7, .03, { f: 300, to: 5200, q: .7, a: .7 });                            // the rush of air
+      [523, 659, 784, 1047].forEach((f, i) => bell(f * 2, t + 1.15 + i * .12, .035, 1.2));     // the glass chimes as Davis lands
+    },
+    travel: t => { for (let i = 0; i < 10; i++) tone('sine', 220 * Math.pow(1.19, i), t + i * .07, .6, .028); noise(t, .8, .025, { f: 300, to: 4200, q: .8, a: .3 }); [1047, 1568].forEach((f, i) => bell(f, t + .7 + i * .1, .03, .8)); },
+    glass: t => { bell(1568, t, .035, .9); bell(2093, t + .09, .022, .7); },
+    landed: t => [523, 659, 784, 1047].forEach((f, i) => bell(f, t + i * .12, .045, .9))
   };
   G.FX = FX;
   G.sfx = function (n) {
