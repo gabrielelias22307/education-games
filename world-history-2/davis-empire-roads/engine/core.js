@@ -158,7 +158,7 @@
     p.innerHTML = `<div class="card">${G.tr(html)}<div class="btns"></div></div>`;
     const row = p.querySelector('.btns');
     (btns || [{ text: 'Close' }]).forEach(b => {
-      const el = document.createElement('button'); el.className = 'btn' + (b.alt ? ' alt' : ''); el.textContent = b.text;
+      const el = document.createElement('button'); el.className = 'btn' + (b.alt ? ' alt' : '') + (b.cls ? ' ' + b.cls : ''); el.textContent = b.text;
       el.onclick = e => { e.stopPropagation(); if (!b.keep) G.closePanel(); if (b.fn) b.fn(); };
       row.appendChild(el);
     });
@@ -285,21 +285,21 @@
   };
   G.menu = function () {
     G.panel(`<h2>☰ Menu</h2>
-      <p>Music and sound: <b>${G.S.music ? 'on' : 'off'}</b>. Picture slot names (P): <b>${G.showSlots ? 'shown' : 'hidden'}</b>.</p>
+      <p>Music and sound: <b>${G.S.music ? 'on' : 'off'}</b>.</p>
       <p class="muted">Arrow keys or WASD walk. E or Enter talks. Space swings the satchel. L looks, H gives a hint, J opens the journal.</p>
-      <h3>Teacher: jump to a part</h3>`,
+`,
       [{ text: G.S.largeText ? 'Standard text' : 'Larger text', fn: () => { G.S.largeText = !G.S.largeText; G.applySettings(); G.save(); } },
         { text: G.S.touch ? 'Hide touch controls' : 'Show touch controls', fn: () => { G.S.touch = !G.S.touch; G.applySettings(); G.save(); } },
         { text: 'Export my work', fn: () => G.exportWork() },
         { text: G.S.music ? 'Sound off' : 'Sound on', fn: () => { WW.music.toggle(); } },
-        { text: G.showSlots ? 'Hide slot names' : 'Show slot names', fn: () => { G.showSlots = !G.showSlots; } },
+        { text: G.showSlots ? 'Hide slot names' : 'Show slot names', cls: 'teacher', fn: () => { G.showSlots = !G.showSlots; } },
         { text: 'Alexandria', alt: true, fn: () => G.go('hub') },
         { text: 'World map', alt: true, fn: () => G.go('world') },
         { text: 'Delhi', alt: true, fn: () => G.go('delhi') },
         { text: 'Bazaar', alt: true, fn: () => G.go('bazaar') },
         { text: 'Tea Hills', alt: true, fn: () => G.go('tea') },
         { text: 'Flashback', alt: true, fn: () => G.teacherFlashback() },
-        { text: 'Start over', alt: true, fn: () => G.panel('<h2>Start over?</h2><p>This clears everything saved in this browser.</p>', [{ text: 'Yes, start over', fn: G.reset }, { text: 'No', alt: true }]) },
+        { text: 'Start over', alt: true, cls: 'student', fn: () => G.panel('<h2>Start over?</h2><p>This clears everything saved in this browser.</p>', [{ text: 'Yes, start over', fn: G.reset }, { text: 'No', alt: true }]) },
         { text: 'Close' }]);
   };
 

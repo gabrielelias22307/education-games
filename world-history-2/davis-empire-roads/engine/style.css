@@ -285,3 +285,23 @@ html, body { background: #131914; }
 #cs .cs-slot { position: absolute; left: 14px; top: 14px; font: bold 12px system-ui; background: #ffd94a; color: #2b2116; border: 2px dashed #8a5a00; border-radius: 8px; padding: 3px 10px; }
 .rtl-text #cs .cs-cap p { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
 @media (prefers-reduced-motion: reduce) { #cs .cs-layer, #cs .jar, #cs .plant.grow { animation: none !important; transition: none; } }
+
+/* ---------- UI tidy-up (engine/ux.js, 2026-12-19) ---------- */
+.teacherbox { margin: 10px 0 4px; border: 1px dashed #b99567; border-radius: 8px; padding: 4px 10px; background: rgba(255,248,230,.5); }
+.teacherbox summary { cursor: pointer; font-weight: bold; color: #6b4a2a; padding: 4px 0; }
+.teacherbox h3 { margin-top: 6px; }
+.teacherbox .evbtns { margin-bottom: 6px; }
+/* answered quiz buttons stop looking clickable */
+.opts .choice:disabled { cursor: default; }
+.opts .choice:disabled:not(.right):not(.wrong) { background: #fff; border-color: #d8c4a6; color: #8b7a63; }
+/* Dari title screen reads right to left */
+.rtl-text #title p, .rtl-text #title .keys, .rtl-text #title h1, .rtl-text #title h2 { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
+/* phone held upright: the stage is too small to read */
+#turnDevice { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  #turnDevice { display: flex; position: fixed; inset: 0; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: #10201a; color: #ffe6a3; font: 20px Georgia, serif; text-align: center; padding: 24px; }
+  #turnDevice .turn-icon { font-size: 54px; }
+}
+/* long panels (menu, recap): the button row stays in view at the bottom */
+#panel .card .btns { position: sticky; bottom: -18px; margin: 14px -24px -18px; padding: 10px 24px 14px; background: linear-gradient(180deg, rgba(241,228,200,.85), #f1e4c8 40%); border-top: 1px solid #d9c39b; z-index: 2; }

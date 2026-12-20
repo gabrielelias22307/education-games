@@ -768,12 +768,12 @@
   [
     "Pick a place: Delhi in Asia, Manchester in Europe, or the Gold Coast in Africa.",
     "Elige un lugar: Delhi en Asia, Mánchester en Europa o la Costa de Oro en África.",
-    "جایی را برگزین: Delhi در آسیا، منچستر در اروپا یا ساحل طلا در افریقا."
+    "جایی را برگزین: دهلی در آسیا، منچستر در اروپا یا ساحل طلا در افریقا."
   ],
   [
     "Congo is open. Delhi and Manchester remain available too.",
     "El Congo está abierto. Delhi y Mánchester siguen disponibles.",
-    "Congo باز است. Delhi و منچستر هم در دسترس‌اند."
+    "کانگو باز است. دهلی و منچستر هم در دسترس‌اند."
   ],
   [
     "Gold, cocoa, medicine, and messages connect coastal trade with conquest and resistance.",
@@ -873,12 +873,12 @@
   [
     "Three routes glow: Delhi, Manchester, and the Gold Coast.",
     "Brillan tres rutas: Delhi, Mánchester y la Costa de Oro.",
-    "سه راه می‌درخشد: Delhi، منچستر و ساحل طلا."
+    "سه راه می‌درخشد: دهلی، منچستر و ساحل طلا."
   ],
   [
     "The glowing terrarium opens a world map. Choose Delhi, Manchester, or the Gold Coast, and listen to the people whose work shaped an age of empires.",
     "El terrario abre un mapa del mundo. Elige Delhi, Mánchester o la Costa de Oro y escucha a quienes con su trabajo dieron forma a la era imperial.",
-    "تراریوم درخشان نقشهٔ جهان را باز می‌کند. Delhi، منچستر یا ساحل طلا را برگزین و به مردمی گوش بده که کارشان دوران امپراتوری‌ها را شکل داد."
+    "تراریوم درخشان نقشهٔ جهان را باز می‌کند. دهلی، منچستر یا ساحل طلا را برگزین و به مردمی گوش بده که کارشان دوران امپراتوری‌ها را شکل داد."
   ],
   [
     "Ouch! That slowed you down. Press Space (or 👜 Swing) to chase them off.",

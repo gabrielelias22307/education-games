@@ -7,7 +7,7 @@
     <p>The glowing terrarium opens a world map. Choose Delhi, Manchester, or the Gold Coast, and listen to the people whose work shaped an age of empires.</p>
     <button class="btn" id="startBtn" style="font-size:20px;padding:10px 28px">${G.S.f.seenTerr ? 'Continue ▶' : 'Start ▶'}</button>
     <div class="keys">Arrow keys or WASD walk · E or Enter talks · Space swings the satchel · or just click<br>
-    L look · H hint · J journal · Esc menu · P shows the picture slot names</div>
+    L look · H hint · J journal · Esc menu</div>
     <div class="keys" id="loading">Loading pictures…</div>`;
   $('startBtn').disabled = true; G.assetsReady = false;
   G.startGame = function () {
@@ -21,7 +21,7 @@
   $('startBtn').onclick = e => { e.stopPropagation(); G.startGame(); };
   G.loadAll(G.ASSETS, () => {
     G.assetsReady = true; $('startBtn').disabled = false;
-    $('loading').textContent = G.missing.size ? `${G.ASSETS.length - G.missing.size} of ${G.ASSETS.length} pictures made · the rest are marked placeholders` : 'All pictures loaded.';
+    $('loading').textContent = G.missing.size ? `${G.ASSETS.length - G.missing.size} of ${G.ASSETS.length} pictures made · the rest are marked placeholders` : '';
     G.updateBadge(); G.drawInv();
     if (G.img('title-unit4.png')) $('title').style.backgroundImage = 'linear-gradient(90deg,rgba(10,24,16,.45),rgba(10,24,16,.8)),url("' + G.img('title-unit4.png').src + '")';
   });

@@ -493,12 +493,12 @@
     box.innerHTML = `<h3>Play settings</h3>
       <label><input type="checkbox" id="optStory" ${S.storyMode ? 'checked' : ''}> Story mode: unlimited hearts</label>
       <label><input type="checkbox" id="optGuide" ${S.guideAlways ? 'checked' : ''}> Always show the yellow guide arrow</label>
-      <label><input type="checkbox" id="optSame" ${S.sameEventsForClass ? 'checked' : ''}> Same random events for the whole class today</label>
+      <label class="teacher-only"><input type="checkbox" id="optSame" ${S.sameEventsForClass ? 'checked' : ''}> Same random events for the whole class today</label>
       <h3>Sound mixer</h3>
       <label>Music <input type="range" min="0" max="1" step=".05" id="volMusic" value="${S.vol.music}"></label>
       <label>Effects <input type="range" min="0" max="1" step=".05" id="volFx" value="${S.vol.fx}"></label>
       <label>Background sounds <input type="range" min="0" max="1" step=".05" id="volAmb" value="${S.vol.amb}"></label>
-      ${evs.length ? '<h3>Teacher: start an event here</h3><div class="evbtns">' + evs.map(e => `<button type="button" class="btn alt" data-ev="${e.id}">${e.label || e.id}</button>`).join('') + '</div>' : ''}`;
+      ${evs.length ? '<div class="teacher-only"><h3>Start an event here</h3><div class="evbtns">' + evs.map(e => `<button type="button" class="btn alt" data-ev="${e.id}">${e.label || e.id}</button>`).join('') + '</div></div>' : ''}`;
     card.insertBefore(box, btns);
     $('optStory').onchange = e => { S.storyMode = e.target.checked; if (S.storyMode) S.hp = S.maxHp; G.save(); G.drawHud(); };
     $('optGuide').onchange = e => { S.guideAlways = e.target.checked; G.save(); };

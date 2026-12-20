@@ -163,7 +163,13 @@
     ['Chartist rally', 'Marcha cartista', 'راهپیمایی چارتیست‌ها'],
     ['Downpour', 'Aguacero', 'باران شدید'],
     ['Mill bell race', 'Carrera contra la campana', 'مسابقه با زنگ کارخانه'],
-    ['Street question', 'Pregunta en la calle', 'سؤال در کوچه']
+    ['Street question', 'Pregunta en la calle', 'سؤال در کوچه'],
+    ['Teacher tools', 'Herramientas del docente', 'ابزارهای معلم'],
+    ['Jump to a part', 'Ir a una parte', 'رفتن به یک بخش'],
+    ['Start an event here', 'Iniciar un evento aquí', 'یک رویداد را اینجا شروع کنید'],
+    ['L look · H hint · J journal · Esc menu', 'L mirar · H pista · J diario · Esc menú', 'L نگاه · H راهنمایی · J یادداشت · Esc فهرست'],
+    ['Music', 'Música', 'موسیقی'],
+    ['Turn your device sideways to play.', 'Gira tu dispositivo de lado para jugar.', 'برای بازی، دستگاه خود را افقی بچرخانید.']
   ];
   rows.forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();
