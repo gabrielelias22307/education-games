@@ -32,4 +32,28 @@
     if (document.body.classList.contains('rtl-text')) turn.dir = 'rtl';
     document.body.appendChild(turn);
   });
+
+  /* ---------- Leave: Davis can walk out of any side scene at any time (Gabriel, 20 Dec) ---------- */
+  const DOOR = '<span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 4h13v24H13" fill="currentColor" fill-opacity=".12"/><path d="M13 4 6 7v19l7 2Z"/><path d="M10 16h1M19 16H3m4-4-4 4 4 4"/></svg></span>';
+  const leaveBtn = document.createElement('button'); leaveBtn.id = 'bLeave'; leaveBtn.className = 'bb'; leaveBtn.title = 'Leave this place';
+  leaveBtn.innerHTML = DOOR + 'Leave';
+  const bar = $('bar'); bar.insertBefore(leaveBtn, $('bHint'));
+  const lessonBtn = document.createElement('button'); lessonBtn.id = 'leaveLesson'; lessonBtn.className = 'btn alt hidden'; lessonBtn.type = 'button';
+  lessonBtn.textContent = '⬅ Leave the room'; $('stage').appendChild(lessonBtn);
+  const isSide = () => !!(G.scene && G.scene.totalW && G.scene.def && G.scene.def.hotspots);
+  const exitOf = () => isSide() && G.scene.def.hotspots.find(h => h.id === 'exit' && (!h.hidden || !h.hidden()));
+  function leave() {
+    if (G.csOpen && G.csOpen()) return;
+    const ex = exitOf(); if (!ex || !ex.act) return;
+    if (G.flashbackId && /^england-/.test(G.flashbackId() || '')) G.flashbackLeave();
+    G.closePanel(); G.hideTag && G.hideTag();
+    ex.act();
+  }
+  leaveBtn.onclick = e => { e.stopPropagation(); leave(); };
+  lessonBtn.onclick = e => { e.stopPropagation(); leave(); };
+  setInterval(() => {
+    leaveBtn.style.display = exitOf() ? '' : 'none';
+    lessonBtn.classList.toggle('hidden', !(G.flashbackId && /^england-/.test(G.flashbackId() || '') && exitOf()));
+    if (G.tr && !leaveBtn.dataset.tr) { leaveBtn.dataset.tr = 1; leaveBtn.lastChild.textContent = G.tr('Leave'); leaveBtn.title = G.tr('Leave this place'); lessonBtn.textContent = '⬅ ' + G.tr('Leave the room'); }
+  }, 250);
 })();

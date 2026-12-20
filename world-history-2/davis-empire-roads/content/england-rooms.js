@@ -106,7 +106,7 @@
       hotspots:[{id:'resident',name:r.residentName,x:710,y:270,w:125,h:230,at:680,look:r.fact2,act:()=>G.say([{who:r.residentName,text:r.fact1},{who:r.residentName,text:r.fact2}]),draw(c){G.sprite(c,r.resident,770,486,110,196,k=>G.sidePerson(k,{skin:'#c89b7b',hair:'#554337',top:'#706754',bottom:'#443c35'},196,0,{}));}},
         {id:'exit',name:exit,x:0,y:190,w:110,h:340,at:85,look:exit,act:leave,draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(15,452,95,34);const im=G.img('sign-exit.png');if(im)c.drawImage(im,15,430,95,70);c.fillStyle='#ffe6a3';c.font='bold 22px Georgia';c.fillText('←',49,477);c.restore();}},
         {id:'story',name:replay,x:355,y:110,w:360,h:290,at:480,look:r.fact1,act:()=>lesson(r),draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(355,110,360,42);const im=G.img('sign-room-story.png');if(im)c.drawImage(im,345,95,380,75);c.fillStyle=im?'#3b2412':'#ffe6a3';c.font='bold 17px Georgia';c.textAlign='center';c.fillText(G.tr(replay),535,137,335);c.restore();}}],
-      onEnter(){if(S.f.englandRoomPending===id||!S.f[id])lesson(r);}
+      onEnter(){if(!S.f[id]&&!S.f['roomSeen_'+id]){S.f['roomSeen_'+id]=1;G.save();lesson(r);}} // the story plays on the first visit; after that the story sign replays it, so Davis can always walk out
     });
     G.scenes.manchester.def.spawns[id]=[...r.spawn,'down'];
   });

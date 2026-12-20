@@ -314,3 +314,5 @@ html, body { background: #131914; }
 .rtl-text .dispatch textarea { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
 .dispatch-saved { border-left: 4px solid #b99567; padding: 4px 10px; margin: 8px 0; background: rgba(255,255,255,.5); }
 .dispatch-saved p { margin: 4px 0 6px; white-space: normal; }
+/* Leave button for side scenes and room lessons (engine/ux.js) */
+#leaveLesson { position: absolute; left: 10px; top: 54px; z-index: 30; font-size: 15px; padding: 6px 14px; }

@@ -169,6 +169,7 @@
     ['Start an event here', 'Iniciar un evento aquí', 'یک رویداد را اینجا شروع کنید'],
     ['L look · H hint · J journal · Esc menu', 'L mirar · H pista · J diario · Esc menú', 'L نگاه · H راهنمایی · J یادداشت · Esc فهرست'],
     ['Music', 'Música', 'موسیقی'],
+    ['Leave', 'Salir', 'خروج'], ['Leave this place', 'Salir de este lugar', 'از اینجا بیرون شو'], ['Leave the room', 'Salir de la sala', 'از اتاق بیرون شو'],
     ['Turn your device sideways to play.', 'Gira tu dispositivo de lado para jugar.', 'برای بازی، دستگاه خود را افقی بچرخانید.']
   ];
   rows.forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });

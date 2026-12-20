@@ -113,6 +113,14 @@
     const d = done; done = null; if (d) d(firstTry);
   }
 
+  // leave a short lesson flashback early (the England-room lessons): no reward, no callback; the story sign replays it
+  G.flashbackLeave = function () {
+    if ($('flash').classList.contains('hidden')) return;
+    delete G.S.fbProgress; G.save();
+    $('flash').classList.add('hidden'); $('flash').innerHTML = ''; G.fbKey = null; done = null; if (G.stopSpeech) G.stopSpeech();
+    if (G.scene && G.scene.def && G.scene.def.song) G.song(G.scene.def.song);
+  };
+  G.flashbackId = () => ($('flash').classList.contains('hidden') || !F) ? null : (F.id || 'delhi');
   G.flashback = function (def, cb) {
     F = def; done = cb; queue=[]; firstTry=0; checkQ=null; wrongOnce=new Set(); feedback=null;
     const resume = G.S.fbProgress && G.S.fbProgress.id === (F.id || 'delhi') ? G.S.fbProgress : null;

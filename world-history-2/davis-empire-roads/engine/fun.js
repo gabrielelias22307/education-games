@@ -66,8 +66,10 @@
     item: t => [784, 988, 1175].forEach((f, i) => bell(f, t + i * .07, .06, .5)),
     coin: t => { tone('square', 1319, t, .05, .035); tone('square', 1760, t + .055, .22, .035); bell(2637, t + .055, .02, .3); },
     artifact: t => { [523, 659, 784, 1047, 1319].forEach((f, i) => bell(f, t + i * .06, .05, .7)); noise(t + .1, .6, .02, { type: 'highpass', f: 6000 }); },
-    swing: t => noise(t, .12, .07, { f: 700, to: 2600, q: 1.5 }),
-    hit: t => { tone('sine', 170, t, .12, .18, { to: 60 }); noise(t, .05, .08, { f: 1400 }); },
+    // Davis swings his satchel: a quick whoosh of air plus the leather strap creaking (made louder on 20 Dec, Gabriel asked for it)
+    swing: t => { noise(t, .16, .16, { f: 600, to: 3400, q: 1.2, a: .02 }); tone('triangle', 260, t, .09, .05, { to: 140 }); noise(t + .1, .05, .05, { f: 900, q: 3 }); },
+    hit: t => { tone('sine', 190, t, .14, .26, { to: 55 }); noise(t, .07, .14, { f: 1300 }); tone('square', 520, t, .05, .035, { to: 300 }); },
+    poof: t => { noise(t, .35, .09, { f: 1800, to: 400, q: .8, a: .01 }); [660, 880, 1175].forEach((f, i) => bell(f, t + .05 + i * .05, .035, .3)); },
     heart: t => { tone('triangle', 330, t, .2, .14, { to: 150 }); tone('sine', 90, t, .15, .2, { to: 45 }); },
     ouch: t => FX.heart(t),
     lowhp: t => { tone('sine', 880, t, .07, .05); tone('sine', 880, t + .16, .07, .05); },

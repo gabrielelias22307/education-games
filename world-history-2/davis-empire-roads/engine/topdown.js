@@ -86,6 +86,7 @@
           if (e.hp <= 0) {
             e.dead = 14; G.S.f.foesChased = (G.S.f.foesChased || 0) + 1; G.S.f['chased_' + e.type] = (G.S.f['chased_' + e.type] || 0) + 1;
             if (G.onFoeChased) G.onFoeChased(e, scene);
+            setTimeout(() => G.sfx('poof'), 90);
             for (let i = 0; i < 10; i++) puffs.push({ x: e.x, y: e.y - 16, vx: (Math.random() - .5) * 120, vy: (Math.random() - .8) * 120, t: .6 });
           }
         }

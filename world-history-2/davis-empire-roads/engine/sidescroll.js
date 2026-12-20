@@ -9,13 +9,20 @@
   const G = window.G;
 
   G.makeSide = function (def) {
+    // Davis is 16: draw him a bit shorter than the grown-ups (they are drawn about 180-196 high)
+    if (!def._kidSized) { def._kidSized = true; def.davisH = Math.round(def.davisH * .87); }
     const totalW = def.panels.length * def.panelW;
     let D, cam = 0, pending = null, hoverHs = null, quiet = false;
     const motion = G.makeMotionTrack(true);
     const regionAt = x => (def.regions || []).find(r => x >= r.from && x < r.to);
     const vis = h => !h.hidden || !h.hidden();
     const contains=(b,x,y)=>x>=b.x && x<=b.x+b.w && y>=b.y && y<=b.y+b.h;
-    const hsAt = (wx, wy) => def.hotspots.filter(vis).reverse().find(h=>h.actorBounds && contains(h.actorBounds,wx,wy)) || def.hotspots.filter(vis).reverse().find(h => contains(h,wx,wy));
+    // the floor band belongs to walking: a click there walks Davis to that spot unless it lands on a person
+    // (big objects such as the engine, the bales or the cargo used to swallow floor clicks and pull Davis back to them)
+    const FLOOR = 46;
+    const hsAt = (wx, wy) => def.hotspots.filter(vis).reverse().find(h=>h.actorBounds && contains(h.actorBounds,wx,wy))
+      || (wy >= def.groundY - FLOOR && !(G.S.sel || G.mode === 'look') ? def.hotspots.filter(vis).find(h => h.id === 'exit' && contains(h,wx,wy)) || null
+        : def.hotspots.filter(vis).reverse().find(h => contains(h,wx,wy)));
 
     function act(h) {
       if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: typeof h.look === 'function' ? h.look() : h.look }]); return; }
@@ -63,7 +70,11 @@
           else D.x += Math.sign(d) * s;
         } else if(!vertical) D.walk = 0;
         for(const b of (def.barriers || [])) {
-          if ((!b.open || !b.open()) && beforeX <= b.at && D.x > b.at) {D.x=b.at;D.tx=null;pending=null;G.keys={};G.touchKeys={};if(b.onBlock)b.onBlock();}
+          if ((!b.open || !b.open()) && beforeX <= b.at && D.x > b.at) {
+            // stop at the gate; say why only once in a while, so holding the arrow key doesn't keep reopening the same message
+            D.x=b.at;D.tx=null;pending=null;
+            if(!b._told || G.t-b._told>8){b._told=G.t;G.keys={};G.touchKeys={};if(b.onBlock)b.onBlock();}
+          }
         }
         const nowQuiet=!!regionAt(D.x)?.quiet;if(nowQuiet!==quiet){quiet=nowQuiet;G.song(quiet?null:def.song);}
         cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
