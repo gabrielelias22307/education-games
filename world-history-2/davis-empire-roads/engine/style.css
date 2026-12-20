@@ -305,3 +305,12 @@ html, body { background: #131914; }
 }
 /* long panels (menu, recap): the button row stays in view at the bottom */
 #panel .card .btns { position: sticky; bottom: -18px; margin: 14px -24px -18px; padding: 10px 24px 14px; background: linear-gradient(180deg, rgba(241,228,200,.85), #f1e4c8 40%); border-top: 1px solid #d9c39b; z-index: 2; }
+/* dispatches (content/dispatches.js): Davis's notebook, as in Davis and the Dispatches */
+.dispatch .davisline { font-style: italic; }
+.dispatch .starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.dispatch .starters .btn { font-size: 14px; padding: 4px 10px; }
+.dispatch textarea { width: 100%; box-sizing: border-box; font: 17px/1.5 Georgia, serif; padding: 10px 12px; border: 2px solid #b99567; border-radius: 8px;
+  background: repeating-linear-gradient(#fffdf6, #fffdf6 25px, #e8dcc4 26px); color: #2b2116; resize: vertical; }
+.rtl-text .dispatch textarea { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
+.dispatch-saved { border-left: 4px solid #b99567; padding: 4px 10px; margin: 8px 0; background: rgba(255,255,255,.5); }
+.dispatch-saved p { margin: 4px 0 6px; white-space: normal; }

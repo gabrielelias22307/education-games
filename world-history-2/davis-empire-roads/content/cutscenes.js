@@ -10,17 +10,20 @@
 
   const CS = G.CUTSCENES;
   CS.wake = { title: 'The glass wakes', shots: [
-    { img: 'cs-terr-wake-1.png', cap: 'Earth Science. Everyone else was working on the water cycle.' },
-    { img: 'cs-terr-wake-2.png', cap: 'Then the moss started to move.', pan: 'in' },
-    { img: 'cs-terr-wake-3.png', cap: 'I knew I should look up. I leaned closer instead.', pan: 'in' },
+    // words from Davis and the Dispatches, Chapter 0 (the teacher's gift, the moss, the breathing glass)
+    { img: 'cs-terr-wake-1.png', cap: 'Earth Science. Everyone else was filling in blanks about the water cycle.' },
+    { img: 'cs-terr-gift.png', cap: 'My teacher set a tiny garden in a jar on my desk. “See what you notice,” she said. She didn’t explain.', pan: 'in', hold: 6 },
+    { img: 'cs-terr-wake-2.png', cap: 'The moss shifted, like something was under it. The water stretched into a thin line, like a tiny river.', pan: 'in', hold: 6 },
+    { img: 'cs-terr-wake-3.png', cap: 'The glass began to fog. It glowed, like it was breathing. I should have looked up. I leaned closer instead.', pan: 'in', hold: 6 },
     { img: 'cs-terr-wake-4.png', cap: 'The terrarium was showing me the roads of empire.', pan: 'out' }
   ] };
+  // "The terrarium glows. Then my classroom is gone." (Dispatches): each landing starts with what Davis feels first
   const ARRIVE = {
-    manchester: 'Manchester, 1842. Every chimney was smoking.',
-    delhi: 'Delhi, 1886. India was part of the British Empire.',
-    tea: 'Darjeeling, 1886. Even the hills had been planted for Britain.',
-    goldcoast: 'Cape Coast, 1900. Asante was fighting for the Golden Stool.',
-    congo: 'Boma, 1897. The river ran straight into Leopold’s colony.'
+    manchester: 'My classroom was gone. Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.',
+    delhi: 'My classroom was gone. A hot, dusty street. Delhi, 1886. India was part of the British Empire.',
+    tea: 'My classroom was gone. Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.',
+    goldcoast: 'My classroom was gone. Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.',
+    congo: 'My classroom was gone. Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.'
   };
   const GLASS = {
     manchester: 'Tiny chimneys pushed up out of the moss.',
@@ -35,7 +38,7 @@
       { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed' }
     ] };
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
-      { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking.' },
+      { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
       { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: 'Something from ' + PLACE_NAME[p] + ' came back with me.', hold: 5.5 }
     ] };
   });
@@ -43,7 +46,7 @@
   CS['quiet-goldcoast'] = { title: 'A quiet glass (Cape Coast Castle)', sound: 'glass', song: false, shots: [quiet] };
   CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', sound: 'glass', song: false, shots: [quiet] };
   CS.end = { title: 'The roads keep going', shots: [
-    { img: 'cs-end-1.png', cap: 'Where did these come from, Davis?' },
+    { img: 'cs-end-1.png', cap: '“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', hold: 6.5 },
     { img: 'cs-end-2.png', cap: 'Berlin. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
   ] };
 
@@ -108,6 +111,17 @@
   /* ---------- Spanish and Dari (machine-drafted; needs a native-speaker check like the rest) ---------- */
   window.DAVIS_TEXT = window.DAVIS_TEXT || {};
   [
+    ['Earth Science. Everyone else was filling in blanks about the water cycle.', 'Ciencias de la Tierra. Todos los demás llenaban espacios en blanco sobre el ciclo del agua.', 'علوم زمین. همه جاهای خالی ورقهٔ چرخهٔ آب را پر می‌کردند.'],
+    ['My teacher set a tiny garden in a jar on my desk. “See what you notice,” she said. She didn’t explain.', 'Mi maestra puso un jardín diminuto en un frasco sobre mi mesa. «Mira lo que notas», dijo. No explicó nada.', 'معلمم یک باغچهٔ کوچک در یک شیشه روی میزم گذاشت. گفت: «ببین چه چیزی را متوجه می‌شوی.» چیزی توضیح نداد.'],
+    ['The moss shifted, like something was under it. The water stretched into a thin line, like a tiny river.', 'El musgo se movió, como si hubiera algo debajo. El agua se estiró en una línea delgada, como un río diminuto.', 'خزه تکان خورد، انگار چیزی زیرش بود. آب به یک خط باریک کش آمد، مثل یک دریای کوچک.'],
+    ['The glass began to fog. It glowed, like it was breathing. I should have looked up. I leaned closer instead.', 'El cristal empezó a empañarse. Brillaba, como si respirara. Debí levantar la vista. En cambio, me acerqué más.', 'شیشه بخار گرفت. روشن شد، انگار نفس می‌کشید. باید سرم را بلند می‌کردم. اما نزدیک‌تر شدم.'],
+    ['My classroom was gone. Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.', 'Mi salón había desaparecido. Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.', 'صنفم ناپدید شده بود. باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد.'],
+    ['My classroom was gone. A hot, dusty street. Delhi, 1886. India was part of the British Empire.', 'Mi salón había desaparecido. Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.', 'صنفم ناپدید شده بود. یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود.'],
+    ['My classroom was gone. Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.', 'Mi salón había desaparecido. Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.', 'صنفم ناپدید شده بود. مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند.'],
+    ['My classroom was gone. Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.', 'Mi salón había desaparecido. Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'صنفم ناپدید شده بود. هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
+    ['My classroom was gone. Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.', 'Mi salón había desaparecido. Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.', 'صنفم ناپدید شده بود. گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت.'],
+    ['The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', 'El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos. El reloj decía que solo habían pasado tres minutos.', 'تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم می‌لرزید. ساعت نشان می‌داد که فقط سه دقیقه گذشته است.'],
+    ['“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', '—¿Sabía que esto iba a pasar? —le pregunté. Mi maestra casi sonrió. —¿Se veían bonitas las plantas?', 'پرسیدم: «می‌دانستید این اتفاق می‌افتد؟» معلمم تقریباً لبخند زد. «گیاه‌ها قشنگ بودند؟»'],
     ['Earth Science. Everyone else was working on the water cycle.', 'Ciencias de la Tierra. Todos los demás trabajaban en el ciclo del agua.', 'علوم زمین. همه مصروف کار روی چرخهٔ آب بودند.'],
     ['Then the moss started to move.', 'Entonces el musgo empezó a moverse.', 'بعد خزه شروع به حرکت کرد.'],
     ['I knew I should look up. I leaned closer instead.', 'Sabía que debía levantar la vista. En cambio, me acerqué más.', 'می‌دانستم باید سرم را بلند کنم. اما نزدیک‌تر شدم.'],
