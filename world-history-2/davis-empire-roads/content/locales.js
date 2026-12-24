@@ -465,10 +465,10 @@ window.DAVIS_TEXT = {
     "es": "Mira el terrario brillante de tu mesa.",
     "fa": "باغچهٔ درخشان روی میزد را بررسی کن."
   },
-  "My Earth Science teacher. She gave me the terrarium.": {
-    "en": "My Earth Science teacher. She gave me the terrarium.",
-    "es": "Mi profesora de Ciencias de la Tierra. Ella me dio el terrario.",
-    "fa": "معلم علوم زمین من. او باغچهٔ شیشه‌ای را به من داد."
+  "Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.": {
+    "en": "Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.",
+    "es": "La profesora Coughlin, mi maestra de Ciencias de la Tierra. Ella me dio el terrario.",
+    "fa": "خانم کافلین، معلم علوم زمین من. او باغچهٔ شیشه‌ای را به من داد."
   },
   "Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.": {
     "en": "Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.",

@@ -32,6 +32,11 @@
       title: 'Dispatch from the Congo, 1897',
       open: 'Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …',
       starters: ['King Leopold’s rubber quotas meant …', 'People around the world found out because …', 'Mama Nsimba …', 'This is imperialism because …']
+    },
+    berlin: {
+      title: 'Dispatch from Berlin, 1871',
+      open: 'Today I was in Berlin, 1871. Germany had just become one country. The thing I can’t stop thinking about is …',
+      starters: ['The German states came together because …', 'Bismarck believed …', 'Jan felt like a stranger because …', 'This is nationalism because …']
     }
   };
   const MIN_WORDS = 15;
@@ -51,7 +56,8 @@
       [{ text: 'Save my dispatch', keep: true, fn: saveIt }, { text: 'Later', alt: true, fn: () => { if (then) then(); } }]);
     const ta = $('dispText'), msg = document.querySelector('#panel .dmsg');
     ta.value = old ? old.text : G.tr(D.open) + ' ';
-    const count = () => { const n = words(ta.value) - (old ? 0 : words(G.tr(D.open))); msg.textContent = n >= MIN_WORDS ? '✓ ' + G.tr('Ready to save.') : G.tr('Words so far:') + ' ' + Math.max(0, n) + ' / ' + MIN_WORDS; };
+    const ownWords=()=>{let text=ta.value.trim();const opening=G.tr(D.open);if(text.startsWith(opening))text=text.slice(opening.length);return words(text);};
+    const count = () => { const n = ownWords(); msg.textContent = n >= MIN_WORDS ? '✓ ' + G.tr('Ready to save.') : G.tr('Words so far:') + ' ' + Math.max(0, n) + ' / ' + MIN_WORDS; };
     ta.oninput = count; count();
     document.querySelectorAll('#panel [data-st]').forEach(b => b.onclick = e => {
       e.stopPropagation(); const s = G.tr(D.starters[+b.dataset.st]);
@@ -60,7 +66,7 @@
     });
     setTimeout(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; }, 50);
     function saveIt() {
-      const n = words(ta.value) - (old ? 0 : words(G.tr(D.open)));
+      const n = ownWords();
       if (n < MIN_WORDS) { G.sfx('no'); msg.textContent = G.tr('Add a little more: at least') + ' ' + MIN_WORDS + ' ' + G.tr('words of your own.'); return; }
       const first = !old;
       S().dispatches = S().dispatches || {}; S().dispatches[p] = { title: D.title, text: ta.value.trim() }; G.save();
@@ -77,7 +83,7 @@
   const go = G.go;
   G.go = function (name, arg) {
     const pFrom = placeOf(G.sceneName), pTo = placeOf(name);
-    if (auto() && pFrom && pFrom !== pTo && G.S.f[PLACES[pFrom].done] && !saved(pFrom) && !G.S.f['dispatchAsked_' + pFrom] && !(G.csOpen && G.csOpen())) {
+    if (auto() && pFrom && G.DISPATCH[pFrom] && pFrom !== pTo && G.S.f[PLACES[pFrom].done] && !saved(pFrom) && !G.S.f['dispatchAsked_' + pFrom] && !(G.csOpen && G.csOpen())) {
       return G.writeDispatch(pFrom, () => G.go(name, arg));
     }
     return go(name, arg);
@@ -93,7 +99,7 @@
     const todo = [];
     for (const p in G.DISPATCH) {
       const d = saved(p);
-      if (d) html += `<div class="dispatch-saved"><b>${G.tr(d.title)}</b><p>${d.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>')}</p><button type="button" class="btn alt" data-dp="${p}">${G.tr('Edit')}</button></div>`;
+      if (d) html += `<div class="dispatch-saved"><b>${G.tr(d.title)}</b><p data-user-text>${d.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>')}</p><button type="button" class="btn alt" data-dp="${p}">${G.tr('Edit')}</button></div>`;
       else if (G.S.f[PLACES[p].done]) todo.push(p);
     }
     if (todo.length) html += todo.map(p => `<button type="button" class="btn" data-dp="${p}">✏️ ${G.tr('Write:')} ${G.tr(G.DISPATCH[p].title)}</button>`).join(' ');
@@ -104,15 +110,14 @@
 
   /* export: the dispatches go to the teacher with everything else */
   const exportText = G.exportText;
-  G.exportText = function (pending) {
-    const rows = [exportText(pending)];
-    const ds = G.S.dispatches || {};
-    rows.push('', 'My dispatches:');
-    const ps = Object.keys(G.DISPATCH).filter(p => ds[p]);
-    if (!ps.length) rows.push('None written yet.');
-    ps.forEach(p => rows.push('', ds[p].title, ds[p].text));
-    return rows.join('\n');
+  G.exportSegments = function (pending) {
+    const rows=[{text:exportText(pending)},{text:''},{text:'My dispatches:'}], ds=G.S.dispatches || {};
+    const ps=Object.keys(G.DISPATCH).filter(p=>ds[p]);
+    if(!ps.length)rows.push({text:'None written yet.'});
+    ps.forEach(p=>rows.push({text:''},{text:ds[p].title},{text:ds[p].text,user:true}));
+    return rows;
   };
+  G.exportText = pending => G.exportSegments(pending).map(s=>s.text).join('\n');
 
   /* Spanish and Dari (drafted by Claude; needs a native-speaker check like the rest) */
   window.DAVIS_TEXT = window.DAVIS_TEXT || {};

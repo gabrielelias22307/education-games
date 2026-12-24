@@ -11,8 +11,14 @@
    Enemies never take hearts: a hit knocks Davis back and slows him for a moment (see FLAG in the notes). */
 (function () {
   const G = window.G, T = 40;
+  // people's heights on a cozy map: Davis is a kid, so grown-ups stand a little taller and younger children a little shorter (Gabriel, 21 Dec)
+  G.npcH = (n, def) => n.sh || Math.round((def.charH || 56) * (n.kid ? .86 : n.door || n.same ? 1 : 1.1));
+  // pests are small next to people; crocodiles are big (scale of the 48-pixel enemy picture)
+  const FOE_SCALE = { mosquito: .6, leech: .62, rat: .8, crab: .8, soot: .9, croc: 1.3 };
   const FOE_HP = { monkey: 2 }; // hits to chase each enemy type off (others take 1)
   const SOLID = new Set(['b', 't', 'w', 'f', 'k', 's', 'z', 'W', 'x']);
+  const FOOT = { l: -9, r: 9, t: -5, b: 4 }, NPC_R = 12, CORNER = 14;
+  G.COLLIDE = { SOLID, FOOT, NPC_R, CORNER };
 
   G.makeTopdown = function (def) {
     const cols = Math.ceil(def.w / T), rows = Math.ceil(def.h / T);
@@ -23,18 +29,67 @@
       grid = Array.from({ length: rows }, () => Array(cols).fill('g'));
       def.rects.forEach(r => { for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) if (grid[y] && x < cols) grid[y][x] = r.t; });
     }
+    /* Collision (playability audit 2026-12-23). Only the feet collide:
+         Davis      a FOOT box 18 x 9 px around his feet (D.x, D.y)
+         people     a circle of NPC_R around their feet, small enough to step past in a one-tile lane
+         walls      the 40 px tile grid built from solid rects (SOLID types)
+         objects    def.boxes: pixel boxes [{x, y, w, h}] for small solid things (tree trunks, posts) that a whole tile would over-block
+       Pictures, roofs, canopies and look-only spots never collide. */
     function npcSolidAt(px, py) {
-      return def.npcs.some(n => !n.hidden && !n.door && Math.hypot(n.px - px, n.py - py) < 18);
+      // a person blocks a step that goes closer to them; a step away is always allowed, so Davis can never be pinned
+      // when someone walks into him or a knock-back pushes him into them
+      return def.npcs.some(n => { if (n.hidden || n.door) return false; const d = Math.hypot(n.px - px, n.py - py); return d < NPC_R && (!D || d < Math.hypot(n.px - D.x, n.py - D.y)); });
     }
-    function free(px, py) {
-      for (const [ox, oy] of [[-9, -5], [9, -5], [-9, 4], [9, 4]]) {
+    function boxAt(px, py) {
+      return (def.boxes || []).some(b => px + FOOT.r > b.x && px + FOOT.l < b.x + b.w && py + FOOT.b > b.y && py + FOOT.t < b.y + b.h);
+    }
+    function free(px, py, ignoreNpcs) {
+      for (const [ox, oy] of [[FOOT.l, FOOT.t], [FOOT.r, FOOT.t], [FOOT.l, FOOT.b], [FOOT.r, FOOT.b]]) {
         if (SOLID.has(tile(Math.floor((px + ox) / T), Math.floor((py + oy) / T)))) return false;
       }
-      return !npcSolidAt(px, py);
+      if (boxAt(px, py)) return false;
+      return ignoreNpcs || !npcSolidAt(px, py);
     }
+    // Move one axis at a time so Davis slides along walls; when the way ahead is blocked by a corner,
+    // look up to CORNER px to each side and glide toward the gap instead of snagging on the edge.
     function moveBy(dx, dy) {
-      if (dx && free(D.x + dx, D.y)) D.x += dx;
-      if (dy && free(D.x, D.y + dy)) D.y += dy;
+      const tryAxis = (ax, d) => {
+        if (!d) return;
+        const step = (x, y) => ax === 'x' ? free(D.x + x, D.y + y) : free(D.x + y, D.y + x);
+        if (step(d, 0)) { if (ax === 'x') D.x += d; else D.y += d; return; }
+        if ((ax === 'x' ? dy : dx)) return; // moving diagonally: the other axis already slides
+        const s = Math.min(Math.abs(d), 3);
+        for (let o = 2; o <= CORNER; o += 2) for (const sg of [-1, 1]) {
+          if (step(d, sg * o) && step(0, sg * s)) { if (ax === 'x') D.y += sg * s; else D.x += sg * s; return; }
+        }
+      };
+      tryAxis('x', dx); tryAxis('y', dy);
+    }
+    // Debug overlay (Shift+C, ?walls, or the developer console): everything that can stop Davis, in one colour each
+    function drawColliders(c) {
+      c.save();
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (SOLID.has(grid[y][x])) {
+        c.fillStyle = grid[y][x] === 'x' ? 'rgba(255,0,255,.28)' : 'rgba(255,0,0,.28)'; c.fillRect(x * T, y * T, T, T);
+        c.strokeStyle = 'rgba(160,0,0,.6)'; c.lineWidth = 1; c.strokeRect(x * T + .5, y * T + .5, T - 1, T - 1);
+      }
+      (def.boxes || []).forEach(b => { c.fillStyle = 'rgba(255,140,0,.45)'; c.fillRect(b.x, b.y, b.w, b.h); c.strokeStyle = '#ff8c00'; c.lineWidth = 2; c.strokeRect(b.x, b.y, b.w, b.h); });
+      def.zones.forEach(z => { c.strokeStyle = '#00d000'; c.lineWidth = 3; c.strokeRect(z.x * T, z.y * T, z.w * T, z.h * T); });
+      c.setLineDash([5, 4]); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.5;
+      def.rects.forEach(r => { if (r.look && !SOLID.has(r.t)) c.strokeRect(r.x * T, r.y * T, r.w * T, r.h * T); });
+      c.setLineDash([]);
+      def.npcs.forEach(n => { if (n.hidden || n.px == null) return; c.strokeStyle = n.door ? '#00d000' : '#2060ff'; c.lineWidth = 2.5; c.beginPath(); c.arc(n.px, n.py, n.door ? (n.reach || 48) : NPC_R, 0, 7); c.stroke(); });
+      foes.forEach(e => { if (e.dead > 0) return; c.strokeStyle = '#a040ff'; c.lineWidth = 2; c.beginPath(); c.arc(e.x, e.y, 24, 0, 7); c.stroke(); });
+      c.fillStyle = 'rgba(255,230,0,.75)'; c.fillRect(D.x + FOOT.l, D.y + FOOT.t, FOOT.r - FOOT.l, FOOT.b - FOOT.t);
+      if (target && target.path) { c.strokeStyle = '#00e0ff'; c.lineWidth = 2; c.beginPath(); c.moveTo(D.x, D.y); target.path.forEach(p => c.lineTo(p.x, p.y)); c.stroke(); }
+      c.restore();
+      // legend, fixed to the screen
+      c.save(); c.translate(cam[0], cam[1]); c.font = '12px sans-serif'; c.textBaseline = 'middle';
+      const keys = [['#ff4040', 'wall tile'], ['#ff00ff', 'invisible wall'], ['#ff8c00', 'object box'], ['#2060ff', 'person'], ['#a040ff', 'pest'], ['#00d000', 'door/exit'], ['#ffe600', 'Davis feet'], ['#00e0ff', 'click route']];
+      const lw = keys.reduce((w, k) => w + 22 + c.measureText(G.tr ? G.tr(k[1]) : k[1]).width, 12);
+      c.fillStyle = 'rgba(0,0,0,.72)'; c.fillRect(8, 470, lw, 22);
+      let lx = 14;
+      keys.forEach(([col, txt]) => { c.fillStyle = col; c.fillRect(lx, 476, 10, 10); c.fillStyle = '#fff'; c.fillText(G.tr ? G.tr(txt) : txt, lx + 13, 481); lx += 22 + c.measureText(G.tr ? G.tr(txt) : txt).width; });
+      c.restore();
     }
     // Route clicks around buildings; never require a touchpad user to steer around every corner.
     function routeTo(x, y, npc) {
@@ -49,14 +104,14 @@
         if (npc ? distance < (npc.reach || 52) - 4 : distance < T / 2) { end = key(tx, ty); break; }
         for (const [dx, dy] of [[0,-1],[1,0],[0,1],[-1,0]]) {
           const nx = tx + dx, ny = ty + dy, id = key(nx, ny);
-          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows || prev.has(id) || !free(nx * T + T/2, ny * T + T/2)) continue;
+          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows || prev.has(id) || !free(nx * T + T/2, ny * T + T/2, true)) continue;
           prev.set(id, key(tx, ty)); queue.push([nx, ny]);
         }
       }
       if (end == null || (npc && best > (npc.reach || 52))) { G.toast('Try approaching from the path.'); return null; }
       const path = [];
       for (let at = end; at != null && at !== start; at = prev.get(at)) path.unshift({x:(at % cols)*T+T/2, y:Math.floor(at/cols)*T+T/2});
-      if (free(sx*T+T/2,sy*T+T/2)) path.unshift({x:sx*T+T/2,y:sy*T+T/2});
+      if (free(sx*T+T/2,sy*T+T/2,true)) path.unshift({x:sx*T+T/2,y:sy*T+T/2});
       if (!npc && free(x, y) && best < T) path.push({x,y});
       return {x,y,npc,path};
     }
@@ -147,7 +202,11 @@
           const L = Math.hypot(mx, my); mx /= L; my /= L;
           const bx = D.x, by = D.y;
           moveBy(mx * sp, my * sp);
-          if (target && Math.hypot(D.x - bx, D.y - by) < sp * .2) target = null;
+          if (target && Math.hypot(D.x - bx, D.y - by) < sp * .2) {
+            // snagged: plan the route again from here once, then give up
+            if (!target.retried) { const t2 = routeTo(target.x, target.y, target.npc); target = t2 ? Object.assign(t2, { retried: true }) : null; }
+            else target = null;
+          } else if (target) target.retried = target.retried && Math.hypot(D.x - bx, D.y - by) < sp * .5;
           D.dir = Math.abs(mx) > Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
           const travelled = Math.hypot(D.x-bx,D.y-by);
           D.step = travelled > .01 ? D.step + travelled / 150 : 0;
@@ -201,12 +260,12 @@
           D.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
           return swing();
         }
-        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || (def.charH || 56)*.75)/2) && wy > n.py - (n.sh || def.charH || 56) - 4 && wy < n.py + 8);
+        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || G.npcH(n, def)*.75)/2) && wy > n.py - (G.npcH(n, def)) - 4 && wy < n.py + 8);
         if (n) { if (Math.hypot(n.px - D.x, n.py - D.y) < (n.reach || 52)) talkTo(n); else target = routeTo(n.px, n.py, n); return; }
         if (G.mode === 'look') {
           const r = def.rects.find(r => r.look && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
           G.setMode(null);
-          if (r) G.say([{ who: 'Davis', text: r.look }]);
+          if (r) { if (r.act) r.act(); else G.say([{ who: 'Davis', text: typeof r.look === 'function' ? r.look() : r.look }]); }
           return;
         }
         target = routeTo(wx, wy);
@@ -214,7 +273,7 @@
       },
       move(x, y) {
         const wx = x + cam[0], wy = y + cam[1];
-        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || (def.charH || 56)*.75)/2) && wy > n.py - (n.sh || def.charH || 56) - 4 && wy < n.py + 8);
+        const n = def.npcs.find(n => !n.hidden && Math.abs(n.px - wx) < Math.max(26,(n.sw || G.npcH(n, def)*.75)/2) && wy > n.py - (G.npcH(n, def)) - 4 && wy < n.py + 8);
         if (n) return G.showTag(n.name, x, y);
         const r = def.rects.find(r => r.label && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
         if (r) return G.showTag(r.label, x, y);
@@ -226,20 +285,20 @@
         c.save(); c.translate(-cam[0], -cam[1]);
         if (im) c.drawImage(im, 0, 0, def.w, def.h);
         else { if (!bake) bake = bakeMap(def, grid, cols, rows); c.drawImage(bake, 0, 0, def.w, def.h); }
-        if (G.showWalls) { c.fillStyle = 'rgba(255,0,0,.3)'; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (SOLID.has(grid[y][x])) c.fillRect(x * T, y * T, T, T); }
         if (def.drawUnder) def.drawUnder(c, G.t);
         G.drawSceneMotion(c,def);
         motion.draw(c,false);
         // people, enemies and Davis, back to front
         const list = [];
         def.npcs.forEach(n => { if (!n.hidden) list.push({ y: n.py, f: () => drawNpc(c, n) }); });
-        foes.forEach(e => { if (e.dead <= 0) list.push({ y: e.y, f: () => { c.save(); c.translate(e.x + (e.wt > 0 ? Math.sin(G.t * 45) * 3 : 0), e.y); if (e.wt > 0) { c.strokeStyle = '#ffd94a'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, 25, 12, 0, 0, 7); c.stroke(); c.fillStyle = '#ffd94a'; c.font = 'bold 22px system-ui'; c.textAlign = 'center'; c.fillText('!', 0, -62); } const sheet = 'spr-' + e.type + '-frames.png'; if (G.img(sheet) && G.drawSheet) G.drawSheet(c, sheet, 2, e.type !== 'soot' ? (e.dash > 0 ? 1 : 0) : Math.floor(G.t * 3) % 2, 0, 0, 48); else G.sprite(c, 'spr-' + e.type + '.png', 0, 0, 44, 48, k => G.drawFoe(k, e.type, G.t + e.ang, e.hurt > 0)); c.restore(); } }); });
+        foes.forEach(e => { if (e.dead <= 0) list.push({ y: e.y, f: () => { c.save(); c.translate(e.x + (e.wt > 0 ? Math.sin(G.t * 45) * 3 : 0), e.y); if (e.wt > 0) { c.strokeStyle = '#ffd94a'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, 25, 12, 0, 0, 7); c.stroke(); c.fillStyle = '#ffd94a'; c.font = 'bold 22px system-ui'; c.textAlign = 'center'; c.fillText('!', 0, -62); } const fs = FOE_SCALE[e.type] || 1; if (fs !== 1) c.scale(fs, fs); const sheet = 'spr-' + e.type + '-frames.png'; if (G.img(sheet) && G.drawSheet) G.drawSheet(c, sheet, 2, e.type !== 'soot' ? (e.dash > 0 ? 1 : 0) : Math.floor(G.t * 3) % 2, 0, 0, 48); else G.sprite(c, 'spr-' + e.type + '.png', 0, 0, 44, 48, k => G.drawFoe(k, e.type, G.t + e.ang, e.hurt > 0)); c.restore(); } }); });
         list.push({ y: D.y, f: () => drawDavis(c) });
         list.sort((a, b) => a.y - b.y).forEach(o => o.f());
         puffs.forEach(p => { c.fillStyle = `rgba(60,60,70,${p.t})`; c.beginPath(); c.arc(p.x, p.y, 6 + (0.6 - p.t) * 14, 0, 7); c.fill(); });
         if (def.drawOver) def.drawOver(c, G.t);
         // sparkles on things you can talk to (Show button)
-        if (G.showUntil > G.t) def.npcs.forEach(n => { if (!n.hidden) star(c, n.px, n.py - (n.sh || def.charH || 56) - 14); });
+        if (G.showWalls) drawColliders(c);
+        if (G.showUntil > G.t) def.npcs.forEach(n => { if (!n.hidden) star(c, n.px, n.py - (G.npcH(n, def)) - 14); });
         c.restore();
         if (G.drawGuide) G.drawGuide(c, cam[0], cam[1]);
         // prompt
@@ -275,11 +334,11 @@
         c.fillStyle = '#ffe6a3'; c.font = 'bold 20px Georgia'; c.textAlign = 'center';
         c.fillText('↪',n.px,n.py-13); c.restore(); return;
       }
-      G.idleSprite(c, n.spr, n.px, n.py, n.sw || (def.charH || 56) * 40 / 56, n.sh || def.charH || 56, n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
+      G.idleSprite(c, n.spr, n.px, n.py, n.sw || G.npcH(n, def) * 40 / 56, G.npcH(n, def), n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
       if (n.mark && n.mark()) {
-        const pose = G.npcPose(n.spr,n.px,n.py,n.sh || def.charH || 56,false);
+        const pose = G.npcPose(n.spr,n.px,n.py,G.npcH(n, def),false);
         const px=n.px+(pose ? pose.offsetX : 0), py=n.py+(pose ? pose.offsetY : 0);
-        const y = py - (n.sh || def.charH || 56) - 14 + Math.sin(G.t * 4) * 3;
+        const y = py - (G.npcH(n, def)) - 14 + Math.sin(G.t * 4) * 3;
         c.fillStyle = '#ffd94a'; G.rr(c, px - 8, y - 12, 16, 22, 4); c.fill(); c.strokeStyle = '#7a4a10'; c.lineWidth = 2; c.stroke();
         c.fillStyle = '#7a2a10'; c.font = 'bold 16px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', px, y);
       }

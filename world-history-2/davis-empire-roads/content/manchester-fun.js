@@ -232,7 +232,7 @@
     G.choose('Peddler', 'Bread, pies, a lantern! What’ll it be?' + ' (🪙 ' + S.coins + ')', [
       { text: 'Bread roll · 2 🪙 (+1 ♥)', fn: buy(2, () => G.give('bread')) },
       { text: 'Meat pie · 4 🪙 (+2 ♥)', fn: buy(4, () => G.give('pie')) },
-      { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Use 👁 Look and click them!', 6000); }) },
+      { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', 6000); }) },
       { text: 'Just looking', fn: () => say([['Peddler', 'Suit yourself. I’ll be here till the rain sets in.']]) }
     ]);
   }

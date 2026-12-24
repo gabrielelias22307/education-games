@@ -31,7 +31,8 @@
     ['Stars', 'Estrellas', 'ستاره‌ها'],
     ['Museum shelf', 'Estante del museo', 'قفسهٔ موزه'],
     ['Not found yet', 'Aún no encontrado', 'هنوز پیدا نشده'],
-    ['Use 👁 Look on things that sparkle to find hidden artifacts.', 'Usa 👁 Mirar en las cosas que brillan para encontrar objetos escondidos.', 'برای پیدا کردن اشیای پنهان، روی چیزهایی که می‌درخشند 👁 نگاه کن را بزن.'],
+    ['Click things that sparkle to find hidden artifacts.', 'Haz clic en las cosas que brillan para encontrar objetos escondidos.', 'برای پیدا کردن اشیای پنهان، روی چیزهایی که می‌درخشند کلیک کن.'],
+    ['One-click play: click to talk, look and use (arrow keys still walk)', 'Jugar con un clic: haz clic para hablar, mirar y usar (las flechas todavía sirven para caminar)', 'بازی با یک کلیک: برای حرف زدن، نگاه کردن و استفاده کلیک کن (کلیدهای جهت‌نما هنوز برای راه رفتن کار می‌کنند)'],
     ['Hidden artifacts found: ', 'Objetos escondidos encontrados: ', 'اشیای پنهان پیدا شده: '],
     ['Gold Coast', 'Costa de Oro', 'ساحل طلا'],
     ['Tea Hills', 'Colinas del té', 'تپه‌های چای'],
@@ -138,7 +139,7 @@
     ['Just looking', 'Solo estoy mirando', 'فقط نگاه می‌کنم'],
     ['Suit yourself. I’ll be here till the rain sets in.', 'Como quieras. Estaré aquí hasta que empiece a llover fuerte.', 'هر طور میلت است. تا وقتی باران شدید شود اینجا هستم.'],
     ['You’re short, lad. Find a few more pennies and come back.', 'No te alcanza, chaval. Busca unos peniques más y vuelve.', 'پولت کم است، پسر. چند پنی دیگر پیدا کن و برگرد.'],
-    ['🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Use 👁 Look and click them!', '🏮 El farol brilla. Los objetos escondidos destellan durante 30 segundos. ¡Usa 👁 Mirar y haz clic en ellos!', '🏮 فانوس روشن شد. اشیای پنهان ۳۰ ثانیه می‌درخشند. 👁 نگاه کن را بزن و روی آن‌ها کلیک کن!'],
+    ['🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', '🏮 El farol brilla. Los objetos escondidos destellan durante 30 segundos. ¡Haz clic en ellos!', '🏮 فانوس روشن شد. اشیای پنهان ۳۰ ثانیه می‌درخشند. روی آن‌ها کلیک کن!'],
     ['Steam! Watch the pipe: wait for the blast to stop, then run past.', '¡Vapor! Mira el tubo: espera a que pare el chorro y luego pasa corriendo.', 'بخار! به نل نگاه کن: صبر کن تا فوران بند شود، بعد بدو و رد شو.'],
     ['⚙️ Get the power flowing', '⚙️ Haz que llegue la energía', '⚙️ نیرو را به جریان بینداز'],
     ['Tell me how the power gets from the coal to Annie’s machine. Click the steps in order, first to last.', 'Dime cómo llega la energía del carbón a la máquina de Annie. Haz clic en los pasos en orden, del primero al último.', 'بگو نیرو چطور از زغال به ماشین انی می‌رسد. مرحله‌ها را به ترتیب، از اول تا آخر، کلیک کن.'],
@@ -170,7 +171,10 @@
     ['L look · H hint · J journal · Esc menu', 'L mirar · H pista · J diario · Esc menú', 'L نگاه · H راهنمایی · J یادداشت · Esc فهرست'],
     ['Music', 'Música', 'موسیقی'],
     ['Leave', 'Salir', 'خروج'], ['Leave this place', 'Salir de este lugar', 'از اینجا بیرون شو'], ['Leave the room', 'Salir de la sala', 'از اتاق بیرون شو'],
-    ['Turn your device sideways to play.', 'Gira tu dispositivo de lado para jugar.', 'برای بازی، دستگاه خود را افقی بچرخانید.']
+    ['Turn your device sideways to play.', 'Gira tu dispositivo de lado para jugar.', 'برای بازی، دستگاه خود را افقی بچرخانید.'],
+    // collision overlay legend (Shift+C)
+    ['wall tile', 'pared', 'دیوار'], ['invisible wall', 'pared invisible', 'دیوار نامرئی'], ['object box', 'caja de objeto', 'جعبهٔ شیء'],
+    ['person', 'persona', 'شخص'], ['pest', 'plaga', 'آفت'], ['door/exit', 'puerta/salida', 'در/خروج'], ['Davis feet', 'pies de Davis', 'پاهای دیویس'], ['click route', 'ruta del clic', 'مسیر کلیک']
   ];
   rows.forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();

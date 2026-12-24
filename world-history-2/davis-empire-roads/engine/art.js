@@ -85,7 +85,7 @@
   };
   G.PAL = {
     davis: { skin: '#7a4a2c', hair: '#1c120a', top: '#e0662a', bottom: '#33507a' },
-    teacher: { skin: '#e3b48f', hair: '#6b4a2b', top: '#3f7a5a', bottom: '#3b3b48' },
+    teacher: { skin: '#f0c08c', hair: '#4a3222', top: '#c9a26b', bottom: '#4e382a' },
     classmate: { skin: '#c48a5f', hair: '#2a1a0e', top: '#7a4fb0', bottom: '#2d3b55' },
     weaver: { skin: '#a86a43', hair: '#d8d2c8', top: '#c23b54', bottom: '#c23b54', extra: '#e6b532' },
     kid: { skin: '#9a6440', hair: '#1c120a', top: '#f2e6c4', bottom: '#6d5a3a' },
@@ -185,11 +185,11 @@
 
   /* ---------- talk-box faces ---------- */
   G.FACES = {
-    Davis: 'face-davis.png', Teacher: 'face-teacher.png', Sushila: 'face-weaver.png', Arjun: 'face-kid.png',
+    Davis: 'face-davis.png', 'Ms. Coughlin': 'face-teacher.png', Sushila: 'face-weaver.png', Arjun: 'face-kid.png',
     'Mr. Singh': 'face-guard.png', 'Chai seller': 'face-chai.png', 'Cotton trader': 'face-trader.png', 'Cloth merchant': 'face-merchant.png',
     Jaylen: 'face-classmate.png', Terrarium: 'face-terrarium.png'
   };
-  const FACEPAL = { Davis: ['davis', 0, { bag: 0 }], Teacher: ['teacher'], Sushila: ['weaver', 0, { scarf: '#e6b532' }], Arjun: ['kid'],
+  const FACEPAL = { Davis: ['davis', 0, { bag: 0 }], 'Ms. Coughlin': ['teacher'], Sushila: ['weaver', 0, { scarf: '#e6b532' }], Arjun: ['kid'],
     'Mr. Singh': ['guard', 0, { turban: '#2f3f6b' }], Jaylen: ['classmate'] };
   G.drawFace = function (k, who) {
     k.fillStyle = '#e8d6b0'; k.fillRect(0, 0, 96, 96);

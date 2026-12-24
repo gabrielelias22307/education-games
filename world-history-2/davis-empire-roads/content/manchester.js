@@ -241,10 +241,13 @@
     get lookAround() { return f('millIn') ? 'Belts, wheels and spinning machines as far as I can see. The noise is so loud people talk with their hands.' : 'A walled yard, a clock tower and a gate. Nobody gets in without business here.'; },
     noUse: () => 'That doesn’t help here. Think about who needs what in the mill.',
     onEnter() {
-      millDef.maxX = f('millIn') ? 2360 : 700;
       if (!f('seenMill')) { set('seenMill'); setTimeout(() => G.toast('Click to walk and to talk. Pick an item in your satchel, then click someone to use it on them.', 5000), 400); }
     },
     paint: paintMill,
+    // the mill door stops Davis until Mr. Pike signs for the cotton, and says why (it used to stop him without a word)
+    barriers: [{ at: 700, open: () => f('millIn'), onBlock: () => say([['Davis', G.S.inv.includes('cotton')
+      ? 'The mill door is locked. I have the cotton sack. I should give it to Mr. Pike.'
+      : 'The mill door is locked. Mr. Pike only lets in workers and deliveries. Maybe the wharf on the canal can help.']]) }],
     hotspots: [
       { id: 'exit', name: 'Way out to the street', x: 0, y: 140, w: 100, h: 380, at: 70,
         look: 'The yard gate back out to the street.', act: () => { G.sfx('door'); G.go('manchester', 'mill'); } },
@@ -313,6 +316,8 @@
     return true;
   }
   function talkPike() {
+    // one-click play: if Davis already carries the cotton sack, clicking Mr. Pike hands it over
+    if (!f('millIn') && G.S.inv.includes('cotton')) { const h = millDef.hotspots.find(h => h.id === 'pike'); if (h && h.use('cotton')) return; }
     if (f('millIn')) return say([['Mr. Pike', 'Thirty-two late this week. Fined, every one. Time is money, young man.']]);
     say([['Mr. Pike', 'Halt. Workers only. The doors were locked at six.'],
       ['Davis', 'I just need to bring something to a girl named Annie.'],

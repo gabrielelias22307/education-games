@@ -5,6 +5,9 @@
   const G = window.G = { W: 960, H: 540, Q: 2, scenes: {}, scene: null, sceneName: '', t: 0 };
   const $ = id => document.getElementById(id);
   G.$ = $; G.tr = text => String(text);
+  // the student copy (published site, classroom zip) carries <meta name="davis-student">: no wall overlay, no dev console
+  G.devTools = !document.querySelector('meta[name="davis-student"]');
+  G.showWalls = G.devTools && /[?&]walls\b/.test(location.search); // index.html?walls opens with the collision overlay on
   const cv = $('cv'), c = cv.getContext('2d');
   G.c = c;
 
@@ -256,7 +259,7 @@
     if (!$('flash').classList.contains('hidden')) { if (G.fbKey) G.fbKey(k); return; }
     if (!$('title').classList.contains('hidden')) { if (k === 'Enter' || k === ' ') G.startGame(); return; }
     if (k === 'p') { G.showSlots = !G.showSlots; return; }
-    if (k === 'c' && e.shiftKey) { G.showWalls = !G.showWalls; return; } // Shift+C: show walls (for lining up new map art)
+    if (k === 'c' && e.shiftKey && G.devTools) { G.showWalls = !G.showWalls; return; } // Shift+C: show walls (for lining up new map art)
     if (k === 'h') return G.hint();
     if (k === 'j') return G.journal();
     if (k === 'Escape') return G.menu();
@@ -294,7 +297,7 @@
         { text: G.S.music ? 'Sound off' : 'Sound on', fn: () => { WW.music.toggle(); } },
         { text: G.showSlots ? 'Hide slot names' : 'Show slot names', cls: 'teacher', fn: () => { G.showSlots = !G.showSlots; } },
         { text: 'Alexandria', alt: true, fn: () => G.go('hub') },
-        { text: 'World map', alt: true, fn: () => G.go('world') },
+        { text: 'World map', alt: true, cls: 'student', fn: () => G.warpToMap ? G.warpToMap() : G.go('world') },
         { text: 'Delhi', alt: true, fn: () => G.go('delhi') },
         { text: 'Bazaar', alt: true, fn: () => G.go('bazaar') },
         { text: 'Tea Hills', alt: true, fn: () => G.go('tea') },

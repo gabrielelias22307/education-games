@@ -305,6 +305,7 @@
     wake() { if (wanted && !timer) start(); },          // call after the first tap/click, when sound is allowed
     toggle() { WW.save.music = !WW.save.music; WW.store(); if (WW.save.music) start(); else stop(); },
     get playing() { return songName; },
+    get requested() { return wanted; }, // Also available while muted or before audio wakes.
     setVolume(v) { vol = v; if (out) out.gain.value = 0.9 * v; },   // 0..1 from the menu mixer
     duck(on) { if (out && ac) out.gain.setTargetAtTime(0.9 * vol * (on ? .35 : 1), ac.currentTime, .2); }, // quieter while Read aloud speaks
     danger(on) { dangerWant = on ? 1 : 0; },                         // drums fade in while a pest chases Davis

@@ -8,9 +8,13 @@
 (function () {
   const G = window.G;
 
+  // How much bigger than the old size people are drawn in each side scene, so a door is a bit taller than a grown-up
+  // and a desk comes to Davis's waist. Measured against doors, desks and barrels in each painting.
+  G.SIDE_PEOPLE_SCALE = { default: 1.3, england: 1.4 };
+  G.sideScaleFor = def => def.peopleScale || G.SIDE_PEOPLE_SCALE[def.id] || (/^england-/.test(def.id) && G.SIDE_PEOPLE_SCALE.england) || G.SIDE_PEOPLE_SCALE.default;
   G.makeSide = function (def) {
-    // Davis is 16: draw him a bit shorter than the grown-ups (they are drawn about 180-196 high)
-    if (!def._kidSized) { def._kidSized = true; def.davisH = Math.round(def.davisH * .87); }
+    // Davis is 16: draw him about 90% of a grown-up's height, close to the street maps (Gabriel, 2026-12-23; was .87)
+    if (!def._kidSized) { def._kidSized = true; def.davisH = Math.round(def.davisH * .96); }
     const totalW = def.panels.length * def.panelW;
     let D, cam = 0, pending = null, hoverHs = null, quiet = false;
     const motion = G.makeMotionTrack(true);
@@ -104,6 +108,7 @@
         if (h) G.showTag((G.S.sel ? 'Use ' + G.ITEMS[G.S.sel].name + ' on ' : G.mode === 'look' ? 'Look at ' : '') + h.name, x, y); else G.hideTag();
       },
       draw(c) {
+        G.sidePeopleScale=G.sideScaleFor(def);
         c.save(); c.translate(-cam, 0);
         def.panels.forEach((slot, i) => {
           const x0 = i * def.panelW; if (x0 > cam + 960 || x0 + def.panelW < cam) return;
@@ -118,7 +123,8 @@
         G.sideActorQueue=[];
         def.hotspots.filter(vis).forEach(h=>{if(h.draw){G.sideActorHotspot=h;h.draw(c,G.t);}});
         G.sideActorHotspot=null;
-        const playerHeight=def.davisH*(1+(D.y-def.groundY)*.0022);
+        // people were drawn too small for the painted rooms (Gabriel 2026-12-21); one scale per scene, see G.SIDE_PEOPLE_SCALE
+        const playerHeight=def.davisH*G.sidePeopleScale*(1+(D.y-def.groundY)*.0022);
         G.sideActorQueue.push({y:D.y,draw(){
           G.groundShadow(c,D.x,D.y,playerHeight);
           if(D.walk>0 && G.motionEnabled() && !G.busy() && G.img('spr-davis-side-walk.png')){
@@ -133,7 +139,17 @@
           c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#ffe14a';
           c.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 5 : 13; c.lineTo(Math.cos(i * .785) * r, Math.sin(i * .785) * r); } c.fill(); c.restore();
         });
-        if (G.showWalls) def.hotspots.filter(vis).forEach(h => { c.strokeStyle = 'red'; c.strokeRect(h.x, h.y, h.w, h.h); c.fillStyle = 'red'; c.fillRect(h.at - 2, def.groundY - 4, 4, 8); });
+        if (G.showWalls) {
+          // side scenes have no solid pictures at all: only the ends of the floor and story gates stop Davis
+          c.save();
+          def.hotspots.filter(vis).forEach(h => { c.setLineDash([5, 4]); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.5; c.strokeRect(h.x, h.y, h.w, h.h); c.setLineDash([]); c.fillStyle = '#00e0ff'; c.fillRect(h.at - 2, def.groundY - 6, 4, 12);
+            if (h.actorBounds) { c.strokeStyle = '#2060ff'; c.lineWidth = 2; const b = h.actorBounds; c.strokeRect(b.x, b.y, b.w, b.h); } });
+          c.fillStyle = 'rgba(255,230,0,.25)'; c.fillRect(def.minX, def.groundY - 46, def.maxX - def.minX, 60);
+          c.fillStyle = '#ff3030'; [def.minX, def.maxX].forEach(x => c.fillRect(x - 3, def.groundY - 260, 6, 280));
+          (def.barriers || []).forEach(b => { const open = b.open && b.open(); c.fillStyle = open ? 'rgba(0,208,0,.8)' : 'rgba(255,0,0,.85)'; c.fillRect(b.at - 4, def.groundY - 300, 8, 320); });
+          c.fillStyle = '#ffe600'; c.fillRect(D.x - 9, D.y - 5, 18, 9);
+          c.restore();
+        }
         c.restore();
         if (!quiet && G.drawGuide) G.drawGuide(c, cam, 0);
         // edge arrows

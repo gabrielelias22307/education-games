@@ -1435,5 +1435,9 @@
   " · بررسی کوتاه: بهترین نتیجه "
  ]
 ];
+  rows.push(
+    ['The mill door is locked. I have the cotton sack. I should give it to Mr. Pike.', 'La puerta de la fábrica está cerrada. Tengo el saco de algodón. Debería dárselo al señor Pike.', 'دروازهٔ فابریکه قفل است. بوجی پنبه را دارم. باید آن را به آقای پایک بدهم.'],
+    ['The mill door is locked. Mr. Pike only lets in workers and deliveries. Maybe the wharf on the canal can help.', 'La puerta de la fábrica está cerrada. El señor Pike solo deja entrar a trabajadores y entregas. Tal vez el muelle del canal pueda ayudar.', 'دروازهٔ فابریکه قفل است. آقای پایک فقط کارگرها و تحویلی‌ها را راه می‌دهد. شاید اسکلهٔ کانال کمک کند.']
+  );
   rows.forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();

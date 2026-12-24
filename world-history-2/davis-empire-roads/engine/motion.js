@@ -22,7 +22,7 @@
   };
   // Named human actors only: scenery, animals, faces and Davis keep their own renderers.
   const people = {
-    teacher:'Teacher', classmate:'Jaylen', weaver:'Sushila', kid:'Arjun', guard:'Mr. Singh',
+    teacher:'Ms. Coughlin', classmate:'Jaylen', weaver:'Sushila', kid:'Arjun', guard:'Mr. Singh',
     martha:'Martha', bargeman:'Bargeman', newsboy:'Tom', 'mira-top':'Mira', dawa:'Dawa',
     ama:'Nana Ama', kofi:'Kofi', esi:'Esi', nsimba:'Mama Nsimba', lukeni:'Lukeni', vanacker:'Mr. Van Acker',
     chai:'Chai seller', trader:'Cotton trader', merchant:'Cloth merchant', raman:'Raman', mira:'Mira',
@@ -31,6 +31,7 @@
   };
   const painted = new Set(['chai','trader','merchant','raman','mira',...Object.keys(people).filter(k=>k.endsWith('-side'))]);
   G.NPC_ACTORS = Object.fromEntries(Object.entries(people).map(([key,name])=>['spr-'+key+'.png',{name,side:painted.has(key),fixedFacing:key==='bangura-side'}]));
+  Object.assign(G.NPC_ACTORS,{'spr-lindner.png':{name:'Frau Lindner',side:false},'spr-jan.png':{name:'Jan',side:false},'spr-greta.png':{name:'Greta',side:false},'spr-paul-side.png':{name:'Paul',side:true,pace:42,depth:20,floor:488}});
   // Small local routines stay within the existing interaction area and settle when Davis approaches.
   const pacing = {classmate:12,kid:15,guard:10,bargeman:9,newsboy:14,dawa:10,kofi:10,esi:12,lukeni:15,vanacker:8,'clerk-side':9,'pike-side':8};
   Object.entries(pacing).forEach(([key,pace])=>G.NPC_ACTORS['spr-'+key+'.png'].pace=pace);
@@ -42,8 +43,8 @@
   G.sideActorLayout = function(slot,x,y,width,height,pose) {
     const a=G.NPC_ACTORS[slot]; if(!a || !a.side)return {x:x+pose.offsetX,y:y+pose.offsetY,width,height};
     const feet=(a.floor || 489)+(pose.depth || 0);
-    const stature=slot==='spr-annie-side.png'?168:slot==='spr-mira.png'?184:202;
-    const h=stature*(1+(feet-500)*.0022);
+    const stature=slot==='spr-annie-side.png'?150:slot==='spr-mira.png'?184:202;
+    const h=stature*(G.sidePeopleScale||1)*(1+(feet-500)*.0022);
     return {x:x+pose.offsetX,y:feet+pose.offsetY,width:width/height*h,height:h};
   };
   G.NPC_CYCLES = {'spr-chai.png':{sheet:'spr-chai-serve-frames.png',rate:2,period:7},'spr-bangura-side.png':{sheet:'spr-bangura-steer-frames.png',rate:1.5,period:5}};

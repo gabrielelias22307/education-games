@@ -316,3 +316,39 @@ html, body { background: #131914; }
 .dispatch-saved p { margin: 4px 0 6px; white-space: normal; }
 /* Leave button for side scenes and room lessons (engine/ux.js) */
 #leaveLesson { position: absolute; left: 10px; top: 54px; z-index: 30; font-size: 15px; padding: 6px 14px; }
+
+/* Plant roots follow the approved base image; this background stays still with its overlays. */
+#cs .cs-layer.terrarium-base { inset:0; }
+#cs .cs-plants { left:0; top:0; width:100%; height:100%; pointer-events:none; }
+#cs .plant { margin:0; transform-origin:50% 100%; }
+
+/* The new-item card is information only: clicks pass through it to the scene (it sat on top of the bazaar monkey). Its × still works. */
+#itemCard { pointer-events: none; }
+#itemCard button { pointer-events: auto; }
+
+/* Flashback recap: word chips and a primary-source quote (2026-12-20) */
+.recap .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.recap .chip { border: 2px solid #947443; background: #fff3d6; color: #302214; border-radius: 999px; padding: 4px 12px; font: 600 15px system-ui; cursor: pointer; }
+.recap .chip[aria-expanded="true"] { background: #ffd94a; }
+.recap .chipdef { min-height: 1.6em; margin: 4px 0 8px; font-size: 15px; }
+.recap .fbsource { margin: 6px 0 10px; padding: 8px 14px; border-left: 4px solid #b18b50; background: #fff8e6; font-family: Georgia, serif; }
+.recap .fbsource p { margin: 4px 0; }
+.recap .fbsource cite { display: block; font: italic 13px system-ui; color: #5a4630; margin-top: 4px; }
+.rtl-text .recap .fbsource { border-left: 0; border-right: 4px solid #b18b50; }
+
+/* Optional cinematic depth and weather; controls and captions stay above effects. */
+#cs .cs-fg { position:absolute;inset:-3%;background:center/cover no-repeat;pointer-events:none;z-index:2;opacity:0; }
+#cs .cs-fg.on { opacity:1; }
+#cs .cs-fg.depth-move { animation:cs-depth 8s ease-in-out both; }
+@keyframes cs-depth { from {transform:translateX(-1.5%) scale(1.04)} to {transform:translateX(2%) scale(1.04)} }
+#cs .cs-air {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;}
+#cs .cs-air i {position:absolute;animation:cs-air-drift var(--duration) linear var(--delay) infinite;}
+#cs .air-rain i {width:1px;height:46px;background:rgba(210,227,239,.38);animation-name:cs-air-rain;}
+#cs .air-dust i {width:4px;height:4px;border-radius:50%;background:rgba(232,197,142,.36);}
+#cs .air-mist i {width:300px;height:80px;border-radius:50%;background:rgba(225,237,234,.10);filter:blur(22px);}
+#cs .air-smoke i {width:110px;height:95px;border-radius:50%;background:rgba(128,123,112,.10);filter:blur(15px);}
+@keyframes cs-air-rain {from{transform:translate(30px,-150px)}to{transform:translate(-90px,680px)}}
+@keyframes cs-air-drift {0%{transform:translate(-70px,30px);opacity:0}20%,75%{opacity:1}100%{transform:translate(130px,-60px);opacity:0}}
+#cs .cs-plants {z-index:4;}
+#cs .cs-cap,#cs .cs-skip,#cs .cs-slot {z-index:10;}
+@media(prefers-reduced-motion:reduce){#cs .cs-fg{animation:none!important;}#cs .cs-air{display:none;}}

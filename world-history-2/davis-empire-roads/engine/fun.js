@@ -17,7 +17,8 @@
     delhi: { name: 'Delhi', node: 'delhi', scenes: ['delhi', 'bazaar'], done: 'fbDone', check: 'delhi' },
     tea: { name: 'Tea Hills', node: 'tea', scenes: ['teahills', 'tea'], done: 'teaFbDone', check: 'tea' },
     goldcoast: { name: 'Gold Coast', node: 'goldcoast', scenes: ['goldcoast', 'castle'], done: 'gcDone', check: 'goldcoast' },
-    congo: { name: 'Congo River', node: 'congo', scenes: ['congo', 'boat'], done: 'congoDone', check: 'congo' }
+    congo: { name: 'Congo River', node: 'congo', scenes: ['congo', 'boat'], done: 'congoDone', check: 'congo' },
+    berlin: { name: 'Berlin', node: 'berlin', scenes: ['berlin', 'borsig'], done: 'berlinFbDone', check: 'berlin' }
   };
   const placeOf = scene => Object.keys(PLACES).find(k => PLACES[k].scenes.includes(scene));
   G.FUN = {};
@@ -102,8 +103,9 @@
     landed: t => [523, 659, 784, 1047].forEach((f, i) => bell(f, t + i * .12, .045, .9))
   };
   G.FX = FX;
-  G.sfx = function (n) {
-    if (!S.music || !FX[n] || G.scene?.isQuiet?.()) return;
+  G.sfx = function (n, options) {
+    const quietGlass=n==='glass' && options?.quietGlass===true;
+    if (!S.music || !FX[n] || (G.scene?.isQuiet?.() && !quietGlass)) return;
     const ac = audio(); if (!ac) return;
     FX[n](ac.currentTime + .01);
   };
@@ -125,7 +127,7 @@
   };
   let stepDist = 0, lastPos = null, stepSide = 1;
   function footsteps() {
-    const sc = G.scene, D = sc && sc.davis; if (!D || G.busy()) { lastPos = null; return; }
+    const sc = G.scene, D = sc && sc.davis; if (!D || G.busy() || sc.isQuiet?.()) { lastPos = null;stepDist=0; return; }
     const pos = [D.x, D.y == null ? 0 : D.y];
     if (lastPos) {
       const d = Math.hypot(pos[0] - lastPos[0], pos[1] - lastPos[1]);
@@ -145,7 +147,7 @@
 
   // ambience beds: looping filtered noise plus little random sounds
   const AMB = { hub: ['room'], world: ['sea'], manchester: ['rain', 'town'], mill: ['mill'], delhi: ['crowd', 'birds'], bazaar: ['crowd'],
-    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'] };
+    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'] };
   let ambKey = '', ambStop = [], ambLevel = {};
   G.ambBoost = {}; // e.g. G.ambBoost.rain = 2.2 during a downpour
   function bed(buf, ftype, f, q, gain, name, lfo) {
@@ -173,11 +175,12 @@
     waves: () => { bed(brown, 'lowpass', 900, .7, .05, 'waves', [.11, .04]); every(9000, t => { tone('sine', 1250, t, .25, .012, A({ to: 850 })); tone('sine', 1150, t + .3, .3, .01, A({ to: 780 })); }, .5); },
     river: () => { bed(brown, 'lowpass', 650, .7, .05, 'river'); bed(white, 'bandpass', 1400, 4, .008, 'gurgle', [.6, .006]); },
     insects: () => { bed(white, 'bandpass', 5200, 6, .02, 'insects', [17, .014]); },
+    bells: () => {const ring=t=>[392,523,659].forEach((f,i)=>tone('sine',f,t+i*.45,1.5,.018,A({})));if(S.music)ring(WW.ac.currentTime+.1);every(9000,ring);},
     paddle: () => { every(700, t => noise(t, .25, .03, A({ f: 600, to: 300, brown: true }))); }
   };
   function setAmbience() {
     const fbOpen = !$('flash').classList.contains('hidden');
-    const key = $('title').classList.contains('hidden') ? (fbOpen ? 'flash' : G.sceneName) : 'title';
+    const key = $('title').classList.contains('hidden') ? (G.csOpen?.() ? (G.csAmbience?.() || 'cutscene') : fbOpen ? 'flash' : G.sceneName) : 'title';
     if (key === ambKey) return;
     ambKey = key; ambStop.forEach(s => s()); ambStop = []; ambLevel = {};
     if (!audio()) { ambKey = ''; return; }
@@ -186,7 +189,7 @@
   function ambienceMix() {
     if (!ambBus) return;
     const speaking = 'speechSynthesis' in window && speechSynthesis.speaking;
-    const want = S.music ? S.vol.amb * (speaking ? .35 : 1) * (G.scene?.isQuiet?.() ? 0 : 1) : 0;
+    const want = S.music ? S.vol.amb * (speaking ? .35 : 1) * (G.scene?.isQuiet?.() || G.csOpen?.() && !G.csAmbience?.() ? 0 : G.csOpen?.() ? .65 : 1) : 0;
     ambBus.gain.setTargetAtTime(want, WW.ac.currentTime, .3);
     if (ambLevel.rain) ambLevel.rain.g.gain.setTargetAtTime(ambLevel.rain.base * (G.ambBoost.rain || 1), WW.ac.currentTime, .5);
     if (WW.music && WW.music.duck && speaking !== ambienceMix.spoke) { ambienceMix.spoke = speaking; WW.music.duck(speaking); }
@@ -299,7 +302,7 @@
     return (F.pickups || []).filter(k => k.scene === G.sceneName && !S.got[k.id] && (!k.when || k.when())).concat(drops.filter(d => d.scene === G.sceneName));
   };
   function collect() {
-    const D = G.scene && G.scene.davis; if (!D || G.busy() || fainting) return;
+    const D = G.scene && G.scene.davis; if (!D || G.busy() || fainting || G.scene.isQuiet?.()) return;
     pickupsHere().forEach(k => {
       const near = D.y == null ? Math.abs(k.x - D.x) < 34 : Math.hypot(k.x - D.x, k.y - D.y) < 28;
       if (!near) return;
@@ -323,7 +326,7 @@
     }
     c.restore();
   }
-  // artifacts: found by clicking near them in Look mode; they glint now and then
+  // artifacts: found by clicking them (one click, 2026-12-23); they glint now and then
   let lanternUntil = 0;
   G.lantern = secs => { lanternUntil = G.t + secs; };
   function artsHere() { const F = fun(); return (F.arts || []).filter(a => a.scene === G.sceneName && !S.arts.includes(a.id)); }
@@ -348,6 +351,7 @@
       <p class="muted">Added to the Museum shelf in your journal · ${PLACES[p].name} ${found}/${all.length} · +2 🪙</p></div>`, [{ text: 'Keep exploring' }]);
     G.addCoins(2, true);
   }
+  G.artsHere = () => artsHere();
   G.findArt = id => { for (const p in G.FUN) { const a = (G.FUN[p].arts || []).find(a => a.id === id); if (a && !S.arts.includes(id)) return findArt(a); } };
 
   /* =====================================================================
@@ -361,7 +365,7 @@
   };
   const STAR_NAMES = ['Story finished', '4 or more quiz answers right on the first try', 'Every hidden artifact found'];
   function checkStars() {
-    if (G.busy() || fainting) return;
+    if (G.busy() || fainting || G.scene?.isQuiet?.()) return;
     for (const p in PLACES) {
       const st = G.stars(p), n = st.filter(Boolean).length, seen = S.starSeen[p] || 0;
       if (S.f[PLACES[p].done] && !S.f['hc_' + p]) {
@@ -432,24 +436,25 @@
     startEvent(e);
   };
   function startEvent(e) {
-    if (e.scene && e.scene !== G.sceneName) return;
+    if (G.scene?.isQuiet?.() || (e.scene && e.scene !== G.sceneName)) return;
     const ev = Object.assign({ t: 0 }, e); active.push(ev); eventPlace = placeOf(G.sceneName);
     if (ev.title) { G.sfx('event'); G.toastQ('✨ ' + ev.title, 5500); }
     if (ev.start) ev.start(ev);
   }
+  G.liveEvents = () => active.filter(ev => !ev.scene || ev.scene === G.sceneName);
   G.endEvent = ev => { if (ev.end) ev.end(ev); active = active.filter(x => x !== ev); };
   function updateEvents(dt) {
     const p = placeOf(G.sceneName);
     if (p !== eventPlace && active.length) { active.slice().forEach(G.endEvent); }
     if (pendingEvents && pendingEvents.place !== p) pendingEvents = null;
     // Keep both starts in the scene clock: leaving cancels them; indoor visits pause them.
-    if (pendingEvents && pendingEvents.scene === G.sceneName && !G.busy() && !fainting) {
+    if (pendingEvents && pendingEvents.scene === G.sceneName && !G.busy() && !fainting && !G.scene?.isQuiet?.()) {
       const due = pendingEvents.list.filter(entry => (entry.wait -= dt) <= 0);
       pendingEvents.list = pendingEvents.list.filter(entry => entry.wait > 0);
       if (!pendingEvents.list.length) pendingEvents = null;
       due.forEach(entry => startEvent(entry.event));
     }
-    if (G.busy() || fainting) return;
+    if (G.busy() || fainting || G.scene?.isQuiet?.()) return;
     active.slice().forEach(ev => {
       if (ev.scene && ev.scene !== G.sceneName) return;
       ev.t += dt; if (ev.update) ev.update(ev, dt, G.scene.davis);
@@ -465,14 +470,22 @@
       const enter = sc.enter;
       sc.enter = function (arg) { enter.call(this, arg); if (arg === 'west' && G.FUN[p] && G.FUN[p].events) rollEvents(p); G.drawHud(); if (S.hp <= 0 && !S.storyMode && !fainting) faint(); };
       const update = sc.update;
-      sc.update = function(dt) { if (!fainting) return update.call(this,dt); };
+      sc.update = function(dt) { if (fainting) return; const r = update.call(this,dt);
+        const a = G.pendingArt; if (a && a.scene === name && !S.arts.includes(a.id) && G.artNear && G.artNear(a) && !G.busy()) { G.pendingArt = null; findArt(a); }
+        return r; };
       const click = sc.click;
       sc.click = function (x, y) {
-        if (G.mode === 'look') { const a = artAt(x, y); if (a) { G.setMode(null); findArt(a); return; } }
         if (fainting) return;
+        // one click (Gabriel 2026-12-23): click a hidden artifact to walk over and pick it up; no Look mode needed
+        if (!sc.isQuiet?.() && !G.S.sel && (!G.oneClickOn || G.oneClickOn() || G.mode === 'look')) { const a = artAt(x, y); if (a) {
+          if (G.artNear && G.artNear(a)) { G.pendingArt = null; findArt(a); return; }
+          G.pendingArt = a; return click.call(this, x, y);
+        } }
+        G.pendingArt = null;
         return click.call(this, x, y);
       };
       const drawWorld = (c, t) => {
+        if (sc.isQuiet?.()) return;
         pickupsHere().forEach(k => drawPickup(c, k, t)); drawGlints(c, t);
         active.forEach(ev => { if (ev.draw && (!ev.scene || ev.scene === name)) ev.draw(c, t, ev); });
       };
@@ -540,7 +553,7 @@
     for (const p in G.FUN) (G.FUN[p].arts || []).forEach(a => shelf.push(S.arts.includes(a.id)
       ? `<div class="word"><div class="ic" style="font-size:26px">${G.artIcon(a, 34)}</div><div><b>${a.name}</b> · ${PLACES[p].name}<br><span class="muted">${a.fact}</span></div></div>`
       : `<div class="word unfound"><div class="ic">❔</div><div><b>Not found yet</b> · ${PLACES[p].name}<br><span class="muted">${a.clue}</span></div></div>`));
-    box.innerHTML = html + (shelf.join('') || '<p class="muted">Use 👁 Look on things that sparkle to find hidden artifacts.</p>');
+    box.innerHTML = html + (shelf.join('') || '<p class="muted">Click things that sparkle to find hidden artifacts.</p>');
     const h2 = card.querySelector('h2'); card.insertBefore(box, h2 ? h2.nextSibling : btns);
   };
   const exportText = G.exportText;
@@ -556,7 +569,7 @@
      ===================================================================== */
   function danger() {
     const sc = G.scene, D = sc && sc.davis, foes = sc && sc.foes;
-    const near = !!(D && foes && D.y != null && !G.busy() && foes.some(e => e.dead <= 0 && Math.hypot(e.x - D.x, e.y - D.y) < 150));
+    const near = !!(D && foes && D.y != null && !G.busy() && !sc.isQuiet?.() && foes.some(e => e.dead <= 0 && Math.hypot(e.x - D.x, e.y - D.y) < 150));
     if (WW.music && WW.music.danger) WW.music.danger(near);
   }
 

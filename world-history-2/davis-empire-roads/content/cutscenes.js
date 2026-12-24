@@ -5,41 +5,53 @@
    Picture prompts: FUN-ART-PROMPTS.md Part D and the content/cut-scene doc. Every picture is optional. */
 (function () {
   const G = window.G, S = () => G.S, f = k => !!G.S.f[k];
-  const PLACE_NAME = { manchester: 'Manchester', delhi: 'Delhi', tea: 'the Tea Hills', goldcoast: 'the Gold Coast', congo: 'the Congo' };
-  G.CS_PLANTS = ['manchester', 'delhi', 'tea', 'goldcoast', 'congo'];
+  const PLACE_NAME = { manchester: 'Manchester', delhi: 'Delhi', tea: 'the Tea Hills', goldcoast: 'the Gold Coast', congo: 'the Congo', berlin: 'Berlin' };
+  G.CS_PLANTS = ['manchester', 'delhi', 'tea', 'goldcoast', 'congo', 'berlin'];
 
   const CS = G.CUTSCENES;
   CS.wake = { title: 'The glass wakes', shots: [
     // words from Davis and the Dispatches, Chapter 0 (the teacher's gift, the moss, the breathing glass)
-    { img: 'cs-terr-wake-1.png', cap: 'Earth Science. Everyone else was filling in blanks about the water cycle.' },
-    { img: 'cs-terr-gift.png', cap: 'My teacher set a tiny garden in a jar on my desk. “See what you notice,” she said. She didn’t explain.', pan: 'in', hold: 6 },
-    { img: 'cs-terr-wake-2.png', cap: 'The moss shifted, like something was under it. The water stretched into a thin line, like a tiny river.', pan: 'in', hold: 6 },
-    { img: 'cs-terr-wake-3.png', cap: 'The glass began to fog. It glowed, like it was breathing. I should have looked up. I leaned closer instead.', pan: 'in', hold: 6 },
-    { img: 'cs-terr-wake-4.png', cap: 'The terrarium was showing me the roads of empire.', pan: 'out' }
+    { img: 'cs-terr-wake-1.png', cap: 'Earth Science. Everyone else was filling in blanks about the water cycle. I was thinking about girls.' },
+    { img: 'cs-terr-gift.png', cap: 'My teacher set a tiny garden in a jar on my desk. “See what you notice,” she said. She didn’t explain. It was glowing, which wasn’t normal.', pan: 'in', hold: 6 },
+    { img: 'cs-terr-wake-2.png', cap: 'The moss shifted, like something was under it. The water stretched into a thin line, like a tiny river. Like the Amazon formed right in front of me.', pan: 'in', hold: 6 },
+    { img: 'cs-terr-wake-3.png', cap: 'The glass began to fog. It glowed, like it was breathing. I should have looked up. I leaned closer instead. I felt like I was on some kind of crazy drug or something.', pan: 'in', hold: 6 },
+    { img: 'cs-terr-wake-4.png', cap: 'The terrarium was showing me like a map. But it was an old-fashioned map. It reminded me of a map we saw in bald teacher Mr. Elias’s class.', pan: 'out' }
   ] };
   // "The terrarium glows. Then my classroom is gone." (Dispatches): each landing starts with what Davis feels first
   const ARRIVE = {
-    manchester: 'My classroom was gone. Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.',
-    delhi: 'My classroom was gone. A hot, dusty street. Delhi, 1886. India was part of the British Empire.',
-    tea: 'My classroom was gone. Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.',
-    goldcoast: 'My classroom was gone. Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.',
-    congo: 'My classroom was gone. Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.'
+    manchester: 'Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking. It’s England. It’s filled with factories. It’s ugly. It’s dreary. It looks like a place I don’t want to go.',
+    delhi: 'A hot, dusty street. Delhi, 1886. It’s definitely India. Crowded. There are really poor people and really rich people packed together. I see some British people, too, dressed like army men and adventurers.',
+    tea: 'Cold mist on my face. Darjeeling, 1886. Beautiful. It’s like a green plantation. I can see hills and hills as far as I can see.',
+    goldcoast: 'Salt air and drums. Cape Coast, 1900. This is definitely Africa. But it’s not the Africa I know. We are on the coast somewhere. It’s not too hot.',
+    congo: 'Thick, wet heat. Boma, 1897. This is also Africa. But we are in the thick jungle.',
+    berlin: 'Church bells and newspaper sellers. Is this America? No - they look German. They sound German. This is Berlin, 1871. Way before the World Wars and the Nazis. It looks old-fashioned but modern at the same time.'
   };
   const GLASS = {
     manchester: 'Tiny chimneys pushed up out of the moss.',
     delhi: 'The water bent into a river beside a red stone wall.',
     tea: 'The moss folded into steep green terraces.',
     goldcoast: 'The water spread into surf along a rocky shore.',
-    congo: 'The water widened into a great brown river.'
+    congo: 'The water widened into a great brown river.',
+    berlin: 'A tiny stone gate rose out of the moss, with a road running through it.'
+  };
+  // what grew in the glass, and what it means (Claude 2026-12-21, B3 of the Berlin/cut-scene handover)
+  const BACK = {
+    manchester: "A cotton plant grew in the glass. That cotton came from America, picked by enslaved people, and was spun in Manchester's mills.",
+    delhi: "A marigold grew in the glass. In Delhi, weavers lost work when cheap cloth from British mills filled the bazaar.",
+    tea: "A tea bush grew in the glass. The tea in British cups was picked for low pay on hill plantations that the British ran.",
+    goldcoast: "A cocoa plant grew in the glass. Gold Coast farmers grew cocoa for Europe's chocolate, while Britain fought the Asante for control.",
+    congo: "A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.",
+    berlin: "A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too."
   };
   G.CS_PLANTS.forEach(p => {
     CS['arrive-' + p] = { title: 'Arriving: ' + PLACE_NAME[p], shots: [
       { img: 'cs-arrive-' + p + '-1.png', cap: GLASS[p], pan: 'in' },
-      { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed' }
+      { img: 'cs-travel.png', cap: 'The glass glowed. Then my classroom was gone.', pan: 'in', hold: 2.5, sound: 'travel' },
+      { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed', fg:'cs-arrive-'+p+'-2-fg.png', air:{manchester:'rain',delhi:'dust',tea:'mist',goldcoast:'mist',congo:'smoke',berlin:'none'}[p], ambience:p==='tea'?'teahills':p }
     ] };
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
       { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
-      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: 'Something from ' + PLACE_NAME[p] + ' came back with me.', hold: 5.5 }
+      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 }
     ] };
   });
   const quiet = { img: 'cs-quiet.png', mood: 'dim', pan: 'still', wait: true, cap: 'Some places are for remembering. Take a moment before you go on.' };
@@ -47,7 +59,7 @@
   CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', sound: 'glass', song: false, shots: [quiet] };
   CS.end = { title: 'The roads keep going', shots: [
     { img: 'cs-end-1.png', cap: '“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', hold: 6.5 },
-    { img: 'cs-end-2.png', cap: 'Berlin. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
+    { img: 'cs-end-2.png', cap: 'Port Said. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
   ] };
 
   /* ---------- when they play ---------- */
@@ -97,12 +109,12 @@
   const hub = G.scenes.hub && G.scenes.hub.def;
   if (hub) {
     const over = hub.drawOver;
-    const spots = { manchester: [-15, -30], delhi: [13, -32], tea: [-6, -40], goldcoast: [8, -24], congo: [-11, -21] };
+    const spots = { manchester: [-15, -30], delhi: [13, -32], tea: [-6, -40], goldcoast: [8, -24], congo: [-11, -21], berlin: [1, -18] };
     hub.drawOver = (c, t) => {
       if (over) over(c, t);
       const n = hub.npcs.find(n => n.id === 'terr'); if (!n) return;
       G.CS_PLANTS.forEach(p => {
-        const im = G.img('terr-plant-' + p + '.png'); if (!im || !G.csSeen('return-' + p)) return;
+        const im = G.img('terr-plant-' + p + '.png'); if (!im || !G.S.f[G.PLACES[p].done]) return;
         const [dx, dy] = spots[p]; c.drawImage(im, n.px + dx - 9, n.py + dy - 9, 18, 18);
       });
     };
@@ -137,11 +149,11 @@
     ['Cape Coast, 1900. Asante was fighting for the Golden Stool.', 'Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
     ['Boma, 1897. The river ran straight into Leopold’s colony.', 'Boma, 1897. El río llevaba directo a la colonia de Leopoldo.', 'بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت.'],
     ['The terrarium glowed again. I was back in class. My hands were shaking.', 'El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos.', 'تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم می‌لرزید.'],
-    ['Something from Manchester came back with me.', 'Algo de Mánchester volvió conmigo.', 'چیزی از منچستر با من برگشت.'],
-    ['Something from Delhi came back with me.', 'Algo de Delhi volvió conmigo.', 'چیزی از دهلی با من برگشت.'],
-    ['Something from the Tea Hills came back with me.', 'Algo de las colinas del té volvió conmigo.', 'چیزی از تپه‌های چای با من برگشت.'],
-    ['Something from the Gold Coast came back with me.', 'Algo de la Costa de Oro volvió conmigo.', 'چیزی از ساحل طلا با من برگشت.'],
-    ['Something from the Congo came back with me.', 'Algo del Congo volvió conmigo.', 'چیزی از کانگو با من برگشت.'],
+    ["A cotton plant grew in the glass. That cotton came from America, picked by enslaved people, and was spun in Manchester's mills.", "Una planta de algodón creció en el vidrio. Ese algodón venía de América, lo cosechaban personas esclavizadas y lo hilaban en las fábricas de Mánchester.", "یک بوتهٔ پنبه در شیشه رویید. آن پنبه از امریکا می‌آمد، مردمان به بردگی گرفته‌شده آن را می‌چیدند و در فابریکه‌های منچستر ریسیده می‌شد."],
+    ["A marigold grew in the glass. In Delhi, weavers lost work when cheap cloth from British mills filled the bazaar.", "Una caléndula creció en el vidrio. En Delhi, los tejedores perdieron trabajo cuando la tela barata de las fábricas británicas llenó el bazar.", "یک گل جعفری در شیشه رویید. در دهلی، بافنده‌ها کار خود را از دست دادند، وقتی رخت ارزان فابریکه‌های بریتانیا بازار را پر کرد."],
+    ["A tea bush grew in the glass. The tea in British cups was picked for low pay on hill plantations that the British ran.", "Una planta de té creció en el vidrio. El té de las tazas británicas se cosechaba por poco pago en plantaciones de las colinas que manejaban los británicos.", "یک بوتهٔ چای در شیشه رویید. چای پیاله‌های بریتانیایی با مزد کم در باغ‌های تپه‌ها چیده می‌شد که بریتانیایی‌ها اداره می‌کردند."],
+    ["A cocoa plant grew in the glass. Gold Coast farmers grew cocoa for Europe's chocolate, while Britain fought the Asante for control.", "Una planta de cacao creció en el vidrio. Los agricultores de la Costa de Oro cultivaban cacao para el chocolate de Europa, mientras Gran Bretaña luchaba contra los asante por el control.", "یک بوتهٔ کاکائو در شیشه رویید. دهقانان ساحل طلا برای شکلات اروپا کاکائو می‌کاشتند، در حالی که بریتانیا برای تسلط با اشانتی‌ها می‌جنگید."],
+    ["A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.", "Una enredadera de caucho creció en el vidrio. En el Congo del rey Leopoldo obligaban a la gente a recoger caucho, y muchos fueron heridos o asesinados.", "یک تاک کائوچو در شیشه رویید. در کانگوی پادشاه لئوپولد، مردم را مجبور می‌کردند کائوچو جمع کنند، و بسیاری زخمی یا کشته شدند."],
     ['Some places are for remembering. Take a moment before you go on.', 'Algunos lugares son para recordar. Tómate un momento antes de seguir.', 'بعضی جاها برای به یاد آوردن هستند. پیش از ادامه، لحظه‌ای مکث کن.'],
     ['Where did these come from, Davis?', '¿De dónde salieron estas plantas, Davis?', 'دیویس، این‌ها از کجا آمده‌اند؟'],
     ['Berlin. Tokyo. Canton. The roads kept going.', 'Berlín. Tokio. Cantón. Los caminos seguían.', 'برلین. توکیو. کانتون. راه‌ها ادامه داشتند.'],
@@ -157,6 +169,13 @@
     ['Back from Manchester', 'De vuelta de Mánchester', 'بازگشت از منچستر'], ['Back from Delhi', 'De vuelta de Delhi', 'بازگشت از دهلی'],
     ['Back from the Tea Hills', 'De vuelta de las colinas del té', 'بازگشت از تپه‌های چای'], ['Back from the Gold Coast', 'De vuelta de la Costa de Oro', 'بازگشت از ساحل طلا'],
     ['Back from the Congo', 'De vuelta del Congo', 'بازگشت از کانگو'],
+    ['My classroom was gone. Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.', 'Mi salón había desaparecido. Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.', 'صنفم ناپدید شده بود. صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود.'],
+    ['A tiny stone gate rose out of the moss, with a road running through it.', 'Una diminuta puerta de piedra surgió del musgo, con un camino que la atravesaba.', 'یک دروازهٔ سنگی کوچک از میان خزه بالا آمد و راهی از میانش می‌گذشت.'],
+    ["A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too.", "Una ramita de tilo creció en el vidrio. En 1871 Alemania se volvió un solo país, hecho con «hierro y sangre», y pronto quiso también un imperio.", "یک شاخهٔ زیزفون در شیشه رویید. در سال ۱۸۷۱ آلمان یک کشور شد، با «آهن و خون» ساخته شد، و به زودی آن هم امپراتوری می‌خواست."],
+    ['Arriving: Berlin', 'Llegada: Berlín', 'رسیدن: برلین'], ['Back from Berlin', 'De vuelta de Berlín', 'بازگشت از برلین'],
+    ['Port Said. Tokyo. Canton. The roads kept going.', 'Port Said. Tokio. Cantón. Los caminos seguían.', 'پورت سعید. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Skip ⏭', 'Saltar ⏭', 'رد شدن ⏭'], ['Continue', 'Continuar', 'ادامه']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
+  [["Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.", "Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.", "باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد."], ["A hot, dusty street. Delhi, 1886. India was part of the British Empire.", "Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.", "یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود."], ["Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.", "Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.", "مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند."], ["Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.", "Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.", "هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید."], ["Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.", "Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.", "گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت."], ["Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.", "Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.", "صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود."], ["The glass glowed. Then my classroom was gone.", "El cristal brilló. Luego mi salón desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."]].forEach(([en,es,fa])=>{window.DAVIS_TEXT[en]={en,es,fa};});
+
 })();

@@ -18,8 +18,9 @@
   // Static labels and newly created buttons keep their normal event handlers.
   if(lang!=='en'){
     const walk=node=>{
+      if(node.parentElement?.closest('[data-user-text]'))return;
       if(node.nodeType===3){const translated=G.tr(node.data);if(translated!==node.data)node.data=translated;return;}
-      if(node.nodeType!==1||['SCRIPT','STYLE','TEXTAREA','CANVAS'].includes(node.tagName)||node.id==='languages')return;
+      if(node.nodeType!==1||['SCRIPT','STYLE','TEXTAREA','CANVAS'].includes(node.tagName)||node.id==='languages'||node.hasAttribute('data-user-text'))return;
       for(const attr of ['title','aria-label'])if(node.hasAttribute(attr)){const v=node.getAttribute(attr),t=G.tr(v);if(t!==v)node.setAttribute(attr,t);}
       [...node.childNodes].forEach(walk);
     };
@@ -28,5 +29,5 @@
     observer.observe($('stage'),{subtree:true,childList:true,characterData:true});
     for(const method of ['fillText','strokeText']){const original=CanvasRenderingContext2D.prototype[method];CanvasRenderingContext2D.prototype[method]=function(text,...args){return original.call(this,G.tr(text),...args);};}
   }
-  const exportText=G.exportText;G.exportText=pending=>G.tr(exportText(pending));
+  const exportText=G.exportText;G.exportText=pending=>G.workExport(exportText,pending,G.tr);
 })();

@@ -56,4 +56,30 @@
     lessonBtn.classList.toggle('hidden', !(G.flashbackId && /^england-/.test(G.flashbackId() || '') && exitOf()));
     if (G.tr && !leaveBtn.dataset.tr) { leaveBtn.dataset.tr = 1; leaveBtn.lastChild.textContent = G.tr('Leave'); leaveBtn.title = G.tr('Leave this place'); lessonBtn.textContent = '⬅ ' + G.tr('Leave the room'); }
   }, 250);
+
+  /* ---------- Map: warp out of any place to the world map and choose where to go next (Gabriel, 21 Dec) ---------- */
+  const MAPICON = '<span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3Z" fill="currentColor" fill-opacity=".12"/><path d="M12 5v19M20 8v19"/><circle cx="24" cy="13" r="2.2"/></svg></span>';
+  const mapBtn = document.createElement('button'); mapBtn.id = 'bMap'; mapBtn.className = 'bb'; mapBtn.title = 'Warp to the world map';
+  mapBtn.innerHTML = MAPICON + 'Map';
+  bar.insertBefore(mapBtn, $('bHint'));
+  const placeOfScene = name => G.PLACES && Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name));
+  const go0 = G.go;
+  G.go = function (name, arg) { if (name === 'world' && G.S && !G.S.f.mapOpen) { G.S.f.mapOpen = 1; G.save(); } return go0.apply(this, arguments); };
+  const canWarp = () => G.sceneName !== 'world' && !(G.csOpen && G.csOpen()) && (placeOfScene(G.sceneName) || (G.sceneName === 'hub' && G.S.f.mapOpen));
+  G.warpToMap = function () {
+    if (G.csOpen && G.csOpen()) return;
+    const p = placeOfScene(G.sceneName);
+    if (G.flashbackId && G.flashbackId() && /^england-/.test(G.flashbackId())) G.flashbackLeave();
+    G.closePanel(); G.hideTag && G.hideTag();
+    G.S.node = p ? G.PLACES[p].node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
+    G.go('world');
+  };
+  mapBtn.onclick = e => { e.stopPropagation(); if (!G.busy() || (G.flashbackId && /^england-/.test(G.flashbackId() || ''))) G.warpToMap(); };
+  setInterval(() => {
+    mapBtn.style.display = canWarp() ? '' : 'none';
+    if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('Map'); mapBtn.title = G.tr('Warp to the world map'); }
+  }, 250);
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  [['Map', 'Mapa', 'نقشه'], ['Warp to the world map', 'Viajar al mapa del mundo', 'رفتن به نقشهٔ جهان']]
+    .forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();

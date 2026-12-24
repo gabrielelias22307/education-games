@@ -178,7 +178,7 @@
     { t: 'z', x: 27, y: 3, w: 6, h: 5, label: 'Rock shelf', look: 'Rock samples: granite, basalt, a lump of coal. Coal… that’s what ran the steam engines.' },
     { t: 'x', x: 33, y: 3, w: 2, h: 19, label: 'Windows', look: 'Old Town Alexandria outside, and the river beyond it.' }
   ];
-  hubRects.push({t:'z',x:1,y:10,w:3,h:12},{t:'z',x:12,y:21,w:3,h:2},{t:'z',x:20,y:21,w:4,h:2});
+  hubRects.push({t:'z',x:1,y:10,w:3,h:12},{t:'z',x:12,y:21,w:3,h:2},{t:'z',x:20,y:21,w:3,h:2});
   const hub = G.makeTopdown({
     id: 'hub', name: 'Alexandria, VA · Earth Science classroom, 2026', art: 'map-hub-classroom.png', song: 'realm1', charH: 74,
     w: 1440, h: 960, rects: hubRects,
@@ -186,18 +186,18 @@
     zones: [],
     goal: () => f('fbDone') ? 'Delhi is done. Step back into the terrarium for the world map.' : 'Check the glowing terrarium on your desk.',
     npcs: [
-      { id: 'teacher', name: 'Teacher', x: 5, y: 10, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
-        look: 'My Earth Science teacher. She gave me the terrarium.',
+      { id: 'teacher', name: 'Ms. Coughlin', x: 11, y: 8, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
+        look: 'Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.',
         talk() {
-          if (f('fbDone')) return say([['Teacher', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
-            ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work?'], ['Teacher', 'That sounds like Unit 4. Write it in your journal before you forget.']]);
+          if (f('fbDone')) return say([['Ms. Coughlin', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
+            ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work? Sounds a lot like AI and your future!'], ['Ms. Coughlin', 'That sounds like our current unit. Write it in your journal before you forget. No journal!? I guess make a voice note.']]);
           set('metTeacher');
-          say([['Teacher', 'Morning, Davis. History class next door is starting Unit 4: factories, nations and empires.'],
-            ['Teacher', 'And your terrarium is doing that thing again. Glowing.'], ['Davis', 'Yeah… I noticed.']]);
+          say([['Ms. Coughlin', 'Morning, Davis. History class next door with the bald teacher Mr. Elias. I know you are tired of that class, but it is what it is lil bro.'],
+            ['Ms. Coughlin', 'And your terrarium is doing that thing again. Glowing. Looks like a Marvel movie.'], ['Davis', 'Yeah… I noticed.']]);
         } },
       { id: 'jaylen', name: 'Jaylen', x: 30, y: 14, pal: G.PAL.classmate, spr: 'spr-classmate.png',
-        look: 'Jaylen. He sits two tables over.',
-        talk() { say([['Jaylen', 'Last time your plant glowed like that, you came back with sand in your shoes. Bring me a souvenir this time.']]); } },
+        look: 'Jaylen. He sits two tables over. You kind of like him, but you kind of hate him.',
+        talk() { say([['Jaylen', 'Last time your plant glowed like that, you came back all different. Just stay away from me.']]); } },
       { id: 'terr', name: 'Terrarium', x: 21, y: 13, sw: 36, sh: 40, reach: 110, spr: 'spr-terrarium.png', mark: () => !f('fbDone'),
         drawFn: (k, t) => {
           k.fillStyle = `rgba(120,255,170,${.25 + Math.sin(t * 3) * .15})`; k.beginPath(); k.arc(0, -20, 26, 0, 7); k.fill();
@@ -209,12 +209,12 @@
         look: 'A little garden inside glass: moss, a fern and stones. It’s glowing green.',
         talk() {
           const go = () => { G.sfx('door'); G.go('world'); };
-          if (f('seenTerr')) return G.choose('Terrarium', 'The glass shimmers. A map of the world swims across it.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]);
+          if (f('seenTerr')) return G.choose('Terrarium', 'The glass shimmers. A map of the world swims across it. You start to feel dizzy.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]);
           set('seenTerr');
-          say([['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world.'],
-            ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast.'],
-            ['Davis', 'Here we go again.']],
-            () => G.choose('Terrarium', 'The glass is warm under your hand.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]));
+          say([['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world. It’s like Super Mario 3 but with better graphics.'],
+            ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast. Sounds familiar - like something from the bald History teacher’s class.'],
+            ['Davis', 'Here we go again. I should have gone skipping at Bradlee.']],
+            () => G.choose('Terrarium', 'The glass is warm under your hand. Feels a little sus tbh.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]));
         } }
     ]
   });

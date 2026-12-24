@@ -66,8 +66,18 @@
     const el = card(`<h2>📜 ${r.title}</h2>
       <h3>What happened</h3><ul>${r.ideas.map(t => `<li>${t}</li>`).join('')}</ul>
       <h3>Dates</h3><div class="timeline">${r.timeline.map(([y, t]) => `<div><b>${y}</b>${t}</div>`).join('')}</div>
-      <h3>Words</h3><div class="terms">${r.terms.map(([t, d]) => `<div><b>${t}</b>: ${d}</div>`).join('')}</div>
+      ${r.source ? `<h3>A voice from the time</h3><blockquote class="fbsource">${r.source.intro ? `<p class="muted">${r.source.intro}</p>` : ''}${r.source.quotes.map(q => `<p>“${q}”</p>`).join('')}<cite>${r.source.cite}</cite></blockquote>` : ''}
+      <h3>Words to know</h3><p class="muted">Tap a word to see what it means.</p>
+      <div class="chips">${r.terms.map(([t, d], i) => `<button type="button" class="chip" data-i="${i}" aria-expanded="false">${t}</button>`).join('')}</div>
+      <div class="chipdef" aria-live="polite"></div>
       <div class="btns"><button class="btn" id="fbgo">Quick check ▶</button></div>`);
+    // word chips, like the glossary taps in Davis and the Dispatches (definitions are translated with the card)
+    const defs = r.terms.map(([t, d]) => [G.tr(t), G.tr(d)]), out = el.querySelector('.chipdef');
+    el.querySelectorAll('.chip').forEach(b => b.onclick = e => {
+      e.stopPropagation(); const [t, d] = defs[+b.dataset.i], on = b.getAttribute('aria-expanded') !== 'true';
+      el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-expanded', 'false'));
+      b.setAttribute('aria-expanded', String(on)); out.innerHTML = on ? `<b>${t}</b>: ${d}` : ''; if (on) G.sfx('talk');
+    });
     el.querySelector('#fbgo').onclick = e => { e.stopPropagation(); startCheck(); }; checkpoint('recap');
   }
   function startCheck() { checkQ = F.check.map((q, i) => i); firstTry = 0; wrongOnce = new Set(); ask(); }
