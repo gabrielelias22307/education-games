@@ -48,10 +48,10 @@
       coinFact: 'These are pice. Four pice made an anna, and sixteen annas made a rupee. Plantation pay was low, and money was taken out for food and debts.',
       coins: [[4, 16], [16, 16], [24, 10], [35, 16], [42, 25]], foodAt: [20, 16],
       food: { id: 'tea_rice', name: 'Rice parcel', icon: '🍚', food: 2, look: 'Cooked rice wrapped in a leaf.', eat: 'Davis eats the rice and takes a quiet rest.' },
-      asker: { id: 'pema', name: 'Pema', x: 24, y: 16, spr: 'spr-tea-pema.png', pal: { skin: '#c08a5e', hair: '#1e140c', top: '#7a3a3a', bottom: '#3a4a5a' },
+      asker: { id: 'pema', size: 1.22, name: 'Pema', x: 24, y: 16, spr: 'spr-tea-pema.png', pal: { skin: '#c08a5e', hair: '#1e140c', top: '#7a3a3a', bottom: '#3a4a5a' },
         look: 'Pema, a tea plucker, resting with her basket.', title: 'Pema the tea plucker has a question for you. A right answer earns three coins.',
         hello: 'I pick leaves from dawn until dark. Do you know about these hills?', right: 'That’s right! Three coins for you.', wrong: 'Not quite. Remember it for next time.' },
-      seller: { id: 'tamang', name: 'Mrs. Tamang', x: 8, y: 16, spr: 'spr-tea-tamang.png', pal: { skin: '#c49066', hair: '#6a6060', top: '#8a5a2a', bottom: '#4a3a2a' },
+      seller: { id: 'tamang', size: .95, name: 'Mrs. Tamang', x: 8, y: 16, spr: 'spr-tea-tamang.png', pal: { skin: '#c49066', hair: '#6a6060', top: '#8a5a2a', bottom: '#4a3a2a' },
         look: 'Mrs. Tamang sells rice parcels beside the road.', title: 'Mrs. Tamang is selling food beside the road. Bring coins!',
         shop: 'A rice parcel, or a lantern to find hidden things?', foodBtn: 'Rice parcel · 2 🪙 (+1 ♥)', short: 'You need a few more coins. Look along the paths.', faint: 'You fainted on the steep path! Sit down and eat. The hills are hard work.' },
       faintWho: 'Mrs. Tamang',
@@ -79,7 +79,7 @@
       coinFact: 'British coins were used here next to gold dust and cowrie shells. These game coins are tokens, not a real wage.',
       coins: [[5, 15], [12, 15], [24, 15], [35, 15], [43, 15]], foodAt: [16, 15],
       food: { id: 'gc_plantain', name: 'Roasted plantain', icon: '🍌', food: 2, look: 'Slices of plantain roasted over charcoal.', eat: 'Davis eats the sweet roasted plantain and rests.' },
-      asker: { id: 'kwame', name: 'Kwame', x: 18, y: 15, spr: 'spr-goldcoast-kwame.png', pal: { skin: '#6e4630', hair: '#1a1210', top: '#f2efe6', bottom: '#2f6a6a' },
+      asker: { id: 'kwame', size: 1, name: 'Kwame', x: 18, y: 15, spr: 'spr-goldcoast-kwame.png', pal: { skin: '#6e4630', hair: '#1a1210', top: '#f2efe6', bottom: '#2f6a6a' },
         look: 'Kwame, a mission-school pupil, holding a slate.', title: 'Kwame from the mission school has a question for you. A right answer earns three coins.',
         hello: 'Our teacher asks hard questions. Now it is my turn to ask you!', right: 'Correct! Three coins for you.', wrong: 'Not quite. Remember it for next time.' },
       seller: { id: 'efua', name: 'Auntie Efua', x: 20, y: 15, spr: 'spr-goldcoast-efua.png', pal: { skin: '#6a4430', hair: '#1a1210', top: '#c8682a', bottom: '#2a6a3a' },
@@ -113,7 +113,7 @@
       asker: { id: 'mbemba', name: 'Mr. Mbemba', x: 18, y: 17, spr: 'spr-congo-mbemba.png', pal: { skin: '#5e3c28', hair: '#161010', top: '#f2efe6', bottom: '#3a3a5a' },
         look: 'Mr. Mbemba, a teacher, with a book under his arm.', title: 'Mr. Mbemba the teacher has a question for you. A right answer earns three coins.',
         hello: 'People far away must learn what is happening here. Do you know?', right: 'Yes. Remember it, and tell others. Three coins for you.', wrong: 'Not quite. Remember it for next time.' },
-      seller: { id: 'nzuzi', name: 'Mama Nzuzi', x: 20, y: 17, spr: 'spr-congo-nzuzi.png', pal: { skin: '#5a3a26', hair: '#161010', top: '#7a3a6a', bottom: '#c89a3a' },
+      seller: { id: 'nzuzi', size: .95, name: 'Mama Nzuzi', x: 20, y: 17, spr: 'spr-congo-nzuzi.png', pal: { skin: '#5a3a26', hair: '#161010', top: '#7a3a6a', bottom: '#c89a3a' },
         look: 'Mama Nzuzi sells cassava bread at the market.', title: 'Mama Nzuzi is selling cassava bread. Bring coins!',
         shop: 'Cassava bread, or a lantern to find hidden things?', foodBtn: 'Cassava bread · 2 🪙 (+1 ♥)', short: 'You need a few more coins. Look along the road.', faint: 'You fainted in the heat by the river! Sit and eat something.' },
       faintWho: 'Mama Nzuzi',
@@ -159,7 +159,7 @@
     const say = (who, text, done) => G.say([{ who, text }], done);
     const addNpc = n => { const d = map.def; removeNpc(n.id); n.px = n.x * T + T / 2; n.py = n.y * T + T - 4; d.npcs.push(n); return n; };
     const removeNpc = id => { const d = map.def; d.npcs.splice(0, d.npcs.length, ...d.npcs.filter(n => n.id !== id)); };
-    const person = (who, talk) => addNpc({ id: who.id, name: who.name, x: who.x, y: who.y, reach: 74, spr: who.spr, look: who.look, mark: () => true, talk,
+    const person = (who, talk) => addNpc({ id: who.id, name: who.name, x: who.x, y: who.y, reach: 74, spr: who.spr, sh: who.size ? Math.round((map.def.charH || 56) * who.size) : undefined, look: who.look, mark: () => true, talk,
       drawFn: k => { k.scale(1.3, 1.3); G.chibi(k, who.pal, 'down', 0, {}); } });
 
     G.ITEMS[P.food.id] = { name: P.food.name, icon: P.food.icon, img: 'item-' + P.food.id + '.png', food: P.food.food, look: P.food.look, eat: P.food.eat };
