@@ -7,7 +7,7 @@
        -> Mr. Hughes oils the steam engine; the line shaft runs smooth (word: steam engine)
        -> Annie takes her dinner and gives Davis her fines slip for Martha (word: factory system)
      Martha's flashback: guided conversation + recap + quick check -> journal page + locomotive drawing (word: locomotive)
-     The locomotive drawing opens the road to Berlin (next slice: 4.2 Nationalism)
+     The locomotive drawing opens the road to Berlin (4.2 Nationalism)
    People and the mill are fictional. Dates, laws and numbers are standard World History II content; Gabriel to check. */
 (function () {
   const G = window.G, T = 40, S = G.S;
@@ -114,12 +114,12 @@
   G.WORLD.goal = () => !f('fbDone') && !f('manDone') ? 'Pick a place: Delhi in Asia or Manchester in Europe.'
     : f('manDone') && !f('fbDone') ? 'Berlin is open. Delhi in Asia is waiting too.'
     : f('fbDone') && !f('manDone') ? 'Manchester in Europe is waiting. ' + prevWorldGoal()
-    : 'Berlin and the Tea Hills are open. More places open in later slices.';
+    : f('berlinFbDone') && f('teaFbDone') ? 'You finished every place! You can visit any place again.'
+    : 'Berlin and the Tea Hills are open.';
   function berlin() {
     G.panel(`<h2>🏛️ Berlin, Prussia</h2>
       <p>Will’s drawing shows the kind of engine British works sold all over Europe. In Berlin, the Borsig works built its first locomotive in <b>1841</b>, and the German states were soon laying railways of their own.</p>
-      <p>In 1842 there is no country called Germany yet, only dozens of German states. Railways, factories and a shared language would help pull them together.</p>
-      <p class="muted">Berlin is the next slice: Unit 4.2, Nationalism and the unification of Germany.</p>`);
+      <p>In 1842 there is no country called Germany yet, only dozens of German states. Railways, factories and a shared language would help pull them together.</p>`);
     G.note('In 1842 there was no single Germany, only many German states. Railways and industry helped tie them together.');
   }
 

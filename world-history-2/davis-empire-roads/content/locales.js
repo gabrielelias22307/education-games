@@ -320,10 +320,10 @@ window.DAVIS_TEXT = {
     "es": "Mapa del mundo",
     "fa": "نقشهٔ جهان"
   },
-  "The Tea Hills path is open. More places open in later slices.": {
-    "en": "The Tea Hills path is open. More places open in later slices.",
-    "es": "La ruta a las colinas del té está abierta. Más lugares se abrirán en futuras partes.",
-    "fa": "راه تپه‌های چای باز است. جاهای بیشتر در بخش‌های بعدی باز می‌شوند."
+  "The Tea Hills path is open.": {
+    "en": "The Tea Hills path is open.",
+    "es": "La ruta a las colinas del té está abierta.",
+    "fa": "راه تپه‌های چای باز است."
   },
   "Travel to Delhi in Asia.": {
     "en": "Travel to Delhi in Asia.",
@@ -345,11 +345,6 @@ window.DAVIS_TEXT = {
     "es": "Fábrica de Manchester",
     "fa": "کارخانهٔ منچستر"
   },
-  "Europe opens in a later slice.": {
-    "en": "Europe opens in a later slice.",
-    "es": "Europa se abrirá en una parte posterior.",
-    "fa": "اروپا در بخش بعدی باز می‌شود."
-  },
   "Port Said harbor": {
     "en": "Port Said harbor",
     "es": "Puerto de Port Said",
@@ -359,11 +354,6 @@ window.DAVIS_TEXT = {
     "en": "Gold Coast",
     "es": "Costa de Oro",
     "fa": "ساحل طلا"
-  },
-  "Africa opens in a later slice.": {
-    "en": "Africa opens in a later slice.",
-    "es": "África se abrirá en una parte posterior.",
-    "fa": "افریقا در بخش بعدی باز می‌شود."
   },
   "Congo River": {
     "en": "Congo River",
@@ -384,21 +374,6 @@ window.DAVIS_TEXT = {
     "en": "Find a way to travel north-east from Delhi.",
     "es": "Busca cómo viajar al noreste desde Delhi.",
     "fa": "راه سفر به شمال‌شرق دهلی را پیدا کن."
-  },
-  "Opens in a later slice.": {
-    "en": "Opens in a later slice.",
-    "es": "Se abrirá en una parte posterior.",
-    "fa": "در بخش بعدی باز می‌شود."
-  },
-  "Canton · unit finale": {
-    "en": "Canton · unit finale",
-    "es": "Cantón · final de la unidad",
-    "fa": "کانتون · پایان واحد"
-  },
-  "Opens after the three subdivision finales.": {
-    "en": "Opens after the three subdivision finales.",
-    "es": "Se abre después de los tres finales de sección.",
-    "fa": "پس از پایان سه بخش باز می‌شود."
   },
   "Use the arrow keys or click a dot. Press Enter to go in.": {
     "en": "Use the arrow keys or click a dot. Press Enter to go in.",

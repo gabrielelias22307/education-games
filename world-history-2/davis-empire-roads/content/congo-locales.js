@@ -51,9 +51,9 @@
     "کاپی صفحهٔ سهمیه‌ها را به Mama Nsimba ببر."
   ],
   [
-    "The Congo story is complete. Read the Canton finale preview on the world map.",
-    "La historia del Congo está completa. Lee la vista previa del final de Cantón en el mapa.",
-    "سرگذشت Congo تمام شد. پیش‌نمایش پایان بخش Canton را در نقشهٔ جهان بخوان."
+    "The Congo story is complete. Go back to the world map.",
+    "La historia del Congo está completa. Vuelve al mapa del mundo.",
+    "سرگذشت Congo تمام شد. به نقشهٔ جهان برگرد."
   ],
   [
     "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
@@ -701,14 +701,14 @@
     "کارزار جهانی به انتقال به حکومت بلجیم کمک کرد. استقلال بسیار بعدتر، در ۱۹۶۰ آمد."
   ],
   [
-    "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium. Canton remains a future finale.",
-    "Un cuaderno de testigo y una página del diario registran lo aprendido. Crece un brote en el terrario. Cantón sigue siendo un final futuro.",
-    "کتابچهٔ شاهد و صفحهٔ روزنامه آموخته‌هایت را ثبت می‌کند. در تراریوم جوانهٔ تازه می‌روید. پایان بخش Canton هنوز برای آینده است."
+    "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium.",
+    "Un cuaderno de testigo y una página del diario registran lo aprendido. Crece un brote en el terrario.",
+    "کتابچهٔ شاهد و صفحهٔ روزنامه آموخته‌هایت را ثبت می‌کند. در تراریوم جوانهٔ تازه می‌روید."
   ],
   [
-    "📓 The Congo story is recorded. Canton’s finale preview is available.",
-    "📓 La historia del Congo está registrada. Puedes ver el avance del final de Cantón.",
-    "📓 سرگذشت Congo ثبت شد. پیش‌نمایش پایان Canton آماده است."
+    "📓 The Congo story is recorded. Canton is open on the map.",
+    "📓 La historia del Congo está registrada. Cantón está abierto en el mapa.",
+    "📓 سرگذشت Congo ثبت شد. کانتون در نقشه باز است."
   ],
   [
     "Finish the Gold Coast to open the Congo River.",
@@ -716,19 +716,14 @@
     "بخش ساحل طلا را تمام کن تا دریای Congo باز شود."
   ],
   [
-    "Canton · unit finale preview",
-    "Cantón · avance del final de la unidad",
-    "Canton · پیش‌نمایش پایان واحد"
+    "Canton, China",
+    "Cantón, China",
+    "کانتون، چین"
   ],
   [
-    "Canton, unit finale: opens after the three subdivision finales.",
-    "Cantón, final de la unidad: se abre después de los tres finales de subdivisión.",
-    "Canton، پایان واحد: پس از سه پایان زیربخش باز می‌شود."
-  ],
-  [
-    "Remember it. Write it down. That is what witnesses do. Choose Canton to read the future finale preview, or continue to another open place.",
-    "Recuérdalo. Escríbelo. Eso hacen los testigos. Elige Cantón para ver el avance del final futuro o continúa a otro lugar abierto.",
-    "به یاد داشته باش. بنویس. شاهدان همین کار را می‌کنند. برای خواندن پیش‌نمایش پایان آینده Canton را برگزین یا به جای باز دیگری برو."
+    "Finish the Congo to open Canton.",
+    "Termina el Congo para abrir Cantón.",
+    "بخش Congo را تمام کن تا کانتون باز شود."
   ],
   [
     "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
@@ -836,9 +831,9 @@
     "از سرک چپ به نقشهٔ جهان برگرد."
   ],
   [
-    "Choose Canton to read the future finale preview, or continue to another open place.",
-    "Elige Cantón para ver el avance del final futuro o continúa a otro lugar abierto.",
-    "برای خواندن پیش‌نمایش پایان آینده Canton را برگزین یا به جای باز دیگری برو."
+    "Choose Canton on the world map, or go to another open place.",
+    "Elige Cantón en el mapa del mundo o ve a otro lugar abierto.",
+    "در نقشهٔ جهان کانتون را انتخاب کن یا به جای باز دیگری برو."
   ],
   [
     "Go into the hold and copy a quota page from the cargo ledger.",

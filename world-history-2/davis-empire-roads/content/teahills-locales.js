@@ -724,11 +724,6 @@
   "از ۱۸۶۸، در <b>احیای میجی</b>، جاپان خط آهن، فابریکه، مکتب و اردوی مدرن ساخت و از اروپا و امریکا ایده گرفت تا هیچ امپراتوری نتواند آن را بگیرد."
  ],
  [
-  "Tokyo is a later slice: industrialization and nationalism in Japan.",
-  "Tokio es una parte posterior: la industrialización y el nacionalismo en Japón.",
-  "توکیو بخش بعدی است: صنعتی شدن و ملی‌گرایی در جاپان."
- ],
- [
   "Dawa",
   "Dawa",
   "داوا"

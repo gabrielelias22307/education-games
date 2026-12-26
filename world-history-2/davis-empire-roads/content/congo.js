@@ -12,7 +12,7 @@ const C={
   "captainGoal": "Take the bicycle advertisement to Captain Bangura in the steamboat wheelhouse.",
   "clerkGoal": "Take the river chart to the clerk by the cargo-hold entrance.",
   "backGoal": "Bring the copied quota page to Mama Nsimba.",
-  "doneGoal": "The Congo story is complete. Read the Canton finale preview on the world map.",
+  "doneGoal": "The Congo story is complete. Go back to the world map.",
   "arrive": "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
   "nsimbaIntro1": "I am Mama Nsimba. I sell cassava bread here. Upriver, my home village must bring in rubber for the state’s agents.",
   "nsimbaIntro2": "Lukeni wonders why his rubber ball interests the traders. Ask him, then follow what the traders exchange. Bring back what you learn.",
@@ -142,12 +142,13 @@ const C={
   "c5b": "After international pressure, Belgium took the colony from Leopold.",
   "c5c": "Leopold gave the colony to Britain.",
   "c5why": "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960.",
-  "reward": "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium. Canton remains a future finale.",
-  "toast": "📓 The Congo story is recorded. Canton’s finale preview is available.",
+  "reward": "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium.",
+  "toast": "📓 The Congo story is recorded. Canton is open on the map.",
   "locked": "Finish the Gold Coast to open the Congo River.",
-  "cantonTitle": "Canton · unit finale preview",
-  "cantonPreview": "Canton, unit finale: opens after the three subdivision finales.",
-  "cantonDetail": "Remember it. Write it down. That is what witnesses do. Choose Canton to read the future finale preview, or continue to another open place.",
+  "cantonTitle": "Canton, China",
+  "cantonLocked": "Finish the Congo to open Canton.",
+  "cantonTrade": "China sold to foreigners at only one port, Canton, and China wanted little that Britain made. The trade was all one way.",
+  "cantonWar": "When China’s government seized and destroyed the opium in 1839, Britain went to war. Britain won the <b>Opium War</b>, and in 1842 China had to give up Hong Kong and open more ports to foreign trade.",
   "reflection": "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
   "hintMama1": "Someone by the wharf knows the villages upriver.",
   "hintMama2": "Mama Nsimba sells cassava bread near the river landing.",
@@ -169,7 +170,7 @@ const C={
   "hintBack3": "Select Copied quota page and speak to Mama Nsimba to hear her story.",
   "hintDone1": "Your notebook keeps the witness’s story.",
   "hintDone2": "Return to the world map by the road at the left.",
-  "hintDone3": "Choose Canton to read the future finale preview, or continue to another open place.",
+  "hintDone3": "Choose Canton on the world map, or go to another open place.",
   "cargoGoal": "Go into the hold and copy a quota page from the cargo ledger.",
   "hintCargo2": "The cargo hold is the boat’s right-hand room.",
   "fb": {
@@ -399,7 +400,7 @@ const C={
         "why": "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960."
       }
     ],
-    "rewardHtml": "<h3>Rewards</h3><p>A witness notebook and journal page record what you learned. A new sprout grows in the terrarium. Canton remains a future finale.</p>"
+    "rewardHtml": "<h3>Rewards</h3><p>A witness notebook and journal page record what you learned. A new sprout grows in the terrarium.</p>"
   }
 };
 const f=k=>!!S.f[k],set=k=>{S.f[k]=1;G.save();};
@@ -457,8 +458,8 @@ G.NSIMBA_FB=C.fb;
 function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
 G.teacherFlashbackCongo=()=>{G.go('congo','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),done:()=>f('congoDone'),lockText:C.locked,enter:()=>G.go('congo','west')});
-// A preview card only: the full unit finale stays unbuilt.
-Object.assign(G.WORLD.nodes.canton,{open:()=>f('congoDone'),lockText:C.cantonPreview,enter:()=>G.panel('<h2>'+C.cantonTitle+'</h2><p>'+C.cantonPreview+'</p><p>'+C.cantonDetail+'</p>')});
+// Canton is a history card, like Port Said and Tokyo. Both facts are Mira's own words from the Tea Hills.
+Object.assign(G.WORLD.nodes.canton,{open:()=>f('congoDone'),lockText:C.cantonLocked,enter:()=>G.panel('<h2>🏮 '+C.cantonTitle+'</h2><p>'+C.cantonTrade+'</p><p>'+C.cantonWar+'</p>')});
 const oldReflection=G.WORLD.reflection;G.WORLD.reflection=()=>f('congoDone')?C.reflection:oldReflection?.();
 const hints={mama:[C.hintMama1,C.hintMama2,C.hintMama3],lukeni:[C.hintLukeni1,C.hintLukeni2,C.hintLukeni3],agent:[C.hintAgent1,C.hintAgent2,C.hintAgent3],captain:[C.hintCaptain1,C.hintCaptain2,C.hintCaptain3],clerk:[C.hintClerk1,C.hintClerk2,C.hintClerk3],cargo:[C.nsimbaWait,C.hintCargo2,C.cargoGoal],back:[C.hintBack1,C.hintBack2,C.hintBack3],done:[C.hintDone1,C.hintDone2,C.hintDone3]};
 const oldHint=G.hint;let hintKey='',hintLevel=0;G.hint=()=>{if(!['congo','boat'].includes(G.sceneName))return oldHint();const key=G.sceneName+':'+step();if(key!==hintKey){hintKey=key;hintLevel=0;}const i=Math.min(hintLevel++,2);say('Davis',['<span class="muted">Hint '+(i+1)+' of 3</span><br>'+hints[step()][i]]);};

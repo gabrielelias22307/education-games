@@ -225,8 +225,7 @@
   function tokyo() {
     G.panel(`<h2>🗻 Tokyo, Japan</h2>
       <p>Japan watched China lose the Opium War and sign treaties it did not want. After American warships arrived in 1853, Japan’s leaders chose a different path.</p>
-      <p>From 1868, in the <b>Meiji Restoration</b>, Japan built railways, factories, schools and a modern army, copying ideas from Europe and the United States so that no empire could take it over.</p>
-      <p class="muted">Tokyo is a later slice: industrialization and nationalism in Japan.</p>`);
+      <p>From 1868, in the <b>Meiji Restoration</b>, Japan built railways, factories, schools and a modern army, copying ideas from Europe and the United States so that no empire could take it over.</p>`);
     G.note('Japan modernized quickly after 1868 (the Meiji Restoration) so that it would not be colonized like China and India.');
   }
 

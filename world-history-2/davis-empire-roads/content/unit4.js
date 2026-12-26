@@ -134,7 +134,7 @@
   /* ---------- world map ---------- */
   G.WORLD = {
     art: 'worldmap-unit4.png', song: 'realm8',
-    goal: () => f('rode') ? 'The Tea Hills path is open. More places open in later slices.' : 'Travel to Delhi in Asia.',
+    goal: () => f('rode') ? 'The Tea Hills path is open.' : 'Travel to Delhi in Asia.',
     land: [
       [20, 70, 200, 50, 250, 150, 220, 250, 160, 330, 110, 340, 60, 270, 30, 170],
       [350, 80, 520, 70, 565, 140, 520, 205, 410, 215, 345, 160],
@@ -144,15 +144,15 @@
     labels: [['North America', 130, 200], ['Europe', 450, 120], ['Africa', 480, 330], ['Asia', 790, 140]],
     nodes: {
       alex: { x: 202, y: 198, name: 'Alexandria, VA (home)', icon: '🏠', big: true, enter: () => G.go('hub', 'terr') },
-      manchester: { x: 400, y: 135, name: 'Manchester mill', icon: '🏭', open: () => false, lockText: 'Europe opens in a later slice.' },
-      berlin: { x: 555, y: 135, name: 'Berlin', icon: '🏛️', open: () => false, lockText: 'Europe opens in a later slice.' },
+      manchester: { x: 400, y: 135, name: 'Manchester mill', icon: '🏭', open: () => false },
+      berlin: { x: 555, y: 135, name: 'Berlin', icon: '🏛️', open: () => false },
       portsaid: { x: 535, y: 250, name: 'Port Said harbor', icon: '⚓', enter: portSaid },
-      goldcoast: { x: 410, y: 345, name: 'Gold Coast', icon: '🌴', open: () => false, lockText: 'Africa opens in a later slice.' },
-      congo: { x: 490, y: 385, name: 'Congo River', icon: '🛶', open: () => false, lockText: 'Africa opens in a later slice.' },
+      goldcoast: { x: 410, y: 345, name: 'Gold Coast', icon: '🌴', open: () => false },
+      congo: { x: 490, y: 385, name: 'Congo River', icon: '🛶', open: () => false },
       delhi: { x: 665, y: 250, name: 'Delhi, India · 1886', icon: '🕌', big: true, done: () => f('fbDone'), enter: () => G.go('delhi', 'west') },
       tea: { x: 715, y: 205, name: 'Tea Hills', icon: '🍃', open: () => f('rode'), lockText: 'Find a way to travel north-east from Delhi.', enter: teaHills },
-      tokyo: { x: 890, y: 207, name: 'Tokyo', icon: '🗻', open: () => false, lockText: 'Opens in a later slice.' },
-      canton: { x: 805, y: 255, name: 'Canton · unit finale', icon: '🏮', open: () => false, lockText: 'Opens after the three subdivision finales.' }
+      tokyo: { x: 890, y: 207, name: 'Tokyo', icon: '🗻', open: () => false },
+      canton: { x: 805, y: 255, name: 'Canton, China', icon: '🏮', open: () => false }
     },
     links: [['alex', 'manchester'], ['alex', 'goldcoast'], ['alex', 'portsaid'], ['manchester', 'berlin'], ['berlin', 'portsaid'], ['goldcoast', 'congo'],
       ['portsaid', 'delhi'], ['delhi', 'tea'], ['tea', 'tokyo'], ['delhi', 'canton']],
@@ -160,8 +160,7 @@
   };
   function portSaid() {
     G.panel(`<h2>⚓ Port Said, Egypt</h2>
-      <p>This harbor sits at the north end of the <b>Suez Canal</b>, which opened in <b>1869</b>. Ships from Britain no longer had to sail all the way around Africa to reach India. The trip got weeks shorter, and Britain guarded the canal closely as its road to India.</p>
-      <p class="muted">In the full game this harbor is the warp that links Europe, Africa and Asia.</p>`);
+      <p>This harbor sits at the north end of the <b>Suez Canal</b>, which opened in <b>1869</b>. Ships from Britain no longer had to sail all the way around Africa to reach India. The trip got weeks shorter, and Britain guarded the canal closely as its road to India.</p>`);
     G.note('The Suez Canal (1869) made the trip from Britain to India weeks shorter.');
   }
   function teaHills() { G.go('tea'); }

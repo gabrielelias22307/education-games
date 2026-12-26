@@ -325,9 +325,14 @@
   "منچستر در اروپا منتظر است."
  ],
  [
-  "Berlin and the Tea Hills are open. More places open in later slices.",
-  "Berlín y las Colinas del té están abiertos. Más lugares se abrirán en próximas partes.",
-  "برلین و تپه‌های چای باز هستند. جاهای بیشتر در بخش‌های بعدی باز می‌شوند."
+  "Berlin and the Tea Hills are open.",
+  "Berlín y las Colinas del té están abiertos.",
+  "برلین و تپه‌های چای باز هستند."
+ ],
+ [
+  "You finished every place! You can visit any place again.",
+  "¡Terminaste todos los lugares! Puedes visitar cualquier lugar otra vez.",
+  "همهٔ جاها را تمام کردی! می‌توانی دوباره به هر جا بروی."
  ],
  [
   "In 1842 there was no single Germany, only many German states. Railways and industry helped tie them together.",
@@ -1413,11 +1418,6 @@
   "In 1842 there is no country called Germany yet, only dozens of German states. Railways, factories and a shared language would help pull them together.",
   "En 1842 todavía no existe un país llamado Alemania, solo decenas de estados alemanes. Los ferrocarriles, las fábricas y una lengua común ayudarían a unirlos.",
   "در سال ۱۸۴۲ هنوز کشوری به نام آلمان وجود ندارد، فقط ده‌ها ایالت آلمانی است. خط آهن، فابریکه‌ها و یک زبان مشترک به یکجا شدن آن‌ها کمک می‌کرد."
- ],
- [
-  "Berlin is the next slice: Unit 4.2, Nationalism and the unification of Germany.",
-  "Berlín es la siguiente parte: Unidad 4.2, el nacionalismo y la unificación de Alemania.",
-  "برلین بخش بعدی است: واحد ۴.۲، ملی‌گرایی و یکجا شدن آلمان."
  ],
  [
   "<h3>Rewards</h3><p>📄 <b>Journal page:</b> The Industrial Revolution in Britain<br>📜 <b>Item:</b> Locomotive drawing (word: <b>locomotive</b>). It opens the road to Berlin on the world map.<br>🌱 A new sprout grows in the terrarium back home.</p>",
