@@ -249,7 +249,9 @@
     if (ph < .05 && !mill._hiss) { mill._hiss = 1; G.sfx('hiss'); } else if (ph > .05) mill._hiss = 0;
     if (ph > 1.1 && ph < 1.15 && !mill._steam) { mill._steam = 1; G.sfx('steam'); } else if (ph > 1.2) mill._steam = 0;
     if (ph > 1.1 && ph < 2.1 && D.x > VENT[0] && D.x < VENT[1]) {
-      G.hurt(1); const back = D.x < (VENT[0] + VENT[1]) / 2; D.x = back ? VENT[0] - 25 : VENT[1] + 25; D.tx = null;
+      // the steam pushes Davis on the way he is already walking, so it never throws him back or cancels his walk
+      G.hurt(1); D.x = D.face < 0 ? VENT[0] - 8 : VENT[1] + 8;
+      if (D.tx != null && (D.tx - D.x) * D.face < 0) D.tx = D.x;
       if (!ventTold) { ventTold = true; G.toast('Steam! Watch the pipe: wait for the blast to stop, then run past.', 5000); }
     }
   };

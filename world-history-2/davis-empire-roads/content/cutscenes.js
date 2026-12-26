@@ -50,7 +50,8 @@
       { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed', fg:'cs-arrive-'+p+'-2-fg.png', air:{manchester:'rain',delhi:'dust',tea:'mist',goldcoast:'mist',congo:'smoke',berlin:'none'}[p], ambience:p==='tea'?'teahills':p }
     ] };
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
-      { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
+      // places without their own homecoming picture yet share cs-return.png
+      { img: G.PLAY_ASSETS && G.PLAY_ASSETS['cs-return-' + p + '.png'] ? 'cs-return-' + p + '.png' : 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
       { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 }
     ] };
   });
@@ -109,13 +110,13 @@
   const hub = G.scenes.hub && G.scenes.hub.def;
   if (hub) {
     const over = hub.drawOver;
-    const spots = { manchester: [-15, -30], delhi: [13, -32], tea: [-6, -40], goldcoast: [8, -24], congo: [-11, -21], berlin: [1, -18] };
+    const spots = { manchester: [-9, -13], delhi: [9, -14], tea: [0, -21], goldcoast: [4, -10], congo: [-8, -21], berlin: [8, -21] } /* inside the round jar */;
     hub.drawOver = (c, t) => {
       if (over) over(c, t);
       const n = hub.npcs.find(n => n.id === 'terr'); if (!n) return;
       G.CS_PLANTS.forEach(p => {
         const im = G.img('terr-plant-' + p + '.png'); if (!im || !G.S.f[G.PLACES[p].done]) return;
-        const [dx, dy] = spots[p]; c.drawImage(im, n.px + dx - 9, n.py + dy - 9, 18, 18);
+        const [dx, dy] = spots[p]; c.drawImage(im, n.px + dx - 6, n.py + dy - 6, 12, 12);
       });
     };
   }

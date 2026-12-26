@@ -83,6 +83,8 @@
 
   G.ITEMS.elias_pizza = { name: 'Pizza slice', icon: '🍕', img: 'item-elias_pizza.png', food: 2, look: 'A slice of pizza from Mr. Elias. It is still hot.', eat: 'Davis eats the pizza. It is very good.' };
 
+  if (G.CUTSCENES) G.CUTSCENES['elias-party'] = { title: ME, sound: 'right', shots: [{ img: 'cs-elias-party.png', cap: HAIR[2][1], pan: 'in', hold: 7 }] };
+
   const found = id => f('elias_' + id), count = () => IDS.filter(found).length;
   G.eliasFound = count;
   const hair = () => f('eliasHair');
@@ -134,7 +136,10 @@
     }
     function finale() {
       G.S.f.eliasHair = 1; dress(); paint(); drops(man.px, man.py - 70);
-      say(HAIR.concat([BYE]), () => { G.give('elias_pizza', true); finish(); });
+      const pizza = () => say([BYE], () => { G.give('elias_pizza', true); finish(); });
+      // the pizza picture speaks his last line; without cut-scenes he says it in the talk box
+      if (G.csEnabled && G.csEnabled() && G.img('cs-elias-party.png')) say(HAIR.slice(0, 2), () => G.cutscene('elias-party', pizza));
+      else say(HAIR, pizza);
     }
     function finish() {
       G.S.f.eliasMet = 1; G.S.f['elias_' + id] = 1; G.save(); busy = false;

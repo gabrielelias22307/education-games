@@ -1,5 +1,7 @@
 /* Davis Unit 4 · pictures ChatGPT made on 2026-12-25, cut and connected by Claude on 2026-12-26.
    Eight neighbours, their treasures and food (drawn by content/places-fun.js), and 12 talk-box portraits.
+   Second set (pictures 17 to 26 and 28 to 30, added 2026-12-26): Berlin's treasures and roll, Mr. Elias's pizza, one coin per place
+   (drawn by engine/fun.js), the hornbill, the round terrarium, and a homecoming picture per place (content/cutscenes.js).
    Loads BEFORE content/places-fun.js, which reads the picture paths below. The full-size pictures are in assets/. */
 (function () {
   const G = window.G;
@@ -8,4 +10,29 @@
   const FACES = {"Kamala": "face-kamala.png", "Ram": "face-ram.png", "Pema": "face-pema.png", "Mrs. Tamang": "face-tamang.png", "Kwame": "face-kwame.png", "Auntie Efua": "face-efua.png", "Mr. Mbemba": "face-mbemba.png", "Mama Nzuzi": "face-nzuzi.png", "Mrs. Ellis": "face-ellis.png", "Peddler": "face-peddler.png", "Chartist marcher": "face-chartist.png", "Pickpocket": "face-pickpocket.png"};
   Object.assign(G.FACES, FACES);
   Object.values(FACES).forEach(n => { const im = new Image(); im.slot = n; im.onload = () => { G.imgs[n] = im; }; im.src = G.PLAY_ASSETS[n]; });
+  // second set
+  Object.assign(G.ASSET_BOUNDS, {"art-b_flag.png":{"width":128,"height":128,"trim":{"x":10,"y":4,"w":108,"h":120}},"art-b_grimm.png":{"width":128,"height":128,"trim":{"x":16,"y":4,"w":96,"h":120}},"art-b_ticket.png":{"width":128,"height":128,"trim":{"x":4,"y":23,"w":119,"h":82}},"art-b_rivet.png":{"width":128,"height":128,"trim":{"x":10,"y":4,"w":108,"h":120}},"art-b_stamp.png":{"width":128,"height":128,"trim":{"x":4,"y":5,"w":119,"h":117}},"item-berlin_roll.png":{"width":128,"height":128,"trim":{"x":4,"y":10,"w":119,"h":108}},"coin-manchester.png":{"width":128,"height":128,"trim":{"x":5,"y":4,"w":118,"h":120}},"coin-delhi.png":{"width":128,"height":128,"trim":{"x":5,"y":4,"w":118,"h":120}},"coin-berlin.png":{"width":128,"height":128,"trim":{"x":5,"y":4,"w":118,"h":120}},"coin-goldcoast.png":{"width":128,"height":128,"trim":{"x":5,"y":4,"w":118,"h":119}},"coin-congo.png":{"width":128,"height":128,"trim":{"x":5,"y":4,"w":117,"h":119}},"item-elias_pizza.png":{"width":128,"height":128,"trim":{"x":5,"y":6,"w":118,"h":115}},"spr-terrarium.png":{"width":192,"height":192,"trim":{"x":19,"y":10,"w":153,"h":182}}});
+  Object.assign(G.PLAY_ASSETS, {"art-b_flag.png":"assets/play/art-b_flag.png","art-b_grimm.png":"assets/play/art-b_grimm.png","art-b_ticket.png":"assets/play/art-b_ticket.png","art-b_rivet.png":"assets/play/art-b_rivet.png","art-b_stamp.png":"assets/play/art-b_stamp.png","item-berlin_roll.png":"assets/play/item-berlin_roll.png","coin-manchester.png":"assets/play/coin-manchester.png","coin-delhi.png":"assets/play/coin-delhi.png","coin-berlin.png":"assets/play/coin-berlin.png","coin-goldcoast.png":"assets/play/coin-goldcoast.png","coin-congo.png":"assets/play/coin-congo.png","item-elias_pizza.png":"assets/play/item-elias_pizza.png","coin-tea.png":"assets/play/coin-delhi.png","spr-hornbill-frames.png":"assets/play/spr-hornbill-frames.png","cs-return-delhi.png":"assets/play/cs-return-delhi.webp","cs-return-tea.png":"assets/play/cs-return-tea.webp","cs-return-goldcoast.png":"assets/play/cs-return-goldcoast.webp"});
+  ['b_flag', 'b_grimm', 'b_ticket', 'b_rivet', 'b_stamp'].map(id => 'art-' + id + '.png')
+    .concat(['item-berlin_roll.png', 'item-elias_pizza.png'], ['manchester', 'delhi', 'tea', 'goldcoast', 'congo', 'berlin'].map(p => 'coin-' + p + '.png'))
+    .forEach(n => { const im = new Image(); im.slot = n; im.onload = () => { G.imgs[n] = im; if (n.startsWith('coin-') && G.drawHud) G.drawHud(); }; im.src = G.PLAY_ASSETS[n]; });
+  // third set (pictures 31 to 37): two homecomings, the pizza party (content/elias.js), world map icons (engine/worldmap.js),
+  // five redrawn portraits (same file names as before) and six feelings for Davis
+  Object.assign(G.PLAY_ASSETS, {"cs-return-congo.png":"assets/play/cs-return-congo.webp","cs-return-berlin.png":"assets/play/cs-return-berlin.webp","cs-elias-party.png":"assets/play/cs-elias-party.webp","node-alex.png":"assets/play/node-alex.png","node-manchester.png":"assets/play/node-manchester.png","node-berlin.png":"assets/play/node-berlin.png","node-portsaid.png":"assets/play/node-portsaid.png","node-goldcoast.png":"assets/play/node-goldcoast.png","node-congo.png":"assets/play/node-congo.png","node-delhi.png":"assets/play/node-delhi.png","node-tea.png":"assets/play/node-tea.png","node-tokyo.png":"assets/play/node-tokyo.png","node-canton.png":"assets/play/node-canton.png","node-locked.png":"assets/play/node-locked.png","face-davis-laugh.png":"assets/play/face-davis-laugh.webp","face-davis-surprised.png":"assets/play/face-davis-surprised.webp","face-davis-worried.png":"assets/play/face-davis-worried.webp","face-davis-sad.png":"assets/play/face-davis-sad.webp","face-davis-thinking.png":"assets/play/face-davis-thinking.webp","face-davis-brave.png":"assets/play/face-davis-brave.webp"});
+  // how Davis's line starts -> the face he makes; every other line keeps his usual face
+  const FEEL = {
+    laugh: ['The painting can talk!', 'You are talking now.', 'Mr. Elias, your hair is green.', 'I found all six paintings!'],
+    surprised: ['Whoa. Horse carts', 'Mr. Elias? You are here, too?', 'This man looks like Mr. Elias', 'How can it be cheaper?', 'Flags on every window', 'He grabbed the snack', 'Here we go again.'],
+    worried: ['Are you okay?', 'Okay… I need to be more careful', 'Too hot to get close', 'I’m… visiting. Is everything OK?', 'Coal smoke, rain', 'Do you think Parliament will listen?'],
+    sad: ['In a mill town, a fine could mean', 'I never asked her about that', 'The railway connects the garden', 'Grandma’s family is from Zimbabwe'],
+    thinking: ['Where does all this cotton', 'Where is your hat', 'Who is teaching your class', 'So the states were tied', 'Twenty-nine years after Manchester', 'That item does not help here', 'I should ask Raman', 'No, I’m from… far away', 'One engine, a thousand spindles'],
+    brave: ['The terrarium said Delhi', 'The terrarium said Manchester', 'I should meet the people who work here', 'I just need to bring something', 'Also, I have a dinner pail']
+  };
+  G.faceFor = (who, text) => {
+    const k = who === 'Davis' && typeof text === 'string' && Object.keys(FEEL).find(k => FEEL[k].some(s => text.startsWith(s)));
+    return k && G.img('face-davis-' + k + '.png') ? 'face-davis-' + k + '.png' : G.FACES[who];
+  };
+  Object.keys(FEEL).map(k => 'face-davis-' + k + '.png')
+    .concat(['alex', 'manchester', 'berlin', 'portsaid', 'goldcoast', 'congo', 'delhi', 'tea', 'tokyo', 'canton', 'locked'].map(n => 'node-' + n + '.png'))
+    .forEach(n => { const im = new Image(); im.slot = n; im.onload = () => { G.imgs[n] = im; }; im.src = G.PLAY_ASSETS[n]; });
 })();

@@ -45,16 +45,53 @@
   function leave() {
     if (G.csOpen && G.csOpen()) return;
     const ex = exitOf(); if (!ex || !ex.act) return;
-    if (G.flashbackId && /^england-/.test(G.flashbackId() || '')) G.flashbackLeave();
+    G.finishTalk();
+    if (G.flashbackId && G.flashbackId()) leaveStory();
     G.closePanel(); G.hideTag && G.hideTag();
-    ex.act();
+    if (isSide()) ex.act();
   }
-  leaveBtn.onclick = e => { e.stopPropagation(); leave(); };
-  lessonBtn.onclick = e => { e.stopPropagation(); leave(); };
+  leaveBtn.onclick = e => { e.stopPropagation(); leaveBtn.blur(); leave(); };
+  lessonBtn.onclick = e => { e.stopPropagation(); lessonBtn.blur(); if (isSide()) leave(); else leaveStory(); }; // blur: the next Enter must go on with a story, not press Leave again
+  lessonBtn.style.left = 'auto'; lessonBtn.style.right = '10px'; lessonBtn.style.top = '44px'; // clear of the language buttons
+
+  /* ---------- Leave a storyteller's flashback too (Gabriel, 26 Dec): the story waits where it stopped.
+     Talk to the storyteller again to go on. S.fbPaused = { scene, who } while a story is waiting. ---------- */
+  const PEND = { delhi: ['flashbackPending', 'Sushila'], manchester: ['manFbPending', 'Martha'], teahills: ['teaFbPending', 'Mira'],
+    goldcoast: ['gcFbPending', 'Nana Ama'], congo: ['congoFbPending', 'Mama Nsimba'], berlin: ['berlinFbPending', 'Frau Lindner'] };
+  const lang = (en, i) => ((window.DAVIS_TEXT || {})[en] || {})[i] || en;
+  const waitText = who => 'Talk to ' + who + ' to finish the story.';
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  Object.values(PEND).forEach(([, who]) => { const en = waitText(who); window.DAVIS_TEXT[en] = { en, es: 'Habla con ' + lang(who, 'es') + ' para terminar la historia.', fa: 'برای تمام کردن داستان با ' + lang(who, 'fa') + ' گپ بزن.' }; });
+  const waiting = name => PEND[name] && G.S.fbPaused === name && G.S.f[PEND[name][0]];
+  function leaveStory() {
+    const id = G.flashbackId && G.flashbackId(); if (!id) return;
+    if (/^england-/.test(id) || !PEND[G.sceneName]) { G.flashbackLeave(); return; }
+    const progress = G.S.fbProgress; G.flashbackLeave();
+    G.S.fbProgress = progress; G.S.fbPaused = G.sceneName; G.save();
+    G.setGoal(G.scene.def.goal ? G.scene.def.goal() : '');
+  }
+  Object.keys(PEND).forEach(name => {
+    const [flag, who] = PEND[name], def = G.scenes[name] && G.scenes[name].def; if (!def) return;
+    const enter = def.onEnter, goal = def.goal, teller = def.npcs.find(n => n.name === who);
+    def.goal = function () { return waiting(name) ? waitText(who) : goal ? goal.apply(this, arguments) : ''; };
+    def.onEnter = function () { // a waiting story does not start again by itself
+      const wait = waiting(name), was = G.S.f[flag]; if (wait) G.S.f[flag] = 0;
+      try { if (enter) return enter.apply(this, arguments); } finally { if (wait) { G.S.f[flag] = was; G.save(); } }
+    };
+    if (!teller) return;
+    const talk = teller.talk, use = teller.use, mark = teller.mark;
+    const resume = () => { delete G.S.fbPaused; G.save(); G.setGoal(goal ? goal() : ''); enter.call(def); };
+    teller.talk = function () { return waiting(name) ? resume() : talk.apply(this, arguments); };
+    if (use) teller.use = function () { if (waiting(name)) { resume(); return true; } return use.apply(this, arguments); };
+    teller.mark = function () { return waiting(name) ? true : mark ? mark.apply(this, arguments) : false; };
+  });
+  const flashback = G.flashback;
+  if (flashback) G.flashback = function () { delete G.S.fbPaused; return flashback.apply(this, arguments); };
   setInterval(() => {
     leaveBtn.style.display = exitOf() ? '' : 'none';
-    lessonBtn.classList.toggle('hidden', !(G.flashbackId && /^england-/.test(G.flashbackId() || '') && exitOf()));
-    if (G.tr && !leaveBtn.dataset.tr) { leaveBtn.dataset.tr = 1; leaveBtn.lastChild.textContent = G.tr('Leave'); leaveBtn.title = G.tr('Leave this place'); lessonBtn.textContent = '⬅ ' + G.tr('Leave the room'); }
+    lessonBtn.classList.toggle('hidden', !(G.flashbackId && G.flashbackId() && !$('fbend'))); // not on the last card, which gives the reward
+    if (G.tr && !leaveBtn.dataset.tr) { leaveBtn.dataset.tr = 1; leaveBtn.lastChild.textContent = G.tr('Leave'); leaveBtn.title = G.tr('Leave this place'); }
+    const label = '⬅ ' + G.tr(isSide() ? 'Leave the room' : 'Leave'); if (lessonBtn.textContent !== label) lessonBtn.textContent = label;
   }, 250);
 
   /* ---------- Map: warp out of any place to the world map and choose where to go next (Gabriel, 21 Dec) ---------- */
@@ -69,12 +106,13 @@
   G.warpToMap = function () {
     if (G.csOpen && G.csOpen()) return;
     const p = placeOfScene(G.sceneName);
-    if (G.flashbackId && G.flashbackId() && /^england-/.test(G.flashbackId())) G.flashbackLeave();
+    G.finishTalk(); // the map works at any time, also while someone is talking
+    if (G.flashbackId && G.flashbackId()) leaveStory();
     G.closePanel(); G.hideTag && G.hideTag();
     G.S.node = p ? G.PLACES[p].node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
     G.go('world');
   };
-  mapBtn.onclick = e => { e.stopPropagation(); if (!G.busy() || (G.flashbackId && /^england-/.test(G.flashbackId() || ''))) G.warpToMap(); };
+  mapBtn.onclick = e => { e.stopPropagation(); mapBtn.blur(); G.warpToMap(); };
   setInterval(() => {
     mapBtn.style.display = canWarp() ? '' : 'none';
     if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('Map'); mapBtn.title = G.tr('Warp to the world map'); }

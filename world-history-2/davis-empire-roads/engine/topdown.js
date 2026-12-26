@@ -308,7 +308,7 @@
         G.slotLabel(c, art, 480, 524);
       },
       // for tests and scripted scenes
-      get davis() { return D; }, get foes() { return foes; }, place(x, y, dir) { D.x = x; D.y = y; if (dir) D.dir = dir; updateCamera(); },
+      get davis() { return D; }, get camera() { return cam; }, get walking() { return !!target; }, get foes() { return foes; }, place(x, y, dir) { D.x = x; D.y = y; if (dir) D.dir = dir; updateCamera(); },
       respawn() {
         const p=def.spawns.west || def.spawns.start;
         D.x=p[0]; D.y=p[1]; D.dir=p[2] || 'down'; D.kx=D.ky=0; D.slow=D.swing=0; D.inv=1.6;
@@ -335,7 +335,7 @@
         c.fillText('↪',n.px,n.py-13); c.restore(); return;
       }
       G.idleSprite(c, n.spr, n.px, n.py, n.sw || G.npcH(n, def) * 40 / 56, G.npcH(n, def), n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
-      if (n.mark && n.mark()) {
+      if (n.mark && !G.titleLive && n.mark()) {
         const pose = G.npcPose(n.spr,n.px,n.py,G.npcH(n, def),false);
         const px=n.px+(pose ? pose.offsetX : 0), py=n.py+(pose ? pose.offsetY : 0);
         const y = py - (G.npcH(n, def)) - 14 + Math.sin(G.t * 4) * 3;

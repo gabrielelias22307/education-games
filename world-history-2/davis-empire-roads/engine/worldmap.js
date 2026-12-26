@@ -124,16 +124,25 @@
       // dots
       for (const id in W.nodes) {
         const n = W.nodes[id], on = open(id), here = id === at;
-        const r = n.big ? 18 : 15;
+        const r = n.big ? 18 : 15, pic = G.img('node-' + (on ? id : 'locked') + '.png');
         c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(n.x, n.y + 6, r, r * .5, 0, 0, 7); c.fill();
+        if (pic) { // painted icon on a cream badge: red rim = open, gold = finished, gray = locked
+          const R = n.big ? 24 : 21, s = on ? R * 1.75 : R * 1.25;
+          c.fillStyle = on ? '#fff6dc' : '#b9b2a4'; c.beginPath(); c.arc(n.x, n.y, R, 0, 7); c.fill();
+          c.strokeStyle = '#3a2412'; c.lineWidth = 6; c.stroke();
+          c.strokeStyle = on ? (n.done && n.done() ? '#ffc928' : '#e8503a') : '#8d8577'; c.lineWidth = 3.5; c.stroke();
+          c.drawImage(pic, n.x - s / 2, n.y - s / 2, s, s);
+        } else {
         c.fillStyle = on ? (n.done && n.done() ? '#f3c34a' : '#e8503a') : '#8d8577';
         G.rr(c, n.x - r, n.y - r, r * 2, r * 2, 6); c.fill();
         c.strokeStyle = on ? '#fff3c4' : '#5d574d'; c.lineWidth = 3; c.stroke();
         c.font = '17px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(on ? n.icon : '🔒', n.x, n.y + 1);
+        }
+        c.textAlign = 'center'; c.textBaseline = 'middle';
         if (here || hover === id || n.big) {
           c.font = 'bold 13px Georgia'; c.lineWidth = 4; c.strokeStyle = 'rgba(30,20,10,.85)'; c.fillStyle = '#fff8e6';
-          c.strokeText(n.name, n.x, n.y + r + 13); c.fillText(n.name, n.x, n.y + r + 13);
+          c.strokeText(n.name, n.x, n.y + r + 20); c.fillText(n.name, n.x, n.y + r + 20);
         }
       }
       // Davis

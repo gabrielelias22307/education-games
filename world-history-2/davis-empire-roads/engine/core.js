@@ -53,8 +53,18 @@
     pos: {}, music: true, fbBest: null });
   G.S = fresh();
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) G.S = Object.assign(fresh(), s); } catch (e) { }
-  G.save = function () { try { localStorage.setItem(KEY, JSON.stringify(G.S)); } catch (e) { } };
-  G.reset = function () { localStorage.removeItem(KEY); location.reload(); };
+  // Start over: once the save is wiped, nothing may write the old game back. The page saves Davis's position as it closes
+  // (accessibility.js checkpoint), and that used to undo the reset (Gabriel, 2026-12-26). Language, text size and touch buttons stay.
+  let wiped = false;
+  G.save = function () { if (wiped) return; try { localStorage.setItem(KEY, JSON.stringify(G.S)); } catch (e) { } };
+  G.reset = function () {
+    const keep = {}; ['lang', 'largeText', 'touch'].forEach(k => { if (G.S[k] != null) keep[k] = G.S[k]; });
+    wiped = true;
+    try { localStorage.removeItem(KEY); localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) { }
+    location.reload();
+  };
+  // the same game open in another tab must not save its old copy over the fresh start
+  addEventListener('storage', e => { if (e.key === KEY && e.newValue === null) { wiped = true; location.reload(); } });
 
   /* ---------- items and words (items are the era's vocabulary words and technology) ---------- */
   G.ITEMS = {}; // filled by content
@@ -98,9 +108,9 @@
   G.talking = () => !!talkQ || !!talkChoices;
   G.busy = () => G.talking() || !$('panel').classList.contains('hidden') || !$('flash').classList.contains('hidden') || !$('title').classList.contains('hidden') || !!G.cut;
   G.FACES = {}; // who -> function(canvas) or image slot name; filled by art.js/content
-  function face(who) {
+  function face(who, text) {
     const box = $('talkface'); box.innerHTML = ''; box.style.backgroundImage = '';
-    const f = G.FACES[who];
+    const f = G.faceFor ? G.faceFor(who, text) : G.FACES[who]; // Davis has a face for some feelings (content/new-art.js)
     if (!f) { box.style.display = 'none'; return; }
     box.style.display = '';
     if (typeof f === 'string' && G.img(f)) { box.style.backgroundImage = `url("${G.img(f).src}")`; return; }
@@ -114,7 +124,7 @@
     $('talkname').textContent = l.who || '';
     $('talktext').innerHTML = G.tr(l.text);
     $('talkchoices').innerHTML = ''; $('talkmore').style.display = '';
-    face(l.who);
+    face(l.who, l.text);
     G.sfx('talk');
   }
   // lines: [{who, text}] ; done: called after the last one
@@ -131,6 +141,10 @@
     talkQ = null; $('talk').classList.add('hidden');
     const d = talkDone; talkDone = null; if (d) d();
   };
+  // Leaving in the middle of a conversation: skip to its end, so an item or a flag given by the last line is never lost.
+  G.finishTalk = function () { for (let i = 0; talkQ && i < 60; i++) G.next(); };
+  // Escape closes a question without answering it
+  G.cancelChoice = function () { if (!talkChoices) return; talkChoices = null; $('talk').classList.add('hidden'); };
   // a question with buttons: opts [{text, fn}]
   G.choose = function (who, text, opts) {
     talkQ = null; talkChoices = opts;
@@ -223,6 +237,11 @@
     const [x, y] = stagePoint(e);
     if (G.scene && G.scene.click) G.scene.click(x, y);
   });
+  // Touch: a tap on the scene can open a talk box under the finger, and the browser then sends the end of that same tap to
+  // the box. That answered questions and skipped lines by accident, so a press that began on the scene never clicks a button.
+  let pressedOn = null;
+  addEventListener('pointerdown', e => { pressedOn = e.target; }, true);
+  addEventListener('click', e => { if (e.detail && pressedOn === cv && e.target !== cv) { e.stopPropagation(); e.preventDefault(); } }, true);
   cv.addEventListener('mousemove', e => {
     const [x, y] = stagePoint(e); G.mouse = [x, y];
     if (G.scene && G.scene.move && !G.busy()) G.scene.move(x, y); else G.hideTag();
@@ -251,6 +270,7 @@
     if (e.target.closest('button') && e.target.offsetParent !== null && (k === 'Enter' || k === ' ')) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
     if (G.talking()) {
+      if (talkChoices && k === 'Escape') return G.cancelChoice();
       if (talkChoices && /^[1-9]$/.test(k)) { const o = talkChoices[+k - 1]; if (o) { talkChoices = null; $('talk').classList.add('hidden'); o.fn(); } return; }
       if (k === 'Enter' || k === ' ' || k === 'e') G.next();
       return;

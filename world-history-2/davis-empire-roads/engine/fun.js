@@ -215,8 +215,9 @@
     hearts.innerHTML = S.storyMode ? h + '<span class="story">∞</span>' : h;
     hearts.setAttribute('aria-label', `Hearts: ${S.hp / 2} of ${S.maxHp / 2}`);
     hearts.style.display = G.sceneName === 'world' || G.sceneName === 'hub' ? 'none' : '';
-    $('hudCoins').innerHTML = hudIcon('hud-coin.png','🪙') + ' ' + S.coins;
-    const p = placeOf(G.sceneName), arts = (G.FUN[p] || {}).arts;
+    const p = placeOf(G.sceneName), coin = 'coin-' + p + '.png'; // each place has its own coin picture
+    $('hudCoins').innerHTML = hudIcon(G.img(coin) ? coin : 'hud-coin.png','🪙') + ' ' + S.coins;
+    const arts = (G.FUN[p] || {}).arts;
     $('hudArts').innerHTML = arts ? `${hudIcon('hud-artifact.png','🏺')} ${arts.filter(a => S.arts.includes(a.id)).length}/${arts.length}` : '';
     hud.classList.toggle('low', S.hp <= 2 && !S.storyMode);
     $('bSwing').style.display = G.scene && G.scene.foes ? '' : 'none'; // nothing to swing at in the side scenes
@@ -317,7 +318,11 @@
     c.save(); c.translate(k.x, k.y - 10 + bob);
     c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 12 - bob, 8, 3, 0, 0, 7); c.fill();
     if (k.kind === 'coin') {
-      const w = Math.abs(Math.cos(t * 3 + k.x)) * 8 + 2;
+      const w = Math.abs(Math.cos(t * 3 + k.x)) * 8 + 2, im = G.img('coin-' + placeOf(k.scene) + '.png');
+      if (im) { // a gold rim keeps copper coins easy to see on brown streets
+        c.fillStyle = '#ffd96a'; c.beginPath(); c.ellipse(0, 0, w * 1.15 + 1.5, 13, 0, 0, 7); c.fill();
+        c.drawImage(im, -w * 1.2, -12, w * 2.4, 24); c.restore(); return;
+      }
       c.fillStyle = '#d99a2b'; c.beginPath(); c.ellipse(0, 0, w, 9, 0, 0, 7); c.fill();
       c.fillStyle = '#ffd96a'; c.beginPath(); c.ellipse(0, 0, Math.max(1, w - 2.5), 6.5, 0, 0, 7); c.fill();
     } else {
@@ -387,7 +392,7 @@
     for (const p in PLACES) {
       const n = G.WORLD.nodes[PLACES[p].node]; if (!n || (n.open && !n.open())) continue;
       const st = G.stars(p), w = st.length * 16;
-      st.forEach((on, i) => { star(c, n.x - w / 2 + 8 + i * 16, n.y - (n.big ? 28 : 25), 7.5, on); });
+      st.forEach((on, i) => { star(c, n.x - w / 2 + 8 + i * 16, n.y - (n.big ? 32 : 29), 7.5, on); });
     }
   };
   function star(c, x, y, r, on) {

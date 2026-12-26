@@ -128,7 +128,8 @@
     G.choose('Davis', 'Which route explains how this tea becomes an export?', [
       { text: 'Send the fresh leaves straight onto an ocean ship.', fn: () => G.say([{ who: 'Raman', text: 'Fresh leaves must be processed first. Think about the shed, the railway, and the port.' }]) },
       { text: 'Process and pack it, then send it by train to a port for overseas sale.', fn: finish },
-      { text: 'Keep the entire crop only for the grower’s household.', fn: () => G.say([{ who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' }]) }
+      { text: 'Keep the entire crop only for the grower’s household.', fn: () => G.say([{ who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' }]) },
+      { text: 'Not now', fn() { } }
     ]); return true;
   }
   G.scenes.tea = G.makeSide({

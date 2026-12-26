@@ -16,7 +16,7 @@
     // Davis is 16: draw him about 90% of a grown-up's height, close to the street maps (Gabriel, 2026-12-23; was .87)
     if (!def._kidSized) { def._kidSized = true; def.davisH = Math.round(def.davisH * .96); }
     const totalW = def.panels.length * def.panelW;
-    let D, cam = 0, pending = null, hoverHs = null, quiet = false;
+    let D, cam = 0, pending = null, hoverHs = null, quiet = false, edge = 0, clicked = false;
     const motion = G.makeMotionTrack(true);
     const regionAt = x => (def.regions || []).find(r => x >= r.from && x < r.to);
     const vis = h => !h.hidden || !h.hidden();
@@ -28,7 +28,17 @@
       || (wy >= def.groundY - FLOOR && !(G.S.sel || G.mode === 'look') ? def.hotspots.filter(vis).find(h => h.id === 'exit' && contains(h,wx,wy)) || null
         : def.hotspots.filter(vis).reverse().find(h => contains(h,wx,wy)));
 
+    const exitHs = () => def.hotspots.find(h => h.id === 'exit' && vis(h));
+    // Davis can always walk out: the exit works with an item in hand, and walking into the left end of the floor leaves too.
+    function goOut() { const h = exitHs(); if (!h || !h.act) return; G.S.sel = null; G.drawInv(); D.tx = null; pending = null; h.act(); }
+    // Where to stand for a hotspot. For a wide thing (an engine, bales, a shelf) any spot in front of it will do,
+    // so Davis uses it from where he is and is not pulled back to the middle.
+    function standAt(h) {
+      if (h.actorBounds || h.w < 200 || h.at < h.x || h.at > h.x + h.w) return h.at;
+      return Math.max(h.x + 40, Math.min(h.x + h.w - 40, D.x));
+    }
     function act(h) {
+      if (h.id === 'exit' && G.mode !== 'look') return goOut();
       if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: typeof h.look === 'function' ? h.look() : h.look }]); return; }
       const sel = G.S.sel;
       const region = regionAt(D.x);
@@ -41,7 +51,7 @@
       if (h.act) h.act(); else G.say([{ who: 'Davis', text: typeof h.look === 'function' ? h.look() : h.look }]);
     }
     function walkTo(x, then) {
-      D.tx = Math.max(def.minX, Math.min(def.maxX, x)); pending = then || null;
+      D.tx = Math.max(def.minX, Math.min(def.maxX, x)); pending = then || null; clicked = true;
       if (!regionAt(D.x)?.quiet && !regionAt(D.tx)?.quiet) motion.target(D.tx, def.groundY);
       if (Math.abs(D.tx - D.x) < 6) { D.tx = null; const p = pending; pending = null; if (p) p(); }
     }
@@ -51,6 +61,9 @@
       enter(arg) {
         D = { y:def.groundY, x: arg === 'right' ? def.maxX - 40 : def.startX, tx: null, face: 1, walk: 0 };
         if (G.S.pos[def.id] && arg !== 'fresh') {D.x=G.S.pos[def.id][0];D.y=Math.max(def.groundY-48,Math.min(def.groundY+14,G.S.pos[def.id][1] || def.groundY));}
+        // coming back in: start a few steps inside, not on the doorstep
+        const ex = exitHs(); if (ex && Math.abs(D.x - ex.at) < 60 && D.x < def.startX) D.x = def.startX;
+        edge = 0; (def.barriers || []).forEach(b => { b._told = false; });
         cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
         quiet = !!regionAt(D.x)?.quiet;
         motion.reset(D.x,def.groundY);
@@ -66,19 +79,23 @@
         if (k.ArrowLeft || k.a) dir = -1; else if (k.ArrowRight || k.d) dir = 1;
         const vertical = k.ArrowUp || k.w ? -1 : k.ArrowDown || k.s ? 1 : 0;
         if(vertical){D.ty=null;D.y=Math.max(def.groundY-48,Math.min(def.groundY+14,D.y+vertical*75*dt));D.walk+=dt;}
-        if (dir) { D.tx = null; pending = null; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * 190 * dt)); D.face = dir; D.walk += dt; }
+        if (dir) { D.tx = null; D.ty = null; pending = null; clicked = false; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * 190 * dt)); D.face = dir; D.walk += dt; }
         else if (D.tx != null) {
           const d = D.tx - D.x, s = 190 * dt;
           D.face = d > 0 ? 1 : -1; D.walk += dt;
           if (Math.abs(d) <= s) { D.x = D.tx; D.tx = null; D.walk = 0; const p = pending; pending = null; if (p) p(); }
           else D.x += Math.sign(d) * s;
         } else if(!vertical) D.walk = 0;
+        // keep walking left at the end of the floor and Davis goes out of the door
+        edge = dir < 0 && D.x <= def.minX ? edge + dt : 0;
+        if (edge > .12 && exitHs()) { edge = 0; goOut(); return; }
         for(const b of (def.barriers || [])) {
           if ((!b.open || !b.open()) && beforeX <= b.at && D.x > b.at) {
-            // stop at the gate; say why only once in a while, so holding the arrow key doesn't keep reopening the same message
+            // stop at the gate and say why: every time for a click, but only once for a held arrow key until Davis steps away
             D.x=b.at;D.tx=null;pending=null;
-            if(!b._told || G.t-b._told>8){b._told=G.t;G.keys={};G.touchKeys={};if(b.onBlock)b.onBlock();}
+            if(!b._told || clicked){b._told=true;clicked=false;G.keys={};G.touchKeys={};if(b.onBlock)b.onBlock();}
           }
+          else if(b._told && D.x < b.at-80) b._told=false;
         }
         const nowQuiet=!!regionAt(D.x)?.quiet;if(nowQuiet!==quiet){quiet=nowQuiet;G.song(quiet?null:def.song);}
         cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
@@ -93,12 +110,12 @@
           const nearby = def.hotspots.filter(vis).filter(h => Math.abs(h.at - D.x) < 90)
             .sort((a,b) => Math.abs(a.at-D.x)-Math.abs(b.at-D.x));
           if (nearby.length === 1) act(nearby[0]);
-          else if (nearby.length > 1) G.choose('Davis', 'What would you like to interact with?', nearby.map(h => ({text:h.name,fn:()=>act(h)})));
+          else if (nearby.length > 1) G.choose('Davis', 'What would you like to interact with?', nearby.map(h => ({text:h.name,fn:()=>act(h)})).concat([{text:'Not now',fn(){}}]));
         }
       },
       click(x, y) {
         const wx = x + cam, h = hsAt(wx, y);
-        if (h) { walkTo(h.at, () => { D.face = (h.x + h.w / 2) >= D.x ? 1 : -1; act(h); }); return; }
+        if (h) { D.ty = null; walkTo(standAt(h), () => { D.face = (h.x + h.w / 2) >= D.x ? 1 : -1; act(h); }); return; }
         if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: def.lookAround }]); return; }
         if (G.S.sel) { G.S.sel = null; G.drawInv(); }
         walkTo(wx); D.ty=Math.max(def.groundY-48,Math.min(def.groundY+14,y));

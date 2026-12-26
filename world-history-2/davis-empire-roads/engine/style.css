@@ -104,12 +104,6 @@ html, body { margin: 0; height: 100%; background: #14110d; overflow: hidden;
 .opts .choice.wrong { background: #ffe0dc; border-color: #b03a2e; }
 .why { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f4ecff; font-size: 15px; }
 
-/* title */
-#title { background: radial-gradient(circle at 50% 40%, #3d6b45, #12261a); color: #fff8e6; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-#title h1 { font-size: 46px; margin: 0; letter-spacing: 1px; text-shadow: 0 3px 0 #0006; }
-#title h2 { font-size: 20px; font-weight: normal; margin: 6px 0 22px; color: #ffe7a8; }
-#title p { max-width: 640px; font-size: 16px; line-height: 1.5; }
-#title .keys { font: 13px system-ui, sans-serif; color: #cfe8d0; margin-top: 14px; }
 
 /* Accessible input and reading */
 #stage { flex-shrink: 0; }
@@ -148,8 +142,6 @@ button:focus-visible, .it:focus-visible { outline: 3px solid #56b5ff; outline-of
 .rtl-text #fbbox > .speaker { right: auto; left: 10px; }
 .rtl-text #fbname { padding-right: 0; padding-left: 100px; }
 .rtl-text #workText { direction: rtl; }
-#title { background-size: cover; background-position: center; }
-#title h1, #title h2, #title p, #title .keys { text-shadow: 0 2px 5px #000; }
 
 #worldNodes { position:absolute; inset:0 0 60px; z-index:2; pointer-events:none; }
 #worldNodes button { position:absolute; width:44px; height:44px; border:0; padding:0; background:transparent; border-radius:9px; pointer-events:auto; cursor:pointer; }
@@ -294,8 +286,6 @@ html, body { background: #131914; }
 /* answered quiz buttons stop looking clickable */
 .opts .choice:disabled { cursor: default; }
 .opts .choice:disabled:not(.right):not(.wrong) { background: #fff; border-color: #d8c4a6; color: #8b7a63; }
-/* Dari title screen reads right to left */
-.rtl-text #title p, .rtl-text #title .keys, .rtl-text #title h1, .rtl-text #title h2 { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
 /* phone held upright: the stage is too small to read */
 #turnDevice { display: none; }
 @media (orientation: portrait) and (max-width: 600px) {
@@ -352,3 +342,30 @@ html, body { background: #131914; }
 #cs .cs-plants {z-index:4;}
 #cs .cs-cap,#cs .cs-skip,#cs .cs-slot {z-index:10;}
 @media(prefers-reduced-motion:reduce){#cs .cs-fg{animation:none!important;}#cs .cs-air{display:none;}}
+
+/* Title screen inside the classroom (engine/start.js): #slide is pinned to the whiteboard and moves with the camera */
+#title { z-index: 9; color: #fff8e6; overflow: hidden; }
+#title:not(.ready) { background: #0d0a18; }
+#title:not(.ready) #slide { visibility: hidden; }
+#slide { position: absolute; left: 0; top: 0; width: 592px; height: 218px; transform-origin: 0 0; padding: 18px 16px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; text-shadow: 0 1px 4px #04141c; }
+#slide h1 { margin: 0; font-size: 40px; line-height: 1.12; letter-spacing: .5px; color: #fff3cf; }
+#slide h2 { margin: 0; font-size: 17px; font-weight: normal; color: #cfe9e6; }
+#slide button { font-family: inherit; color: #fff8e6; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; text-shadow: inherit; }
+#startBtn { font-size: 28px; font-weight: bold; padding: 4px 18px; min-height: 46px; }
+#slide #startBtn { color: #ffd76a; }
+#slide #startBtn:disabled { opacity: .35; cursor: default; }
+#slideMenu { display: flex; gap: 26px; }
+#slideMenu button { font-size: 17px; padding: 4px 6px; min-height: 34px; }
+#slide button:hover:enabled, #slide button:focus-visible { border-bottom-color: #ffd76a; color: #ffe9a8; }
+#loading { position: absolute; left: 20px; bottom: 20px; font: 14px system-ui, sans-serif; color: #cfe9e6; }
+.on-title #stage, .hud-in #stage { background: #14101c; }
+.on-title #languages { left: auto; right: 16px; top: auto; bottom: 16px; }
+.rtl-text #title h1, .rtl-text #title h2, .rtl-text #slide button, .rtl-text #loading { direction: rtl; font-family: Tahoma, Arial, sans-serif; }
+#glassGlow { position: absolute; inset: 0; z-index: 12; pointer-events: none; opacity: 0; background: radial-gradient(circle, #f3ffe9, #9be88f 45%, #2f7d4a); }
+#glassGlow.clear { animation: glassClear .9s ease-out; }
+@keyframes glassClear { from { opacity: 1; } to { opacity: 0; } }
+.hud-in #bar { animation: barIn .6s ease-out 1.3s backwards; }
+.hud-in #topbar, .hud-in #hud, .hud-in #languages { animation: hudIn .6s ease-out 1.3s backwards; }
+@keyframes barIn { from { transform: translateY(100%); } }
+@keyframes hudIn { from { opacity: 0; } }

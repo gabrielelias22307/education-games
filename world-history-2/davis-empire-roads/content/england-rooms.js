@@ -116,7 +116,7 @@
     G.scenes.manchester.def.npcs.push({id:'door-'+r.id,door:true,name:r.name,x:(x-20)/40,y:(y-36)/40,sw:70,sh:100,reach:48,look:r.fact1,talk:()=>enter(r)});
   });
   const directory=t('Visit the mill rooms','Visitar las salas de la fábrica','دیدن اتاق‌های فابریکه');
-  const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')}]));
+  const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')},{text:'Not now',fn(){}}]));
   G.scenes.mill.def.hotspots.push({id:'room-directory',name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
   const prevHint=G.hint,prevGuide=G.guideTarget;
   G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:goal}]):prevHint();

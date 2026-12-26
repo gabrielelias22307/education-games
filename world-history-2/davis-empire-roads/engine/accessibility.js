@@ -143,6 +143,6 @@
     c.strokeText(target.label, px, py - (onscreen ? 65 : 19)); c.fillText(target.label, px, py - (onscreen ? 65 : 19)); c.restore();
   };
   // Save a current walking position on refresh, without saving transient combat state.
-  function checkpoint() { if (G.scene && G.scene.davis) { const d = G.scene.davis; G.S.pos[G.scene.def.id] = d.y == null ? [Math.round(d.x)] : [Math.round(d.x),Math.round(d.y),d.dir]; G.save(); } }
+  function checkpoint() { if (G.scene && !G.titleLive && G.scene.davis) { const d = G.scene.davis; G.S.pos[G.scene.def.id] = d.y == null ? [Math.round(d.x)] : [Math.round(d.x),Math.round(d.y),d.dir]; G.save(); } }
   addEventListener('pagehide', checkpoint); setInterval(checkpoint, 5000);
 })();

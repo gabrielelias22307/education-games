@@ -136,7 +136,8 @@
     G.choose('Paul', 'What really pulled the German states together?', [
       { text: 'All the German people voted to unite in a free election.', fn: () => G.say([{ who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' }]) },
       { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', fn: finish },
-      { text: 'Britain and France asked the German states to unite.', fn: () => G.say([{ who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' }]) }
+      { text: 'Britain and France asked the German states to unite.', fn: () => G.say([{ who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' }]) },
+      { text: 'Not now', fn() { } }
     ]); return true;
   }
   G.scenes.borsig = G.makeSide({

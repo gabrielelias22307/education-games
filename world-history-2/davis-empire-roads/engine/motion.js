@@ -9,7 +9,7 @@
     if(!sceneClocks.has(key))sceneClocks.set(key,{time:0,last:G.t});
     const clock=sceneClocks.get(key),elapsed=Math.max(0,Math.min(.05,G.t-clock.last));clock.last=G.t;
     const quiet=G.scene && G.scene.isQuiet && G.scene.isQuiet();
-    if(G.motionEnabled() && !G.busy() && !quiet)clock.time+=elapsed;
+    if(G.motionEnabled() && (!G.busy() || G.titleLive) && !quiet)clock.time+=elapsed;
     return clock.time;
   };
   G.groundShadow = function (c, x, y, height) {
@@ -64,7 +64,7 @@
     const state = actorStates.get(key), d = G.scene && G.scene.davis;
     const quiet = G.scene && G.scene.isQuiet && G.scene.isQuiet();
     const speaking = G.talking() && G.$('talkname').textContent === G.tr(actor.name);
-    const active = G.motionEnabled() && !quiet && (!G.busy() || speaking);
+    const active = G.motionEnabled() && !quiet && (!G.busy() || speaking || G.titleLive);
     const dx = d ? d.x-x : 0, dy = d && d.y != null ? d.y-y : 0;
     const nearby = d && Math.hypot(dx,dy) < (actor.side ? 135 : 210);
     if (active && nearby && actor.side && !actor.fixedFacing && Math.abs(dx)>height*.25) state.flip = actor.nativeFacingRight ? dx<0 : dx>0;
