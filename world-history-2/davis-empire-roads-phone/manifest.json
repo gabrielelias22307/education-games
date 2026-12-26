@@ -1,0 +1,2 @@
+{ "name": "Davis and the Empire Roads", "short_name": "Davis", "start_url": "index.html", "display": "standalone", "orientation": "any", "background_color": "#14100c", "theme_color": "#1d1610",
+  "icons": [{ "src": "assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

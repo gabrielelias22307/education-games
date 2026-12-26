@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Davis and the Empire Roads · phone</title>
+<meta name="claude:search" content="A phone version of a World History adventure game. The player walks a boy named Davis through painted towns of the 1800s, talks to people, solves small puzzles and answers questions. Played upright with one thumb: drag to walk, tap to talk. English, Spanish and Dari.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body class="on-title">
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="curtain" class="hidden" role="status"><i></i><span>Loading pictures…</span></div>
+
+  <div id="topbar"><div id="place"></div><button type="button" id="goalBtn" aria-label="Show my goal">🎯</button><div id="goal"></div></div>
+
+  <!-- side scenes and the world map: the lower half of an upright phone -->
+  <div id="deck"></div>
+
+  <!-- walking stick (drag anywhere) and the action buttons for whatever is close -->
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="acts"></div>
+  <button type="button" id="bSwing"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 12h16l3 15H5l3-15Z" fill="currentColor" fill-opacity=".13"/><path d="M12 12V9a4 4 0 0 1 8 0v3M7 18h18M14 17h4v5h-4z"/><path class="swing-trail" d="M3 9c-1-4 3-7 7-6M2 12l1-3 3 1"/></svg></span><span>Swing</span></button>
+
+  <div id="tray" class="hidden"><div id="inv"></div></div>
+  <div id="bar">
+    <button type="button" id="bBag" class="bb"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 12h16l3 15H5l3-15Z" fill="currentColor" fill-opacity=".13"/><path d="M12 12V9a4 4 0 0 1 8 0v3M7 18h18M14 17h4v5h-4z"/><path class="swing-trail" d="M3 9c-1-4 3-7 7-6M2 12l1-3 3 1"/></svg></span>Satchel</button>
+    <button type="button" id="bHint" class="bb"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 21c0-4-4-5-4-10a9 9 0 0 1 18 0c0 5-4 6-4 10Z" fill="currentColor" fill-opacity=".15"/><path d="M12 25h8M13 28h6M14 21l-2-8 4 3 4-3-2 8"/><path class="hint-rays" d="M2 10H0M4 3 2 1M30 10h2M28 3l2-2"/></svg></span>Hint</button>
+    <button type="button" id="bNotes" class="bb"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 4h18a2 2 0 0 1 2 2v23H7a3 3 0 0 1-3-3V7a3 3 0 0 1 1-3Z" fill="currentColor" fill-opacity=".12"/><path d="M9 4v21M7 25h18M13 10h8M13 14h8M13 18h5M19 4v7l-2-2-2 2V4"/></svg></span>Journal</button>
+    <button type="button" id="bMenu" class="bb"><span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 1 3h6l1-3 4 2-1 3 3 4 3-1 1 5-3 1-2 5 2 3-4 3-2-2-5 1-1 3-5-1v-3l-4-3-3 1-2-4 3-2v-5l-2-2 3-4 3 1 3-2Z"/><circle cx="16" cy="16" r="4"/></svg></span>Menu</button>
+    <button type="button" id="bLook" hidden></button><button type="button" id="bShow" hidden></button>
+  </div>
+
+  <div id="talk" class="hidden">
+    <div id="talkhead"><div id="talkface"></div><div id="talkname"></div></div>
+    <div id="talkbody"><div id="talktext"></div><div id="talkchoices"></div></div>
+    <button type="button" id="talkmore">Next ▶</button>
+  </div>
+  <div id="tag" class="hidden"></div>
+  <div id="toast" class="hidden" role="status"></div>
+  <div id="flash" class="layer hidden"></div>
+  <div id="panel" class="layer hidden"></div>
+  <div id="title" class="layer"></div>
+</div>
+<script src="game-1.js"></script>
+<script src="game-2.js"></script>
+</body>
+</html>
