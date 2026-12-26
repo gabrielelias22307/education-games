@@ -147,7 +147,7 @@
 
   // ambience beds: looping filtered noise plus little random sounds
   const AMB = { hub: ['room'], world: ['sea'], manchester: ['rain', 'town'], mill: ['mill'], delhi: ['crowd', 'birds'], bazaar: ['crowd'],
-    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'] };
+    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'], portsaid:['waves','wind'] };
   let ambKey = '', ambStop = [], ambLevel = {};
   G.ambBoost = {}; // e.g. G.ambBoost.rain = 2.2 during a downpour
   function bed(buf, ftype, f, q, gain, name, lfo) {

@@ -146,7 +146,7 @@
       alex: { x: 202, y: 198, name: 'Alexandria, VA (home)', icon: '🏠', big: true, enter: () => G.go('hub', 'terr') },
       manchester: { x: 400, y: 135, name: 'Manchester mill', icon: '🏭', open: () => false },
       berlin: { x: 555, y: 135, name: 'Berlin', icon: '🏛️', open: () => false },
-      portsaid: { x: 535, y: 250, name: 'Port Said harbor', icon: '⚓', enter: portSaid },
+      portsaid: { x: 535, y: 250, name: 'Port Said harbor', icon: '⚓' }, // a mini-game: content/portsaid.js,
       goldcoast: { x: 410, y: 345, name: 'Gold Coast', icon: '🌴', open: () => false },
       congo: { x: 490, y: 385, name: 'Congo River', icon: '🛶', open: () => false },
       delhi: { x: 665, y: 250, name: 'Delhi, India · 1886', icon: '🕌', big: true, done: () => f('fbDone'), enter: () => G.go('delhi', 'west') },
@@ -158,11 +158,6 @@
       ['portsaid', 'delhi'], ['delhi', 'tea'], ['tea', 'tokyo'], ['delhi', 'canton']],
     onEnter() { if (!f('seenWorld')) { set('seenWorld'); setTimeout(() => G.toast('Use the arrow keys or click a dot. Press Enter to go in.', 4000), 300); } }
   };
-  function portSaid() {
-    G.panel(`<h2>⚓ Port Said, Egypt</h2>
-      <p>This harbor sits at the north end of the <b>Suez Canal</b>, which opened in <b>1869</b>. Ships from Britain no longer had to sail all the way around Africa to reach India. The trip got weeks shorter, and Britain guarded the canal closely as its road to India.</p>`);
-    G.note('The Suez Canal (1869) made the trip from Britain to India weeks shorter.');
-  }
   function teaHills() { G.go('tea'); }
 
   /* ---------- Alexandria hub: the Earth Science classroom ---------- */
