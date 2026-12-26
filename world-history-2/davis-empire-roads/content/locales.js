@@ -1,5 +1,6 @@
 /* Unit 4 translations. en/es/fa (Dari). Source rows: translations.tsv. */
-window.DAVIS_TEXT = {
+// Object.assign keeps the lines that came before this file (content/england-rooms.js); a plain "= {" would wipe them.
+window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "Roasted chana": {
     "en": "Roasted chana",
     "es": "Chana tostada",
@@ -1490,4 +1491,4 @@ window.DAVIS_TEXT = {
     "es": "Adelante. El señor Singh te dejará pasar con ese billete.",
     "fa": "برو، آقای سینگ با آن تکت اجازه می‌دهد بگذری."
   }
-};
+});
