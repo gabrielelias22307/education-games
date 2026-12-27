@@ -36,7 +36,7 @@
     ['The office of the Congo Free State. King Leopold of Belgium says this land is his, but he never came here.', 'La oficina del Estado Libre del Congo. El rey Leopoldo de Bélgica dice que esta tierra es suya, pero nunca vino aquí.', 'دفتر دولت آزاد کانگو. لئوپولد، پادشاه بلژیک، می‌گوید این سرزمین از اوست، اما هیچ وقت این‌جا نیامد.'],
     ['The company keeps rubber and ivory here. Ships take them to Europe.', 'La compañía guarda aquí caucho y marfil. Los barcos los llevan a Europa.', 'شرکت رابر و عاج را این‌جا نگه می‌دارد. کشتی‌ها آن‌ها را به اروپا می‌برند.'],
     ['The wharf. Workers load rubber onto the steamboat here.', 'El muelle. Aquí los trabajadores cargan caucho en el barco de vapor.', 'بندرگاه. کارگرها این‌جا رابر را در کشتی بخار بار می‌کنند.'],
-    ['🏺 The jar shakes when a hidden treasure is near. Click it for a clue.', '🏺 La vasija tiembla cuando hay un tesoro escondido cerca. Haz clic en ella para ver una pista.', '🏺 وقتی یک گنج پنهان نزدیک باشد، کوزه می‌لرزد. برای راهنمایی روی آن کلیک کن.'],
+    ['🏺 The jar shakes when a hidden treasure is near. Click it or press C for a clue.', '🏺 La vasija tiembla cuando hay un tesoro escondido cerca. Haz clic en ella o pulsa C para ver una pista.', '🏺 وقتی یک گنج پنهان نزدیک باشد، کوزه می‌لرزد. برای راهنمایی روی آن کلیک کن.'],
     ['You found every treasure here!', '¡Encontraste todos los tesoros de aquí!', 'همهٔ گنج‌های این‌جا را پیدا کردی!'],
     ['Good timing!', '¡Buen momento!', 'به‌موقع زدی!'],
     ['Good timing! Swing while you see the yellow ring to win 2 coins.', '¡Buen momento! Golpea cuando veas el anillo amarillo para ganar 2 monedas.', 'به‌موقع زدی! وقتی حلقهٔ زرد را می‌بینی بزن تا ۲ سکه ببری.'],
@@ -57,7 +57,7 @@
     ['You won every star!', '¡Ganaste todas las estrellas!', 'همهٔ ستاره‌ها را بردی!'],
     ['You can go back to any place and win the missing stars.', 'Puedes volver a cualquier lugar y ganar las estrellas que faltan.', 'می‌توانی به هر جا برگردی و ستاره‌های باقی‌مانده را ببری.'],
     ['🎧 You listened well! +1 🪙', '🎧 ¡Escuchaste bien! +1 🪙', '🎧 خوب گوش دادی! +1 🪙'],
-    ['You listened well: ', 'Escuchaste bien: ', 'خوب گوش دادی: '],
+    ['Story parts where you asked every question: ', 'Partes donde hiciste todas las preguntas: ', 'بخش‌هایی که همهٔ سؤال‌ها را پرسیدی: '],
     ['Which word goes with it?', '¿Qué palabra va con esto?', 'کدام کلمه با این می‌آید؟'],
     ['❔ Not found yet: ', '❔ Aún sin encontrar: ', '❔ هنوز پیدا نشده: '],
     ['Interesting guess. You will hear my story soon.', 'Interesante idea. Pronto oirás mi historia.', 'حدس جالبی است. به‌زودی داستان مرا می‌شنوی.'],
@@ -75,6 +75,12 @@
     ['Planter’s bungalow', 'La casa del dueño', 'خانهٔ صاحب مزرعه'],
     ['Workers’ lines', 'Casas de los trabajadores', 'خانه‌های کارگران'],
     ['Forest', 'Bosque', 'جنگل'],
+    ['Catch the thief!', '¡Atrapa al ladrón!', 'دزد را بگیر!'], ['Hurry!', '¡Corre!', 'عجله کن!'],
+    ['That’s right! One coin for the second try.', '¡Correcto! Una moneda por el segundo intento.', 'درست است! یک سکه برای بار دوم.'],
+    ['Go in', 'Entrar', 'داخل شو'],
+    ['⚠️ Watch out! Some animals can hurt you. Click them, or press Space, to swing your bag.', '⚠️ ¡Cuidado! Algunos animales pueden hacerte daño. Haz clic en ellos, o pulsa Espacio, para golpear con tu bolsa.', '⚠️ مراقب باش! بعضی حیوان‌ها آسیب می‌زنند. روی آن‌ها کلیک کن یا Space را بزن تا کیفت را بچرخانی.'],
+    ['Follow the yellow mark on the screen. Click it and Davis goes there.', 'Sigue la marca amarilla en la pantalla. Haz clic en ella y Davis va allí.', 'نشانِ زرد روی صفحه را دنبال کن. رویش کلیک کن و دیویس به آنجا می‌رود.'],
+    ['Click a word with dots to see what it means.', 'Haz clic en una palabra con puntos para ver qué significa.', 'روی یک کلمهٔ نقطه‌دار کلیک کن تا معنایش را ببینی.'],
     ['Place</th>', 'Lugar</th>', 'جا</th>']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();

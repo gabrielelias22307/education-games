@@ -52,17 +52,18 @@
 
   startBtn.onclick = e => { e.stopPropagation(); G.startGame(); };
   $('soundBtn').onclick = e => { e.stopPropagation(); G.wakeAudio(); WW.music.toggle(); soundLabel(); };
-  $('howBtn').onclick = e => {
-    e.stopPropagation();
+  G.howToPlay = () => {
     G.panel(`<h2>How to play</h2><ul>
+      <li><b>Click the yellow ! to go to your next goal.</b></li>
       <li>Click the floor to walk. Arrow keys work too.</li>
       <li>Hold the mouse button and Davis follows the pointer.</li>
       <li>Click a person to talk.</li>
       <li>Click a thing to look at it or use it.</li>
       <li>Click a pest and Davis chases it away. The Space key works too.</li>
-      <li>Click the yellow ! to go to your next goal.</li>
+      <li>Click a word with dots to see what it means.</li>
       <li>Press H for a hint. Press J for your journal.</li></ul>`);
   };
+  $('howBtn').onclick = e => { e.stopPropagation(); G.howToPlay(); };
   if (saved) $('againBtn').onclick = e => {
     e.stopPropagation();
     G.panel('<h2>Start over?</h2><p>This clears everything saved in this browser.</p>', [{ text: 'Yes, start over', fn: G.reset }, { text: 'No', alt: true }]);

@@ -338,7 +338,7 @@
 
 ;
 /* ===== pictures that exist ===== */
-window.G.HAVE = new Set(["art-b_flag.webp","art-b_grimm.webp","art-b_rivet.webp","art-b_stamp.webp","art-b_ticket.webp","art-c_letter.webp","art-c_quota.webp","art-c_rubber.webp","art-c_slate.webp","art-c_stamp.webp","art-d_clothmark.webp","art-d_indigo.webp","art-d_report.webp","art-d_rupee.webp","art-d_timetable.webp","art-g_horn.webp","art-g_kente.webp","art-g_pod.webp","art-g_share.webp","art-g_weight.webp","art-m_baletag.webp","art-m_bobbin.webp","art-m_cholera.webp","art-m_handbill.webp","art-m_tenhours.webp","art-t_label.webp","art-t_seal.webp","art-t_strap.webp","art-t_ticket.webp","art-t_token.webp","bazaar-1.webp","bazaar-2.webp","bazaar-3.webp","boat-1.webp","boat-2.webp","boat-3.webp","borsig-1.webp","borsig-2.webp","castle-1.webp","castle-2.webp","castle-3.webp","coin-berlin.webp","coin-congo.webp","coin-delhi.webp","coin-goldcoast.webp","coin-manchester.webp","cs-arrive-berlin-1.webp","cs-arrive-berlin-2-fg.webp","cs-arrive-berlin-2.webp","cs-arrive-congo-1.webp","cs-arrive-congo-2-fg.webp","cs-arrive-congo-2.webp","cs-arrive-delhi-1.webp","cs-arrive-delhi-2-fg.webp","cs-arrive-delhi-2.webp","cs-arrive-goldcoast-1.webp","cs-arrive-goldcoast-2-fg.webp","cs-arrive-goldcoast-2.webp","cs-arrive-manchester-1.webp","cs-arrive-manchester-2-fg.webp","cs-arrive-manchester-2.webp","cs-arrive-tea-1.webp","cs-arrive-tea-2-fg.webp","cs-arrive-tea-2.webp","cs-elias-party.webp","cs-end-1.webp","cs-end-2.webp","cs-quiet.webp","cs-return-berlin.webp","cs-return-congo.webp","cs-return-delhi.webp","cs-return-goldcoast.webp","cs-return-tea.webp","cs-return.webp","cs-terr-base.webp","cs-terr-gift.webp","cs-terr-wake-1.webp","cs-terr-wake-2.webp","cs-terr-wake-3.webp","cs-terr-wake-4.webp","cs-travel.webp","face-ama.webp","face-annie.webp","face-bangura.webp","face-bargeman.webp","face-bell.webp","face-chai.webp","face-chartist.webp","face-classmate.webp","face-clerk.webp","face-davis-brave.webp","face-davis-laugh.webp","face-davis-sad.webp","face-davis-surprised.webp","face-davis-thinking.webp","face-davis-worried.webp","face-davis.webp","face-dawa.webp","face-efua.webp","face-elias-hair.webp","face-elias.webp","face-ellis.webp","face-engineer.webp","face-esi.webp","face-greta.webp","face-guard.webp","face-hammond.webp","face-jan.webp","face-kamala.webp","face-kid.webp","face-kofi.webp","face-kwame.webp","face-lindner.webp","face-lukeni.webp","face-martha.webp","face-mbemba.webp","face-merchant.webp","face-mira.webp","face-newsboy.webp","face-nsimba.webp","face-nzuzi.webp","face-overseer.webp","face-paul.webp","face-peddler.webp","face-pema.webp","face-pickpocket.webp","face-quayson.webp","face-ram.webp","face-raman.webp","face-tamang.webp","face-teacher.webp","face-terrarium.webp","face-timekeeper.webp","face-trader.webp","face-vanacker.webp","face-weaver.webp","face-youssef.webp","fb-ama-1.webp","fb-ama-2.webp","fb-ama-3.webp","fb-ama-4.webp","fb-ama-5.webp","fb-lindner-1.webp","fb-lindner-2.webp","fb-lindner-3.webp","fb-lindner-4.webp","fb-lindner-5.webp","fb-martha-1.webp","fb-martha-2.webp","fb-martha-3.webp","fb-martha-4.webp","fb-martha-5.webp","fb-mira-1.webp","fb-mira-2.webp","fb-mira-3.webp","fb-mira-4.webp","fb-mira-5.webp","fb-nsimba-1.webp","fb-nsimba-2.webp","fb-nsimba-3.webp","fb-nsimba-4.webp","fb-nsimba-5.webp","fb-room-barge.webp","fb-room-chapel.webp","fb-room-coal.webp","fb-room-engine-house.webp","fb-room-gatehouse.webp","fb-room-home-east.webp","fb-room-home-middle.webp","fb-room-home-west.webp","fb-room-office.webp","fb-room-railway.webp","fb-room-spinning-room.webp","fb-weaver-1.webp","fb-weaver-2.webp","fb-weaver-3.webp","fb-weaver-4.webp","fb-weaver-5.webp","hud-artifact.webp","hud-coin.webp","hud-heart-empty.webp","hud-heart-full.webp","hud-heart-half.webp","item-advert.webp","item-atlas.webp","item-ball.webp","item-berlin_roll.webp","item-bread.webp","item-canalshare.webp","item-catalog.webp","item-chana.webp","item-chart.webp","item-cloth.webp","item-co_cassava.webp","item-cocoa.webp","item-cotton.webp","item-delhi_roti.webp","item-drawing.webp","item-elias_pizza.webp","item-extra.webp","item-gc_plantain.webp","item-goldweight.webp","item-ledger.webp","item-notebook.webp","item-oilcan.webp","item-pail.webp","item-pie.webp","item-quinine.webp","item-rupee.webp","item-slip.webp","item-tea.webp","item-tea_rice.webp","item-telegram.webp","item-ticket.webp","item-weight.webp","item-zollmap.webp","map-berlin-evening.webp","map-berlin.webp","map-congo-evening.webp","map-congo.webp","map-delhi-evening.webp","map-delhi.webp","map-goldcoast-evening.webp","map-goldcoast.webp","map-hub-classroom.webp","map-manchester-evening.webp","map-manchester.webp","map-teahills-evening.webp","map-teahills.webp","mill-1.webp","mill-2.webp","mill-3.webp","node-alex.webp","node-berlin.webp","node-canton.webp","node-congo.webp","node-delhi.webp","node-goldcoast.webp","node-locked.webp","node-manchester.webp","node-portsaid.webp","node-tea.webp","node-tokyo.webp","puzzle-1.webp","puzzle-2.webp","puzzle-3.webp","puzzle-4.webp","puzzle-5.webp","room-england-barge.webp","room-england-chapel.webp","room-england-coal.webp","room-england-home.webp","room-england-office.webp","room-england-railway.webp","sign-exit.webp","sign-room-story.webp","spr-ama.webp","spr-annie-side.webp","spr-bangura-side.webp","spr-bangura-steer-frames.webp","spr-bargeman.webp","spr-chai-serve-frames.webp","spr-chai.webp","spr-chartist.webp","spr-classmate.webp","spr-clerk-side.webp","spr-congo-mbemba.webp","spr-congo-nzuzi.webp","spr-crab-frames.webp","spr-crab.webp","spr-croc-frames.webp","spr-croc.webp","spr-davis-down-walk.webp","spr-davis-down.webp","spr-davis-left-walk.webp","spr-davis-left.webp","spr-davis-right-walk.webp","spr-davis-right.webp","spr-davis-side-walk.webp","spr-davis-side.webp","spr-davis-up-walk.webp","spr-davis-up.webp","spr-dawa.webp","spr-delhi-kamala.webp","spr-delhi-ram.webp","spr-elias-canvas.webp","spr-elias-hair.webp","spr-elias-painting-hair.webp","spr-elias-painting.webp","spr-elias.webp","spr-ellis.webp","spr-esi.webp","spr-goldcoast-efua.webp","spr-goldcoast-kwame.webp","spr-greta.webp","spr-guard.webp","spr-hammond-side.webp","spr-hornbill-frames.webp","spr-hughes-side.webp","spr-jan.webp","spr-kid.webp","spr-kofi.webp","spr-leech-frames.webp","spr-leech.webp","spr-lindner.webp","spr-lukeni.webp","spr-marcher-1.webp","spr-marcher-2.webp","spr-marcher-3.webp","spr-martha.webp","spr-merchant.webp","spr-mira-top.webp","spr-mira.webp","spr-monkey-fed.webp","spr-monkey-frames.webp","spr-monkey-side.webp","spr-monkey.webp","spr-mosquito-frames.webp","spr-mosquito.webp","spr-newsboy.webp","spr-nsimba.webp","spr-overseer-side.webp","spr-paul-side.webp","spr-peddler.webp","spr-pickpocket.webp","spr-pike-side.webp","spr-quayson-read-frames.webp","spr-quayson-side.webp","spr-raman.webp","spr-rat-frames.webp","spr-rat.webp","spr-room-bargewoman.webp","spr-room-clerk.webp","spr-room-coalheaver.webp","spr-room-mother.webp","spr-room-organizer.webp","spr-room-porter.webp","spr-room-teacher.webp","spr-room-weaver.webp","spr-soot-frames.webp","spr-soot.webp","spr-tea-pema.webp","spr-tea-tamang.webp","spr-teacher-explain-frames.webp","spr-teacher.webp","spr-terrarium.webp","spr-trader.webp","spr-vanacker.webp","spr-weaver.webp","tea-station.webp","terr-plant-berlin.webp","terr-plant-congo.webp","terr-plant-delhi.webp","terr-plant-goldcoast.webp","terr-plant-manchester.webp","terr-plant-tea.webp","worldmap-unit4.webp"]);
+window.G.HAVE = new Set(["art-b_flag.webp","art-b_grimm.webp","art-b_rivet.webp","art-b_stamp.webp","art-b_ticket.webp","art-c_letter.webp","art-c_quota.webp","art-c_rubber.webp","art-c_slate.webp","art-c_stamp.webp","art-d_clothmark.webp","art-d_indigo.webp","art-d_report.webp","art-d_rupee.webp","art-d_timetable.webp","art-g_horn.webp","art-g_kente.webp","art-g_pod.webp","art-g_share.webp","art-g_weight.webp","art-m_baletag.webp","art-m_bobbin.webp","art-m_cholera.webp","art-m_handbill.webp","art-m_tenhours.webp","art-t_label.webp","art-t_seal.webp","art-t_strap.webp","art-t_ticket.webp","art-t_token.webp","bazaar-1.webp","bazaar-2.webp","bazaar-3.webp","boat-1.webp","boat-2.webp","boat-3.webp","borsig-1.webp","borsig-2.webp","castle-1.webp","castle-2.webp","castle-3.webp","coin-berlin.webp","coin-congo.webp","coin-delhi.webp","coin-goldcoast.webp","coin-manchester.webp","cs-arrive-berlin-1.webp","cs-arrive-berlin-2-fg.webp","cs-arrive-berlin-2.webp","cs-arrive-canton-1.webp","cs-arrive-congo-1.webp","cs-arrive-congo-2-fg.webp","cs-arrive-congo-2.webp","cs-arrive-delhi-1.webp","cs-arrive-delhi-2-fg.webp","cs-arrive-delhi-2.webp","cs-arrive-goldcoast-1.webp","cs-arrive-goldcoast-2-fg.webp","cs-arrive-goldcoast-2.webp","cs-arrive-manchester-1.webp","cs-arrive-manchester-2-fg.webp","cs-arrive-manchester-2.webp","cs-arrive-tea-1.webp","cs-arrive-tea-2-fg.webp","cs-arrive-tea-2.webp","cs-canton-1842.webp","cs-elias-party.webp","cs-end-1.webp","cs-end-2.webp","cs-finale-hoodie.webp","cs-quiet.webp","cs-return-berlin.webp","cs-return-congo.webp","cs-return-delhi.webp","cs-return-goldcoast.webp","cs-return-tea.webp","cs-return.webp","cs-terr-base.webp","cs-terr-gift.webp","cs-terr-wake-1.webp","cs-terr-wake-2.webp","cs-terr-wake-3.webp","cs-terr-wake-4.webp","cs-travel.webp","cs-war-letter.webp","cs-war-rain.webp","cs-war-ships.webp","face-ama.webp","face-annie.webp","face-bangura.webp","face-bargeman.webp","face-bell.webp","face-chai.webp","face-chartist.webp","face-classmate.webp","face-clerk.webp","face-davis-brave.webp","face-davis-laugh.webp","face-davis-sad.webp","face-davis-surprised.webp","face-davis-thinking.webp","face-davis-worried.webp","face-davis.webp","face-dawa.webp","face-efua.webp","face-elias-hair.webp","face-elias.webp","face-ellis.webp","face-engineer.webp","face-esi.webp","face-greta.webp","face-guard.webp","face-hammond.webp","face-hana10.webp","face-hana23.webp","face-hana32.webp","face-ho.webp","face-jan.webp","face-kamala.webp","face-kenji.webp","face-kid.webp","face-kofi.webp","face-kwame.webp","face-lan.webp","face-leung.webp","face-lindner.webp","face-lukeni.webp","face-martha.webp","face-mbemba.webp","face-merchant.webp","face-mira.webp","face-newsboy.webp","face-nsimba.webp","face-nzuzi.webp","face-overseer.webp","face-paul.webp","face-peddler.webp","face-pema.webp","face-pickpocket.webp","face-pun.webp","face-quayson.webp","face-ram.webp","face-raman.webp","face-reed.webp","face-sato-old.webp","face-sato.webp","face-tamang.webp","face-teacher.webp","face-terrarium.webp","face-timekeeper.webp","face-trader.webp","face-vanacker.webp","face-weaver.webp","face-youssef.webp","fb-ama-1.webp","fb-ama-2.webp","fb-ama-3.webp","fb-ama-4.webp","fb-ama-5.webp","fb-lindner-1.webp","fb-lindner-2.webp","fb-lindner-3.webp","fb-lindner-4.webp","fb-lindner-5.webp","fb-martha-1.webp","fb-martha-2.webp","fb-martha-3.webp","fb-martha-4.webp","fb-martha-5.webp","fb-mira-1.webp","fb-mira-2.webp","fb-mira-3.webp","fb-mira-4.webp","fb-mira-5.webp","fb-nsimba-1.webp","fb-nsimba-2.webp","fb-nsimba-3.webp","fb-nsimba-4.webp","fb-nsimba-5.webp","fb-room-barge.webp","fb-room-chapel.webp","fb-room-coal.webp","fb-room-engine-house.webp","fb-room-gatehouse.webp","fb-room-home-east.webp","fb-room-home-middle.webp","fb-room-home-west.webp","fb-room-office.webp","fb-room-railway.webp","fb-room-spinning-room.webp","fb-weaver-1.webp","fb-weaver-2.webp","fb-weaver-3.webp","fb-weaver-4.webp","fb-weaver-5.webp","hud-artifact.webp","hud-coin.webp","hud-heart-empty.webp","hud-heart-full.webp","hud-heart-half.webp","humen-1.webp","humen-2.webp","item-advert.webp","item-atlas.webp","item-ball.webp","item-berlin_roll.webp","item-bread.webp","item-button.webp","item-canalshare.webp","item-catalog.webp","item-chana.webp","item-chart.webp","item-cloth.webp","item-co_cassava.webp","item-cocoa.webp","item-cotton.webp","item-delhi_roti.webp","item-drawing.webp","item-elias_pizza.webp","item-extra.webp","item-gc_plantain.webp","item-goldweight.webp","item-ledger.webp","item-notebook.webp","item-oilcan.webp","item-pail.webp","item-pie.webp","item-quinine.webp","item-rupee.webp","item-satohat.webp","item-slip.webp","item-tea.webp","item-tea_rice.webp","item-telegram.webp","item-ticket.webp","item-weight.webp","item-zollmap.webp","map-berlin-evening.webp","map-berlin.webp","map-canton-evening.webp","map-canton.webp","map-congo-evening.webp","map-congo.webp","map-delhi-evening.webp","map-delhi.webp","map-goldcoast-evening.webp","map-goldcoast.webp","map-hub-classroom.webp","map-manchester-evening.webp","map-manchester.webp","map-teahills-evening.webp","map-teahills.webp","mill-1.webp","mill-2.webp","mill-3.webp","node-alex.webp","node-berlin.webp","node-canton.webp","node-congo.webp","node-delhi.webp","node-goldcoast.webp","node-locked.webp","node-manchester.webp","node-portsaid.webp","node-tea.webp","node-tokyo.webp","puzzle-1.webp","puzzle-2.webp","puzzle-3.webp","puzzle-4.webp","puzzle-5.webp","room-england-barge.webp","room-england-chapel.webp","room-england-coal.webp","room-england-home.webp","room-england-office.webp","room-england-railway.webp","sign-exit.webp","sign-room-story.webp","spr-ama.webp","spr-annie-side.webp","spr-bangura-side.webp","spr-bangura-steer-frames.webp","spr-bargeman.webp","spr-chai-serve-frames.webp","spr-chai.webp","spr-chartist.webp","spr-classmate.webp","spr-clerk-side.webp","spr-congo-mbemba.webp","spr-congo-nzuzi.webp","spr-crab-frames.webp","spr-crab.webp","spr-croc-frames.webp","spr-croc.webp","spr-davis-down-walk.webp","spr-davis-down.webp","spr-davis-left-walk.webp","spr-davis-left.webp","spr-davis-right-walk.webp","spr-davis-right.webp","spr-davis-side-walk.webp","spr-davis-side.webp","spr-davis-up-walk.webp","spr-davis-up.webp","spr-dawa.webp","spr-delhi-kamala.webp","spr-delhi-ram.webp","spr-elias-canvas.webp","spr-elias-hair.webp","spr-elias-painting-hair.webp","spr-elias-painting.webp","spr-elias.webp","spr-ellis.webp","spr-esi.webp","spr-goldcoast-efua.webp","spr-goldcoast-kwame.webp","spr-greta.webp","spr-guard.webp","spr-hammond-side.webp","spr-ho-side.webp","spr-hornbill-frames.webp","spr-hughes-side.webp","spr-jan.webp","spr-kid.webp","spr-kofi.webp","spr-lan-side.webp","spr-lan.webp","spr-leech-frames.webp","spr-leech.webp","spr-leung-side.webp","spr-leung.webp","spr-lime.webp","spr-lindner.webp","spr-lukeni.webp","spr-marcher-1.webp","spr-marcher-2.webp","spr-marcher-3.webp","spr-martha.webp","spr-merchant.webp","spr-mira-top.webp","spr-mira.webp","spr-monkey-fed.webp","spr-monkey-frames.webp","spr-monkey-side.webp","spr-monkey.webp","spr-mosquito-frames.webp","spr-mosquito.webp","spr-newsboy.webp","spr-nsimba.webp","spr-overseer-side.webp","spr-paul-side.webp","spr-peddler.webp","spr-pickpocket.webp","spr-pike-side.webp","spr-pun.webp","spr-quayson-read-frames.webp","spr-quayson-side.webp","spr-raman.webp","spr-rat-frames.webp","spr-rat.webp","spr-reed.webp","spr-room-bargewoman.webp","spr-room-clerk.webp","spr-room-coalheaver.webp","spr-room-mother.webp","spr-room-organizer.webp","spr-room-porter.webp","spr-room-teacher.webp","spr-room-weaver.webp","spr-salt.webp","spr-soot-frames.webp","spr-soot.webp","spr-tea-pema.webp","spr-tea-tamang.webp","spr-teacher-explain-frames.webp","spr-teacher.webp","spr-terrarium.webp","spr-trader.webp","spr-vanacker.webp","spr-weaver.webp","tea-station.webp","terr-plant-berlin.webp","terr-plant-congo.webp","terr-plant-delhi.webp","terr-plant-goldcoast.webp","terr-plant-manchester.webp","terr-plant-tea.webp","worldmap-unit4.webp"]);
 ;
 /* ===== engine/ui-layout.js ===== */
 /* DOM-independent tooltip geometry, in the game's unscaled scene coordinates. */
@@ -1201,7 +1201,7 @@ G.PLAY_ASSETS = {"worldmap-unit4.png":"assets/play/worldmap-unit4.webp","map-hub
     const deck = $('deck'); deck.innerHTML = '';
     if (W.reflection && W.reflection()) { const p = document.createElement('p'); p.className = 'deckline'; p.textContent = G.tr(W.reflection()); deck.appendChild(p); }
     ids.forEach(id => {
-      const n = W.nodes[id], on = open(id), p = PLACE(id), card = !p && !n.game && id !== 'alex', // a place that is only a history card to read
+      const n = W.nodes[id], on = open(id), p = PLACE(id), card = !p && !n.game && id !== 'alex' && !(G.FINALE && G.FINALE.node === id), // a place that is only a history card to read
         st = on && p && G.stars ? G.stars(p).map(s => s ? '★' : '☆').join('') : '';
       const b = document.createElement('button'); b.type = 'button'; b.className = 'placecard' + (on ? '' : ' locked') + (id === at ? ' here' : ''); b.dataset.node = id;
       const pic = G.url('node-' + (on ? id : 'locked') + '.png');
@@ -1834,10 +1834,11 @@ G.PLAY_ASSETS = {"worldmap-unit4.png":"assets/play/worldmap-unit4.webp","map-hub
     });
     F._opts = opts; checkpoint('choice'); down();
   }
+  const spoken = t => Array.isArray(t) ? t : [F.who, t]; // a story line is the storyteller's, or [who, text]
   function beat(i) {
     bi = i; asked = new Set(); const b = F.beats[i]; pic(b.img, b.band);
     $('fblog').innerHTML = ''; $('fbname').textContent = '';
-    queue = b.lines.map(t => [F.who, t]); step();
+    queue = b.lines.map(spoken); step();
   }
   function nextBeat() { if (bi < F.beats.length - 1) beat(bi + 1); else recap(); }
 
@@ -2835,7 +2836,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     { t: 'z', x: 3, y: 6, w: 7, h: 4, label: 'Teacher’s desk', look: 'Stacks of graded lab reports. One has a gold star. Not mine.' },
     { t: 'z', x: 6, y: 10, w: 5, h: 4 }, { t: 'z', x: 13, y: 10, w: 5, h: 4 }, { t: 'z', x: 24, y: 10, w: 5, h: 4 },
     { t: 'z', x: 6, y: 15, w: 5, h: 4 }, { t: 'z', x: 13, y: 15, w: 5, h: 4 }, { t: 'z', x: 24, y: 15, w: 5, h: 4 },
-    { t: 'z', x: 19, y: 13, w: 4, h: 3, label: 'Davis’s desk', look: 'My desk. The terrarium is on it, and it’s glowing again.' },
+    { t: 'z', x: 19, y: 13, w: 4, h: 3, label: 'Davis’s desk', look: () => G.classroom.desk() },
     { t: 'z', x: 27, y: 3, w: 6, h: 5, label: 'Rock shelf', look: 'Rock samples: granite, basalt, a lump of coal. Coal… that’s what ran the steam engines.' },
     { t: 'x', x: 33, y: 3, w: 2, h: 19, label: 'Windows', look: 'Old Town Alexandria outside, and the river beyond it.' }
   ];
@@ -2851,16 +2852,10 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     npcs: [
       { id: 'teacher', name: 'Ms. Coughlin', x: 11, y: 8, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
         look: 'Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.',
-        talk() {
-          if (f('fbDone')) return say([['Ms. Coughlin', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
-            ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work? Sounds a lot like AI and your future!'], ['Ms. Coughlin', 'That sounds like our current unit. Write it in your journal before you forget. No journal!? I guess make a voice note.']]);
-          set('metTeacher');
-          say([['Ms. Coughlin', 'Morning, Davis. History class next door with the bald teacher Mr. Elias. I know you are tired of that class, but it is what it is lil bro.'],
-            ['Ms. Coughlin', 'And your terrarium is doing that thing again. Glowing. Looks like a Marvel movie.'], ['Davis', 'Yeah… I noticed.']]);
-        } },
+        talk() { G.classroom.teacher(); } }, // who says what, and when: content/story.js
       { id: 'jaylen', name: 'Jaylen', x: 30, y: 14, pal: G.PAL.classmate, spr: 'spr-classmate.png',
         look: 'Jaylen. He sits two tables over. You kind of like him, but you kind of hate him.',
-        talk() { say([['Jaylen', 'Last time your plant glowed like that, you came back all different. Just stay away from me.']]); } },
+        talk() { G.classroom.jaylen(); } },
       { id: 'terr', name: 'Terrarium', x: 21, y: 13, sw: 36, sh: 40, reach: 110, spr: 'spr-terrarium.png', mark: () => !f('fbDone'),
         drawFn: (k, t) => {
           k.fillStyle = `rgba(120,255,170,${.25 + Math.sin(t * 3) * .15})`; k.beginPath(); k.arc(0, -20, 26, 0, 7); k.fill();
@@ -2870,18 +2865,22 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
           k.strokeStyle = '#fff'; k.lineWidth = 2; k.strokeRect(-14, -34, 28, 30);
         },
         look: 'A little garden inside glass: moss, a fern and stones. It’s glowing green.',
-        talk() {
-          const go = () => { G.sfx('door'); G.go('world'); };
-          if (f('seenTerr')) return G.choose('Terrarium', 'The glass shimmers. A map of the world swims across it. You start to feel dizzy.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]);
-          set('seenTerr');
-          say([['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world. It’s like Super Mario 3 but with better graphics.'],
-            ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast. Sounds familiar - like something from the bald History teacher’s class.'],
-            ['Davis', 'Here we go again. I should have gone skipping at Bradlee.']],
-            () => G.choose('Terrarium', 'The glass is warm under your hand. Feels a little sus tbh.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]));
-        } }
+        talk() { G.classroom.glass(); } }
     ]
   });
   G.scenes.hub = hub;
+  // Gabriel's own classroom lines: they stay word for word. content/story.js decides when each one plays.
+  G.CLASS_LINES = {
+    morning: [['Ms. Coughlin', 'Morning, Davis. History class next door with the bald teacher Mr. Elias. I know you are tired of that class, but it is what it is lil bro.'],
+      ['Ms. Coughlin', 'And your terrarium is doing that thing again. Glowing. Looks like a Marvel movie.'], ['Davis', 'Yeah… I noticed.']],
+    delhi: [['Ms. Coughlin', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
+      ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work? Sounds a lot like AI and your future!'], ['Ms. Coughlin', 'That sounds like our current unit. Write it in your journal before you forget. No journal!? I guess make a voice note.']],
+    jaylen: [['Jaylen', 'Last time your plant glowed like that, you came back all different. Just stay away from me.']],
+    glass: [['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world. It’s like Super Mario 3 but with better graphics.'],
+      ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast. Sounds familiar - like something from the bald History teacher’s class.'],
+      ['Davis', 'Here we go again. I should have gone skipping at Bradlee.']],
+    desk: 'My desk. The terrarium is on it, and it’s glowing again.'
+  };
 
   /* ---------- Delhi, 1886: the cozy top-down map ---------- */
   const delhiRects = [
@@ -2950,14 +2949,14 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
       if (!f('seenDelhi')) {
         set('seenDelhi');
         say([['Davis', 'Whoa. Horse carts, a train whistle, spices… and nobody staring at a phone.'],
-          ['Davis', 'The terrarium said Delhi, 1886. India is part of the British Empire right now. Somebody here has a story. I should find them.']]);
+          ['Davis', 'India is part of the British Empire right now. An older woman is sitting beside a loom. But the loom is not moving.']]);
       }
     }
   });
   G.scenes.delhi = delhi;
 
   function talkWeaver() {
-    if (f('fbDone')) return G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
+    if (f('fbDone')) return G.placeOwed('delhi') ? G.placeEnd('delhi') : G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
     if (G.has('cloth')) {
       return say([['Sushila', 'So you found it. Feel it: smooth, even, every thread the same. A machine made this, far away in Manchester.'],
         ['Sushila', 'It costs less than the thread I would need to weave it. Sit with me. I will tell you how it came to be, the way my grandmother told me, and the parts I lived myself.']],
@@ -2965,10 +2964,10 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     }
     if (!f('metWeaver')) {
       set('metWeaver'); refreshGoal();
-      return say([['Sushila', 'Namaste, young traveler. You are not from here. Your clothes say so.'],
-        ['Davis', 'No, I’m from… far away. Why is your loom so quiet?'],
-        ['Sushila', 'Because fewer people buy my handwoven cloth now. The shops are full of cloth from British mills, and it is cheaper than mine.'],
-        ['Sushila', 'Bring me a length of that mill cloth from the bazaar. Then I will show you why, and tell you how it came to be.']]);
+      return say([['Sushila', 'Namaste, young traveler. A man wants to buy my loom. He only wants the wood.'],
+        ['Davis', 'Why sell it? Is it broken?'],
+        ['Sushila', 'No. But the shops are full of cloth from British mills. It is cheaper than mine. I must give the man my answer tonight.'],
+        ['Sushila', 'First, I want to hold that mill cloth in my hands. Bring me some from the bazaar. Then I will tell you how this happened.']]);
     }
     say([['Sushila', 'The mill cloth is sold in the bazaar, through the big gate at the top of the road.']]);
   }
@@ -3153,7 +3152,10 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
           { q: 'Why did Britain want India so much?', a: ['Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.'] }] },
       { img: 'fb-weaver-5.png', band: 'Delhi, 1886 · Now',
         lines: ['Now it is 1886. My loom is quiet, but the young people are not.',
-          'Last year, in Bombay, educated Indians formed the <b>Indian National Congress</b>. They want Indians to have a voice in how India is ruled.'],
+          'Last year, in Bombay, educated Indians formed the <b>Indian National Congress</b>. They want Indians to have a voice in how India is ruled.',
+          ['Davis', 'Who pays for an empire?'],
+          'I pay with my work. My grandmother taught these hands to make fine cloth.',
+          'Now few people buy it. The mills in Britain get the money.'],
         asks: [{ q: 'Will India be free one day?', a: ['Who can say? You have a strange look about you, traveler, as if you already know the answer.', 'If freedom comes, I think it will come from many people working together, not from one person alone.'] },
           { q: 'How can I help?', a: ['Remember what you heard, and tell it.', 'And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.'] }] }
     ],
@@ -3165,7 +3167,8 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
         'The colony sent <b>raw materials</b> such as cotton and tea to Britain and bought <b>manufactured goods</b> such as mill cloth.',
         'After the Sepoy Rebellion of 1857, the British government took direct control in 1858: the British <b>Raj</b>.',
         'Railways and telegraph lines tied India’s economy to Britain’s factories and ports.',
-        'In 1885 the Indian National Congress formed, an early step in Indian <b>nationalism</b>.'
+        'In 1885 the Indian National Congress formed, an early step in Indian <b>nationalism</b>.',
+        '<b>Who paid?</b> Indian weavers paid with their work. Mills and merchants in Britain got richer.'
       ],
       timeline: [['1853', 'First passenger railway'], ['1857', 'Sepoy Rebellion'], ['1858', 'British Raj begins'], ['1869', 'Suez Canal opens'], ['1877', 'Delhi proclamation: Empress of India'], ['1885', 'Indian National Congress']],
       terms: [['Imperialism', 'a strong nation controlling other lands'], ['Colony', 'a land ruled by another country'], ['Raw materials', 'cotton, tea and other goods used to make products'],
@@ -3196,7 +3199,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
         S.journal.push({ title: 'Imperialism in India', html: '<ul>' + WEAVER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       }
       G.give('ticket'); refreshGoal();
-      say([['Sushila', 'Go on, then. Mr. Singh at the station gate will let you through with that ticket.']]);
+      G.placeEnd('delhi');
     });
   }
   G.teacherFlashback = () => { G.go('delhi', 'west'); G.closePanel(); startFlashback(); };
@@ -3268,7 +3271,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     bargeBack: 'The wharf is clear. Someone will be pleased.',
     pike: 'Now you have business at the mill.',
     engine: 'The whole mill is shaking. Find out why.',
-    belts: 'The spinning mules have stopped. Help get the power flowing again.',
+    belts: 'The big spinning machines have stopped. Help get the power flowing again.',
     annie: 'Annie still hasn’t had her dinner.',
     bring: 'Martha is waiting for news of Annie.',
     done: 'Manchester is done. The road to Berlin is open on the world map.'
@@ -3396,15 +3399,15 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
       if (f('manFbPending') && !f('manDone')) { startFlashback(); return; }
       if (!f('seenMan')) {
         set('seenMan');
-        say([['Davis', 'Coal smoke, rain, and a noise like a thousand sewing machines. Every chimney in town is smoking.'],
-          ['Davis', 'The terrarium said Manchester, 1842. England, in the middle of the Industrial Revolution. Somebody here has a story.']]);
+        say([['Davis', 'Coal smoke, rain, and a noise like a thousand sewing machines. So this is the Industrial Revolution.'],
+          ['Davis', 'A woman is sitting by the little brick houses. She looks at the mill again and again. Something is wrong.']]);
       }
     }
   });
   G.scenes.manchester = man;
 
   function talkMartha() {
-    if (f('manDone')) return G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
+    if (f('manDone')) return G.placeOwed('manchester') ? G.placeEnd('manchester') : G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
     if (G.has('slip')) {
       return say([['Martha', 'You saw our Annie? A fines slip… two pennies for talking. Two pennies is bread for a day.'],
         ['Martha', 'Sit down, lad. I started in a mill younger than Annie. I’ll tell you how it all came to be, from the village to these chimneys.']],
@@ -3414,8 +3417,8 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
       set('metMartha'); set('gotPail');
       return say([['Martha', 'You’re not from round here, love. Nobody in Manchester has shoes that clean.'],
         ['Davis', 'I’m… visiting. Is everything OK?'],
-        ['Martha', 'My granddaughter Annie went to the mill at six this morning and left her dinner on the table. She’s twelve. She works till seven tonight.'],
-        ['Martha', 'They won’t let me through the gate; I’m too old for the mill now. But they might let a sharp lad in if he has business there. Take her this pail?']],
+        ['Martha', 'No, lad. My granddaughter Annie forgot her dinner. She’s twelve. She went to the mill at six, and she works till seven tonight.'],
+        ['Martha', 'They won’t let me through the gate. I’m too old for the mill now. They might let you in if you have business there. Will you take her this pail?']],
         () => { G.give('pail'); refreshGoal(); });
     }
     say([['Martha', f('millIn') ? 'Annie’s in the spinning room, at the top of the mill. Bless you.' : 'The gate only opens for workers and deliveries. The cotton comes up the canal; maybe the wharf can help you.']]);
@@ -3432,7 +3435,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     }
     if (ratsLeft()) return say([['Bargeman', ratsLeft() > 1 ? 'Still two rats at my bales! Give them a swing of that bag.' : 'One more rat at my bales! Give it a swing of that bag.']]);
     set('gotCotton');
-    say([['Bargeman', 'That’s the last of them. Good lad. Here: a sample sack for Hartley’s mill.'],
+    say([['Bargeman', 'That’s enough. The others will hide now. Good lad. Here: a sample sack for Hartley’s mill.'],
       ['Bargeman', 'Take it to Mr. Pike at the mill gate. He signs for every pound of cotton that goes in.']],
       () => { G.give('cotton'); refreshGoal(); G.note('In 1842 most of Britain’s raw cotton came from the American South, grown by enslaved people.'); });
   }
@@ -3511,7 +3514,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
         use: id => {
           if (id !== 'pail') return false;
           if (!f('engineFixed')) { say([['Annie', 'Not now! The threads keep snapping. If I stop, I’m fined. Can’t someone fix that shaking?']]); return true; }
-          if (!f('beltFixed')) { say([['Annie', 'The mules have stopped dead and the overseer’s shouting. The belt’s off the shaft! Mr. Hughes can fix it.']]); return true; }
+          if (!f('beltFixed')) { say([['Annie', 'The big machines have stopped, and the overseer is shouting. The belt’s off the shaft! Mr. Hughes can fix it.']]); return true; }
           G.take('pail'); set('gotSlip');
           say([['Annie', 'My dinner! Gran sent you? Thank you!'],
             ['Annie', 'The engine’s quiet now, so the threads aren’t snapping and the overseer’s calmed down. I can eat at one.'],
@@ -3554,7 +3557,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     if (f('gotSlip')) return say([['Annie', 'Tell Gran I’m all right. Twelve hours, then home. Under the new law I’m only meant to work nine, but who’s counting?']]);
     const annie = millDef.hotspots.find(h => h.id === 'annie');
     say([['Annie', 'Can’t talk, I’ll be fined! I’m a piecer: when a thread breaks, I tie it while the machine’s still moving.'],
-      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
+      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The big machines have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
   }
   function talkOverseer() {
     say([['Overseer', f('engineFixed') ? 'Machines are running smooth. Good. Back to work, everyone.' : 'Broken threads, broken threads! Every one costs Mr. Hartley money.'],
@@ -3629,7 +3632,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
           { q: 'Could workers fight back themselves?', a: ['We formed <b>labor unions</b>, workers joining together to bargain for better pay and hours. They became legal in 1824. Bosses still sacked people for joining.'] }] },
       { img: 'fb-martha-5.png', band: 'Manchester, 1842 · Now',
         lines: ['Now look at it. Smoke so thick the sun goes brown. Houses built back to back with one pump for the whole street. Cholera killed hundreds here in 1832. Cities grew faster than anyone could build drains. That is <b>urbanization</b>.',
-          'And workers want a say. The <b>Chartists</b> asked for the vote for every man. This May, over three million people signed the petition. Parliament said no.'],
+          'And workers want a say. The <b>Chartists</b> asked for the vote for every man. This May, over three million people signed the petition. Parliament said no.',
+          ['Davis', 'Who pays for an empire?'],
+          'Children pay, lad. A machine took the end of this finger. I was ten.',
+          'And enslaved people in America pick our cotton. Nobody pays them. The mill owner gets rich.'],
         asks: [{ q: 'Will things ever change?', a: ['You’ve a strange look, lad, as if you know already. I think change comes slow, from many people pushing. <b>Reform</b>, one law at a time.'] },
           { q: 'What about your family now?', a: ['My son Will builds locomotives at the engine works. Steam on wheels! British engines are being sold all over Europe now, even to the German states.', 'Here. Will drew this one for me. Take it. Maybe you’ll see where it goes.'] }] }
     ],
@@ -3641,7 +3647,8 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
         'Inventions such as the water frame, the spinning mule and Watt’s steam engine made the <b>factory system</b> possible, with strict hours, rules and fines.',
         'Cities like Manchester grew fast (<b>urbanization</b>), with crowded housing, smoke and disease.',
         'Children worked long hours. Reformers pushed for laws such as the <b>Factory Act of 1833</b>.',
-        'Workers organized in <b>labor unions</b> and the <b>Chartist</b> movement to demand better conditions and the vote.'
+        'Workers organized in <b>labor unions</b> and the <b>Chartist</b> movement to demand better conditions and the vote.',
+        '<b>Who paid?</b> Mill children paid with their health. Enslaved people in America picked the cotton for no pay.'
       ],
       timeline: [['1769', 'Arkwright’s water frame; Watt’s engine patent'], ['1779', 'Crompton’s spinning mule'], ['1830', 'Liverpool and Manchester Railway'], ['1833', 'Factory Act limits child labor'], ['1842', 'Chartist petition rejected; Mines Act']],
       terms: [['Industrial Revolution', 'the change to making goods with machines in factories'], ['Factory system', 'work in large buildings with machines, set hours and rules'],
@@ -3673,8 +3680,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
         S.journal.push({ title: 'The Industrial Revolution in Britain', html: '<ul>' + MARTHA_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       }
       set('gotDrawing'); G.give('drawing'); refreshGoal();
-      say([['Martha', 'Off you go, then. Follow the railway east. That’s where the engines are going.']],
-        () => G.toast('🏛️ A new path is open: Manchester to Berlin.', 4000));
+      G.placeEnd('manchester', () => G.toast('🏛️ A new path is open: Manchester to Berlin.', 4000));
     });
   }
   G.teacherFlashbackManchester = () => { G.go('manchester', 'west'); G.closePanel(); startFlashback(); };
@@ -3819,7 +3825,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   });
   const directory=t('Visit the mill rooms','Visitar las salas de la fábrica','دیدن اتاق‌های فابریکه');
   const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')},{text:'Not now',fn(){}}]));
-  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
+  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.9)';G.rr(c,110,310,226,48,10);c.fill();c.strokeStyle='#f1d17c';c.lineWidth=2.5;c.stroke();c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText('🚪 '+G.tr(directory)+' ▸',223,339,212);c.restore();}});
   const prevHint=G.hint,prevGuide=G.guideTarget;
   G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:S.f[G.sceneName]?exit:goal}]):prevHint();
   G.guideTarget=()=>{if(!G.sceneName.startsWith('england-'))return prevGuide();if(S.f[G.sceneName])return {x:65,y:420,label:exit};const h=G.scene.def.hotspots.find(h=>h.id==='resident');return {x:h.x+h.w/2,y:h.y+h.h/2,label:h.name};};
@@ -3914,19 +3920,20 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     onEnter() {
       G.S.node = 'tea';
       if (f('teaFbPending') && !f('teaFbDone')) { startFlashback(); return; }
-      if (!f('seenTea')) { set('seenTea'); say([['Davis', 'Sushila’s ticket brought me to the tea hills. Cold air, clouds below me, and green rows all the way down the mountain.'], ['Davis', 'I should meet the people who work here.']]); }
+      if (!f('seenTea')) { set('seenTea'); say([['Davis', 'Sushila’s ticket brought me here. Cold air, clouds below me, and green rows all the way down the mountain.'], ['Davis', 'Somebody is calling from up the hill. She sounds worried.']]); }
     }
   });
   G.scenes.teahills = garden;
 
   function talkMira() {
-    if (f('teaFbDone')) return G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
-    if (f('teaDone')) return say([['Mira', 'So the leaves are packed and on their way. Do you know how far they will go?'],
+    if (f('teaFbDone')) return G.placeOwed('tea') ? G.placeEnd('tea') : G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
+    if (f('teaDone')) return say([['Mira', 'The leaves were in time! Thank you, Davis. I will get my pay. Do you know how far this tea will go?'],
       ['Mira', 'Sit with me while I pick. I will tell you why there is tea on this mountain at all.']], startFlashback);
-    if (G.has('tea')) return say([['Mira', 'Take that basket down to the station. Fresh leaves must be processed before they travel.']]);
-    G.say([{ who: 'Mira', text: 'I pick tea here. We grow it mainly to sell, rather than to feed our families. That makes tea a cash crop.' },
-      { who: 'Mira', text: 'The trade brings wealth to owners, but that does not tell the workers’ whole story. In some colonial tea districts, especially Assam, harsh contracts restricted workers’ freedom.' },
-      { who: 'Mira', text: 'Will you take this basket to the packing shed? Ask Raman how the finished tea travels.' }], () => { set('teaBasket'); G.give('tea'); refreshGoal(); });
+    if (G.has('tea')) return say([['Mira', 'Please hurry. Take the basket down to the station. The leaves must be processed today.']]);
+    say([['Mira', 'You, on the path! I am Mira. Can you carry this basket? My leaves are late.'],
+      ['Davis', 'I’m Davis. What happens if they are late?'],
+      ['Mira', 'They go bad, and I get no pay today. I cannot leave my work.'],
+      ['Mira', 'We grow tea to sell, not for our families. That makes it a <b>cash crop</b>. Take these leaves to the packing shed. Ask Raman how the tea travels.']], () => { set('teaBasket'); G.give('tea'); refreshGoal(); });
   }
   function talkDawa() {
     const n = (S.f.dawaTalk || 0) % 3; S.f.dawaTalk = n + 1; G.save();
@@ -4007,7 +4014,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
           { q: 'Where is the tea sold?', a: ['At the great auctions in Calcutta, since 1861, and then in London. Each garden’s chests are listed and sold to the highest bidder.'] }] },
       { img: 'fb-mira-5.png', band: 'Darjeeling, 1886 · Now',
         lines: ['Now the toy train carries our chests down the mountain, and Indian tea fills more British cups every year. Soon Britain will buy more tea from India than from China.',
-          'Britain wanted China’s tea, opened China with a war, then grew the tea in its own colony. That is how an empire works: it bends the world’s trade toward itself.'],
+          'Britain wanted China’s tea, opened China with a war, then grew the tea in its own colony. That is how an empire works: it bends the world’s trade toward itself.',
+          ['Davis', 'Who pays for an empire?'],
+          'The Lepcha people paid first. They lost their forest to the tea gardens.',
+          'I pay, too. This basket strap marks my head. My pay is small.'],
         asks: [{ q: 'What happened to China after the war?', a: ['More wars, more treaties, more foreign ports. Other countries watched closely. Japan, across the sea, decided it would build its own factories and railways so no one could do the same to it.'] },
           { q: 'What can I take with me?', a: ['Take this catalog from the Calcutta auction. Every number in it is a chest of tea, and every chest is the work of people like us.', 'If you are going east, to Japan, look at what they are building there.'] }] }
     ],
@@ -4018,7 +4028,8 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
         'The East India Company sold <b>opium</b> grown in India to China. When China fought the trade, Britain won the <b>Opium War</b> (1839–1842); China gave up Hong Kong and opened more ports.',
         'Britain then grew its own tea in India, using land taken from local rulers and tea plants taken from China.',
         'Tea grew on <b>plantations</b>: large estates owned by British companies, worked by many laborers for low wages, some on harsh contracts.',
-        'Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.'
+        'Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.',
+        '<b>Who paid?</b> The Lepcha people lost land. Pickers worked for low pay. Some fought back: in Assam, workers stopped work for better pay, and thousands ran away.'
       ],
       timeline: [['1835', 'Britain takes the Darjeeling hills'], ['1839', 'Opium War begins'], ['1842', 'Treaty of Nanjing: Hong Kong to Britain'], ['1850s', 'Darjeeling tea plantations'], ['1861', 'Calcutta tea auctions'], ['1881', 'Darjeeling railway opens']],
       terms: [['Plantation', 'a large estate growing one cash crop for sale, with many laborers'], ['Cash crop', 'a crop grown to sell, like tea or cotton'],
@@ -4046,7 +4057,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
       delete S.f.teaFbPending; set('teaFbDone');
       if (!S.journal.some(p => p.title === 'Tea, opium and empire')) S.journal.push({ title: 'Tea, opium and empire', html: '<ul>' + MIRA_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       G.give('catalog'); refreshGoal();
-      say([['Mira', 'Go well, Davis. The road east leads to Japan.']], () => G.toast('🗻 A new path is open: Tea Hills to Tokyo.', 4000));
+      G.placeEnd('tea', () => G.toast('🗻 A new path is open: Tea Hills to Tokyo.', 4000));
     });
   }
   G.teacherFlashbackTea = () => { G.go('teahills', 'west'); G.closePanel(); startFlashback(); };
@@ -4123,19 +4134,21 @@ const C={
   "storyTitle": "Imperialism in Africa: the Gold Coast (Unit 4.3)",
   "journalTitle": "Imperialism in Africa: the Gold Coast",
   "startGoal": "Meet Nana Ama in her courtyard.",
-  "kofiGoal": "Return the brass goldweight to Kofi by the cocoa store.",
+  "kofiGoal": "Take the brass goldweight to Kofi by the cocoa store.",
   "quaysonGoal": "Take the cocoa to Mr. Quayson in the castle courtyard.",
   "hammondGoal": "Use the screened passage to reach Mr. Hammond and the telegraph.",
   "backGoal": "Bring the telegram back to Nana Ama.",
   "doneGoal": "The Gold Coast is complete. The Congo River path is open.",
-  "arrive": "A busy coast: schools, traders, fishing canoes, and a castle. I should listen to the people who live here.",
-  "amaIntro1": "I am Nana Ama. I trade here, but Kumasi is my birthplace. My brass weights once measured gold dust.",
-  "amaIntro2": "Please return this little bird weight to my nephew Kofi. He works at the cocoa buyer’s store.",
+  "arrive": "Traders, fishing canoes, and a castle. An older woman is watching the road. She looks worried.",
+  "amaLook": "An older woman in a courtyard, beside a bench of small brass weights. She is watching the road.",
+  "amaIntro1": "I am Nana Ama. My sister lives in Kumasi. Her letters have stopped, and I am afraid.",
+  "amaIntro2": "My brass weights once measured gold dust. Take this bird weight to my nephew Kofi at the cocoa store. He can help.",
   "amaWait": "Follow the trade from Kofi to the castle. If news arrives from Kumasi, please bring it to me.",
-  "amaBack": "News from Kumasi. Sit with me, Davis. I will tell you what these changes have meant for our people.",
+  "amaBack": "So there is fighting in Kumasi. It says nothing about my sister. Sit with me. I will tell you how this began.",
   "amaDone": "Remember our work and our resistance, as well as the lines outsiders drew on their maps.",
-  "kofiNeed": "Have you met Nana Ama? She lent me a brass weight. Bring it here and we can compare older and newer trade.",
-  "kofiTrade": "Thank you. Now cocoa brings money to farmers and traders. Take these pods to Mr. Quayson at the castle store.",
+  "kofiNeed": "Have you met Nana Ama? Go and see her first. She has a little brass bird, and I will know it.",
+  "kofiBird": "Nana Ama’s bird! She wants news from Kumasi. The telegraph is in the castle.",
+  "kofiTrade": "Now cocoa brings money to farmers and traders. Take these pods to Mr. Quayson at the castle store. Then you can go in.",
   "kofiDone": "A cash crop is grown mainly to sell. Its price and the people controlling trade affect the grower’s income.",
   "esiTip": "Mr. Quayson works in the castle courtyard. The telegraph room is beyond the mosquito screen. Ask him about that passage.",
   "quaysonNeed": "The cocoa buyer is sending samples. Speak with Kofi first; the store cannot receive a delivery you do not have.",
@@ -4394,7 +4407,10 @@ const C={
         "band": "Cape Coast, 1900 · News of Yaa Asantewaa",
         "lines": [
           "Now the governor demands the Golden Stool. Yaa Asantewaa, queen mother of Ejisu, leads resistance. Our people have not simply stood aside.",
-          "Farmers plant cocoa while war news travels to the coast. Trade, conquest, and resistance are part of the same changing world."
+          "Farmers plant cocoa while war news travels to the coast. Trade, conquest, and resistance are part of the same changing world.",
+          ["Davis", "Who pays for an empire?"],
+          "British soldiers burned my city. Then Britain told us to pay for the war, in gold.",
+          "They took our king, too. But they do not have the Golden Stool."
         ],
         "asks": [
           {
@@ -4418,7 +4434,8 @@ const C={
         "Imperialism means a strong country taking control of other lands and peoples. Empires wanted raw materials, markets and power, and claimed they were “civilizing” others.",
         "The Berlin Conference set rules for colonial claims without African representation. It did not draw every African border in one meeting.",
         "Steamships, telegraphs, quinine, and later Maxim guns supported imperial expansion. African people traded, negotiated, and resisted.",
-        "Britain annexed Asante in 1901, but did not capture the Golden Stool. The Gold Coast became independent Ghana in 1957."
+        "Britain annexed Asante in 1901, but did not capture the Golden Stool. The Gold Coast became independent Ghana in 1957.",
+        "<b>Who paid?</b> The Asante lost their city and their king. Britain also made them promise 50,000 ounces of gold."
       ],
       "timeline": [
         [
@@ -4560,7 +4577,7 @@ const goals={ama:C.startGoal,kofi:C.kofiGoal,castle:C.quaysonGoal,wire:C.hammond
 const refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
 function ama(){
- if(f('gcDone'))return G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
+ if(f('gcDone'))return G.placeOwed('goldcoast')?G.placeEnd('goldcoast'):G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
  if(f('gcTelegram')&&G.has('telegram')){G.take('telegram');return say('Nana Ama',[C.amaBack],startFlashback);}
  if(!f('gcStarted')){set('gcStarted');G.give('goldweight');refresh();return say('Nana Ama',[C.amaIntro1,C.amaIntro2]);}
  say('Nana Ama',[C.amaWait]);
@@ -4568,7 +4585,7 @@ function ama(){
 function kofi(){
  if(f('gcWeightReturned'))return say('Kofi',[C.kofiDone]);
  if(!G.has('goldweight'))return say('Kofi',[C.kofiNeed]);
- G.take('goldweight');set('gcWeightReturned');G.give('cocoa');refresh();say('Kofi',[C.kofiTrade]);
+ G.take('goldweight');set('gcWeightReturned');G.give('cocoa');refresh();say('Kofi',[C.kofiBird,C.kofiTrade]);
 }
 function quayson(){
  if(f('gcCocoaDelivered'))return say('Mr. Quayson',[C.quaysonDone]);
@@ -4600,7 +4617,7 @@ G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast
  foes:[{type:'mosquito',x:19,y:13},{type:'mosquito',x:34,y:23},{type:'crab',x:8,y:26},{type:'crab',x:33,y:26}],goal:()=>goals[step()],
  zones:[{x:0,y:14,w:1,h:3,fn:()=>{S.node='goldcoast';G.go('world');}},{x:38,y:10,w:2,h:1,fn:()=>G.go('castle','fresh')}],
  npcs:[
- {id:'ama',name:'Nana Ama',x:14,y:22,reach:76,spr:'spr-ama.png',pal:{skin:'#663e25',hair:'#bbb4a1',top:'#b67425',bottom:'#995c2b'},mark:()=>!f('gcStarted')||(f('gcTelegram')&&!f('gcDone')),look:C.amaIntro1,talk:ama,accepts:['telegram'],use:useOn('telegram',ama,C.wrongAma)},
+ {id:'ama',name:'Nana Ama',x:14,y:22,reach:76,spr:'spr-ama.png',pal:{skin:'#663e25',hair:'#bbb4a1',top:'#b67425',bottom:'#995c2b'},mark:()=>!f('gcStarted')||(f('gcTelegram')&&!f('gcDone')),look:C.amaLook,talk:ama,accepts:['telegram'],use:useOn('telegram',ama,C.wrongAma)},
  {id:'kofi',name:'Kofi',x:28,y:13,reach:70,spr:'spr-kofi.png',pal:{skin:'#704829',hair:'#241a14',top:'#f3ead3',bottom:'#956828'},look:C.kofiDone,talk:kofi,accepts:['goldweight'],use:useOn('goldweight',kofi,C.wrongKofi)},
  {id:'esi',name:'Esi',x:10,y:13,spr:'spr-esi.png',pal:{skin:'#714329',hair:'#221a18',top:'#446594',bottom:'#34587c'},look:C.esiTip,talk:()=>say('Esi',[C.esiTip]),use:id=>{say('Davis',[C.wrongEsi]);return true;}}
  ],onEnter(){S.node='goldcoast';if(f('gcFbPending')&&!f('gcDone'))return startFlashback();if(!f('seenGc')){set('seenGc');say('Davis',[C.arrive]);}}
@@ -4619,7 +4636,7 @@ G.scenes.castle=G.makeSide({id:'castle',name:C.castle,panels:['castle-1.png','ca
  ]
 });
 G.AMA_FB=C.fb;
-function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gcFbPending;set('gcDone');G.give('atlas');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
+function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gcFbPending;set('gcDone');G.give('atlas');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.placeEnd('goldcoast',()=>G.toast(C.toast,4500));});}
 G.teacherFlashbackGoldcoast=()=>{G.go('goldcoast','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.goldcoast,{open:()=>true,done:()=>f('gcDone'),enter:()=>G.go('goldcoast','west')});
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),lockText:'Finish the Gold Coast to open the Congo River.'});
@@ -4654,11 +4671,11 @@ const C={
   "clerkGoal": "Take the river chart to the clerk by the cargo-hold entrance.",
   "backGoal": "Bring the copied quota page to Mama Nsimba.",
   "doneGoal": "The Congo story is complete. Go back to the world map.",
-  "arrive": "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
-  "nsimbaIntro1": "I am Mama Nsimba. I sell cassava bread here. Upriver, my home village must bring in rubber for the state’s agents.",
-  "nsimbaIntro2": "Lukeni wonders why his rubber ball interests the traders. Ask him, then follow what the traders exchange. Bring back what you learn.",
+  "arrive": "Rubber and ivory wait at the wharf, beside a steamboat. A woman is selling bread and watching the boat.",
+  "nsimbaIntro1": "I am Mama Nsimba. The state’s agents make my home village bring rubber. That boat has a book about it.",
+  "nsimbaIntro2": "The boat leaves at sunrise, and they will not show me the book. Ask my grandson Lukeni about his rubber ball. Then follow the rubber.",
   "nsimbaWait": "A list of goods cannot tell you how people were treated. Ask questions, and look at what the cargo book records.",
-  "nsimbaBack": "This page records quotas, not free choices. Sit beside me, Davis. I will explain what the trade means for our villages.",
+  "nsimbaBack": "You copied it. Good. A quota is an amount they force us to bring. Sit beside me. I will explain what it means for our villages.",
   "nsimbaDone": "Remember it. Write it down. That is what witnesses do.",
   "lukeniNeed": "Please talk to my grandmother first. She is selling cassava bread by the wharf.",
   "lukeniTrade": "I made this from vine rubber. You may take it to the trader. Why does something I play with matter to him?",
@@ -4735,7 +4752,7 @@ const C={
   "b4b": "Food growing and family life suffer. This is forced labor, not free trade between equal partners.",
   "b4q1": "What happened to people who could not meet the quota?",
   "b4r1": "Terrible punishments. I won’t say more to a child.",
-  "b4r1b": "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
+  "nsimbaLook": "A woman selling cassava bread by the wharf. She is watching the steamboat.",
   "b4q2": "Why rubber?",
   "b4r2": "Factories need tires for bicycles and new motor cars. Growing demand brings profit to owners while villages bear the cost.",
   "band5": "Boma, 1897 · Witnesses and records",
@@ -4784,12 +4801,8 @@ const C={
   "c5c": "Leopold gave the colony to Britain.",
   "c5why": "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960.",
   "reward": "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium.",
-  "toast": "📓 The Congo story is recorded. Canton is open on the map.",
+  "toast": "📓 The Congo story is recorded.",
   "locked": "Finish the Gold Coast to open the Congo River.",
-  "cantonTitle": "Canton, China",
-  "cantonLocked": "Finish the Congo to open Canton.",
-  "cantonTrade": "China sold to foreigners at only one port, Canton, and China wanted little that Britain made. The trade was all one way.",
-  "cantonWar": "When China’s government seized and destroyed the opium in 1839, Britain went to war. Britain won the <b>Opium War</b>, and in 1842 China had to give up Hong Kong and open more ports to foreign trade.",
   "reflection": "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
   "hintMama1": "Someone by the wharf knows the villages upriver.",
   "hintMama2": "Mama Nsimba sells cassava bread near the river landing.",
@@ -4811,7 +4824,7 @@ const C={
   "hintBack3": "Select Copied quota page and speak to Mama Nsimba to hear her story.",
   "hintDone1": "Your notebook keeps the witness’s story.",
   "hintDone2": "Return to the world map by the road at the left.",
-  "hintDone3": "Choose Canton on the world map, or go to another open place.",
+  "hintDone3": "Go to another open place on the world map.",
   "cargoGoal": "Go into the hold and copy a quota page from the cargo ledger.",
   "hintCargo2": "The cargo hold is the boat’s right-hand room.",
   "fb": {
@@ -4897,8 +4910,7 @@ const C={
           {
             "q": "What happened to people who could not meet the quota?",
             "a": [
-              "Terrible punishments. I won’t say more to a child.",
-              "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule."
+              "Terrible punishments. I won’t say more to a child."
             ]
           },
           {
@@ -4914,7 +4926,10 @@ const C={
         "band": "Boma, 1897 · Witnesses and records",
         "lines": [
           "People are writing things down. Missionaries take notes and photographs. Their reports show the world what officials hide.",
-          "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen."
+          "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen.",
+          ["Davis", "Who pays for an empire?"],
+          "Agents took my sister. They kept her until her husband brought enough rubber.",
+          "She came home. Many people did not. We pay with our families and our lives."
         ],
         "asks": [
           {
@@ -4938,7 +4953,9 @@ const C={
         "The Congo Free State was Leopold II’s personal colony from 1885 to 1908, not a government chosen by Congolese people.",
         "The rubber boom connected overseas demand with forced labor and exploitation. Quotas, hostage-taking, and violence harmed communities.",
         "Africans resisted and told what happened. Williams, missionaries and other witnesses wrote it down, and their reports helped force change.",
-        "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence."
+        "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence.",
+        "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
+        "<b>Who paid?</b> Villages paid with their families and their lives. Some people hid in the forest. Some fought back."
       ],
       "timeline": [
         [
@@ -5058,7 +5075,7 @@ if(f('congoDone')&&!G.has('notebook'))G.give('notebook',true);
 function step(){return f('congoDone')?'done':f('congoLedger')?'back':f('congoHoldOpen')?'cargo':f('congoChart')?'clerk':f('congoAdvert')?'captain':f('congoBall')?'agent':f('congoStarted')?'lukeni':'mama';}
 const goals={mama:C.startGoal,lukeni:C.lukeniGoal,agent:C.agentGoal,captain:C.captainGoal,clerk:C.clerkGoal,cargo:C.cargoGoal,back:C.backGoal,done:C.doneGoal},refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
-function nsimba(){if(f('congoDone'))return G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
+function nsimba(){if(f('congoDone'))return G.placeOwed('congo')?G.placeEnd('congo'):G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
 function lukeni(){if(!f('congoStarted'))return say('Lukeni',[C.lukeniNeed]);if(f('congoBall'))return say('Lukeni',[C.lukeniDone]);set('congoBall');G.give('ball');refresh();say('Lukeni',[C.lukeniTrade]);}
 function agent(){if(f('congoAdvert'))return say('Mr. Van Acker',[C.agentDone]);if(!G.has('ball'))return say('Mr. Van Acker',[C.agentNeed]);G.take('ball');set('congoAdvert');G.give('advert');refresh();say('Mr. Van Acker',[C.agentTrade]);}
 function captain(){if(f('congoChart'))return say('Captain Bangura',[C.captainDone]);if(!G.has('advert'))return say('Captain Bangura',[C.captainNeed]);G.take('advert');set('congoChart');G.give('chart');refresh();say('Captain Bangura',[C.captainTrade]);}
@@ -5081,7 +5098,7 @@ G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',evenin
  foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:17,y:26}],
  zones:[{x:0,y:16,w:1,h:3,fn:()=>{S.node='congo';G.go('world');}},{x:37,y:25,w:2,h:1,fn:()=>G.go('boat','fresh')}],
  npcs:[
- {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaIntro1},
+ {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaLook},
  {id:'lukeni',name:'Lukeni',x:13,y:8,reach:64,spr:'spr-lukeni.png',pal:{skin:'#623c25',hair:'#201c18',top:'#c0944a',bottom:'#3f4b46'},talk:lukeni,look:C.lukeniDone,use:id=>{say('Davis',[C.wrongLukeni]);return true;}},
  {id:'vanacker',name:'Mr. Van Acker',x:36,y:15,reach:72,spr:'spr-vanacker.png',pal:{skin:'#d5b292',hair:'#6f5440',top:'#eee6d2',bottom:'#ddd3bc'},talk:agent,accepts:['ball'],use:useOn('ball',agent,C.wrongAgent),look:C.agentDone}
  ],onEnter(){S.node='congo';if(f('congoFbPending')&&!f('congoDone'))return startFlashback();if(!f('seenCongo')){set('seenCongo');say('Davis',[C.arrive]);}}
@@ -5097,11 +5114,9 @@ G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png
  {id:'cargo',get name(){return f('congoHoldOpen')?'Clerk':C.hold;},x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
  ]});
 G.NSIMBA_FB=C.fb;
-function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
+function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.placeEnd('congo',()=>G.toast(C.toast,4500));});}
 G.teacherFlashbackCongo=()=>{G.go('congo','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),done:()=>f('congoDone'),lockText:C.locked,enter:()=>G.go('congo','west')});
-// Canton is a history card, like Port Said and Tokyo. Both facts are Mira's own words from the Tea Hills.
-Object.assign(G.WORLD.nodes.canton,{open:()=>f('congoDone'),lockText:C.cantonLocked,enter:()=>G.panel('<h2>🏮 '+C.cantonTitle+'</h2><p>'+C.cantonTrade+'</p><p>'+C.cantonWar+'</p>')});
 const oldReflection=G.WORLD.reflection;G.WORLD.reflection=()=>f('congoDone')?C.reflection:oldReflection?.();
 const hints={mama:[C.hintMama1,C.hintMama2,C.hintMama3],lukeni:[C.hintLukeni1,C.hintLukeni2,C.hintLukeni3],agent:[C.hintAgent1,C.hintAgent2,C.hintAgent3],captain:[C.hintCaptain1,C.hintCaptain2,C.hintCaptain3],clerk:[C.hintClerk1,C.hintClerk2,C.hintClerk3],cargo:[C.nsimbaWait,C.hintCargo2,C.cargoGoal],back:[C.hintBack1,C.hintBack2,C.hintBack3],done:[C.hintDone1,C.hintDone2,C.hintDone3]};
 const oldHint=G.hint;let hintKey='',hintLevel=0;G.hint=()=>{if(!['congo','boat'].includes(G.sceneName))return oldHint();const key=G.sceneName+':'+step();if(key!==hintKey){hintKey=key;hintLevel=0;}const i=Math.min(hintLevel++,2);say('Davis',['<span class="muted">Hint '+(i+1)+' of 3</span><br>'+hints[step()][i]]);};
@@ -5198,24 +5213,25 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
     onEnter() {
       G.S.node = 'berlin';
       if (f('berlinFbPending') && !f('berlinFbDone')) { startFlashback(); return; }
-      if (!f('seenBerlin')) { set('seenBerlin'); say([['Davis', 'Flags on every window, and a newspaper in every hand. Berlin, 1871. Will’s drawing brought me here.'], ['Davis', 'Twenty-nine years after Manchester. Something big just happened. I should ask somebody.']]); }
+      if (!f('seenBerlin')) { set('seenBerlin'); say([['Davis', 'Flags on every window, and a newspaper in every hand. Will’s drawing brought me here.'], ['Davis', 'Everybody looks happy. But one old woman with ink on her hands does not.']]); }
     }
   });
   G.scenes.berlin = street;
 
   function talkLindner() {
-    if (f('berlinFbDone')) return G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
+    if (f('berlinFbDone')) return G.placeOwed('berlin') ? G.placeEnd('berlin') : G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
     if (f('berlinDone')) return say([['Frau Lindner', 'So Paul showed you the map. Railways, a customs union, and three wars. That is how they did it.'],
       ['Frau Lindner', 'Sit with me. I set type for fifty years. I will tell you how the Germans became one nation, and what it cost.']], startFlashback);
     if (G.has('extra')) return say([['Frau Lindner', 'Take the Extra to Paul at the Borsig works. The gate is up the lane on the right.']]);
-    G.say([{ who: 'Frau Lindner', text: 'Extra! Extra! Have you heard, young man? Since January there is a German Empire. Our king of Prussia is now the German Kaiser!' },
-      { who: 'Frau Lindner', text: 'Bavarians, Saxons, Prussians: we spoke one language for centuries, but we lived in dozens of separate states. Many dreamed of one nation. That dream is called <b>nationalism</b>.' },
-      { who: 'Frau Lindner', text: 'Take this Extra to my grandson Paul at the Borsig locomotive works. Ask him what really pulled the states together.' }], () => { set('berlinExtra'); G.give('extra'); refreshGoal(); });
+    say([['Frau Lindner', 'The city wants five hundred victory posters tonight. My helper Emil was killed in the war in France.'],
+      ['Davis', 'I’m sorry. I’m Davis. What are the posters for?'],
+      ['Frau Lindner', 'Since January, our German states are one empire. Many dreamed of one language, one nation. That is called <b>nationalism</b>.'],
+      ['Frau Lindner', 'Was the dream enough? Take this Extra to my grandson Paul at the Borsig locomotive works. Ask him what really pulled the states together.']], () => { set('berlinExtra'); G.give('extra'); refreshGoal(); });
   }
   function talkJan() {
     const n = (S.f.janTalk || 0) % 3; S.f.janTalk = n + 1; G.save();
     say([[['Jan', 'I am Polish. My village is in Posen, which Prussia took when Poland was divided. Now they say I am a German citizen.'],
-      ['Jan', 'One nation, one language, they say. At school my little brother must speak German, even to pray. Nationalism makes some people feel at home and others feel like strangers.'],
+      ['Jan', 'One nation, one language, they say. At school my little brother must speak German. Nationalism makes some people feel at home and others feel like strangers.'],
       ['Jan', 'I build boilers at Borsig. Good work, long hours. Half the men in my shift came from the farms in the east.']][n]]);
   }
   function talkGreta() {
@@ -5251,7 +5267,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
     if (!f('metPaul')) { paul(); return true; }
     G.askOnce('Paul', 'What really pulled the German states together?', [
       { text: 'All the German people voted to unite in a free election.', why: { who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' } },
-      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', ok: true, fn: finish },
+      { text: 'A shared language, trade with no border taxes, railways, and then Prussia’s wars.', ok: true, fn: finish },
       { text: 'Britain and France asked the German states to unite.', why: { who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' } }
     ]); return true;
   }
@@ -5280,7 +5296,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
     id: 'berlin', who: 'Frau Lindner', song: 'flashback', backTo: 'Berlin',
     beats: [
       { img: 'fb-lindner-1.png', band: '1806 to 1815 · After Napoleon',
-        lines: ['When I was born, Napoleon’s armies had conquered the German lands. Being ruled by the French made many Germans feel, for the first time, that they were one people.',
+        lines: ['I was born in 1806, the year Napoleon’s armies beat Prussia. Being ruled by the French made many Germans feel, for the first time, that they were one people.',
           'Writers collected German songs and fairy tales, like the Grimm brothers. After Napoleon was beaten in 1815, the kings at the <b>Congress of Vienna</b> left us 39 separate states in a loose confederation, led by Austria.'],
         asks: [{ q: 'Why didn’t they make one Germany in 1815?', a: ['The kings and princes wanted to keep their thrones. And Austria and Prussia each wanted to be the leader.'] },
           { q: 'What made people feel German?', a: ['The same language, the same songs and stories, and a shared enemy. That feeling is nationalism.'] }] },
@@ -5290,7 +5306,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
         asks: [{ q: 'Why does a customs union matter?', a: ['Because merchants and factories began to think of all the member states as one market. And they looked to Prussia, which led it.'] },
           { q: 'Why did Austria stay out?', a: ['Austria ruled many peoples who were not German, like Hungarians and Czechs. It did not want to tie itself to a German market led by Prussia.'] }] },
       { img: 'fb-lindner-3.png', band: '1848 to 1849 · The revolution',
-        lines: ['In March 1848 we built barricades in these very streets. I was a girl setting type for pamphlets all night. We wanted a free, united Germany with a constitution.',
+        lines: ['In March 1848 we built barricades in these very streets. I set type for pamphlets all night, and my daughter gave them out. We wanted a free, united Germany with a constitution.',
           'A parliament met in Frankfurt and wrote one. In 1849 it offered the crown of all Germany to the king of Prussia. He refused a crown from the people. The soldiers came back, and many of my friends fled to America.'],
         asks: [{ q: 'Why did the king say no?', a: ['He believed a crown came from God and from other princes, not from an elected parliament. He called it “a crown from the gutter.”'] },
           { q: 'Did the revolution change anything?', a: ['Germany did not unite in 1848. But Germans now knew that many people wanted one nation. Someone would use that.'] }] },
@@ -5301,9 +5317,12 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
           { q: 'Why fight France?', a: ['Bismarck knew a war with France would make the southern German states, like Bavaria, join Prussia against a common enemy. It worked.'] }] },
       { img: 'fb-lindner-5.png', band: '18 January 1871 · The empire',
         lines: ['On 18 January 1871, in the Hall of Mirrors at Versailles, outside Paris, the princes proclaimed King Wilhelm of Prussia the <b>German Emperor</b>, the Kaiser. Berlin became the capital.',
-          'We got our one Germany. But it was made by the king and the army, from above, not by us in 1848. Poles, Danes and the people of Alsace were pulled in whether they wanted it or not. And soon this new empire will want colonies of its own.'],
+          'We got our one Germany. But it was made by the king and the army, from above, not by us in 1848. Poles, Danes and the people of Alsace were pulled in whether they wanted it or not. And soon this new empire will want colonies of its own.',
+          ['Davis', 'Who pays for an empire?'],
+          'We won three wars. I printed the names of our dead soldiers.',
+          'Emil was on the list. He was nineteen. The winners pay, too.'],
         asks: [{ q: 'Is that good or bad?', a: ['Both. Germans have one country, one market and great industry. But a nation made by war likes its army very much. Keep your eyes open.'] },
-          { q: 'What do you mean, colonies?', a: ['In 1884 Bismarck will host a conference here in Berlin, and the powers of Europe will divide Africa among themselves without asking a single African.', 'Take your map, Davis. The road south leads to Port Said and the canal.'] }] }
+          { q: 'What do you mean, colonies?', a: ['Other empires have colonies in Africa and Asia. Some men here want colonies, too.', 'Take your map, Davis. The road south leads to Port Said and the canal.'] }] }
     ],
     recap: {
       title: 'Nationalism and the unification of Germany (Unit 4.2)',
@@ -5312,7 +5331,9 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
         'After 1815 there were 39 German states in a loose confederation led by Austria.',
         'The <b>Zollverein</b> (1834), a customs union led by Prussia, and the railways tied the German states together through trade and industry.',
         'The revolution of 1848 tried to unite Germany from below, with a parliament. It failed.',
-        '<b>Otto von Bismarck</b> used <b>Realpolitik</b> and three wars (1864, 1866, 1870–71) to unite Germany under Prussia. The <b>German Empire</b> was proclaimed in 1871, ten years after Italy was unified.'
+        '<b>Otto von Bismarck</b> used <b>Realpolitik</b> and three wars (1864, 1866, 1870–71) to unite Germany under Prussia. The <b>German Empire</b> was proclaimed in 1871, ten years after Italy was unified.',
+        'In 1884 and 1885, European leaders met in Berlin and made rules to divide Africa. No African leaders were invited.',
+        '<b>Who paid?</b> Soldiers paid with their lives. Poles, Danes and the people of Alsace had no choice.'
       ],
       timeline: [['1815', 'Congress of Vienna: 39 German states'], ['1834', 'Zollverein customs union'], ['1848', 'Revolution and Frankfurt Parliament'], ['1862', 'Bismarck leads Prussia'], ['1866', 'Prussia defeats Austria'], ['1871', 'German Empire proclaimed']],
       terms: [['Nationalism', 'the belief that a people who share a language and culture should have their own nation'], ['Unification', 'joining separate states into one country'],
@@ -5340,7 +5361,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
       delete S.f.berlinFbPending; set('berlinFbDone');
       if (!S.journal.some(p => p.title === 'Nationalism and the unification of Germany')) S.journal.push({ title: 'Nationalism and the unification of Germany', html: '<ul>' + LINDNER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       refreshGoal();
-      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']]);
+      G.placeEnd('berlin');
     });
   }
   G.teacherFlashbackBerlin = () => { G.go('berlin', 'west'); G.closePanel(); startFlashback(); };

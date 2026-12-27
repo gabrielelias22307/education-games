@@ -147,7 +147,7 @@
 
   // ambience beds: looping filtered noise plus little random sounds
   const AMB = { hub: ['room'], world: ['sea'], manchester: ['rain', 'town'], mill: ['mill'], delhi: ['crowd', 'birds'], bazaar: ['crowd'],
-    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'], portsaid:['waves','wind'] };
+    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'], portsaid:['waves','wind'], tokyo:['birds','wind'] };
   let ambKey = '', ambStop = [], ambLevel = {};
   G.ambBoost = {}; // e.g. G.ambBoost.rain = 2.2 during a downpour
   function bed(buf, ftype, f, q, gain, name, lfo) {
@@ -390,7 +390,7 @@
     setInterval(() => {
       const el = $('hudArts'); if (!el || !G.scene) return;
       const n = !G.busy() && G.scene.davis && nearestArt(), heat = !n ? '' : n.d < 110 ? 'hot' : n.d < 230 ? 'warm' : n.d < 430 ? 'near' : '';
-      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Click it for a clue.', 5500); } }
+      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Click it or press C for a clue.', 5500); } }
     }, 200);
     addEventListener('click', e => {
       if (!e.target.closest || !e.target.closest('#hudArts') || G.busy()) return;
@@ -469,13 +469,13 @@
       G.hint = function () {
         const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p);
         if (s) { const a = s.arts && ((G.FUN[p] || {}).arts || []).find(a => !S.arts.includes(a.id)); return G.say([{ who: 'Davis', text: a ? a.clue : s.text }]); }
-        const all = Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
+        const all = S.f.canAnswer && Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
         if (miss) return G.say([{ who: 'Davis', text: 'A star is still missing here: ' + PLACES[miss].name }]);
         return hint.apply(this, arguments);
       };
     }, 0);
   }
-  // the whole trip on one card, after the last cut-scene
+  // the whole trip on one card, after the last cut-scene (content/canton.js)
   G.journeyPanel = function () {
     let stars = 0, all = 0, found = 0, arts = 0, rows = '';
     for (const p in PLACES) {
@@ -504,6 +504,8 @@
     }
     const ship = G.WORLD.nodes.portsaid; // the ship game has stars of its own
     if (S.f.psStars && ship && ship.stars) for (let i = 0; i < 3; i++) star(c, ship.x - 16 + i * 16, ship.y - 29, 7.5, i < S.f.psStars);
+    const rail = G.WORLD.nodes.tokyo; // and so does the train game
+    if (S.f.tkStars && rail && rail.stars) for (let i = 0; i < 3; i++) star(c, rail.x - 16 + i * 16, rail.y - 29, 7.5, i < S.f.tkStars);
   };
   function star(c, x, y, r, on) {
     c.save(); c.translate(x, y); c.beginPath();
@@ -579,8 +581,8 @@
       ev.t += dt; if (ev.update) ev.update(ev, dt, G.scene.davis);
     });
     // event timer in the HUD
-    const timed = active.find(e => !e.weather && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
-    $('hudTimer').textContent = timed ? '⏱ ' + Math.ceil(timed.timer) : '';
+    const timed = active.find(e => (e.mode === 'run' || e.ring != null) && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
+    $('hudTimer').textContent = timed ? '⏱ ' + G.tr(timed.mode === 'run' ? 'Catch the thief!' : 'Hurry!') + ' ' + Math.ceil(timed.timer) : '' /* only when there is something to do before it ends */;
   }
   // hook every place scene: entering from the world map rolls events; draw pickups, glints, event actors
   function hookScenes() {
@@ -667,6 +669,7 @@
       const st = G.stars(p), chk = (S.checks || {})[PLACES[p].check], arts = (G.FUN[p] || {}).arts;
       html += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${arts ? arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length : '–'}</td></tr>`;
     }
+    if (S.f.tkStars) html += `<tr><td>Tokyo</td><td>${'★'.repeat(S.f.tkStars) + '☆'.repeat(3 - S.f.tkStars)}</td><td>–</td><td>–</td></tr>`;
     if (S.f.psStars) html += `<tr><td>Port Said</td><td>${'★'.repeat(S.f.psStars) + '☆'.repeat(3 - S.f.psStars)}</td><td>–</td><td>–</td></tr>`;
     html += `</table><p class="muted">🪙 ${S.coins} · ♥ ${S.maxHp / 2}</p><h3>🏺 Museum shelf</h3>`;
     const shelf = []; let hidden = 0;

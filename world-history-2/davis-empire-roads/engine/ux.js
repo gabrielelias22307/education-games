@@ -85,11 +85,10 @@
     if (use) teller.use = function () { if (waiting(name)) { resume(); return true; } return use.apply(this, arguments); };
     teller.mark = function () { return waiting(name) ? true : mark ? mark.apply(this, arguments) : false; };
   });
-  // a hint while a story waits, or on the map after Delhi, says the same as the goal line
+  // a hint while a story waits says the same as the goal line
   const hint = G.hint;
   G.hint = function () {
     if (waiting(G.sceneName)) return G.say([{ who: 'Davis', text: waitText(PEND[G.sceneName][1]) }]);
-    if (G.sceneName === 'world' && (G.S.f.gcDone || G.S.f.fbDone && !G.S.f.rode && !G.S.f.teaDone)) return G.say([{ who: 'Davis', text: G.WORLD.goal() }]);
     return hint();
   };
   const flashback = G.flashback;
@@ -104,11 +103,12 @@
   /* ---------- Map: warp out of any place to the world map and choose where to go next (Gabriel, 21 Dec) ---------- */
   const MAPICON = '<span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3Z" fill="currentColor" fill-opacity=".12"/><path d="M12 5v19M20 8v19"/><circle cx="24" cy="13" r="2.2"/></svg></span>';
   const mapBtn = document.createElement('button'); mapBtn.id = 'bMap'; mapBtn.className = 'bb'; mapBtn.title = 'Warp to the world map';
-  mapBtn.innerHTML = MAPICON + 'Map';
+  mapBtn.innerHTML = MAPICON + 'World'; // "Map" sounded like a map of the town (first-time student test)
   bar.insertBefore(mapBtn, $('bHint'));
-  const placeOfScene = name => G.PLACES && Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name));
+  const placeOfScene = name => G.PLACES && Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name)) || (G.FINALE && G.FINALE.scenes.includes(name) ? 'canton' : undefined);
+  const place = p => G.PLACES[p] || G.FINALE;
   const go0 = G.go;
-  G.go = function (name, arg) { if (name === 'world' && G.S && !G.S.f.mapOpen) { G.S.f.mapOpen = 1; G.save(); } return go0.apply(this, arguments); };
+  G.go = function (name, arg) { if (name === 'world' && G.S && !G.S.f.mapOpen) { G.S.f.mapOpen = 1; G.save(); } if (G.S && name !== 'world') { const back = G.S.mapFrom; delete G.S.mapFrom; if (back === name && arg === 'west') return go0.call(this, name); } return go0.apply(this, arguments); }; // a look at the map costs nothing: he comes back to where he stood
   const canWarp = () => G.sceneName !== 'world' && !(G.csOpen && G.csOpen()) && (placeOfScene(G.sceneName) || (G.sceneName === 'hub' && G.S.f.mapOpen));
   G.warpToMap = function () {
     if (G.csOpen && G.csOpen()) return;
@@ -116,15 +116,18 @@
     G.finishTalk(); // the map works at any time, also while someone is talking
     if (G.flashbackId && G.flashbackId()) leaveStory();
     G.closePanel(); G.hideTag && G.hideTag();
-    G.S.node = p ? G.PLACES[p].node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
+    G.S.node = p ? place(p).node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
+    const town = p && place(p).scenes.find(n => G.scenes[n] && G.scenes[n].zooms); if (town && G.S.pos[town]) G.S.mapFrom = town;
+    if (town && town === G.sceneName) G.S.mapFrom = town;
     G.go('world');
   };
   mapBtn.onclick = e => { e.stopPropagation(); mapBtn.blur(); G.warpToMap(); };
+  if (!G.phone) [['bSwing', 'Space'], ['bMap', 'M'], ['bHint', 'H'], ['bNotes', 'J'], ['bMenu', 'Esc']].forEach(([id, key]) => { if ($(id)) $(id).dataset.key = key; }); // the key for each button, small in its corner
   setInterval(() => {
     mapBtn.style.display = canWarp() ? '' : 'none';
-    if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('Map'); mapBtn.title = G.tr('Warp to the world map'); }
+    if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('World'); mapBtn.title = G.tr('Warp to the world map'); }
   }, 250);
   window.DAVIS_TEXT = window.DAVIS_TEXT || {};
-  [['Map', 'Mapa', 'نقشه'], ['Warp to the world map', 'Viajar al mapa del mundo', 'رفتن به نقشهٔ جهان']]
+  [['World', 'Mundo', 'جهان'], ['Map', 'Mapa', 'نقشه'], ['Warp to the world map', 'Viajar al mapa del mundo', 'رفتن به نقشهٔ جهان']]
     .forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();

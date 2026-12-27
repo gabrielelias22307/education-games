@@ -306,7 +306,7 @@
   "مردم در ۱۸۴۸ کوشش کردند و ناکام شدند. در ۱۸۷۱ کسی رأی نداد. به تجارت، ریل و ارتش فکر کن."
  ],
  [
-  "Shared language, a customs union and railways, and then Prussia’s wars.",
+  "A shared language, trade with no border taxes, railways, and then Prussia’s wars.",
   "Un idioma compartido, una unión aduanera y los ferrocarriles, y después las guerras de Prusia.",
   "زبان مشترک، یک اتحادیهٔ گمرکی و ریل، و بعد جنگ‌های پروس."
  ],
@@ -957,7 +957,7 @@
  ],
  [
   "Railway ticket",
-  "Billete de tren",
+  "Boleto de tren",
   "تکت ریل"
  ],
  [

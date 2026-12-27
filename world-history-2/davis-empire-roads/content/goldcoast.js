@@ -7,19 +7,21 @@ const C={
   "storyTitle": "Imperialism in Africa: the Gold Coast (Unit 4.3)",
   "journalTitle": "Imperialism in Africa: the Gold Coast",
   "startGoal": "Meet Nana Ama in her courtyard.",
-  "kofiGoal": "Return the brass goldweight to Kofi by the cocoa store.",
+  "kofiGoal": "Take the brass goldweight to Kofi by the cocoa store.",
   "quaysonGoal": "Take the cocoa to Mr. Quayson in the castle courtyard.",
   "hammondGoal": "Use the screened passage to reach Mr. Hammond and the telegraph.",
   "backGoal": "Bring the telegram back to Nana Ama.",
   "doneGoal": "The Gold Coast is complete. The Congo River path is open.",
-  "arrive": "A busy coast: schools, traders, fishing canoes, and a castle. I should listen to the people who live here.",
-  "amaIntro1": "I am Nana Ama. I trade here, but Kumasi is my birthplace. My brass weights once measured gold dust.",
-  "amaIntro2": "Please return this little bird weight to my nephew Kofi. He works at the cocoa buyer’s store.",
+  "arrive": "Traders, fishing canoes, and a castle. An older woman is watching the road. She looks worried.",
+  "amaLook": "An older woman in a courtyard, beside a bench of small brass weights. She is watching the road.",
+  "amaIntro1": "I am Nana Ama. My sister lives in Kumasi. Her letters have stopped, and I am afraid.",
+  "amaIntro2": "My brass weights once measured gold dust. Take this bird weight to my nephew Kofi at the cocoa store. He can help.",
   "amaWait": "Follow the trade from Kofi to the castle. If news arrives from Kumasi, please bring it to me.",
-  "amaBack": "News from Kumasi. Sit with me, Davis. I will tell you what these changes have meant for our people.",
+  "amaBack": "So there is fighting in Kumasi. It says nothing about my sister. Sit with me. I will tell you how this began.",
   "amaDone": "Remember our work and our resistance, as well as the lines outsiders drew on their maps.",
-  "kofiNeed": "Have you met Nana Ama? She lent me a brass weight. Bring it here and we can compare older and newer trade.",
-  "kofiTrade": "Thank you. Now cocoa brings money to farmers and traders. Take these pods to Mr. Quayson at the castle store.",
+  "kofiNeed": "Have you met Nana Ama? Go and see her first. She has a little brass bird, and I will know it.",
+  "kofiBird": "Nana Ama’s bird! She wants news from Kumasi. The telegraph is in the castle.",
+  "kofiTrade": "Now cocoa brings money to farmers and traders. Take these pods to Mr. Quayson at the castle store. Then you can go in.",
   "kofiDone": "A cash crop is grown mainly to sell. Its price and the people controlling trade affect the grower’s income.",
   "esiTip": "Mr. Quayson works in the castle courtyard. The telegraph room is beyond the mosquito screen. Ask him about that passage.",
   "quaysonNeed": "The cocoa buyer is sending samples. Speak with Kofi first; the store cannot receive a delivery you do not have.",
@@ -278,7 +280,10 @@ const C={
         "band": "Cape Coast, 1900 · News of Yaa Asantewaa",
         "lines": [
           "Now the governor demands the Golden Stool. Yaa Asantewaa, queen mother of Ejisu, leads resistance. Our people have not simply stood aside.",
-          "Farmers plant cocoa while war news travels to the coast. Trade, conquest, and resistance are part of the same changing world."
+          "Farmers plant cocoa while war news travels to the coast. Trade, conquest, and resistance are part of the same changing world.",
+          ["Davis", "Who pays for an empire?"],
+          "British soldiers burned my city. Then Britain told us to pay for the war, in gold.",
+          "They took our king, too. But they do not have the Golden Stool."
         ],
         "asks": [
           {
@@ -302,7 +307,8 @@ const C={
         "Imperialism means a strong country taking control of other lands and peoples. Empires wanted raw materials, markets and power, and claimed they were “civilizing” others.",
         "The Berlin Conference set rules for colonial claims without African representation. It did not draw every African border in one meeting.",
         "Steamships, telegraphs, quinine, and later Maxim guns supported imperial expansion. African people traded, negotiated, and resisted.",
-        "Britain annexed Asante in 1901, but did not capture the Golden Stool. The Gold Coast became independent Ghana in 1957."
+        "Britain annexed Asante in 1901, but did not capture the Golden Stool. The Gold Coast became independent Ghana in 1957.",
+        "<b>Who paid?</b> The Asante lost their city and their king. Britain also made them promise 50,000 ounces of gold."
       ],
       "timeline": [
         [
@@ -444,7 +450,7 @@ const goals={ama:C.startGoal,kofi:C.kofiGoal,castle:C.quaysonGoal,wire:C.hammond
 const refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
 function ama(){
- if(f('gcDone'))return G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
+ if(f('gcDone'))return G.placeOwed('goldcoast')?G.placeEnd('goldcoast'):G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
  if(f('gcTelegram')&&G.has('telegram')){G.take('telegram');return say('Nana Ama',[C.amaBack],startFlashback);}
  if(!f('gcStarted')){set('gcStarted');G.give('goldweight');refresh();return say('Nana Ama',[C.amaIntro1,C.amaIntro2]);}
  say('Nana Ama',[C.amaWait]);
@@ -452,7 +458,7 @@ function ama(){
 function kofi(){
  if(f('gcWeightReturned'))return say('Kofi',[C.kofiDone]);
  if(!G.has('goldweight'))return say('Kofi',[C.kofiNeed]);
- G.take('goldweight');set('gcWeightReturned');G.give('cocoa');refresh();say('Kofi',[C.kofiTrade]);
+ G.take('goldweight');set('gcWeightReturned');G.give('cocoa');refresh();say('Kofi',[C.kofiBird,C.kofiTrade]);
 }
 function quayson(){
  if(f('gcCocoaDelivered'))return say('Mr. Quayson',[C.quaysonDone]);
@@ -484,7 +490,7 @@ G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast
  foes:[{type:'mosquito',x:19,y:13},{type:'mosquito',x:34,y:23},{type:'crab',x:8,y:26},{type:'crab',x:33,y:26}],goal:()=>goals[step()],
  zones:[{x:0,y:14,w:1,h:3,fn:()=>{S.node='goldcoast';G.go('world');}},{x:38,y:10,w:2,h:1,fn:()=>G.go('castle','fresh')}],
  npcs:[
- {id:'ama',name:'Nana Ama',x:14,y:22,reach:76,spr:'spr-ama.png',pal:{skin:'#663e25',hair:'#bbb4a1',top:'#b67425',bottom:'#995c2b'},mark:()=>!f('gcStarted')||(f('gcTelegram')&&!f('gcDone')),look:C.amaIntro1,talk:ama,accepts:['telegram'],use:useOn('telegram',ama,C.wrongAma)},
+ {id:'ama',name:'Nana Ama',x:14,y:22,reach:76,spr:'spr-ama.png',pal:{skin:'#663e25',hair:'#bbb4a1',top:'#b67425',bottom:'#995c2b'},mark:()=>!f('gcStarted')||(f('gcTelegram')&&!f('gcDone')),look:C.amaLook,talk:ama,accepts:['telegram'],use:useOn('telegram',ama,C.wrongAma)},
  {id:'kofi',name:'Kofi',x:28,y:13,reach:70,spr:'spr-kofi.png',pal:{skin:'#704829',hair:'#241a14',top:'#f3ead3',bottom:'#956828'},look:C.kofiDone,talk:kofi,accepts:['goldweight'],use:useOn('goldweight',kofi,C.wrongKofi)},
  {id:'esi',name:'Esi',x:10,y:13,spr:'spr-esi.png',pal:{skin:'#714329',hair:'#221a18',top:'#446594',bottom:'#34587c'},look:C.esiTip,talk:()=>say('Esi',[C.esiTip]),use:id=>{say('Davis',[C.wrongEsi]);return true;}}
  ],onEnter(){S.node='goldcoast';if(f('gcFbPending')&&!f('gcDone'))return startFlashback();if(!f('seenGc')){set('seenGc');say('Davis',[C.arrive]);}}
@@ -503,7 +509,7 @@ G.scenes.castle=G.makeSide({id:'castle',name:C.castle,panels:['castle-1.png','ca
  ]
 });
 G.AMA_FB=C.fb;
-function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gcFbPending;set('gcDone');G.give('atlas');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
+function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gcFbPending;set('gcDone');G.give('atlas');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.placeEnd('goldcoast',()=>G.toast(C.toast,4500));});}
 G.teacherFlashbackGoldcoast=()=>{G.go('goldcoast','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.goldcoast,{open:()=>true,done:()=>f('gcDone'),enter:()=>G.go('goldcoast','west')});
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),lockText:'Finish the Gold Coast to open the Congo River.'});

@@ -231,3 +231,7 @@ textarea { width: 100%; padding: 12px; font: 18px/1.5 Georgia, serif; border: 2p
 /* the finished mill chain lights up step by step; stars and totals on the last card */
 .puzzle ol.chain li.lit { background: #ffe07a; box-shadow: 0 0 0 2px #d99a2b; }
 .total { font-size: 1.2em; font-weight: 700; }
+/* hard words with dots under them: a tap shows the meaning (content/hard-words.js) */
+.hw { border-bottom: 2.5px dotted #8a4f9e; }
+.hwsay { margin: 8px 0 2px; padding: 7px 12px; border-radius: 9px; background: #efe2ff; border: 1.5px solid #8a4f9e; font-size: 17px; line-height: 1.35; color: #2b1b3d; }
+.hwsay.tip { background: none; border: 0; padding: 0; font-size: 15px; color: #6b4a8a; }

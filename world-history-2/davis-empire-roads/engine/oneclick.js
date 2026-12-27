@@ -188,6 +188,15 @@
       };
     }
   }
+  // Every hint of Davis ends with the rule that always works (the first-time students read a hint and still did not know where to go).
+  if (!G.phone) {
+    const hint = G.hint;
+    G.hint = function () {
+      const say = G.say, g = G.sceneName !== 'world' && G.guideTarget && G.guideTarget();
+      if (g) G.say = function (lines, done) { const l = [].concat(lines); if (l.length === 1) l[0] = Object.assign({}, l[0], { text: l[0].text + '<br><span class="muted">💡 Follow the yellow mark on the screen. Click it and Davis goes there.</span>' }); return say(l, done); };
+      try { return hint.apply(this, arguments); } finally { G.say = say; }
+    };
+  }
   const hookAll = () => { for (const n in G.scenes) hook(n, G.scenes[n]); };
   hookAll(); addEventListener('load', hookAll);
 

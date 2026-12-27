@@ -168,7 +168,7 @@
     { t: 'z', x: 3, y: 6, w: 7, h: 4, label: 'Teacher’s desk', look: 'Stacks of graded lab reports. One has a gold star. Not mine.' },
     { t: 'z', x: 6, y: 10, w: 5, h: 4 }, { t: 'z', x: 13, y: 10, w: 5, h: 4 }, { t: 'z', x: 24, y: 10, w: 5, h: 4 },
     { t: 'z', x: 6, y: 15, w: 5, h: 4 }, { t: 'z', x: 13, y: 15, w: 5, h: 4 }, { t: 'z', x: 24, y: 15, w: 5, h: 4 },
-    { t: 'z', x: 19, y: 13, w: 4, h: 3, label: 'Davis’s desk', look: 'My desk. The terrarium is on it, and it’s glowing again.' },
+    { t: 'z', x: 19, y: 13, w: 4, h: 3, label: 'Davis’s desk', look: () => G.classroom.desk() },
     { t: 'z', x: 27, y: 3, w: 6, h: 5, label: 'Rock shelf', look: 'Rock samples: granite, basalt, a lump of coal. Coal… that’s what ran the steam engines.' },
     { t: 'x', x: 33, y: 3, w: 2, h: 19, label: 'Windows', look: 'Old Town Alexandria outside, and the river beyond it.' }
   ];
@@ -184,16 +184,10 @@
     npcs: [
       { id: 'teacher', name: 'Ms. Coughlin', x: 11, y: 8, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
         look: 'Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.',
-        talk() {
-          if (f('fbDone')) return say([['Ms. Coughlin', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
-            ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work? Sounds a lot like AI and your future!'], ['Ms. Coughlin', 'That sounds like our current unit. Write it in your journal before you forget. No journal!? I guess make a voice note.']]);
-          set('metTeacher');
-          say([['Ms. Coughlin', 'Morning, Davis. History class next door with the bald teacher Mr. Elias. I know you are tired of that class, but it is what it is lil bro.'],
-            ['Ms. Coughlin', 'And your terrarium is doing that thing again. Glowing. Looks like a Marvel movie.'], ['Davis', 'Yeah… I noticed.']]);
-        } },
+        talk() { G.classroom.teacher(); } }, // who says what, and when: content/story.js
       { id: 'jaylen', name: 'Jaylen', x: 30, y: 14, pal: G.PAL.classmate, spr: 'spr-classmate.png',
         look: 'Jaylen. He sits two tables over. You kind of like him, but you kind of hate him.',
-        talk() { say([['Jaylen', 'Last time your plant glowed like that, you came back all different. Just stay away from me.']]); } },
+        talk() { G.classroom.jaylen(); } },
       { id: 'terr', name: 'Terrarium', x: 21, y: 13, sw: 36, sh: 40, reach: 110, spr: 'spr-terrarium.png', mark: () => !f('fbDone'),
         drawFn: (k, t) => {
           k.fillStyle = `rgba(120,255,170,${.25 + Math.sin(t * 3) * .15})`; k.beginPath(); k.arc(0, -20, 26, 0, 7); k.fill();
@@ -203,18 +197,22 @@
           k.strokeStyle = '#fff'; k.lineWidth = 2; k.strokeRect(-14, -34, 28, 30);
         },
         look: 'A little garden inside glass: moss, a fern and stones. It’s glowing green.',
-        talk() {
-          const go = () => { G.sfx('door'); G.go('world'); };
-          if (f('seenTerr')) return G.choose('Terrarium', 'The glass shimmers. A map of the world swims across it. You start to feel dizzy.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]);
-          set('seenTerr');
-          say([['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world. It’s like Super Mario 3 but with better graphics.'],
-            ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast. Sounds familiar - like something from the bald History teacher’s class.'],
-            ['Davis', 'Here we go again. I should have gone skipping at Bradlee.']],
-            () => G.choose('Terrarium', 'The glass is warm under your hand. Feels a little sus tbh.', [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]));
-        } }
+        talk() { G.classroom.glass(); } }
     ]
   });
   G.scenes.hub = hub;
+  // Gabriel's own classroom lines: they stay word for word. content/story.js decides when each one plays.
+  G.CLASS_LINES = {
+    morning: [['Ms. Coughlin', 'Morning, Davis. History class next door with the bald teacher Mr. Elias. I know you are tired of that class, but it is what it is lil bro.'],
+      ['Ms. Coughlin', 'And your terrarium is doing that thing again. Glowing. Looks like a Marvel movie.'], ['Davis', 'Yeah… I noticed.']],
+    delhi: [['Ms. Coughlin', 'Davis, you look like you’ve been somewhere far away. And your terrarium grew a new sprout.'],
+      ['Davis', 'Delhi. 1886. Did you know a mill in England could put a whole town of weavers out of work? Sounds a lot like AI and your future!'], ['Ms. Coughlin', 'That sounds like our current unit. Write it in your journal before you forget. No journal!? I guess make a voice note.']],
+    jaylen: [['Jaylen', 'Last time your plant glowed like that, you came back all different. Just stay away from me.']],
+    glass: [['Terrarium', 'The moss shimmers. Lines spread across the glass: coastlines, rivers… a map of the whole world. It’s like Super Mario 3 but with better graphics.'],
+      ['Terrarium', 'Three routes glow: Delhi, Manchester, and the Gold Coast. Sounds familiar - like something from the bald History teacher’s class.'],
+      ['Davis', 'Here we go again. I should have gone skipping at Bradlee.']],
+    desk: 'My desk. The terrarium is on it, and it’s glowing again.'
+  };
 
   /* ---------- Delhi, 1886: the cozy top-down map ---------- */
   const delhiRects = [
@@ -283,14 +281,14 @@
       if (!f('seenDelhi')) {
         set('seenDelhi');
         say([['Davis', 'Whoa. Horse carts, a train whistle, spices… and nobody staring at a phone.'],
-          ['Davis', 'The terrarium said Delhi, 1886. India is part of the British Empire right now. Somebody here has a story. I should find them.']]);
+          ['Davis', 'India is part of the British Empire right now. An older woman is sitting beside a loom. But the loom is not moving.']]);
       }
     }
   });
   G.scenes.delhi = delhi;
 
   function talkWeaver() {
-    if (f('fbDone')) return G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
+    if (f('fbDone')) return G.placeOwed('delhi') ? G.placeEnd('delhi') : G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
     if (G.has('cloth')) {
       return say([['Sushila', 'So you found it. Feel it: smooth, even, every thread the same. A machine made this, far away in Manchester.'],
         ['Sushila', 'It costs less than the thread I would need to weave it. Sit with me. I will tell you how it came to be, the way my grandmother told me, and the parts I lived myself.']],
@@ -298,10 +296,10 @@
     }
     if (!f('metWeaver')) {
       set('metWeaver'); refreshGoal();
-      return say([['Sushila', 'Namaste, young traveler. You are not from here. Your clothes say so.'],
-        ['Davis', 'No, I’m from… far away. Why is your loom so quiet?'],
-        ['Sushila', 'Because fewer people buy my handwoven cloth now. The shops are full of cloth from British mills, and it is cheaper than mine.'],
-        ['Sushila', 'Bring me a length of that mill cloth from the bazaar. Then I will show you why, and tell you how it came to be.']]);
+      return say([['Sushila', 'Namaste, young traveler. A man wants to buy my loom. He only wants the wood.'],
+        ['Davis', 'Why sell it? Is it broken?'],
+        ['Sushila', 'No. But the shops are full of cloth from British mills. It is cheaper than mine. I must give the man my answer tonight.'],
+        ['Sushila', 'First, I want to hold that mill cloth in my hands. Bring me some from the bazaar. Then I will tell you how this happened.']]);
     }
     say([['Sushila', 'The mill cloth is sold in the bazaar, through the big gate at the top of the road.']]);
   }
@@ -486,7 +484,10 @@
           { q: 'Why did Britain want India so much?', a: ['Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.'] }] },
       { img: 'fb-weaver-5.png', band: 'Delhi, 1886 · Now',
         lines: ['Now it is 1886. My loom is quiet, but the young people are not.',
-          'Last year, in Bombay, educated Indians formed the <b>Indian National Congress</b>. They want Indians to have a voice in how India is ruled.'],
+          'Last year, in Bombay, educated Indians formed the <b>Indian National Congress</b>. They want Indians to have a voice in how India is ruled.',
+          ['Davis', 'Who pays for an empire?'],
+          'I pay with my work. My grandmother taught these hands to make fine cloth.',
+          'Now few people buy it. The mills in Britain get the money.'],
         asks: [{ q: 'Will India be free one day?', a: ['Who can say? You have a strange look about you, traveler, as if you already know the answer.', 'If freedom comes, I think it will come from many people working together, not from one person alone.'] },
           { q: 'How can I help?', a: ['Remember what you heard, and tell it.', 'And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.'] }] }
     ],
@@ -498,7 +499,8 @@
         'The colony sent <b>raw materials</b> such as cotton and tea to Britain and bought <b>manufactured goods</b> such as mill cloth.',
         'After the Sepoy Rebellion of 1857, the British government took direct control in 1858: the British <b>Raj</b>.',
         'Railways and telegraph lines tied India’s economy to Britain’s factories and ports.',
-        'In 1885 the Indian National Congress formed, an early step in Indian <b>nationalism</b>.'
+        'In 1885 the Indian National Congress formed, an early step in Indian <b>nationalism</b>.',
+        '<b>Who paid?</b> Indian weavers paid with their work. Mills and merchants in Britain got richer.'
       ],
       timeline: [['1853', 'First passenger railway'], ['1857', 'Sepoy Rebellion'], ['1858', 'British Raj begins'], ['1869', 'Suez Canal opens'], ['1877', 'Delhi proclamation: Empress of India'], ['1885', 'Indian National Congress']],
       terms: [['Imperialism', 'a strong nation controlling other lands'], ['Colony', 'a land ruled by another country'], ['Raw materials', 'cotton, tea and other goods used to make products'],
@@ -529,7 +531,7 @@
         S.journal.push({ title: 'Imperialism in India', html: '<ul>' + WEAVER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       }
       G.give('ticket'); refreshGoal();
-      say([['Sushila', 'Go on, then. Mr. Singh at the station gate will let you through with that ticket.']]);
+      G.placeEnd('delhi');
     });
   }
   G.teacherFlashback = () => { G.go('delhi', 'west'); G.closePanel(); startFlashback(); };

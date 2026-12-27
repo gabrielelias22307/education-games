@@ -145,7 +145,7 @@
  ],
  [
   "Sushila’s ticket brought me to the tea hills. Cold air, clouds below me, and green rows all the way down the mountain.",
-  "El billete de Sushila me trajo a las colinas del té. Aire frío, nubes debajo de mí y filas verdes por toda la montaña.",
+  "El boleto de Sushila me trajo a las colinas del té. Aire frío, nubes debajo de mí y filas verdes por toda la montaña.",
   "تکت سوشیلا مرا به تپه‌های چای آورد. هوای سرد، ابرها زیر پایم و ردیف‌های سبز تا پایین کوه."
  ],
  [

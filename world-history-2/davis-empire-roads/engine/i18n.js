@@ -10,7 +10,7 @@
   // Guard: a line with no Spanish/Dari entry is listed once in G.untranslated and the console (run tools/check-text.js before shipping).
   const EN=/\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b.*\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b/i;
   G.untranslated=new Set();
-  const src=/(\bsrc="[^"]*"|url\([^)]*\))/; // file names are never translated (the folder itself is called Davis…)
+  const src=/(\b(?:src|class|id|style|type)="[^"]*"|\bdata-[a-z]+="[^"]*"|url\([^)]*\))/; // class names (class="on" became "en" in Spanish and the quiz bars never turned green) and file names are never translated (the folder itself is called Davis…)
   G.tr=text=>{if(lang==='en')return String(text);const out=String(text).split(src).map((part,i)=>i%2?part:part.replace(pattern,en=>(lang==='fa'?dict[en].fa.replace(/▶/g,'◀'):dict[en][lang]))).join('');const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
   // User-initiated switching reloads the saved checkpoint so active conversations use one language throughout.
   const languages=document.createElement('div');languages.id='languages';languages.setAttribute('aria-label','Language');

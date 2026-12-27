@@ -235,6 +235,19 @@
       const px = Math.max(34, Math.min(926, x)), py = Math.max(px < 190 ? 176 : 122, Math.min(462, y));
       return [{ g, x: px, y: py, a: Math.atan2(y - py, x - px) }];
     }
+    // The arrow points straight at the goal, but walls and hedges are often in between. When the real way is a detour, small golden steps on the ground show it.
+    let steps = { at: -9, dots: [] };
+    function trail() {
+      if (G.t - steps.at < .5 && G.t >= steps.at) return steps.dots;
+      steps = { at: G.t, dots: [] }; const g = !G.titleLive && goalSpot(); if (!g) return steps.dots;
+      const far = Math.hypot(g.x - D.x, g.y - D.y); if (far < 90) return steps.dots;
+      const r = findRoute(g.x, g.y, g.n, true); if (!r || !r.path.length) return steps.dots;
+      let len = 0, from = D; r.path.forEach(p => { len += Math.hypot(p.x - from.x, p.y - from.y); from = p; });
+      if (len < far * 1.25 + 30 || Math.hypot(from.x - g.x, from.y - g.y) > 130) return steps.dots;
+      let next = 46, walked = 0; from = D; // a step every 30 pixels, for the first part of the way
+      for (const p of r.path) { const L = Math.hypot(p.x - from.x, p.y - from.y); while (next <= walked + L && steps.dots.length < 9) { const k = (next - walked) / L; steps.dots.push([from.x + (p.x - from.x) * k, from.y + (p.y - from.y) * k]); next += 30; } walked += L; from = p; }
+      return steps.dots;
+    }
     const drawPointer = (c, p) => G.drawPin(c, p.x, p.y, p.a, p.g.label, p.over);
     const motion = G.makeMotionTrack(false);
     const scene = {
@@ -322,7 +335,10 @@
           const dx = D.x - e.x, dy = D.y - e.y, L = Math.hypot(dx, dy) || 1;
           let vx = e.vx, vy = e.vy; e.vx *= Math.pow(.01, dt); e.vy *= Math.pow(.01, dt);
           e.cd -= dt; e.flee = Math.max(0, (e.flee || 0) - dt);
-          const ready = !calm && e.cd <= 0 && inView(e, 24);
+          let ready = !calm && e.cd <= 0 && inView(e, 24);
+          if (ready && L < 115 && !G.S.f.foeTold && (!navigator.webdriver || window.__guard)) { // the very first pest only shows itself: a new player learns what to do before anything hurts
+            G.S.f.foeTold = 1; G.save(); ready = false; foes.forEach(o => { o.cd = Math.max(o.cd, 4); }); e.flee = .6; G.toast(G.tr('⚠️ Watch out! Some animals can hurt you. Click them, or press Space, to swing your bag.'), 5000);
+          }
           if (e.type === 'soot') { // floats over anything; drifts up to Davis, shows a yellow ring, then puffs at him
             e.ang += dt * .8;
             if (e.flee > 0 || (calm && L < 110)) { vx -= dx / L * 60; vy -= dy / L * 60; }
@@ -396,6 +412,7 @@
         if (def.drawUnder) def.drawUnder(c, G.t);
         G.drawSceneMotion(c,def);
         motion.draw(c,false);
+        if (!G.busy() && !target) trail().forEach(([x, y], i) => { c.save(); c.globalAlpha = (.95 - i * .08) * (.7 + .3 * Math.sin(G.t * 5 - i * .8)); c.fillStyle = '#ffd94a'; c.strokeStyle = '#5a3a10'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x, y, 5.5, 4, 0, 0, 7); c.fill(); c.stroke(); c.restore(); });
         if (near && !near.door) { c.save(); c.strokeStyle = 'rgba(255,227,160,.9)'; c.lineWidth = 2; c.beginPath(); c.ellipse(near.px, near.py - 1, 19, 7, 0, 0, 7); c.stroke(); c.restore(); }
         // people, enemies and Davis, back to front
         const list = [];
@@ -426,6 +443,7 @@
         target=null; inZone=new Set(def.zones.filter(z=>inside(z))); motion.reset(D.x,D.y); updateCamera();
         G.S.pos[def.id]=[Math.round(D.x),Math.round(D.y),D.dir];
       },
+      goalPins: () => pointers.map(p => ({ x: p.x, y: p.y })),
       walkable: (px, py) => free(px, py), pointerAt: (x, y) => pointers.some(p => Math.hypot(p.x - x, p.y - y) < 26),
       tileAt: (px, py) => grid ? tile(Math.floor(px / T), Math.floor(py / T)) : 'g',
       get cam() { return cam; },
@@ -442,8 +460,13 @@
         c.save(); c.strokeStyle = '#f1d17c'; c.lineWidth = 2;
         c.fillStyle = 'rgba(33,23,15,.65)';
         G.rr(c,n.px-17,n.py-33,34,26,5); c.fill(); c.stroke();
-        c.fillStyle = '#ffe6a3'; c.font = 'bold 20px Georgia'; c.textAlign = 'center';
-        c.fillText('↪',n.px,n.py-13); c.restore(); return;
+        c.fillStyle = '#8a5426'; c.fillRect(n.px-8,n.py-30,16,21); c.strokeStyle = '#ffe6a3'; c.lineWidth = 1.5; c.strokeRect(n.px-8,n.py-30,16,21); // a little door: he can go in here
+        c.fillStyle = '#ffd94a'; c.beginPath(); c.arc(n.px+4,n.py-19,1.8,0,7); c.fill();
+        if (D && Math.hypot(n.px-D.x,n.py-D.y) < 170 && !G.busy()) {
+          const say = G.tr('Go in'); c.font = 'bold 11px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = c.measureText(say).width + 12;
+          c.fillStyle = 'rgba(33,23,15,.88)'; G.rr(c,n.px-w/2,n.py-4,w,16,5); c.fill(); c.fillStyle = '#ffe6a3'; c.fillText(say,n.px,n.py+4.5);
+        }
+        c.restore(); return;
       }
       G.idleSprite(c, n.spr, n.px, n.py, n.sw || G.npcH(n, def) * 40 / 56, G.npcH(n, def), n.drawFn ? k => n.drawFn(k, G.t) : k => G.chibi(k, n.pal, n.dir || 'down', 0, n.opts));
       const g = !G.titleLive && goalSpot(), goal = g && g.n === n; // gold ! = the next goal, pale ? = someone else with something for Davis

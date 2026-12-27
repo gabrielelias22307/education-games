@@ -177,16 +177,19 @@
   G.finishTalk = function () { for (let i = 0; talkQ && i < 60; i++) G.next(); };
   // Escape closes a question without answering it
   G.cancelChoice = function () { if (!talkChoices) return; talkChoices = null; $('talk').classList.add('hidden'); };
+  // New answers that appear under a resting pointer do not light up: it looked as if the game had chosen one. They do as soon as the pointer moves.
+  G.stillPointer = () => { document.body.classList.add('still'); };
+  addEventListener('pointermove', e => { if (e.movementX || e.movementY || !e.isTrusted) document.body.classList.remove('still'); });
   // a question with buttons: opts [{text, fn}]
   G.choose = function (who, text, opts) {
-    talkQ = null; talkChoices = opts;
+    talkQ = null; talkChoices = opts; const askedAt = performance.now(); G.stillPointer();
     $('talk').classList.remove('hidden');
     $('talkname').textContent = who || ''; $('talktext').innerHTML = G.tr(text || '');
     $('talkmore').style.display = 'none'; face(who);
     const box = $('talkchoices'); box.innerHTML = '';
     opts.forEach((o, i) => {
       const b = document.createElement('button'); b.className = 'choice' + (o.done ? ' done' : ''); b.innerHTML = G.tr((i + 1) + '. ' + o.text);
-      b.onclick = e => { e.stopPropagation(); talkChoices = null; $('talk').classList.add('hidden'); o.fn(); };
+      b.onclick = e => { e.stopPropagation(); if (e.detail > 0 && (!navigator.webdriver || window.__guard) && performance.now() - askedAt < 800) return; /* a click meant for the line before is not an answer */ talkChoices = null; $('talk').classList.add('hidden'); o.fn(); };
       box.appendChild(b);
     });
   };
@@ -355,6 +358,13 @@
     if (e.target.matches('textarea, input, select')) return;
     // walking on takes the keyboard back from a button in the bar, so Space swings and E talks again
     if (!G.busy() && (/^Arrow/.test(k) || 'wasd'.includes(k)) && document.activeElement && document.activeElement.closest('#stage button')) document.activeElement.blur();
+    if (reading && $('panel').classList.contains('hidden')) {
+      if (k === 'w' && G.nextWord && G.nextWord()) return; // W: what do the dotted words mean?
+      if (k === 'Enter' || k === ' ' || k === 'e') { // Enter on a question lights the first answer, so a keyboard player sees that the answers can be chosen
+        const box = G.talking() ? $('talkchoices') : $('flash'), list = [...box.querySelectorAll('.choice')].filter(b => !b.disabled && b.offsetParent !== null);
+        if (list.length && !list.includes(document.activeElement) && !$('fbn') && !(e.target.closest('button') && box.contains(e.target))) { e.preventDefault(); list[0].focus(); return; }
+      }
+    }
     // a button outside the open box must not catch Enter and Space: they belong to the talk or the card
     const front = G.talking() ? $('talk') : !$('panel').classList.contains('hidden') ? $('panel') : null;
     if (front && (k === 'Enter' || k === ' ') && !front.contains(e.target)) {
@@ -387,6 +397,7 @@
     if (k === 'p') { G.showSlots = !G.showSlots; return; }
     if (k === 'c' && e.shiftKey && G.devTools) { G.showWalls = !G.showWalls; return; } // Shift+C: show walls (for lining up new map art)
     if (/^[1-3]$/.test(k) && $('wordAsk') && !$('wordAsk').classList.contains('hidden')) { const w = $('wordAsk').querySelector('[data-n="' + k + '"]'); if (w && !w.disabled) w.click(); return; }
+    if (k === 'c' && !e.shiftKey && !G.busy() && $('hudArts')) { $('hudArts').click(); return; } // C: a clue for the hidden treasures
     if (k === 'h') return G.hint();
     if (k === 'j') return G.journal();
     if (k === 'm') { const b = $('bMap'); if (b && b.offsetParent !== null) b.click(); return; }
@@ -422,7 +433,7 @@
       <p>Music and sound: <b>${G.S.music ? 'on' : 'off'}</b>.</p>
       <p class="muted">Arrow keys or WASD walk. E or Enter talks. Space swings the satchel. L looks, H gives a hint, J opens the journal.</p>
 `,
-      [{ text: G.S.largeText ? 'Standard text' : 'Larger text', fn: () => { G.S.largeText = !G.S.largeText; G.applySettings(); G.save(); } },
+      [...(G.howToPlay ? [{ text: 'How to play', fn: () => setTimeout(G.howToPlay, 0) }] : []), { text: G.S.largeText ? 'Standard text' : 'Larger text', fn: () => { G.S.largeText = !G.S.largeText; G.applySettings(); G.save(); } },
         ...(G.scene && G.scene.zooms ? [{ text: 'Closer picture', keep: true, fn: () => G.zoomBy(1) }, { text: 'Wider picture', keep: true, fn: () => G.zoomBy(-1) }] : []),
         { text: G.S.touch ? 'Hide touch controls' : 'Show touch controls', fn: () => { G.S.touch = !G.S.touch; G.applySettings(); G.save(); } },
         { text: 'Export my work', fn: () => G.exportWork() },

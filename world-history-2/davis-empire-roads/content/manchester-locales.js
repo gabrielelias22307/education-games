@@ -580,9 +580,9 @@
   "یک موش دیگر در بسته‌های من است! با آن بکس یک ضربه بزن."
  ],
  [
-  "That’s the last of them. Good lad. Here: a sample sack for Hartley’s mill.",
-  "Esa era la última. Buen chico. Toma: un saco de muestra para la fábrica Hartley.",
-  "این آخری بود. آفرین بچه. بگیر: یک بوجی نمونه برای فابریکهٔ هارتلی."
+  "That’s enough. The others will hide now. Good lad. Here: a sample sack for Hartley’s mill.",
+  "Ya basta. Las otras se esconderán. Buen chico. Toma: un saco de muestra para la fábrica Hartley.",
+  "بس است. بقیه حالا پنهان می‌شوند. آفرین بچه. بگیر: یک بوجی نمونه برای فابریکهٔ هارتلی."
  ],
  [
   "Take it to Mr. Pike at the mill gate. He signs for every pound of cotton that goes in.",
@@ -1431,7 +1431,7 @@
  ],
  [
   " · quick check: best ",
-  " · comprobación: mejor resultado ",
+  " · prueba: mejor resultado ",
   " · بررسی کوتاه: بهترین نتیجه "
  ]
 ];

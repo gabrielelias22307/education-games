@@ -176,7 +176,7 @@ Object.assign(window.DAVIS_TEXT, {
   },
   "Sushila’s ticket brought me to the tea hills. I should meet the people who work here.": {
     "en": "Sushila’s ticket brought me to the tea hills. I should meet the people who work here.",
-    "es": "El billete de Sushila me trajo a las colinas del té. Voy a conocer a la gente que trabaja aquí.",
+    "es": "El boleto de Sushila me trajo a las colinas del té. Voy a conocer a la gente que trabaja aquí.",
     "fa": "تکت سوشیلا مرا به تپه‌های چای رساند. باید با کسانی که این‌جا کار می‌کنند آشنا شوم."
   },
   "The path back to the world map.": {

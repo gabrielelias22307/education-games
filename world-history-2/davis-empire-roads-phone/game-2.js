@@ -64,12 +64,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Railway ticket": {
     "en": "Railway ticket",
-    "es": "Billete de tren",
+    "es": "Boleto de tren",
     "fa": "تکت قطار"
   },
   "A cardboard ticket: Delhi to the tea hills. Sushila’s grandson works on the railway.": {
     "en": "A cardboard ticket: Delhi to the tea hills. Sushila’s grandson works on the railway.",
-    "es": "Un billete de cartón de Delhi a las colinas del té. El nieto de Sushila trabaja en el ferrocarril.",
+    "es": "Un boleto de cartón de Delhi a las colinas del té. El nieto de Sushila trabaja en el ferrocarril.",
     "fa": "تکت مقوایی از دهلی تا تپه‌های چای. نواسهٔ سوشیلا در راه‌آهن کار می‌کند."
   },
   "tracks and trains that move goods and people. Britain built India’s railways to carry raw materials to the ports.": {
@@ -109,7 +109,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Show your railway ticket at the station gate (east side).": {
     "en": "Show your railway ticket at the station gate (east side).",
-    "es": "Muestra el billete en la entrada de la estación, al este.",
+    "es": "Muestra el boleto en la entrada de la estación, al este.",
     "fa": "تکت قطار را در دروازهٔ ایستگاه در سمت شرق نشان بده."
   },
   "Walk onto the platform and board the train.": {
@@ -199,7 +199,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "A ticket is useful only if someone checks it.": {
     "en": "A ticket is useful only if someone checks it.",
-    "es": "Un billete sirve cuando alguien lo revisa.",
+    "es": "Un boleto sirve cuando alguien lo revisa.",
     "fa": "تکت زمانی به کار می‌آید که کسی آن را بررسی کند."
   },
   "The gate is open. Listen for the whistle.": {
@@ -629,7 +629,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "The station gate. Only passengers with tickets may pass.": {
     "en": "The station gate. Only passengers with tickets may pass.",
-    "es": "La entrada de la estación. Solo pasan viajeros con billete.",
+    "es": "La entrada de la estación. Solo pasan viajeros con boleto.",
     "fa": "دروازهٔ ایستگاه. تنها مسافران دارای تکت می‌توانند بگذرند."
   },
   "Ouch! Soot sprites and monkeys slow you down. Tap 👜 Swing to chase them off.": {
@@ -729,12 +729,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "I have a ticket. Sushila’s grandson gave it to her for me.": {
     "en": "I have a ticket. Sushila’s grandson gave it to her for me.",
-    "es": "Tengo un billete. El nieto de Sushila se lo dio para mí.",
+    "es": "Tengo un boleto. El nieto de Sushila se lo dio para mí.",
     "fa": "تکت دارم. نواسهٔ سوشیلا آن را برای من به او داده است."
   },
   "Ah, young Raman’s ticket! He works the signals on this line. Through you go.": {
     "en": "Ah, young Raman’s ticket! He works the signals on this line. Through you go.",
-    "es": "¡El billete de Raman! Él trabaja en las señales de esta línea. Adelante.",
+    "es": "¡El boleto de Raman! Él trabaja en las señales de esta línea. Adelante.",
     "fa": "آه، تکت رامان جوان! او در بخش علامت‌های این خط کار می‌کند. بفرما بگذر."
   },
   "🚪 The station gate is open.": {
@@ -744,7 +744,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Platform for ticket holders only. The next train goes north-east, up to the tea hills.": {
     "en": "Platform for ticket holders only. The next train goes north-east, up to the tea hills.",
-    "es": "Andén solo para viajeros con billete. El siguiente tren va al noreste, a las colinas del té.",
+    "es": "Andén solo para viajeros con boleto. El siguiente tren va al noreste, a las colinas del té.",
     "fa": "سکو تنها برای دارندگان تکت است. قطار بعدی به تپه‌های چای در شمال‌شرق می‌رود."
   },
   "These tracks carry cotton to Bombay, and tea and grain to the ports. Most of the trains carry goods, not people.": {
@@ -849,7 +849,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "He grabbed the snack… and dropped the weight! Got it.": {
     "en": "He grabbed the snack… and dropped the weight! Got it.",
-    "es": "Cogió la merienda… ¡y soltó la pesa! La tengo.",
+    "es": "Agarró la comida… ¡y soltó la pesa! La tengo.",
     "fa": "خوردنی را گرفت… و وزنه را انداخت! گرفتمش."
   },
   "Cotton bales": {
@@ -859,7 +859,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Huge bales of raw cotton, picked in the fields and pressed tight. Each one is stamped for the port of Bombay.": {
     "en": "Huge bales of raw cotton, picked in the fields and pressed tight. Each one is stamped for the port of Bombay.",
-    "es": "Grandes balas de algodón crudo, recogido y prensado. Llevan la marca del puerto de Bombay.",
+    "es": "Grandes fardos de algodón crudo, recogido y prensado. Llevan la marca del puerto de Bombay.",
     "fa": "بسته‌های بزرگ پنبهٔ خام که از کشتزار چیده و فشرده شده‌اند. هر بسته برای بندر بمبئی نشان دارد."
   },
   "Cotton trader": {
@@ -879,7 +879,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Now I can weigh the bales before the railway agent comes. Here, a rupee for your trouble.": {
     "en": "Now I can weigh the bales before the railway agent comes. Here, a rupee for your trouble.",
-    "es": "Ya puedo pesar las balas antes de que venga el agente del tren. Toma una rupia por tu ayuda.",
+    "es": "Ya puedo pesar los fardos antes de que venga el agente del tren. Toma una rupia por tu ayuda.",
     "fa": "حالا پیش از آمدن مأمور راه‌آهن بسته‌ها را وزن می‌کنم. این یک روپیه برای زحمتت."
   },
   "Look at the coin: Queen Victoria, Empress of India. Her face is on our money, and our cotton is on her ships.": {
@@ -964,7 +964,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Then go to the merchant at the far end. Everyone buys his Manchester cloth now. My cousin was a weaver. Now he carries bales for the cotton trader.": {
     "en": "Then go to the merchant at the far end. Everyone buys his Manchester cloth now. My cousin was a weaver. Now he carries bales for the cotton trader.",
-    "es": "Ve al mercader del fondo. Todos compran su tela de Manchester. Mi primo tejía; ahora carga balas para el comerciante de algodón.",
+    "es": "Ve al mercader del fondo. Todos compran su tela de Manchester. Mi primo tejía; ahora carga fardos para el comerciante de algodón.",
     "fa": "به فروشندهٔ آخر بازار برو. همه پارچهٔ منچستر او را می‌خرند. پسرکاکایم بافنده بود؛ حالا برای تاجر پنبه بسته‌ها را حمل می‌کند."
   },
   "Speaking of the cotton trader, that rascal monkey on the awning stole the brass weight right off his scale. The poor man can’t sell a thing.": {
@@ -979,7 +979,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Weighing, weighing! These bales go by train to Bombay, and by ship to England.": {
     "en": "Weighing, weighing! These bales go by train to Bombay, and by ship to England.",
-    "es": "¡A pesar! Estas balas van a Bombay en tren y a Inglaterra en barco.",
+    "es": "¡A pesar! Estos fardos van a Bombay en tren y a Inglaterra en barco.",
     "fa": "وزن می‌کنم! این بسته‌ها با قطار به بمبئی و با کشتی به انگلستان می‌روند."
   },
   "Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.": {
@@ -1024,7 +1024,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.": {
     "en": "Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.",
-    "es": "Máquinas, amigo. Una fábrica de vapor hace más tela al día que cien tejedores. Y el tren la lleva a cada ciudad.",
+    "es": "Máquinas, amigo. Una fábrica con máquinas de vapor hace más tela al día que cien tejedores. Y el tren la lleva a cada ciudad.",
     "fa": "ماشین‌ها، دوست جوانم. یک کارخانهٔ بخار در یک روز بیش از صد بافنده پارچه می‌سازد. راه‌آهن آن را به هر شهر می‌رساند."
   },
   "You have a rupee? Then let us do business.": {
@@ -1184,7 +1184,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Why did Britain want India so much?": {
     "en": "Why did Britain want India so much?",
-    "es": "¿Por qué quería tanto India Gran Bretaña?",
+    "es": "¿Por qué Gran Bretaña quería tanto a la India?",
     "fa": "چرا بریتانیا هند را این‌قدر می‌خواست؟"
   },
   "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.": {
@@ -1234,7 +1234,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.": {
     "en": "And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.",
-    "es": "Y toma esto. Mi nieto Raman trabaja en el ferrocarril. Es un billete a las colinas del noreste, donde se cultiva té para Gran Bretaña. Ve a verlo.",
+    "es": "Y toma esto. Mi nieto Raman trabaja en el ferrocarril. Es un boleto a las colinas del noreste, donde se cultiva té para Gran Bretaña. Ve a ver ese lugar.",
     "fa": "این را هم بگیر. نواسه‌ام رامان در راه‌آهن کار می‌کند. تکت تپه‌های چای در شمال‌شرق است؛ جایی که زمین ما برای پیاله‌های بریتانیایی چای می‌رویاند. برو ببین."
   },
   "Imperialism in India (Unit 4.3)": {
@@ -1479,7 +1479,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>": {
     "en": "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>",
-    "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Billete de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
+    "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Boleto de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
     "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیزم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
   },
   "Imperialism in India": {
@@ -1489,7 +1489,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Go on, then. Mr. Singh at the station gate will let you through with that ticket.": {
     "en": "Go on, then. Mr. Singh at the station gate will let you through with that ticket.",
-    "es": "Adelante. El señor Singh te dejará pasar con ese billete.",
+    "es": "Adelante. El señor Singh te dejará pasar con ese boleto.",
     "fa": "برو، آقای سینگ با آن تکت اجازه می‌دهد بگذری."
   }
 });
@@ -1538,7 +1538,7 @@ const rows = [
 ['Copy','Copiar','کاپی'],['Download .txt','Descargar .txt','گرفتن فایل .txt'],['Copied. Paste it into your assignment.','Copiado. Pégalo en tu tarea.','کاپی شد. در تکلیفت بچسپان.'],
 ['Text selected. Tap Copy in the small menu above it.','Texto seleccionado. Toca Copiar en el menú pequeño de arriba.','متن انتخاب شد. در مینوی کوچک بالای آن، کاپی را لمس کن.'],
 ['Davis · Unit 4.3: Imperialism in India','Davis · Unidad 4.3: Imperialismo en India','دیویس · واحد ۴.۳: امپریالیزم در هند'],
-['Quick check:','Comprobación:','بررسی کوتاه:'],['Not completed yet.','Todavía sin completar.','هنوز تمام نشده است.'],
+['Quick check:','Prueba:','بررسی کوتاه:'],['Not completed yet.','Todavía sin completar.','هنوز تمام نشده است.'],
 ['correct on the first try; all questions corrected to complete.','correctas al primer intento; todas corregidas para terminar.','پاسخ درست در بار اول؛ برای پایان همهٔ پاسخ‌ها اصلاح شدند.'],
 ['Best first-try score:','Mejor resultado al primer intento:','بهترین نمرهٔ بار اول:'],['Questions I asked Davis to ask:','Preguntas que elegí para Davis:','پرسش‌هایی که خواستم دیویس بپرسد:'],
 ['None recorded yet.','Todavía ninguna registrada.','هنوز چیزی ثبت نشده است.'],['Journal:','Diario:','یادداشت:'],
@@ -1548,7 +1548,7 @@ const rows = [
 ['Try approaching from the path.','Intenta acercarte desde el camino.','از راه جاده نزدیک شو.'],['No open path there yet.','Todavía no hay ruta abierta.','هنوز راه بازی به آن‌جا نیست.'],
 ['What does Davis say?','¿Qué dice Davis?','دیویس چه می‌گوید؟'],['Ask more, or go on with the story.','Pregunta más o continúa la historia.','بیشتر بپرس یا قصه را ادامه بده.'],
 ['Go on ▶','Continuar ▶','ادامه بده ▶'],['Finish the story ▶','Terminar la historia ▶','قصه را تمام کن ▶'],
-['What happened','Qué sucedió','چه رخ داد'],['Dates','Fechas','تاریخ‌ها'],['Words','Palabras','واژه‌ها'],['Quick check ▶','Comprobación ▶','بررسی کوتاه ▶'],['Quick check','Comprobación','بررسی کوتاه'],
+['What happened','Qué sucedió','چه رخ داد'],['Dates','Fechas','تاریخ‌ها'],['Words','Palabras','واژه‌ها'],['Quick check ▶','Prueba ▶','بررسی کوتاه ▶'],['Quick check','Prueba','بررسی کوتاه'],
 ['Question','Pregunta','پرسش'],['Get each one right to finish. A wrong answer comes back at the end.','Responde todas bien para terminar. Las incorrectas vuelven al final.','برای پایان به همه درست جواب بده. پرسش نادرست در آخر دوباره می‌آید.'],
 ['Right.','Correcto.','درست است.'],['Not quite.','No exactamente.','هنوز درست نیست.'],['Next ▶','Siguiente ▶','بعدی ▶'],
 ['Story complete','Historia completada','قصه تمام شد'],['You got','Acertaste','به دست آوردی'],['of','de','از'],['right on the first try.','al primer intento.','پاسخ درست در بار اول.'],['Back to','Volver a','برگشت به'],['the map','el mapa','نقشه'],
@@ -1775,7 +1775,7 @@ Object.assign(window.DAVIS_TEXT, {
   },
   "Sushila’s ticket brought me to the tea hills. I should meet the people who work here.": {
     "en": "Sushila’s ticket brought me to the tea hills. I should meet the people who work here.",
-    "es": "El billete de Sushila me trajo a las colinas del té. Voy a conocer a la gente que trabaja aquí.",
+    "es": "El boleto de Sushila me trajo a las colinas del té. Voy a conocer a la gente que trabaja aquí.",
     "fa": "تکت سوشیلا مرا به تپه‌های چای رساند. باید با کسانی که این‌جا کار می‌کنند آشنا شوم."
   },
   "The path back to the world map.": {
@@ -2464,9 +2464,9 @@ Object.assign(window.DAVIS_TEXT, {
   "یک موش دیگر در بسته‌های من است! با آن بکس یک ضربه بزن."
  ],
  [
-  "That’s the last of them. Good lad. Here: a sample sack for Hartley’s mill.",
-  "Esa era la última. Buen chico. Toma: un saco de muestra para la fábrica Hartley.",
-  "این آخری بود. آفرین بچه. بگیر: یک بوجی نمونه برای فابریکهٔ هارتلی."
+  "That’s enough. The others will hide now. Good lad. Here: a sample sack for Hartley’s mill.",
+  "Ya basta. Las otras se esconderán. Buen chico. Toma: un saco de muestra para la fábrica Hartley.",
+  "بس است. بقیه حالا پنهان می‌شوند. آفرین بچه. بگیر: یک بوجی نمونه برای فابریکهٔ هارتلی."
  ],
  [
   "Take it to Mr. Pike at the mill gate. He signs for every pound of cotton that goes in.",
@@ -3315,7 +3315,7 @@ Object.assign(window.DAVIS_TEXT, {
  ],
  [
   " · quick check: best ",
-  " · comprobación: mejor resultado ",
+  " · prueba: mejor resultado ",
   " · بررسی کوتاه: بهترین نتیجه "
  ]
 ];
@@ -3475,7 +3475,7 @@ Object.assign(window.DAVIS_TEXT, {
  ],
  [
   "Sushila’s ticket brought me to the tea hills. Cold air, clouds below me, and green rows all the way down the mountain.",
-  "El billete de Sushila me trajo a las colinas del té. Aire frío, nubes debajo de mí y filas verdes por toda la montaña.",
+  "El boleto de Sushila me trajo a las colinas del té. Aire frío, nubes debajo de mí y filas verdes por toda la montaña.",
   "تکت سوشیلا مرا به تپه‌های چای آورد. هوای سرد، ابرها زیر پایم و ردیف‌های سبز تا پایین کوه."
  ],
  [
@@ -6279,7 +6279,7 @@ Object.assign(window.DAVIS_TEXT, {
   "مردم در ۱۸۴۸ کوشش کردند و ناکام شدند. در ۱۸۷۱ کسی رأی نداد. به تجارت، ریل و ارتش فکر کن."
  ],
  [
-  "Shared language, a customs union and railways, and then Prussia’s wars.",
+  "A shared language, trade with no border taxes, railways, and then Prussia’s wars.",
   "Un idioma compartido, una unión aduanera y los ferrocarriles, y después las guerras de Prusia.",
   "زبان مشترک، یک اتحادیهٔ گمرکی و ریل، و بعد جنگ‌های پروس."
  ],
@@ -6930,7 +6930,7 @@ Object.assign(window.DAVIS_TEXT, {
  ],
  [
   "Railway ticket",
-  "Billete de tren",
+  "Boleto de tren",
   "تکت ریل"
  ],
  [
@@ -7189,6 +7189,8 @@ Object.assign(window.DAVIS_TEXT, {
   $('panel').style.zIndex = 20;
 
   let itemTimer;
+  // a card never covers the yellow mark of the next goal: it moves to the other side
+  const sideOf = el => { const pins = G.scene && G.scene.goalPins ? G.scene.goalPins() : []; if (!pins.length) return; el.classList.toggle('left', pins.some(p => p.x > 500 && p.y > 240) && !pins.some(p => p.x < 460 && p.y > 240)); };
   const itemCard = document.createElement('div'); itemCard.id = 'itemCard'; itemCard.className = 'hidden'; itemCard.setAttribute('role','status'); $('stage').appendChild(itemCard);
   const give = G.give;
   G.give = function (id, quiet) {
@@ -7201,7 +7203,7 @@ Object.assign(window.DAVIS_TEXT, {
     let left = Math.max(6500, 2500 + 330 * itemCard.textContent.split(/\s+/).length);
     const show = () => {
       if (G.phone) { itemCard.classList.remove('hidden'); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), left); return; }
-      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id));
+      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id)); sideOf(itemCard);
       if (left > 0 && (wait || G.has(id))) { if (!wait) left -= 120; itemTimer = setTimeout(show, 120); }
     };
     clearTimeout(itemTimer); if (G.phone) show(); else { itemCard.classList.add('hidden'); itemTimer = setTimeout(show, 30); }
@@ -7218,7 +7220,7 @@ Object.assign(window.DAVIS_TEXT, {
     const known = G.S.words.filter(w => w !== id && G.ITEMS[w] && G.ITEMS[w].word !== it.word), all = known.concat(Object.keys(G.ITEMS).filter(w => G.ITEMS[w].word && G.ITEMS[w].word !== it.word && !known.includes(w)));
     const three = [id, ...all.slice(0, Math.max(2, Math.min(5, known.length))).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
     named.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div class="ask"><b>' + escape(it.name) + '</b><br><span>Which word goes with it?</span><div class="words"></div></div><button class="shut" aria-label="Dismiss item card">×</button>';
-    const place = G.sceneName; let left = 14000, first = true, free = 0, seen = 0;
+    let left = 14000, first = true, free = 0, seen = 0;
     const close = () => { clearTimeout(namedTimer); named.classList.add('hidden'); };
     three.forEach((w, i) => { const b = document.createElement('button'); b.className = 'word'; b.dataset.n = i + 1; b.textContent = (i + 1) + '. ' + G.ITEMS[w].word; named.querySelector('.words').appendChild(b);
       b.onclick = e => { e.stopPropagation(); b.blur(); if (performance.now() - seen < 700) return; /* a walking click that landed here */ const say = named.querySelector('span');
@@ -7229,10 +7231,10 @@ Object.assign(window.DAVIS_TEXT, {
       const wait = G.busy() || !!G.scene?.isQuiet?.() || !itemCard.classList.contains('hidden');
       const shut = named.classList.contains('hidden'), talk = G.busy();
       // it belongs to the moment of the hand-over: later it only gets in the way
-      if (G.sceneName !== place || left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
+      if (left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
       if (!talk) free += 150;
       if (shut && !wait) seen = performance.now();
-      named.classList.toggle('hidden', wait); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
+      named.classList.toggle('hidden', wait); sideOf(named); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
     };
     clearTimeout(namedTimer); named.classList.add('hidden'); namedTimer = setTimeout(show, 1200);
   };
@@ -7509,7 +7511,7 @@ Object.assign(window.DAVIS_TEXT, {
 
   // ambience beds: looping filtered noise plus little random sounds
   const AMB = { hub: ['room'], world: ['sea'], manchester: ['rain', 'town'], mill: ['mill'], delhi: ['crowd', 'birds'], bazaar: ['crowd'],
-    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'], portsaid:['waves','wind'] };
+    teahills: ['birds', 'wind'], tea: ['wind', 'birds'], goldcoast: ['waves', 'birds'], castle: ['waves', 'rain'], congo: ['river', 'insects'], boat: ['river', 'paddle'], berlin:['town','bells'], borsig:['mill'], portsaid:['waves','wind'], tokyo:['birds','wind'] };
   let ambKey = '', ambStop = [], ambLevel = {};
   G.ambBoost = {}; // e.g. G.ambBoost.rain = 2.2 during a downpour
   function bed(buf, ftype, f, q, gain, name, lfo) {
@@ -7752,7 +7754,7 @@ Object.assign(window.DAVIS_TEXT, {
     setInterval(() => {
       const el = $('hudArts'); if (!el || !G.scene) return;
       const n = !G.busy() && G.scene.davis && nearestArt(), heat = !n ? '' : n.d < 110 ? 'hot' : n.d < 230 ? 'warm' : n.d < 430 ? 'near' : '';
-      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Tap it for a clue.', 5500); } }
+      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Tap it or press C for a clue.', 5500); } }
     }, 200);
     addEventListener('click', e => {
       if (!e.target.closest || !e.target.closest('#hudArts') || G.busy()) return;
@@ -7831,13 +7833,13 @@ Object.assign(window.DAVIS_TEXT, {
       G.hint = function () {
         const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p);
         if (s) { const a = s.arts && ((G.FUN[p] || {}).arts || []).find(a => !S.arts.includes(a.id)); return G.say([{ who: 'Davis', text: a ? a.clue : s.text }]); }
-        const all = Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
+        const all = S.f.canAnswer && Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
         if (miss) return G.say([{ who: 'Davis', text: 'A star is still missing here: ' + PLACES[miss].name }]);
         return hint.apply(this, arguments);
       };
     }, 0);
   }
-  // the whole trip on one card, after the last cut-scene
+  // the whole trip on one card, after the last cut-scene (content/canton.js)
   G.journeyPanel = function () {
     let stars = 0, all = 0, found = 0, arts = 0, rows = '';
     for (const p in PLACES) {
@@ -7866,6 +7868,8 @@ Object.assign(window.DAVIS_TEXT, {
     }
     const ship = G.WORLD.nodes.portsaid; // the ship game has stars of its own
     if (S.f.psStars && ship && ship.stars) for (let i = 0; i < 3; i++) star(c, ship.x - 16 + i * 16, ship.y - 29, 7.5, i < S.f.psStars);
+    const rail = G.WORLD.nodes.tokyo; // and so does the train game
+    if (S.f.tkStars && rail && rail.stars) for (let i = 0; i < 3; i++) star(c, rail.x - 16 + i * 16, rail.y - 29, 7.5, i < S.f.tkStars);
   };
   function star(c, x, y, r, on) {
     c.save(); c.translate(x, y); c.beginPath();
@@ -7941,8 +7945,8 @@ Object.assign(window.DAVIS_TEXT, {
       ev.t += dt; if (ev.update) ev.update(ev, dt, G.scene.davis);
     });
     // event timer in the HUD
-    const timed = active.find(e => !e.weather && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
-    $('hudTimer').textContent = timed ? '⏱ ' + Math.ceil(timed.timer) : '';
+    const timed = active.find(e => (e.mode === 'run' || e.ring != null) && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
+    $('hudTimer').textContent = timed ? '⏱ ' + G.tr(timed.mode === 'run' ? 'Catch the thief!' : 'Hurry!') + ' ' + Math.ceil(timed.timer) : '' /* only when there is something to do before it ends */;
   }
   // hook every place scene: entering from the world map rolls events; draw pickups, glints, event actors
   function hookScenes() {
@@ -8029,6 +8033,7 @@ Object.assign(window.DAVIS_TEXT, {
       const st = G.stars(p), chk = (S.checks || {})[PLACES[p].check], arts = (G.FUN[p] || {}).arts;
       html += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${arts ? arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length : '–'}</td></tr>`;
     }
+    if (S.f.tkStars) html += `<tr><td>Tokyo</td><td>${'★'.repeat(S.f.tkStars) + '☆'.repeat(3 - S.f.tkStars)}</td><td>–</td><td>–</td></tr>`;
     if (S.f.psStars) html += `<tr><td>Port Said</td><td>${'★'.repeat(S.f.psStars) + '☆'.repeat(3 - S.f.psStars)}</td><td>–</td><td>–</td></tr>`;
     html += `</table><p class="muted">🪙 ${S.coins} · ♥ ${S.maxHp / 2}</p><h3>🏺 Museum shelf</h3>`;
     const shelf = []; let hidden = 0;
@@ -8251,11 +8256,12 @@ Object.assign(window.DAVIS_TEXT, {
     plantsEl.innerHTML = ''; if (shot.plants) plants(shot);
     const text = (typeof shot.cap === 'function' ? shot.cap() : shot.cap) || '';
     cap.innerHTML = G.both(text); cap.dataset.en = text; cap.parentElement.scrollTop = 0;
+    if (shot.own) { const own = document.createElement('span'); own.dataset.userText = '1'; own.dir = 'auto'; own.textContent = '“' + shot.own() + '”'; cap.append(' ', own); } // the student's own words are never translated
     q('.cs-dots').innerHTML = cur.shots.length > 1 ? cur.shots.map((_, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('') : '';
     q('.cs-go').textContent = G.tr(shot.wait ? 'Continue' : 'Next ▶');
     if (G.stopSpeech) G.stopSpeech();
     clearTimeout(timer); if (shot.hold && shot.hold < 4 && !shot.wait) timer = setTimeout(autoNext, shot.hold * 1000 + 1200);
-    if (i > 0 && !cur.quiet) G.sfx(shot.sound || 'glass');
+    if (i > 0 && !cur.quiet && shot.sound !== false) G.sfx(shot.sound || 'glass');
   }
   // one plant in the jar for each finished place; the new one grows in
   function plants(shot) {
@@ -8667,10 +8673,10 @@ Object.assign(window.DAVIS_TEXT, {
   const FEEL = {
     laugh: ['The painting can talk!', 'You are talking now.', 'Mr. Elias, your hair is green.', 'I found all six paintings!'],
     surprised: ['Whoa. Horse carts', 'Mr. Elias? You are here, too?', 'This man looks like Mr. Elias', 'How can it be cheaper?', 'Flags on every window', 'He grabbed the snack', 'Here we go again.'],
-    worried: ['Are you okay?', 'Okay… I need to be more careful', 'Too hot to get close', 'I’m… visiting. Is everything OK?', 'Coal smoke, rain', 'Do you think Parliament will listen?'],
-    sad: ['In a mill town, a fine could mean', 'I never asked her about that', 'The railway connects the garden', 'Grandma’s family is from Zimbabwe'],
-    thinking: ['Where does all this cotton', 'Where is your hat', 'Who is teaching your class', 'So the states were tied', 'Twenty-nine years after Manchester', 'That item does not help here', 'I should ask Raman', 'No, I’m from… far away', 'One engine, a thousand spindles'],
-    brave: ['The terrarium said Delhi', 'The terrarium said Manchester', 'I should meet the people who work here', 'I just need to bring something', 'Also, I have a dinner pail']
+    worried: ['Are you okay?', 'Okay… I need to be more careful', 'Too hot to get close', 'I’m… visiting. Is everything OK?', 'Coal smoke, rain', 'Do you think Parliament will listen?', 'Somebody is calling', 'I don’t know how to start', 'My grandma is calling me'],
+    sad: ['In a mill town, a fine could mean', 'I never asked her about that', 'The railway connects the garden', 'Grandma’s family is from Zimbabwe', 'I’m sorry. I’m Davis', 'That’s all?', 'My grandma. Her family', 'I am so sorry', 'Nothing. Please stay safe'],
+    thinking: ['Where does all this cotton', 'Where is your hat', 'Who is teaching your class', 'So the states were tied', 'Everybody looks happy', 'That item does not help here', 'I should ask Raman', 'Who pays for an empire?', 'The jar has no answer', 'One engine, a thousand spindles'],
+    brave: ['But I can ask the questions', 'Maybe. But then it will not be you', 'Six places. The same question', 'I just need to bring something', 'Also, I have a dinner pail']
   };
   G.faceFor = (who, text) => {
     const k = who === 'Davis' && typeof text === 'string' && Object.keys(FEEL).find(k => FEEL[k].some(s => text.startsWith(s)));
@@ -8861,7 +8867,7 @@ Object.assign(window.DAVIS_TEXT, {
         ev.answered = true;
         if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); }
         else G.sfx('no');
-        G.say([{ who: A.name, text: o.ok ? A.right : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
+        G.say([{ who: A.name, text: o.ok ? (not ? 'That’s right! One coin for the second try.' : A.right) : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
       } }))));
     }
 
@@ -9005,52 +9011,59 @@ Object.assign(window.DAVIS_TEXT, {
   };
   // what grew in the glass, and what it means (Claude 2026-12-21, B3 of the Berlin/cut-scene handover)
   const BACK = {
-    manchester: "A cotton plant grew in the glass. That cotton came from America, picked by enslaved people, and was spun in Manchester's mills.",
-    delhi: "A marigold grew in the glass. In Delhi, weavers lost work when cheap cloth from British mills filled the bazaar.",
-    tea: "A tea bush grew in the glass. The tea in British cups was picked for low pay on hill plantations that the British ran.",
-    goldcoast: "A cocoa plant grew in the glass. Gold Coast farmers grew cocoa for Europe's chocolate, while Britain fought the Asante for control.",
-    congo: "A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.",
-    berlin: "A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too."
+    manchester: 'A cotton plant grew in the glass. Enslaved people in America picked the cotton for Manchester’s mills.',
+    delhi: 'A marigold grew in the glass. Cheap cloth from British mills took work from Delhi’s weavers.',
+    tea: 'A tea bush grew in the glass. Workers picked the tea for low pay. Companies in London kept the profit.',
+    goldcoast: 'A cocoa plant grew in the glass. Farmers here grew cocoa to sell. Britain fought the Asante for control.',
+    congo: 'A rubber vine grew in the glass. King Leopold’s men forced people to collect rubber. Many were hurt or killed.',
+    berlin: 'A small linden branch grew in the glass. Three wars helped make Germany one country. Soon it wanted an empire too.'
+  };
+  // the third picture: what Davis feels about it
+  const FEEL = {
+    manchester: 'Two pennies for talking. That was Annie’s bread for a day, and I am still mad.',
+    delhi: 'My hoodie was cheap, and I was proud of that. Now I look at it and see Sushila’s quiet loom.',
+    tea: 'I carried one small basket for Mira. She carries a big one all day, and I complain about my backpack.',
+    goldcoast: 'When soldiers burned Kumasi, Nana Ama’s family left with only what they could carry. I have a question for Grandma.',
+    congo: 'Every line on that page was a village. I don’t want to talk right now.',
+    berlin: 'There were flags in every window, and I almost cheered. Then Frau Lindner told me about the people nobody asked.'
   };
   G.CS_PLANTS.forEach(p => {
     CS['arrive-' + p] = { title: 'Arriving: ' + PLACE_NAME[p], shots: [
       { img: 'cs-arrive-' + p + '-1.png', cap: GLASS[p], pan: 'in' },
+      { img: 'cs-travel.png', cap: () => G.linkLine(p), pan: 'still', hold: 6, sound: false }, // how the last place and this one are joined (content/story.js)
       { img: 'cs-travel.png', cap: 'The glass glowed. Then my classroom was gone.', pan: 'in', hold: 2.5, sound: 'travel' },
       { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed', fg:'cs-arrive-'+p+'-2-fg.png', air:{manchester:'rain',delhi:'dust',tea:'mist',goldcoast:'mist',congo:'smoke',berlin:'none'}[p], ambience:p==='tea'?'teahills':p }
     ] };
+    // places without their own homecoming picture yet share cs-return.png
+    const home = G.PLAY_ASSETS && G.PLAY_ASSETS['cs-return-' + p + '.png'] ? 'cs-return-' + p + '.png' : 'cs-return.png';
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
-      // places without their own homecoming picture yet share cs-return.png
-      { img: G.PLAY_ASSETS && G.PLAY_ASSETS['cs-return-' + p + '.png'] ? 'cs-return-' + p + '.png' : 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
-      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 }
+      { img: home, cap: () => G.returnLine(p), hold: 6 }, // changes with the number of finished places (content/story.js)
+      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 },
+      Object.assign({ img: home, cap: FEEL[p], pan: 'in', hold: 7 }, p === 'congo' ? { wait: true, sound: false, pan: 'still' } : {})
     ] };
   });
   const quiet = { img: 'cs-quiet.png', mood: 'dim', pan: 'still', wait: true, cap: 'Some places are for remembering. Take a moment before you go on.' };
   CS['quiet-goldcoast'] = { title: 'A quiet glass (Cape Coast Castle)', sound: 'glass', song: false, shots: [quiet] };
   CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', sound: 'glass', song: false, shots: [quiet] };
-  CS.end = { title: 'The roads keep going', shots: [
-    { img: 'cs-end-1.png', cap: '“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', hold: 6.5 },
-    { img: 'cs-end-2.png', cap: 'Port Said. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
-  ] };
 
   /* ---------- when they play ---------- */
-  const placeOf = name => Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name));
-  const allDone = () => G.CS_PLANTS.every(p => f(G.PLACES[p].done));
+  const placeOf = name => Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name)) || (G.FINALE && G.FINALE.scenes.includes(name) ? 'canton' : undefined);
+  const isDone = p => f((G.PLACES[p] || G.FINALE).done);
   const go = G.go;
   G.go = function (name, arg) {
     const from = G.sceneName, pFrom = placeOf(from), pTo = placeOf(name);
     const queue = [];
+    if (pFrom && pFrom !== pTo) G.leftPlace(pFrom);
+    // after places 1, 3, 5 and 6 he lands in the classroom, where people have something new to say (content/story.js)
+    if (pFrom && name === 'world' && G.landsInClass(pFrom)) { name = 'hub'; arg = 'terr'; G.S.node = 'alex'; delete G.S.mapFrom; }
     if (name === 'world' && from === 'hub' && !G.csSeen('wake')) queue.push('wake');
     // leaving a finished place: the terrarium brings Davis back, with something growing
-    if (pFrom && pFrom !== pTo && f(G.PLACES[pFrom].done) && !G.csSeen('return-' + pFrom)) {
-      queue.push('return-' + pFrom);
-      if (allDone() && !G.csSeen('end')) queue.push('end');
-    }
+    if (pFrom && pFrom !== pTo && isDone(pFrom) && !G.csSeen('return-' + pFrom)) queue.push('return-' + pFrom);
     if (pTo && pTo !== pFrom && !G.csSeen('arrive-' + pTo)) queue.push('arrive-' + pTo);
     // a trip through the terrarium (hub -> map, map -> a place) gets its travel sound when no scene plays
     const trip = (from === 'hub' && name === 'world') || (from === 'world' && pTo);
     if (!queue.length || !G.csEnabled()) { if (trip && G.sfx) G.sfx('travel'); return go(name, arg); }
-    const last = queue.includes('end');
-    const play = () => { const id = queue.shift(); if (!id) { go(name, arg); if (last && G.journeyPanel) setTimeout(G.journeyPanel, 700); return; } G.cutscene(id, play); };
+    const play = () => { const id = queue.shift(); if (!id) return go(name, arg); G.cutscene(id, play); };
     play();
   };
   // T4: the memorial spaces (Cape Coast dungeon passage; the Congo cargo hold once it is open)
@@ -9127,7 +9140,6 @@ Object.assign(window.DAVIS_TEXT, {
     ["A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.", "Una enredadera de caucho creció en el vidrio. En el Congo del rey Leopoldo obligaban a la gente a recoger caucho, y muchos fueron heridos o asesinados.", "یک تاک کائوچو در شیشه رویید. در کانگوی پادشاه لئوپولد، مردم را مجبور می‌کردند کائوچو جمع کنند، و بسیاری زخمی یا کشته شدند."],
     ['Some places are for remembering. Take a moment before you go on.', 'Algunos lugares son para recordar. Tómate un momento antes de seguir.', 'بعضی جاها برای به یاد آوردن هستند. پیش از ادامه، لحظه‌ای مکث کن.'],
     ['Where did these come from, Davis?', '¿De dónde salieron estas plantas, Davis?', 'دیویس، این‌ها از کجا آمده‌اند؟'],
-    ['Berlin. Tokyo. Canton. The roads kept going.', 'Berlín. Tokio. Cantón. Los caminos seguían.', 'برلین. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Terrarium scenes', 'Escenas del terrario', 'صحنه‌های تراریوم'],
     ['Play terrarium scenes', 'Mostrar las escenas del terrario', 'نمایش صحنه‌های تراریوم'],
     ['The glass wakes', 'El cristal despierta', 'شیشه بیدار می‌شود'],
@@ -9144,7 +9156,6 @@ Object.assign(window.DAVIS_TEXT, {
     ['A tiny stone gate rose out of the moss, with a road running through it.', 'Una diminuta puerta de piedra surgió del musgo, con un camino que la atravesaba.', 'یک دروازهٔ سنگی کوچک از میان خزه بالا آمد و راهی از میانش می‌گذشت.'],
     ["A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too.", "Una ramita de tilo creció en el vidrio. En 1871 Alemania se volvió un solo país, hecho con «hierro y sangre», y pronto quiso también un imperio.", "یک شاخهٔ زیزفون در شیشه رویید. در سال ۱۸۷۱ آلمان یک کشور شد، با «آهن و خون» ساخته شد، و به زودی آن هم امپراتوری می‌خواست."],
     ['Arriving: Berlin', 'Llegada: Berlín', 'رسیدن: برلین'], ['Back from Berlin', 'De vuelta de Berlín', 'بازگشت از برلین'],
-    ['Port Said. Tokyo. Canton. The roads kept going.', 'Port Said. Tokio. Cantón. Los caminos seguían.', 'پورت سعید. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Skip ⏭', 'Saltar ⏭', 'رد شدن ⏭'], ['Continue', 'Continuar', 'ادامه']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
   [["Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.", "Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.", "باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد."], ["A hot, dusty street. Delhi, 1886. India was part of the British Empire.", "Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.", "یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود."], ["Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.", "Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.", "مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند."], ["Salt air and drums. Cape Coast, 1900. The Asante were fighting for the Golden Stool.", "Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.", "هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید."], ["Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.", "Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.", "گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت."], ["Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.", "Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.", "صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود."], ["The glass glowed. Then my classroom was gone.", "El cristal brilló. Luego mi salón desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."]].forEach(([en,es,fa])=>{window.DAVIS_TEXT[en]={en,es,fa};});
@@ -9240,11 +9251,10 @@ Object.assign(window.DAVIS_TEXT, {
     if (use) teller.use = function () { if (waiting(name)) { resume(); return true; } return use.apply(this, arguments); };
     teller.mark = function () { return waiting(name) ? true : mark ? mark.apply(this, arguments) : false; };
   });
-  // a hint while a story waits, or on the map after Delhi, says the same as the goal line
+  // a hint while a story waits says the same as the goal line
   const hint = G.hint;
   G.hint = function () {
     if (waiting(G.sceneName)) return G.say([{ who: 'Davis', text: waitText(PEND[G.sceneName][1]) }]);
-    if (G.sceneName === 'world' && (G.S.f.gcDone || G.S.f.fbDone && !G.S.f.rode && !G.S.f.teaDone)) return G.say([{ who: 'Davis', text: G.WORLD.goal() }]);
     return hint();
   };
   const flashback = G.flashback;
@@ -9259,11 +9269,12 @@ Object.assign(window.DAVIS_TEXT, {
   /* ---------- Map: warp out of any place to the world map and choose where to go next (Gabriel, 21 Dec) ---------- */
   const MAPICON = '<span class="command-graphic" aria-hidden="true"><svg class="command-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3Z" fill="currentColor" fill-opacity=".12"/><path d="M12 5v19M20 8v19"/><circle cx="24" cy="13" r="2.2"/></svg></span>';
   const mapBtn = document.createElement('button'); mapBtn.id = 'bMap'; mapBtn.className = 'bb'; mapBtn.title = 'Warp to the world map';
-  mapBtn.innerHTML = MAPICON + 'Map';
+  mapBtn.innerHTML = MAPICON + 'World'; // "Map" sounded like a map of the town (first-time student test)
   bar.insertBefore(mapBtn, $('bHint'));
-  const placeOfScene = name => G.PLACES && Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name));
+  const placeOfScene = name => G.PLACES && Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name)) || (G.FINALE && G.FINALE.scenes.includes(name) ? 'canton' : undefined);
+  const place = p => G.PLACES[p] || G.FINALE;
   const go0 = G.go;
-  G.go = function (name, arg) { if (name === 'world' && G.S && !G.S.f.mapOpen) { G.S.f.mapOpen = 1; G.save(); } return go0.apply(this, arguments); };
+  G.go = function (name, arg) { if (name === 'world' && G.S && !G.S.f.mapOpen) { G.S.f.mapOpen = 1; G.save(); } if (G.S && name !== 'world') { const back = G.S.mapFrom; delete G.S.mapFrom; if (back === name && arg === 'west') return go0.call(this, name); } return go0.apply(this, arguments); }; // a look at the map costs nothing: he comes back to where he stood
   const canWarp = () => G.sceneName !== 'world' && !(G.csOpen && G.csOpen()) && (placeOfScene(G.sceneName) || (G.sceneName === 'hub' && G.S.f.mapOpen));
   G.warpToMap = function () {
     if (G.csOpen && G.csOpen()) return;
@@ -9271,16 +9282,19 @@ Object.assign(window.DAVIS_TEXT, {
     G.finishTalk(); // the map works at any time, also while someone is talking
     if (G.flashbackId && G.flashbackId()) leaveStory();
     G.closePanel(); G.hideTag && G.hideTag();
-    G.S.node = p ? G.PLACES[p].node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
+    G.S.node = p ? place(p).node : G.sceneName === 'hub' ? 'alex' : G.S.node; G.save();
+    const town = p && place(p).scenes.find(n => G.scenes[n] && G.scenes[n].zooms); if (town && G.S.pos[town]) G.S.mapFrom = town;
+    if (town && town === G.sceneName) G.S.mapFrom = town;
     G.go('world');
   };
   mapBtn.onclick = e => { e.stopPropagation(); mapBtn.blur(); G.warpToMap(); };
+  if (!G.phone) [['bSwing', 'Space'], ['bMap', 'M'], ['bHint', 'H'], ['bNotes', 'J'], ['bMenu', 'Esc']].forEach(([id, key]) => { if ($(id)) $(id).dataset.key = key; }); // the key for each button, small in its corner
   setInterval(() => {
     mapBtn.style.display = canWarp() ? '' : 'none';
-    if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('Map'); mapBtn.title = G.tr('Warp to the world map'); }
+    if (G.tr && !mapBtn.dataset.tr) { mapBtn.dataset.tr = 1; mapBtn.lastChild.textContent = G.tr('World'); mapBtn.title = G.tr('Warp to the world map'); }
   }, 250);
   window.DAVIS_TEXT = window.DAVIS_TEXT || {};
-  [['Map', 'Mapa', 'نقشه'], ['Warp to the world map', 'Viajar al mapa del mundo', 'رفتن به نقشهٔ جهان']]
+  [['World', 'Mundo', 'جهان'], ['Map', 'Mapa', 'نقشه'], ['Warp to the world map', 'Viajar al mapa del mundo', 'رفتن به نقشهٔ جهان']]
     .forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
 })();
 
@@ -9324,28 +9338,29 @@ Object.assign(window.DAVIS_TEXT, {
     berlin: {
       title: 'Dispatch from Berlin, 1871',
       open: 'Today I was in Berlin, 1871. Germany had just become one country. The thing I can’t stop thinking about is …',
-      starters: ['The German states came together because …', 'Bismarck believed …', 'Jan felt like a stranger because …', 'This is nationalism because …']
+      starters: ['The German states came together because …', 'Bismarck believed …', 'Some people did not want to be German because …', 'This is nationalism because …']
     }
   };
   const MIN_WORDS = 15;
   const words = t => (t.trim().match(/\S+/g) || []).length;
   const saved = p => (S().dispatches || {})[p];
+  const finished = p => S().f[(PLACES[p] || G.FINALE || {}).done];
 
   G.writeDispatch = function (p, then) {
     const D = G.DISPATCH[p]; if (!D) { if (then) then(); return; }
     S().f['dispatchAsked_' + p] = 1; G.save();
-    const old = saved(p);
+    const old = saved(p), MIN = D.min || MIN_WORDS;
     G.panel(`<div class="dispatch"><h2>📓 ${D.title}</h2>
-      <p class="davisline"><b>Davis:</b> “${G.tr('Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.')}”</p>
-      <p class="muted">${G.tr('Write at least 3 sentences in your own words. Tap a starter to add it.')}</p>
+      <p class="davisline"><b>Davis:</b> “${G.tr(D.davis || G.notebookLine(p))}”</p>
+      <p class="muted">${G.tr(D.help || 'Davis wrote the first lines. Finish his sentence, then add more. A starter button helps you begin.')}</p>
       <div class="starters">${D.starters.map((s, i) => `<button type="button" class="btn alt" data-st="${i}">${G.tr(s)}</button>`).join('')}</div>
       <textarea id="dispText" rows="7" aria-label="${G.tr('My dispatch')}"></textarea>
       <p class="dmsg muted" role="status"></p></div>`,
-      [{ text: 'Save my dispatch', keep: true, fn: saveIt }, { text: 'Later', alt: true, fn: () => { if (then) then(); } }]);
+      [{ text: D.save || 'Save my dispatch', keep: true, fn: saveIt }, { text: 'Later', alt: true, fn: () => { if (then) then(); } }]);
     const ta = $('dispText'), msg = document.querySelector('#panel .dmsg');
     ta.value = old ? old.text : G.tr(D.open) + ' ';
     const ownWords=()=>{let text=ta.value.trim();const opening=G.tr(D.open);if(text.startsWith(opening))text=text.slice(opening.length);return words(text);};
-    const count = () => { const n = ownWords(); msg.textContent = n >= MIN_WORDS ? '✓ ' + G.tr('Ready to save.') : G.tr('Words so far:') + ' ' + Math.max(0, n) + ' / ' + MIN_WORDS; };
+    const count = () => { const n = ownWords(); msg.textContent = n >= MIN ? '✓ ' + G.tr('Ready to save.') : G.tr('Your own words:') + ' ' + Math.max(0, n) + ' / ' + MIN; };
     ta.oninput = count; count();
     document.querySelectorAll('#panel [data-st]').forEach(b => b.onclick = e => {
       e.stopPropagation(); const s = G.tr(D.starters[+b.dataset.st]);
@@ -9353,14 +9368,17 @@ Object.assign(window.DAVIS_TEXT, {
       ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; count();
     });
     setTimeout(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; }, 50);
+    let nudged = false; // the game asks for a place or a person one time only
     function saveIt() {
       const n = ownWords();
-      if (n < MIN_WORDS) { G.sfx('no'); msg.textContent = G.tr('Add a little more: at least') + ' ' + MIN_WORDS + ' ' + G.tr('words of your own.'); return; }
+      if (n < MIN) { G.sfx('no'); msg.textContent = G.tr('Add a little more: at least') + ' ' + MIN + ' ' + G.tr('words of your own.'); return; }
+      if (D.nudge && !nudged && !D.names.test(ta.value)) { nudged = true; msg.textContent = G.tr(D.nudge); return; }
       const first = !old;
       S().dispatches = S().dispatches || {}; S().dispatches[p] = { title: D.title, text: ta.value.trim() }; G.save();
       G.closePanel(); G.sfx('right');
       if (first && G.addCoins) G.addCoins(3, true);
-      G.toast('📓 ' + G.tr('Dispatch saved in your journal.') + (first ? ' +3 🪙' : ''), 4000);
+      G.toast('📓 ' + G.tr(D.kept || 'Dispatch saved in your journal.') + (first ? ' +3 🪙' : ''), 4000);
+      if (D.after) D.after(first);
       if (then) setTimeout(then, 300);
     }
   };
@@ -9388,7 +9406,7 @@ Object.assign(window.DAVIS_TEXT, {
     for (const p in G.DISPATCH) {
       const d = saved(p);
       if (d) html += `<div class="dispatch-saved"><b>${G.tr(d.title)}</b><p data-user-text>${d.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>')}</p><button type="button" class="btn alt" data-dp="${p}">${G.tr('Edit')}</button></div>`;
-      else if (G.S.f[PLACES[p].done]) todo.push(p);
+      else if (finished(p)) todo.push(p);
     }
     if (todo.length) html += todo.map(p => `<button type="button" class="btn" data-dp="${p}">✏️ ${G.tr('Write:')} ${G.tr(G.DISPATCH[p].title)}</button>`).join(' ');
     if (!todo.length && !Object.keys(G.S.dispatches || {}).length) html += `<p class="muted">${G.tr('Finish a place to write a dispatch about it.')}</p>`;
@@ -9412,23 +9430,26 @@ Object.assign(window.DAVIS_TEXT, {
   [
     ['Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.', 'Antes de que el terrario me lleve de vuelta, tomo mi cuaderno. Quiero escribir lo que vi.', 'پیش از آن‌که تراریوم مرا برگرداند، کتابچه‌ام را می‌گیرم. می‌خواهم آنچه را دیدم بنویسم.'],
     ['Write at least 3 sentences in your own words. Tap a starter to add it.', 'Escribe al menos 3 oraciones con tus propias palabras. Toca un inicio de oración para agregarlo.', 'دست‌کم ۳ جمله با کلمه‌های خودت بنویس. برای اضافه کردن یک شروع جمله، روی آن بزن.'],
-    ['My dispatch', 'Mi despacho', 'گزارش من'], ['My dispatches', 'Mis despachos', 'گزارش‌های من'],
-    ['Save my dispatch', 'Guardar mi despacho', 'گزارشم را ذخیره کن'], ['Later', 'Después', 'بعداً'],
+    ['Davis wrote the first lines. Finish his sentence, then add more. A starter button helps you begin.', 'Davis escribió las primeras líneas. Termina su oración y escribe más. Los botones te ayudan a empezar.', 'دیویس خط‌های اول را نوشته است. جملهٔ او را تمام کن و بیشتر بنویس. دکمه‌ها برای شروع کمکت می‌کنند.'],
+    ['Your own words:', 'Tus propias palabras:', 'کلمه‌های خودت:'],
+    ['Some people did not want to be German because …', 'Algunas personas no querían ser alemanas porque …', 'بعضی مردم نمی‌خواستند آلمانی باشند، چون …'],
+    ['My dispatch', 'Mi informe', 'گزارش من'], ['My dispatches', 'Mis informes', 'گزارش‌های من'],
+    ['Save my dispatch', 'Guardar mi informe', 'گزارشم را ذخیره کن'], ['Later', 'Después', 'بعداً'],
     ['Ready to save.', 'Listo para guardar.', 'آمادهٔ ذخیره است.'], ['Words so far:', 'Palabras hasta ahora:', 'کلمه‌ها تا حالا:'],
     ['Add a little more: at least', 'Escribe un poco más: al menos', 'کمی بیشتر بنویس: دست‌کم'], ['words of your own.', 'palabras tuyas.', 'کلمه از خودت.'],
-    ['Dispatch saved in your journal.', 'Despacho guardado en tu diario.', 'گزارش در یادداشت‌هایت ذخیره شد.'],
+    ['Dispatch saved in your journal.', 'Informe guardado en tu diario.', 'گزارش در یادداشت‌هایت ذخیره شد.'],
     ['Edit', 'Editar', 'ویرایش'], ['Write:', 'Escribir:', 'بنویس:'],
-    ['Finish a place to write a dispatch about it.', 'Termina un lugar para escribir un despacho sobre él.', 'یک جا را تمام کن تا دربارهٔ آن گزارش بنویسی.'],
-    ['Dispatch from Manchester, 1842', 'Despacho desde Mánchester, 1842', 'گزارش از منچستر، ۱۸۴۲'],
-    ['Dispatch from Delhi, 1886', 'Despacho desde Delhi, 1886', 'گزارش از دهلی، ۱۸۸۶'],
-    ['Dispatch from the Tea Hills, 1886', 'Despacho desde las colinas del té, 1886', 'گزارش از تپه‌های چای، ۱۸۸۶'],
-    ['Dispatch from the Gold Coast, 1900', 'Despacho desde la Costa de Oro, 1900', 'گزارش از ساحل طلا، ۱۹۰۰'],
-    ['Dispatch from the Congo, 1897', 'Despacho desde el Congo, 1897', 'گزارش از کانگو، ۱۸۹۷'],
-    ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. Lo que no dejo de pensar es …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. Lo que no dejo de pensar es …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. Lo que no dejo de pensar es …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. Lo que no dejo de pensar es …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Finish a place to write a dispatch about it.', 'Termina un lugar para escribir un informe sobre él.', 'یک جا را تمام کن تا دربارهٔ آن گزارش بنویسی.'],
+    ['Dispatch from Manchester, 1842', 'Informe desde Mánchester, 1842', 'گزارش از منچستر، ۱۸۴۲'],
+    ['Dispatch from Delhi, 1886', 'Informe desde Delhi, 1886', 'گزارش از دهلی، ۱۸۸۶'],
+    ['Dispatch from the Tea Hills, 1886', 'Informe desde las colinas del té, 1886', 'گزارش از تپه‌های چای، ۱۸۸۶'],
+    ['Dispatch from the Gold Coast, 1900', 'Informe desde la Costa de Oro, 1900', 'گزارش از ساحل طلا، ۱۹۰۰'],
+    ['Dispatch from the Congo, 1897', 'Informe desde el Congo, 1897', 'گزارش از کانگو، ۱۸۹۷'],
+    ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. No puedo dejar de pensar en …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. No puedo dejar de pensar en …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. No puedo dejar de pensar en …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. No puedo dejar de pensar en …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. No puedo dejar de pensar en …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Annie works in the mill because …', 'Annie trabaja en la fábrica porque …', 'انی در کارخانه کار می‌کند چون …'],
     ['One steam engine changed …', 'Una sola máquina de vapor cambió …', 'یک ماشین بخار … را تغییر داد'],
     ['The Chartists wanted … because …', 'Los cartistas querían … porque …', 'چارتیست‌ها … می‌خواستند چون …'],
@@ -10278,6 +10299,536 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
+/* ===== content/tokyo.js ===== */
+/* Davis Unit 4 · Tokyo mini-game: lay the track for Japan's railway, 1872 to 1895 (Claude, 2026-12-27).
+   Gabriel: "make Tokyo a mini-game". Tokyo used to be only a history card.
+   The train goes by itself and Davis turns the pieces of track in front of it. Three short trips, each some years later:
+   1872 Yokohama -> Tokyo, 1885 Takasaki -> Yokohama (silk), 1894 Tokyo -> Hiroshima (soldiers). The same family grows older.
+   At the end of each trip there is one question with two tracks: the right one goes into a tunnel, and the tunnel goes to a later year.
+   Nobody can lose: when a piece is wrong, the train stops and waits. Davis can leave at any time and go on later from the last trip.
+   One file for both games (the computer game and the phone version), like content/portsaid.js: it brings its own picture layer, #tokyo.
+   Upright screen = the train goes up; wide screen = it goes to the right.
+   Writing rule: short sentences, everyday words, no idioms. Spanish and Dari: content/tokyo-locales.js.
+
+   Facts used (checked 2026-12-27): Perry's warships 1853; new government 1868; Shimbashi-Yokohama line opened 14 Oct 1872, 29 km,
+   53 minutes, partly on a bank in the sea, the first drivers were foreigners; the line that joined Takasaki to Yokohama through
+   Shinagawa opened in 1885; mill workers were mostly under 20, shifts of twelve hours or more, low pay; the railway reached Hiroshima
+   in June 1894 and the war with China began that summer; Japan sent warships and made Korea sign a treaty in 1876;
+   China gave Taiwan to Japan in 1895. Hana and her family are invented. */
+(function () {
+  const G = window.G, $ = G.$, HANA = 'Hana', DAD = 'Mr. Sato', KEN = 'Kenji';
+  const f = k => !!G.S.f[k], say = (lines, done) => G.say(lines.map(([who, text]) => ({ who, text })), done);
+
+  /* ---------- pictures: loaded here, so the picture list in content/assets.js stays as it is ---------- */
+  G.PLAY_ASSETS = G.PLAY_ASSETS || {};
+  ['face-hana10', 'face-hana23', 'face-hana32', 'face-sato', 'face-sato-old', 'face-kenji', 'item-satohat'].forEach(n => {
+    const src = 'assets/play/' + n + '.webp', slot = n + '.png';
+    if (G.phone) { G.PLAY_ASSETS[slot] = src; return; } // the phone game loads a picture when it is needed
+    const im = new Image(); im.slot = slot; im.onload = () => { G.imgs[slot] = im; }; im.src = src;
+  });
+  const ages = n => Object.assign(G.FACES, { [HANA]: ['face-hana10.png', 'face-hana23.png', 'face-hana32.png'][n], [DAD]: n < 2 ? 'face-sato.png' : 'face-sato-old.png', [KEN]: 'face-kenji.png' });
+  ages(0);
+  G.ITEMS.satohat = { name: 'Mr. Sato’s hat', icon: '🎩', img: 'item-satohat.png', word: 'Modernize', def: 'To change to new ways and new machines.',
+    look: 'A black hat from Japan. Mr. Sato sold his sword to buy it.' };
+
+  /* ---------- the words ---------- */
+  const TITLE = 'Japan: the country that changed fast';
+  const HOW = G.phone ? 'Tap the yellow pieces to turn them. Make one long track.' : 'Tap the yellow pieces to turn them. Make one long track.';
+  const LEGS = [
+    { from: 'Yokohama, Japan · 1872', place: 'Tokyo, Japan · 1872', len: 21, forks: 1, cows: 1, rocks: 0, mix: .62, speed: .5, msg: HOW,
+      open: [
+        ['Davis', 'I smell the sea. Where am I?'],
+        [HANA, 'This is Yokohama, in Japan. I am Hana. I am ten years old.'],
+        [HANA, 'This is my father. He was a samurai, a soldier with a sword.'],
+        ['Davis', 'A samurai! Where is your sword?'],
+        [DAD, 'I sold it. I bought this hat.'],
+        ['Davis', 'It is a very good hat.'],
+        [DAD, 'Thank you. Now I build the new train line to Tokyo. But the track is not ready!'],
+        [HANA, 'Help us, Davis! Turn the pieces of track. Then the train can go.']],
+      story: [
+        [HANA, 'We are in Tokyo! This trip takes almost a day on foot. The train takes one hour.'],
+        ['Davis', 'Why is Japan building trains so fast?'],
+        [DAD, 'When I was a boy, Japan was closed. Only a few foreign ships could come.'],
+        [DAD, 'In 1853, American warships came with big guns. They said: open your country!'],
+        [DAD, 'We saw the British beat China in a war. We were afraid. We did not want that here.'],
+        [DAD, 'So in 1868, Japan got a new government. It wanted to <b>modernize</b>.'],
+        [HANA, 'Modernize means: change to new ways and new machines. Trains, factories, schools and a strong army!']],
+      q: 'Why did Japan want to modernize?', yes: 'To be strong and stay free', no: 'To make its old ships look nice',
+      right: 'Yes. Japan did not want a strong country to control it.', wrong: [DAD, 'No. Think about the American warships. We were afraid.'] },
+    { from: 'Takasaki, Japan · 1885', place: 'Yokohama, Japan · 1885', len: 25, forks: 2, cows: 2, rocks: 0, mix: .72, speed: .56, msg: 'Touch the blue circle to change the way. The long way has boxes of silk.',
+      open: [
+        ['Davis', 'That was a long tunnel. Wait. Hana? You are tall!'],
+        [HANA, 'Davis! It is 1885. I am 23 years old now. You look the same!'],
+        ['Davis', 'I drink a lot of water.'],
+        [HANA, 'I work in a <b>silk</b> factory. Silk is a soft, shiny cloth. A small worm makes the thread.'],
+        ['Davis', 'A worm made your ribbon?'],
+        [HANA, 'Yes. Many worms.'],
+        [HANA, 'This train takes our silk to the ships in Yokohama. Is the track ready?'],
+        [DAD, 'Yes! But my cow is on it.']],
+      story: [
+        [HANA, 'We are in Yokohama. Big ships take our silk to America and Europe.'],
+        ['Davis', 'Is it hard to work in the silk factory?'],
+        [HANA, 'Yes. Most of the workers are girls. We work twelve hours or more every day. The pay is low.'],
+        [DAD, 'Japan sells the silk. Then it has money to buy machines, trains and ships.'],
+        [DAD, 'The farmers pay too. Their taxes are very high.'],
+        [HANA, 'Japan gets rich. But my hands hurt every night.']],
+      q: 'How did Japan get money to buy machines?', yes: 'It sold silk', no: 'America gave it a big present',
+      right: 'Yes. Girls like Hana made the silk, and Japan sold it.', wrong: [HANA, 'No. Nobody gave us money. Think about my work.'] },
+    { from: 'Tokyo, Japan · 1894', place: 'Hiroshima, Japan · 1894', len: 28, forks: 2, cows: 1, rocks: 3, mix: .78, speed: .62, msg: 'It is night. Look for big rocks on the track!',
+      open: [
+        [HANA, 'Hello, Davis. It is 1894. This is my little brother, Kenji.'],
+        [KEN, 'I am a soldier now. This train takes us to the ships.'],
+        ['Davis', 'A soldier? Is there a war?'],
+        [KEN, 'Yes. Japan is fighting China. Do not worry, Hana. I will come home.'],
+        ['Davis', 'I do not want to take him to a war.'],
+        [HANA, 'I do not want it either. But nobody asked me.'],
+        [DAD, 'It is dark. Rocks fall on the track at night. Please be careful with my son.']],
+      story: [
+        [KEN, 'This is Hiroshima. I see the ships. Goodbye, Father. Goodbye, Hana.'],
+        ['Davis', 'Why are Japan and China fighting?'],
+        [DAD, 'Both countries want to control <b>Korea</b>.'],
+        [HANA, 'In 1876, Japan sent warships to Korea. We said: open your country!'],
+        ['Davis', 'Wait. The Americans did that to you!'],
+        [HANA, 'Yes. It is the same thing. I was afraid of those ships. Now the ships are ours.']],
+      q: 'What did Japan do when it was strong?', yes: 'It used warships against Korea', no: 'It gave all of its new warships to Korea',
+      right: 'Yes. Japan did not want to be controlled. Then it controlled others.', wrong: [HANA, 'No. Think about 1876. Our warships went to Korea.'] }];
+  const STREET = ['This is Tokyo in 1853. People called it Edo.', 'This is Tokyo in 1895. The city changed in only 42 years. Mr. Sato saw all of it.'];
+  const BYE = [
+    [HANA, 'It is 1895, Davis. Japan won the war. China had to give us Taiwan.'],
+    [HANA, 'Nobody asked the people of Taiwan.'],
+    ['Davis', 'And Kenji? Did he come home?'],
+    [HANA, 'Yes. He is home. But he is very quiet now.'],
+    [DAD, 'When I was young, we were afraid of strong countries. Now other countries are afraid of us.'],
+    ['Davis', 'Is that better?'],
+    [DAD, 'I think about that every day. Here, Davis. Take my hat.'],
+    ['Davis', 'Your hat? But you love that hat!'],
+    [DAD, 'It is fine. I have six hats.']];
+  const IDEAS = [
+    'In <b>1853</b>, American warships came to Japan. They forced Japan to open its ports.',
+    'In <b>1868</b>, Japan got a new government. It wanted to <b>modernize</b>, so no strong country could control Japan. This time is called the <b>Meiji</b> period.',
+    'Japan sold <b>silk</b> to buy machines. Girls and young women made the silk. They worked long days for low pay. Farmers paid high taxes.',
+    'Then Japan used its new power on others. In <b>1876</b>, its warships forced Korea to open its ports. In <b>1895</b>, it took Taiwan from China.'];
+
+  /* ---------- look of the layer ---------- */
+  const css = document.createElement('style');
+  css.textContent = `
+  #tokyo { position:absolute; left:0; top:0; width:960px; height:540px; z-index:2; overflow:hidden; background:#86b562; touch-action:none; font-family:Georgia,'Times New Roman',serif; }
+  #tokyo canvas { position:absolute; left:0; top:0; width:100%; height:100%; image-rendering:pixelated; touch-action:none; cursor:pointer; }
+  #tkTop { position:absolute; left:50%; top:46px; transform:translateX(-50%); width:min(430px,calc(100% - 24px)); pointer-events:none; }
+  #tkBar { position:relative; height:26px; margin:0 14px; } #tkBar::before { content:''; position:absolute; left:0; right:0; top:14px; height:6px; border-radius:3px; background:#fff3d3; box-shadow:0 0 0 3px #20180ecc; }
+  #tkBar i { position:absolute; top:10px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fff8e6; border:3px solid #7a5a2a; box-sizing:border-box; } #tkBar i.on { background:#ffc928; }
+  #tkBar b { position:absolute; top:-5px; margin-left:-13px; font-size:23px; line-height:1; transform:scaleX(-1); filter:drop-shadow(0 1px 1px #000); }
+  #tkRow { display:flex; justify-content:center; gap:8px; margin-top:6px; } #tkRow span { background:#20180ed9; color:#fff3d3; font:bold 15px system-ui; padding:3px 11px; border-radius:12px; } #tkRow img, .tkbox { height:17px; vertical-align:-3px; image-rendering:pixelated; }
+  .in-tokyo:has(#talk:not(.hidden)) #tkLeave { visibility:hidden; }
+  #tkMsg { position:absolute; left:50%; top:112px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 28px); box-sizing:border-box; padding:9px 18px; border-radius:14px; background:#fff8e6; border:3px solid #c98a1b; color:#2b2116; font-size:19px; line-height:1.3; text-align:center; pointer-events:none; box-shadow:0 4px 14px #0007; }
+  #tkMsg.good { background:#e8f7dc; border-color:#3f7a35; } #tkMsg.bad { background:#ffe9dc; border-color:#b9441f; }
+  #tokyo.wide #tkMsg { top:auto; bottom:14px; max-width:560px; }
+  .tkbtn { position:absolute; min-height:46px; padding:8px 15px; border-radius:23px; border:2px solid #c8a367; background:#20180ee6; color:#fff0cb; font:bold 16px Georgia,serif; cursor:pointer; }
+  #tkLeave { left:12px; bottom:12px; } #tkSkip { right:12px; bottom:12px; }
+  #tkAsk { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:90px 16px 70px; box-sizing:border-box; background:#1a140c66; }
+  #tkAsk p { margin:0; max-width:560px; padding:12px 20px; border-radius:14px; background:#fff8e6; border:3px solid #5a4127; color:#2b2116; font-size:23px; line-height:1.3; font-weight:bold; text-align:center; }
+  #tkAsk .lanes { display:flex; gap:14px; width:100%; max-width:560px; }
+  #tkAsk .lanes button { flex:1; min-height:104px; padding:12px 10px; border-radius:14px; border:4px solid #5a4127; background:linear-gradient(#ffe39a,#f0bf4c); color:#2b2116; font:bold 20px/1.25 Georgia,serif; cursor:pointer; box-shadow:0 5px 0 #5a4127; }
+  #tkAsk .lanes button:hover { filter:brightness(1.06); } #tkAsk .lanes button:focus-visible, .tkbtn:focus-visible { outline:3px solid #56b5ff; outline-offset:2px; } #tkAsk .lanes button i { display:block; font-style:normal; font-size:28px; line-height:1.1; }
+  #tokyo.wide #tkAsk .lanes { flex-direction:column; max-width:460px; } #tokyo.wide #tkAsk .lanes button { min-height:70px; display:flex; align-items:center; justify-content:center; gap:12px; }
+  #tkDark { position:absolute; inset:0; background:#0c0906; opacity:0; pointer-events:none; display:flex; align-items:center; justify-content:center; color:#ffe9b8; font-size:56px; font-weight:bold; }
+  #tkStreet { position:absolute; inset:0; pointer-events:none; } #tkStreet button { pointer-events:auto; left:50%; bottom:14px; transform:translateX(-50%); min-width:170px; background:#f3c34a; color:#2b2116; border-color:#5a4127; }
+  #tkStreet p { position:absolute; left:50%; top:52px; transform:translateX(-50%); width:calc(100% - 28px); max-width:600px; box-sizing:border-box; margin:0; padding:12px 18px; border-radius:14px; background:#fff8e6; border:3px solid #5a4127; color:#2b2116; font-size:20px; line-height:1.35; text-align:center; }
+  .in-tokyo #hud, .in-tokyo #bSwing, .in-tokyo #stick, .in-tokyo #acts, .in-tokyo #touchControls { display:none !important; }
+  .tkstars { font-size:44px; letter-spacing:6px; text-align:center; margin:4px 0; color:#e0a11b; }
+  .large-text #tkMsg { font-size:23px; } .large-text #tkAsk p { font-size:27px; } .large-text #tkAsk .lanes button { font-size:24px; }
+  .tkphone#tokyo { right:0; bottom:calc(var(--dock) + var(--sb)); width:auto; height:auto; }
+  .tkphone #tkTop { top:calc(64px + var(--st)); } .tkphone #tkMsg { top:calc(136px + var(--st)); font-size:20px; } .tkphone #tkStreet p { top:calc(66px + var(--st)); }
+  .tkphone #tkLeave { left:calc(12px + var(--sl)); } .tkphone #tkSkip { right:calc(12px + var(--sr)); }
+  .in-tokyo.goal-open #tkTop { visibility:hidden; }
+  .land .tkphone#tokyo { right:calc(var(--side) + var(--sr)); bottom:0; } .land .tkphone #tkTop { top:calc(10px + var(--st)); } .land .tkphone #tkAsk { padding:60px 80px 14px; gap:10px; } .land .tkphone #tkStreet p { top:calc(8px + var(--st)); left:calc(50% + 40px); width:calc(100% - 270px); font-size:17px; } .land .tkphone#tokyo.wide #tkMsg { font-size:17px; max-width:calc(100% - 210px); }
+  `;
+  document.head.appendChild(css);
+
+  /* ---------- small helpers ---------- */
+  const T = 56, ROWS = 5, NOSE = .42; // a piece of track is 56 dots; NOSE = from the middle of the engine to its front, in pieces
+  const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
+  const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+  // four ways: 0 = forward, 1 = to the right of the train, 2 = back, 3 = to the left. i = pieces forward, j = pieces across
+  const DI = [1, 0, -1, 0], DJ = [0, 1, 0, -1], opp = d => (d + 2) % 4;
+  let leg = 0, L, seg = [], end = 0, props = [], seed = 1;
+
+  /* ---------- the track: made new for every trip ----------
+     seg = the road in order. A fork is { sw, a: straight way, b: long way with boxes, merge, pick }. way = the pieces the train will use. */
+  let way = [];
+  const piece = (i, j, from, to, o) => Object.assign({ i, j, from, to, curve: opp(from) !== to, rot: 0, ang: 0, fixed: false, block: null, box: false }, o); // from, to = sides of the piece
+  const need = p => p.curve ? ((p.from + 1) % 4 === p.to ? p.from : p.to) : p.to % 2;       // the turn that makes it fit
+  const fits = p => p.fixed || (p.curve ? p.rot % 4 === need(p) : p.rot % 2 === need(p));
+  const ready = p => !p.block && fits(p);
+  const settle = p => { p.rot = need(p); p.ang = p.rot; return p; };
+  function build(n) {
+    leg = n; L = LEGS[n]; seed = Math.floor(Math.random() * 1e6); seg = []; props = []; const r = Math.random;
+    const lone = []; let i = -6, j = 2, forks = 0, last = 0;
+    const add = (p, o) => { settle(p); Object.assign(p, o || {}); seg.push(p); return p; };
+    for (; i < 3; i++) add(piece(i, 2, 2, 0, { fixed: true }));
+    while (i < L.len) {
+      if (forks < L.forks && i >= 5 + forks * Math.floor((L.len - 7) / L.forks)) { // a fork: the short way is ready, the long way has boxes
+        const d = j === 0 ? 1 : j === 4 ? 3 : r() < .5 ? 1 : 3, k = j + (d === 1 ? 1 : -1), a = [], b = [];
+        for (let q = 1; q <= 4; q++) a.push(settle(piece(i + q, j, 2, 0, { fixed: true })));
+        b.push(settle(piece(i, k, opp(d), 0))); for (let q = 1; q <= 4; q++) b.push(settle(piece(i + q, k, 2, 0, { box: q > 1 }))); b.push(settle(piece(i + 5, k, 2, opp(d))));
+        b.forEach((p, q) => { if (q === 0 || q === 5 || r() < .5) jumble(p); });
+        seg.push({ sw: settle(piece(i, j, 2, 0, { fixed: true, kind: 'switch', side: d })), a, b, merge: settle(piece(i + 5, j, 2, 0, { fixed: true, kind: 'merge', side: d })), pick: 0 });
+        forks++; i += 6; last = 0; continue;
+      }
+      if (last < 1 || r() < .3) { const p = add(piece(i, j, 2, 0)); lone.push(p); i++; last++; continue; }
+      let to = j; while (to === j) to = clamp(j + (r() < .5 ? -1 : 1) * (r() < .6 ? 1 : 2), 0, 4);
+      jog(to); last = 0;
+    }
+    function jog(to) { const d = to > j ? 1 : 3; add(piece(i, j, 2, d)); for (let q = j + DJ[d]; q !== to; q += DJ[d]) add(piece(i, q, opp(d), d)); add(piece(i, to, opp(d), 0)); j = to; i++; }
+    if (j !== 2) jog(2);
+    // which pieces are turned the wrong way, and which have a cow or a rock on them
+    seg.forEach(p => { if (!p.sw && !p.fixed && r() < L.mix) jumble(p); });
+    let first = seg.find(p => !p.sw && !p.fixed); if (first && fits(first)) jumble(first);
+    const free = lone.filter(p => p.i > 5); const drop = (type, hp) => { if (free.length) free.splice(Math.floor(r() * free.length), 1)[0].block = { type, hp }; };
+    for (let q = 0; q < L.cows; q++) drop('cow', 1); for (let q = 0; q < L.rocks; q++) drop('rock', 3);
+    // the station, and then the two tracks of the question
+    end = i + 2; for (; i < end + 1; i++) add(piece(i, 2, 2, 0, { fixed: true }));
+    const q = settle(piece(i, 2, 2, 0, { fixed: true, kind: 'ask' })), arm = d => { const a = [settle(piece(i, 2 + DJ[d], opp(d), 0, { fixed: true }))]; for (let k = 1; k < 7; k++) a.push(settle(piece(i + k, 2 + DJ[d], 2, 0, { fixed: true }))); return a; };
+    seg.push({ ask: q, arms: [arm(3), arm(1)], pick: -1 }); link();
+    scenery();
+    function jumble(p) { p.rot = need(p) + (p.curve ? 1 + Math.floor(r() * 3) : 1); p.ang = p.rot; }
+  }
+  function link() { // the road as the switches stand now
+    way = []; seg.forEach(p => {
+      if (p.sw) { const long = p.pick, d = p.sw.side; p.sw.to = long ? d : 0; p.merge.from = long ? d : 2; way.push(p.sw, ...(long ? p.b : p.a), p.merge); }
+      else if (p.ask) { p.ask.to = p.pick < 0 ? 0 : p.pick ? 1 : 3; way.push(p.ask); if (p.pick >= 0) way.push(...p.arms[p.pick]); }
+      else way.push(p);
+    });
+    way.forEach(p => { p.curve = opp(p.from) !== p.to; });
+  }
+  const all = () => seg.flatMap(p => p.sw ? [p.sw, ...p.a, ...p.b, p.merge] : p.ask ? [p.ask, ...p.arms[0], ...p.arms[1]] : [p]);
+
+  /* ---------- the train ---------- */
+  let d = 0, state = 'off', t = 0, waits = 0, legWaits = 0, got = 0, first = 0, taught = false, held = null, steam = false, fast = false, speed = 0, sel = null, keysOn = false, shake = 0, msgT = 0, lane = null, puffs = [], bits = [], gone = [], dark = 0, darkTo = 0, afterDark = null, street = null, box = null, cv, c, wide = false, LONG = 500, WIDEU = T * ROWS, OFF = 0, cam = 0, tiles = [];
+  // where a point of the road is: x counts pieces along the way
+  function spot(x) {
+    const k = clamp(Math.floor(x), 0, way.length - 1), p = way[k], q = clamp(x - k, 0, 1), cs = (p.i + .5) * T, cu = (p.j + .5) * T, a = [DI[p.from], DJ[p.from]], b = [DI[p.to], DJ[p.to]];
+    if (opp(p.from) === p.to) return { s: cs + (q - .5) * T * b[0], u: cu + (q - .5) * T * b[1], hs: b[0], hu: b[1] };
+    const w = q * Math.PI / 2, C = Math.cos(w) / 2, S = Math.sin(w) / 2;
+    return { s: cs + T * ((a[0] + b[0]) / 2 - b[0] * C - a[0] * S), u: cu + T * ((a[1] + b[1]) / 2 - b[1] * C - a[1] * S), hs: b[0] * S - a[0] * C, hu: b[1] * S - a[1] * C };
+  }
+  const nose = () => Math.floor(d + NOSE), todo = () => { const n = nose(); for (let k = n + 1; k < way.length; k++) if (!ready(way[k])) return way[k]; return null; };
+  const endAt = () => way.findIndex(p => p.kind === 'ask') - 1.2;
+
+  function ride(dt) {
+    const stop = endAt(), nx = Math.floor(d + NOSE + .05), p = way[nx];
+    if (p && !ready(p)) {
+      d = Math.min(d, nx - NOSE); speed = 0; steam = false;
+      if (held !== p) { held = p; if (taught) { waits++; legWaits++; counts(); G.sfx('no'); }
+        msg(p.block ? (p.block.type === 'cow' ? 'A cow is on the track! Touch the cow.' : 'A rock is on the track! Hit it three times.') : taught ? 'The train is waiting. Turn this piece.' : HOW, taught ? 'bad' : '', taught ? 3 : 60);
+        if (legWaits >= 3) $('tkSkip').style.display = ''; }
+      return;
+    }
+    if (held) { held = null; hideMsg(); G.sfx('whoosh'); }
+    let clear = 0; for (let k = nx; k < nx + 6 && k < way.length && ready(way[k]); k++) clear++;
+    const full = clear >= 6 || nx + clear >= way.length; if (full && !steam && d > 1 && d < stop - 4) msg('The track is ready. Full speed!', 'good', 1.6); steam = full;
+    const want = fast ? 3.4 : L.speed * (full && d > .5 ? 2.1 : 1) * clamp((stop - d) / 1.2 + .25, .25, 1);
+    speed += clamp(want - speed, -dt * 3, dt * (fast ? 3 : .9)); d = Math.min(stop, d + speed * dt);
+    const here = way[Math.floor(d)]; if (here && here.box) { here.box = false; got++; counts(); G.sfx('coin'); spark(here, '#ffe27a'); }
+    if (d >= stop - .01) arrive();
+  }
+  function spark(p, col) { for (let i = 0; i < 8; i++) bits.push({ s: (p.i + .5) * T, u: (p.j + .5) * T, a: i * .785, t: 0, col }); }
+
+  /* ---------- turning, moving the cow, breaking the rock ---------- */
+  function touch(p) {
+    if (state !== 'ride' || !p) return;
+    const f0 = seg.find(q => q.sw === p), k = way.indexOf(p), n = nose();
+    if (k >= 0 && k <= n) { if (!p.fixed || f0) G.sfx('no'); return; }
+    if (p.block) {
+      if (--p.block.hp > 0) { G.sfx('hit'); shake = .15; spark(p, '#b9aa98'); return; }
+      if (p.block.type === 'cow') { G.sfx('talk'); gone.push({ s: (p.i + .5) * T, u: (p.j + .5) * T, t: 0, to: p.j < 2 ? -1 : 1 }); msg('Moo! The cow is leaving.', 'good', 1.8); } else { G.sfx('hit'); spark(p, '#8d8478'); spark(p, '#cfc4b4'); }
+      p.block = null; return;
+    }
+    if (f0) { f0.pick = f0.pick ? 0 : 1; link(); G.sfx('step'); spark(p, '#ffe27a'); return; }
+    if (p.fixed) return;
+    p.rot++; if (fits(p)) { G.sfx('right'); spark(p, '#c8f59a'); if (!taught) { taught = true; hideMsg(); } if (sel === p) sel = null; } else G.sfx('step');
+  }
+  const pick = (s, u) => { const i = Math.floor(s / T), j = Math.floor(u / T); return tiles.find(p => p.i === i && p.j === j && (p.block || !p.fixed || p.kind === 'switch')); };
+  function keyList() { const n = nose(), out = []; for (let k = n + 1; k < way.length; k++) { const p = way[k]; if (!ready(p) || p.kind === 'switch') out.push(p); if (out.length > 7) break; } return out; }
+  function keySel(step) { const l = keyList(); if (!l.length) return sel = null; const at = l.indexOf(sel); sel = at < 0 ? (step ? l[0] : l.find(p => !ready(p)) || l[0]) : l[clamp(at + step, 0, l.length - 1)]; return sel; }
+
+  /* ---------- messages and the top row ---------- */
+  const year = y => G.S.lang === 'fa' ? y.replace(/\d/g, n => '۰۱۲۳۴۵۶۷۸۹'[n]) : y;
+  const el = (tag, id, html) => { const e = document.createElement(tag); if (id) e.id = id; if (html) e.innerHTML = html; return e; };
+  function msg(text, cls, sec) { const m = $('tkMsg'); if (!m) return; m.className = cls || ''; m.textContent = G.tr(text); m.dir = 'auto'; m.style.display = ''; msgT = sec || 3; }
+  function hideMsg() { const m = $('tkMsg'); if (m) m.style.display = 'none'; msgT = 0; }
+  const boxPic = () => SPR.box().toDataURL();
+  function counts() { const r = $('tkRow'); if (r) r.innerHTML = `<span><img src="${boxPic()}" alt=""> ${got}</span><span>✋ ${waits}</span>`; G.S.tkRun = { waits, got, first }; }
+  function progress() { const b = $('tkBar'); if (!b) return; b.lastChild.style.left = (leg + clamp(d / Math.max(1, endAt()), 0, 1)) / 3 * 100 + '%'; [...b.querySelectorAll('i')].forEach((x, i) => x.classList.toggle('on', i <= leg)); }
+
+  function open() {
+    close(); document.body.classList.add('in-tokyo');
+    box = el('div', 'tokyo'); if (G.phone) box.className = 'tkphone';
+    cv = el('canvas'); cv.setAttribute('aria-label', G.tr('The railway in Japan')); box.appendChild(cv); c = cv.getContext('2d', { alpha: false });
+    const top = el('div', 'tkTop', `<div id="tkBar">${[0, 1, 2, 3].map(i => `<i style="left:${i / 3 * 100}%"></i>`).join('')}<b>🚂</b></div><div id="tkRow"></div>`); top.setAttribute('aria-hidden', 'true'); box.appendChild(top);
+    const m = el('div', 'tkMsg'); m.setAttribute('role', 'status'); m.style.display = 'none'; box.appendChild(m);
+    const lv = el('button', 'tkLeave', '⬅ Leave'); lv.type = 'button'; lv.className = 'tkbtn'; lv.onclick = e => { e.stopPropagation(); if (!G.busy()) leave(); }; box.appendChild(lv);
+    const sk = el('button', 'tkSkip', 'Skip ▶▶'); sk.type = 'button'; sk.className = 'tkbtn'; sk.style.display = 'none';
+    sk.onclick = e => { e.stopPropagation(); if (G.busy() || state !== 'ride') return; all().forEach(p => { p.block = null; if (!fits(p)) settle(p); }); fast = true; sk.style.display = 'none'; }; box.appendChild(sk);
+    box.appendChild(el('div', 'tkDark')); $('stage').appendChild(box);
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault(); G.wakeAudio(); if (G.talking()) { G.next(); return; } if (G.busy() || state !== 'ride') return;
+      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * cv.width, y = (e.clientY - r.top) / r.height * cv.height;
+      keysOn = false; sel = null; touch(wide ? pick(x + cam, y - OFF) : pick(LONG - y + cam, x));
+    });
+    size(); counts();
+  }
+  function close() { if (box) box.remove(); box = null; street = null; document.body.classList.remove('in-tokyo'); }
+  function size() {
+    const w = cv.clientWidth || 960, h = cv.clientHeight || 540; wide = w > h; OFF = wide ? 46 : 0; WIDEU = T * ROWS + OFF + (wide ? 12 : 0);
+    LONG = Math.max(300, Math.round(WIDEU * (wide ? w / h : h / w)));
+    const cw = wide ? LONG : WIDEU, ch = wide ? WIDEU : LONG; if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; } box.classList.toggle('wide', wide);
+  }
+  function leave() { G.sfx('door'); G.S.node = 'tokyo'; G.go('world'); }
+
+  /* ---------- one trip after the other ---------- */
+  function ready0(n) { build(n); ages(n); d = 6 + 1.2; speed = 0; sel = held = null; legWaits = 0; steam = fast = false; lane = null; puffs = []; bits = []; gone = []; cam = camAt(); tiles = all(); G.S.f.tkLeg = n; G.save(); const sk = $('tkSkip'); if (sk) sk.style.display = 'none'; G.setPlace(L.from); document.body.classList.remove('goal-open'); progress(); }
+  function start(n) { ready0(n); state = 'wait2'; say(L.open, go); }
+  function go() { if (!f('tkMet')) { G.S.f.tkMet = 1; G.save(); } state = 'ride'; G.sfx('whoosh'); if (leg || taught) msg(L.msg, '', 4.5); }
+  function begin() { waits = got = first = 0; taught = false; counts(); start(0); }
+  function arrive() { state = 'stop'; hideMsg(); G.sfx('millbell'); G.setPlace(L.place); const sk = $('tkSkip'); if (sk) sk.style.display = 'none'; say(L.story, () => { lane = { tries: 0, flip: Math.random() < .5 }; ask(); }); }
+  function ask() {
+    state = 'ask'; const a = el('div', 'tkAsk'); a.innerHTML = '<p></p><div class="lanes"></div>'; a.firstChild.textContent = G.tr(L.q); a.firstChild.dir = 'auto';
+    const list = [[L.yes, true], [L.no, false]]; if (lane.flip) list.reverse();
+    list.forEach(([text, ok], i) => { const b = el('button'); b.type = 'button'; b.innerHTML = `<i>${wide ? (i ? '⬇' : '⬆') : (i ? '⬈' : '⬉')}</i><span></span>`; b.lastChild.textContent = G.tr(text); b.dir = 'auto'; b.dataset.ok = ok; b.onclick = e => { e.stopPropagation(); if (G.busy() || state !== 'ask') return; a.remove(); take(i, ok); }; a.lastChild.appendChild(b); });
+    box.appendChild(a);
+  }
+  function take(i, ok) { seg[seg.length - 1].pick = i; link(); lane.i = i; lane.ok = ok; lane.tries++; lane.back = 0; speed = 0; state = 'lane'; G.sfx(ok ? 'right' : 'step'); if (ok) { if (lane.tries === 1) first++; msg(L.right, 'good', 4.5); } }
+  function takeLane(dt) { // the train follows the track the student picked
+    const base = endAt();
+    if (lane.back) { lane.back -= dt; if (lane.back < 1.2) d = Math.max(base, d - 2.4 * dt); if (lane.back <= 0) { lane.back = 0; d = base; seg[seg.length - 1].pick = -1; link(); state = 'stop'; say([L.wrong], ask); } return; }
+    speed = Math.min(1.35, speed + dt * 1.1); d += speed * dt;
+    if (!lane.ok && d > base + 2.55) { lane.back = 2.1; speed = 0; shake = .3; G.sfx('hit'); msg('This track is closed.', 'bad', 1.8); }
+    if (lane.ok && d > base + 4.6) { state = 'tunnel'; darken(['1885', '1894', '1895'][leg], () => { if (leg < 2) start(leg + 1); else showStreet(); }); }
+  }
+  // the tunnel goes to a later year
+  function darken(text, fn) { darkTo = 1; afterDark = { fn, t: 1.5 }; $('tkDark').textContent = year(text); G.sfx('whoosh'); }
+  function shade(dt) { const e = $('tkDark'); if (!e) return; dark = clamp(dark + (darkTo ? dt * 2 : -dt * 1.6), 0, 1); e.style.opacity = dark; if (dark === 1 && afterDark && (afterDark.t -= dt) <= 0) { const fn = afterDark.fn; afterDark = null; darkTo = 0; hideMsg(); fn(); } }
+
+  /* ---------- the end: one street, two years ---------- */
+  function showStreet() {
+    state = 'street'; G.setGoal(''); G.setPlace('Tokyo, Japan · 1853'); $('tkTop').style.display = $('tkLeave').style.display = 'none'; ages(2);
+    const r = el('div', 'tkStreet', '<p></p>'); r.firstChild.textContent = G.tr(STREET[0]); r.firstChild.dir = 'auto'; box.appendChild(r); street = { t: 0, r, k: 0 };
+  }
+  function streetStep(dt) {
+    street.t += dt; street.k = clamp((street.t - 3.4) / 3.6, 0, 1); if (street.k > 0 && !street.said) { street.said = 1; G.sfx('travel'); }
+    if (street.k === 1 && !street.end) {
+      street.end = true; street.r.firstChild.textContent = G.tr(STREET[1]); G.setPlace('Tokyo, Japan · 1895'); G.sfx('landed');
+      const b = el('button', 'tkNext', 'Next ▶'); b.type = 'button'; b.className = 'tkbtn'; b.onclick = e => { e.stopPropagation(); if (G.busy()) return; b.disabled = true; say(f('tkDone') ? [[HANA, 'You helped us again, Davis. Thank you!']] : BYE, finish); }; street.r.appendChild(b); b.focus({ preventScroll: true });
+    }
+  }
+  const starsFor = n => n <= 3 ? 3 : n <= 8 ? 2 : 1;
+  function finish() {
+    const again = f('tkDone'), st = starsFor(waits), coins = n => Math.floor(n / 3), more = Math.max(0, coins(got) - coins(G.S.f.tkBoxes || 0));
+    G.S.f.tkDone = 1; G.S.f.tkLeg = 0; G.S.f.tkStars = Math.max(G.S.f.tkStars || 0, st); G.S.f.tkBoxes = Math.max(got, G.S.f.tkBoxes || 0);
+    if (more) { G.S.coins = (G.S.coins || 0) + more; if (G.drawHud) G.drawHud(); }
+    G.S.checks = G.S.checks || {}; const old = G.S.checks.tokyo; G.S.checks.tokyo = { title: TITLE, firstTry: Math.max(first, old ? old.firstTry : 0), total: 3 };
+    if (!G.S.journal.some(p => p.title === TITLE)) G.S.journal.push({ title: TITLE, html: '<ul>' + IDEAS.map(x => `<li>${x}</li>`).join('') + '</ul>' });
+    if (!again) G.give('satohat', true); G.save(); G.sfx('star');
+    G.panel(`<h2>🚂 The railway is ready!</h2><p class="tkstars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</p>
+      <p>✋ The train waited: <b>${waits}</b> &nbsp; <img class="tkbox" src="${boxPic()}" alt=""> Boxes: <b>${got}</b>${more ? ` &nbsp; 🪙 New coins: <b>${more}</b>` : ''}</p>
+      <h3>What you learned</h3><ul>${IDEAS.map(x => `<li>${x}</li>`).join('')}</ul>${again ? '' : '<p>🎩 <b>New word:</b> modernize. 📄 Your journal has a new page.</p>'}`,
+      [{ text: 'World map', fn: leave }, { text: 'Play again', alt: true, fn: () => { open(); begin(); } }]);
+  }
+
+  /* ---------- drawing: one dot = one unit, made bigger by the browser, so it looks like the game's pixel pictures ---------- */
+  const sprites = {}, R = (k, col, ...r) => { k.fillStyle = col; for (let i = 0; i < r.length; i += 4) k.fillRect(r[i], r[i + 1], r[i + 2], r[i + 3]); };
+  function sprite(name, w, h, paint) { if (!sprites[name]) { const k = document.createElement('canvas'); k.width = w; k.height = h; paint(k.getContext('2d'), w, h); sprites[name] = k; } return sprites[name]; }
+  const at = (s, u) => wide ? [s - cam, u + OFF] : [u, LONG - (s - cam)];
+  const turn = (hs, hu) => wide ? Math.atan2(hs, -hu) : Math.atan2(hu, hs);  // for pictures that point up
+  function put(im, s, u, a) { const [x, y] = at(s, u); c.save(); c.translate(Math.round(x), Math.round(y)); c.rotate(a); c.drawImage(im, -im.width / 2, -im.height / 2); c.restore(); }
+  function stand(im, s, u, dy) { const [x, y] = at(s, u); c.drawImage(im, Math.round(x - im.width / 2), Math.round(y - im.height + (dy == null ? 22 : dy))); }
+  const roofed = (k, x, y, w, h, roof, hi, wall) => { R(k, 'rgba(40,40,20,.3)', x + 4, y + h - 2, w, 4); R(k, '#3a2a1c', x + 2, y + 12, w - 4, h - 12); R(k, wall, x + 3, y + 13, w - 6, h - 14);
+    for (let q = 0; q < 14; q++) { const e = Math.round(q * .45); R(k, '#2d2a30', x - 2 + 7 - e, y + q, w + 4 - 14 + e * 2, 1); R(k, q % 4 === 0 ? hi : roof, x - 1 + 7 - e, y + q, w + 2 - 14 + e * 2, 1); } R(k, '#2d2a30', x - 2, y + 14, w + 4, 1); };
+  const SPR = {
+    straight: () => sprite('straight', T, T, k => { R(k, '#a99a82', 12, 0, 32, T); R(k, '#c6b89d', 14, 0, 28, T); for (let i = 0; i < 26; i++) R(k, i % 2 ? '#958770' : '#ddd1b8', 14 + Math.floor(hash(i, 1) * 27), Math.floor(hash(i, 2) * T), 2, 1);
+      for (let y = 3; y < T; y += 11) { R(k, '#4b2f1a', 14, y, 28, 5); R(k, '#7d5430', 14, y, 28, 4); R(k, '#97693f', 14, y, 28, 1); } [18, 35].forEach(x => { R(k, '#3f444b', x, 0, 3, T); R(k, '#c9d1d8', x, 0, 1, T); R(k, '#8e98a2', x + 1, 0, 1, T); }); }),
+    curve: () => sprite('curve', T, T, k => { const arc = (r, w, col) => { k.strokeStyle = col; k.lineWidth = w; k.beginPath(); k.arc(T, 0, r, Math.PI / 2, Math.PI); k.stroke(); }; arc(28, 32, '#a99a82'); arc(28, 28, '#c6b89d');
+      for (let q = 0; q < 4; q++) { const a = Math.PI / 2 + (q + .5) / 4 * Math.PI / 2; k.save(); k.translate(T, 0); k.rotate(a); R(k, '#4b2f1a', 14, -3, 28, 5); R(k, '#7d5430', 14, -3, 28, 4); k.restore(); } [19.5, 36.5].forEach(r => { arc(r, 3, '#3f444b'); arc(r, 1.6, '#b9c2ca'); }); }),
+    plate: () => sprite('plate', T, T, k => { R(k, '#6b4a22', 1, 1, 54, 54); R(k, '#f6cf5e', 3, 3, 50, 50); R(k, '#ffe596', 3, 3, 50, 3, 3, 3, 3, 50); R(k, '#d9a53a', 3, 50, 50, 3, 50, 3, 3, 50); }),
+    spin: () => sprite('spin', 19, 19, k => { k.fillStyle = '#3a2413'; k.beginPath(); k.arc(9.5, 9.5, 9.5, 0, 7); k.fill(); k.strokeStyle = '#fff3d3'; k.lineWidth = 2.4; k.beginPath(); k.arc(9.5, 9.5, 4.8, -.4, 4.4); k.stroke(); k.fillStyle = '#fff3d3'; k.beginPath(); k.moveTo(10, 1.6); k.lineTo(16.6, 5); k.lineTo(11, 9.6); k.fill(); }),
+    swap: () => sprite('swap', 22, 22, k => { k.fillStyle = '#143a66'; k.beginPath(); k.arc(11, 11, 11, 0, 7); k.fill(); k.fillStyle = '#4aa3f0'; k.beginPath(); k.arc(11, 11, 9, 0, 7); k.fill(); R(k, '#fff', 8, 7, 8, 2, 6, 13, 8, 2); k.beginPath(); k.moveTo(8, 4); k.lineTo(4, 8); k.lineTo(8, 12); k.moveTo(14, 10); k.lineTo(18, 14); k.lineTo(14, 18); k.fill(); }),
+    engine: () => sprite('engine', 32, 50, k => { R(k, 'rgba(30,25,15,.4)', 5, 5, 26, 45); R(k, '#1b1a1f', 2, 1, 28, 4, 5, 4, 22, 44); R(k, '#c23b2a', 3, 2, 26, 2); R(k, '#2f6a4a', 7, 5, 18, 26); R(k, '#4a9268', 10, 5, 5, 26); R(k, '#1f4833', 22, 5, 3, 26); R(k, '#e8b944', 7, 13, 18, 2, 7, 23, 18, 2); R(k, '#1b1a1f', 11, 6, 10, 7); R(k, '#4a4650', 13, 7, 6, 5); R(k, '#e8b944', 13, 17, 6, 5); R(k, '#f7d878', 14, 17, 3, 3);
+      R(k, '#8f2f24', 4, 31, 24, 16); R(k, '#c5452f', 5, 32, 22, 12); R(k, '#e06a4c', 5, 32, 22, 2); R(k, '#1b1a1f', 9, 35, 14, 8); R(k, '#f07a1e', 12, 37, 8, 5); R(k, '#7a4a28', 14, 36, 4, 4); }), // Davis, in his orange hoodie, looks out of the engine
+    coach: () => sprite('coach', 28, 44, k => { R(k, 'rgba(30,25,15,.4)', 4, 4, 24, 40); R(k, '#1b1a1f', 1, 1, 25, 42); R(k, '#7b3b2a', 2, 2, 23, 40); R(k, '#ead9b4', 4, 3, 19, 38); R(k, '#fff3d3', 4, 3, 5, 38); R(k, '#c9b487', 20, 3, 3, 38); for (let y = 7; y < 40; y += 11) R(k, '#9a7f55', 9, y, 9, 4); }),
+    silk: () => sprite('silkcar', 28, 44, k => { R(k, 'rgba(30,25,15,.4)', 4, 4, 24, 40); R(k, '#1b1a1f', 1, 1, 25, 42); R(k, '#8a5a30', 2, 2, 23, 40); R(k, '#5f3b1d', 4, 4, 19, 36); [[5, 5], [14, 5], [5, 17], [14, 17], [5, 29], [14, 29]].forEach(([x, y]) => { R(k, '#fffaf0', x, y, 8, 10); R(k, '#d9cfe8', x, y + 7, 8, 3); R(k, '#c2402c', x, y + 4, 8, 1); }); }),
+    army: () => sprite('army', 28, 44, k => { R(k, 'rgba(30,25,15,.4)', 4, 4, 24, 40); R(k, '#1b1a1f', 1, 1, 25, 42); R(k, '#4b5140', 2, 2, 23, 40); R(k, '#30352a', 4, 4, 19, 36); for (let y = 6; y < 38; y += 11) [6, 15].forEach(x => { R(k, '#2f3f63', x, y + 2, 7, 6); R(k, '#1f2b47', x + 1, y, 5, 5); R(k, '#b8453a', x + 1, y + 4, 5, 1); }); }),
+    box: () => sprite('box', 20, 18, k => { R(k, 'rgba(30,25,15,.4)', 3, 14, 16, 3); R(k, '#3a2213', 1, 1, 17, 14); R(k, '#d9a25a', 2, 2, 15, 12); R(k, '#f0c27c', 2, 2, 15, 3); R(k, '#c2402c', 8, 2, 3, 12, 2, 7, 15, 2); }),
+    cow: () => sprite('cow', 42, 32, k => { R(k, 'rgba(30,25,15,.35)', 4, 28, 34, 3); R(k, '#2b1d14', 3, 7, 28, 16, 28, 4, 11, 12); R(k, '#6b4630', 4, 8, 26, 14); R(k, '#8a5d40', 4, 8, 26, 4); R(k, '#6b4630', 29, 5, 9, 10); R(k, '#e8c9a0', 34, 10, 5, 5); R(k, '#fff8e6', 27, 1, 3, 4, 37, 1, 3, 4); R(k, '#16100c', 32, 7, 2, 2, 37, 12, 1, 1); R(k, '#2b1d14', 5, 22, 5, 7, 12, 22, 5, 7, 20, 22, 5, 7, 26, 22, 5, 7, 1, 9, 2, 10); R(k, '#c2402c', 27, 14, 6, 2); R(k, '#f0c43c', 29, 16, 3, 3); }),
+    rock: n => sprite('rockb' + n, 44, 36, k => { R(k, 'rgba(30,25,15,.35)', 4, 31, 38, 4); const m = n; R(k, '#2e2a28', 6, 12, 32, 21, 11, 5, 22, 9); R(k, '#8a8178', 7, 13, 30, 19, 12, 6, 20, 8); R(k, '#ada499', 12, 6, 14, 6, 8, 13, 10, 7); R(k, '#655d56', 27, 20, 10, 12, 10, 28, 20, 4); if (m < 3) R(k, '#2e2a28', 20, 6, 2, 9, 22, 14, 2, 8, 19, 21, 3, 4); if (m < 2) R(k, '#2e2a28', 10, 17, 9, 2, 24, 24, 11, 2, 14, 25, 2, 7); }),
+    pine: v => sprite('pine' + (v > .5), 38, 46, k => { R(k, 'rgba(30,40,15,.35)', 10, 41, 22, 4); R(k, '#5a3a20', 17, 24, 5, 19); R(k, '#7a5230', 17, 24, 2, 19); const b = (x, y, w) => { R(k, '#1f4a2c', x, y + 2, w, 7); R(k, '#2f6b3a', x + 1, y, w - 2, 6); R(k, '#58994f', x + 4, y, w - 12, 2); }; if (v > .5) { b(4, 22, 26); b(12, 12, 24); b(6, 3, 22); } else { b(8, 24, 28); b(3, 14, 24); b(11, 4, 20); } }),
+    cherry: () => sprite('cherry', 42, 44, k => { R(k, 'rgba(30,40,15,.35)', 10, 39, 24, 4); R(k, '#5a3a30', 19, 24, 5, 18, 14, 22, 5, 3, 24, 20, 6, 3); [[21, 13, 13], [11, 17, 9], [32, 17, 9]].forEach(([x, y, r]) => { k.fillStyle = '#c9738f'; k.beginPath(); k.arc(x, y + 1, r, 0, 7); k.fill(); k.fillStyle = '#f3a9be'; k.beginPath(); k.arc(x, y - 1, r - 1, 0, 7); k.fill(); }); for (let i = 0; i < 26; i++) R(k, i % 2 ? '#ffd9e4' : '#de8aa5', 5 + Math.floor(hash(i, 5) * 32), 3 + Math.floor(hash(i, 6) * 20), 2, 2); }),
+    farm: () => sprite('farm', 48, 44, k => { R(k, 'rgba(30,40,15,.35)', 4, 39, 42, 4); R(k, '#3a2a1c', 6, 20, 36, 20); R(k, '#e6d2a8', 7, 21, 34, 18); R(k, '#5a3a20', 7, 29, 34, 2, 18, 21, 2, 18, 30, 21, 2, 18); R(k, '#3b2a20', 21, 30, 9, 9); for (let y = 0; y < 22; y++) { const w = Math.round(8 + y * .75); R(k, '#5f4a25', 24 - w - 1, 2 + y, w * 2 + 2, 1); R(k, y % 5 === 4 ? '#8f7238' : '#b89650', 24 - w, 2 + y, w * 2, 1); } R(k, '#7a5f2e', 14, 1, 20, 3); }),
+    house: v => sprite('jhouse' + (v > .5), 46, 42, k => roofed(k, 5, 4, 36, 34, v > .5 ? '#5b6270' : '#6f5a4e', v > .5 ? '#7f8898' : '#94796a', '#efe0bd')),
+    brick: v => sprite('brick' + (v > .5), 48, 52, k => { R(k, 'rgba(30,40,15,.35)', 5, 47, 42, 4); R(k, '#3a1f18', 4, 10, 40, 38); R(k, '#b4553d', 5, 11, 38, 36); for (let y = 14; y < 46; y += 4) R(k, '#9c4632', 5, y, 38, 1); R(k, '#f1e2c4', 3, 8, 42, 4, 5, 28, 38, 2); for (const y of [16, 33]) for (const x of [9, 20, 31]) { R(k, '#f1e2c4', x - 1, y - 1, 9, 11); R(k, '#4d6f7c', x, y, 7, 9); } R(k, '#4b3325', 19, 34, 9, 13); if (v > .5) { R(k, '#3a1f18', 33, 0, 8, 9); R(k, '#8f4431', 34, 1, 6, 8); } }),
+    factory: () => sprite('factory', 54, 54, k => { R(k, 'rgba(30,40,15,.35)', 4, 49, 48, 4); R(k, '#3a1f18', 40, 2, 10, 46); R(k, '#a34a35', 41, 3, 8, 44); R(k, '#2e2320', 40, 2, 10, 4); R(k, '#3a1f18', 2, 22, 40, 28); R(k, '#b4553d', 3, 28, 38, 21); [3, 16, 29].forEach(x => { for (let q = 0; q < 10; q++) R(k, '#5b6270', x + q, 18 + q, 12 - q, 1); R(k, '#a9c4cc', x, 20, 2, 8); }); for (const x of [7, 17, 27]) { R(k, '#ffd97a', x, 33, 6, 7); R(k, '#7c3a2a', x + 2, 33, 1, 7); } }),
+    lamp: () => sprite('lamp', 14, 42, k => { R(k, '#23221f', 6, 12, 2, 28, 4, 38, 6, 3, 3, 10, 8, 2); R(k, '#ffe594', 4, 3, 6, 8); R(k, '#23221f', 3, 2, 8, 2, 6, 0, 2, 2); }),
+    pole: () => sprite('pole', 22, 46, k => { R(k, 'rgba(30,40,15,.35)', 10, 43, 9, 2); R(k, '#4b3020', 9, 2, 4, 42); R(k, '#7a5230', 9, 2, 1, 42); R(k, '#4b3020', 2, 7, 18, 3); R(k, '#eef4f4', 3, 4, 3, 3, 16, 4, 3, 3); }),
+    torii: () => sprite('torii', 46, 44, k => { R(k, 'rgba(30,40,15,.35)', 7, 40, 34, 3); R(k, '#7a1f17', 9, 8, 6, 34, 31, 8, 6, 34); R(k, '#d9442f', 10, 8, 3, 34, 32, 8, 3, 34); R(k, '#2b2226', 1, 1, 44, 4); R(k, '#d9442f', 3, 5, 40, 4, 7, 16, 32, 4); }),
+    ship: () => sprite('jship', 52, 46, k => { R(k, 'rgba(10,50,70,.35)', 4, 40, 46, 4); R(k, '#1b1a1f', 3, 29, 46, 9, 7, 38, 38, 3); R(k, '#c23b2a', 7, 37, 38, 2); R(k, '#f1e2c4', 4, 29, 44, 2); R(k, '#4b3020', 14, 4, 2, 26, 36, 6, 2, 24); R(k, '#1b1a1f', 23, 17, 7, 12); R(k, '#c23b2a', 23, 19, 7, 3); R(k, '#fffaf0', 8, 8, 14, 7, 7, 16, 16, 9, 31, 10, 12, 6, 30, 17, 14, 8); }),
+    bush: () => sprite('jbush', 24, 18, k => { R(k, 'rgba(30,40,15,.35)', 3, 14, 20, 3); R(k, '#2c6636', 2, 5, 20, 10, 6, 2, 12, 5); R(k, '#4f9148', 4, 4, 15, 7); R(k, '#8bc26a', 6, 4, 5, 2, 13, 6, 4, 2); }),
+    station: () => sprite('station', 104, 54, k => { R(k, 'rgba(30,40,15,.35)', 5, 49, 98, 4); R(k, '#3a2a1c', 2, 20, 100, 30); R(k, '#f1e2c4', 3, 21, 98, 28); for (let x = 9; x < 96; x += 17) { R(k, '#4b3325', x, 29, 10, 20); R(k, '#a9c4cc', x + 1, 30, 8, 9); } for (let y = 0; y < 16; y++) { const e = Math.round(y * .6); R(k, '#2d2a30', 9 - e, 6 + y, 86 + e * 2, 1); R(k, y % 4 === 3 ? '#4f6d64' : '#6d9184', 10 - e, 6 + y, 84 + e * 2, 1); } R(k, '#3a2a1c', 43, 0, 18, 15); R(k, '#fffaf0', 45, 2, 14, 11); R(k, '#23221f', 51, 3, 2, 5, 51, 7, 5, 2); }),
+    stopper: () => sprite('stopper', 40, 26, k => { R(k, 'rgba(30,25,15,.35)', 3, 22, 36, 3); R(k, '#2b1d14', 5, 10, 4, 14, 31, 10, 4, 14); for (let x = 0; x < 36; x += 6) { R(k, (x / 6) % 2 ? '#fffaf0' : '#d8402f', 2 + x, 5, 6, 8); } R(k, '#2b1d14', 2, 4, 36, 1, 2, 13, 36, 1); R(k, '#ff5a3c', 17, 0, 6, 5); })
+  };
+  const GROUND = { grass: ['#8dbb63', '#83b25b', '#a3cd77'], paddy: ['#79b9a4', '#5f9f58', '#a9d8c6'], field: ['#a9b35a', '#6f8a3a', '#c6cc78'], town: ['#d6c497', '#c7b384', '#e6d8b0'], sea: ['#3d93b9', '#3488ae', '#8fd0e0'], sand: ['#e3cf98', '#d3bd82', '#f0e2b8'] };
+  const ground = (kind, v) => sprite('g' + kind + v, T, T, k => {
+    const [a, b, e] = GROUND[kind]; R(k, a, 0, 0, T, T); const h = (i, q) => hash(i + v * 91, q);
+    if (kind === 'paddy') { R(k, '#7d9a4c', 0, 0, T, 4, 0, 0, 4, T); R(k, '#a3b964', 0, 0, T, 1, 0, 0, 1, T); for (let y = 10; y < T; y += 9) for (let x = 9; x < T; x += 7) { R(k, b, x, y, 1, 5, x + 2, y + 1, 1, 4); R(k, e, x - 1, y + 5, 5, 1); } return; }
+    if (kind === 'field') { for (let y = 4; y < T; y += 11) { R(k, '#8a7a42', 0, y + 6, T, 3); for (let x = 2; x < T; x += 8) { R(k, b, x, y, 6, 6); R(k, e, x + 1, y, 3, 2); } } return; }
+    for (let i = 0; i < 26; i++) R(k, i % 3 ? b : e, Math.floor(h(i, 1) * 53), Math.floor(h(i, 2) * 53), kind === 'sea' ? 7 : 2 + (i % 2), kind === 'sea' ? 1 : 2);
+    if (kind === 'grass') for (let i = 0; i < 4; i++) { const x = 5 + Math.floor(h(i, 3) * 44), y = 6 + Math.floor(h(i, 4) * 42); R(k, '#6b9a48', x, y, 1, 4, x + 2, y - 1, 1, 5, x + 4, y + 1, 1, 3); if (v === 1) R(k, i % 2 ? '#fff3d3' : '#f3b6c6', x + 1, y - 3, 2, 2); }
+  });
+  let taken = new Set();
+  function kindAt(i, j) { // what lies on a square: sea by the coast, rice, tea and vegetables, or a town at both ends
+    if (leg !== 1) { const coast = leg === 0 ? 3 + (hash(Math.floor(i / 3), seed) < .45 ? 0 : 1) : 4 + (hash(Math.floor(i / 4), seed) < .5 ? 0 : 1); if (j >= coast && i > -4) return 'sea'; }
+    else if (i > L.len - 2 && j >= 4) return 'sea';
+    if (i < 3 || i > L.len) return 'town'; const h = hash(Math.floor(i / 3) * 7 + Math.floor((j + 9) / 2), seed + 3); return h < .3 ? 'paddy' : h < .48 ? 'field' : 'grass';
+  }
+  function scenery() {
+    taken = new Set(all().map(p => p.i + ',' + p.j)); props = []; const add = (i, j, type, v) => props.push({ s: (i + .5) * T, u: (j + .5) * T, type, v: v || 0 });
+    [[-1, 1], [end - 1, 1]].forEach(([i, j]) => { add(i + .5, j, 'station'); [i - 1, i, i + 1, i + 2].forEach(q => taken.add(q + ',' + j)); });
+    for (let i = -7; i < end + 11; i++) for (let j = -1; j < 6; j++) {
+      const h = hash(i * 31 + j, seed + 1), v = hash(i, seed + j), k = kindAt(i, j); if (taken.has(i + ',' + j) || i > end + 1 && j < 5 && j > 0) continue;
+      if (k === 'sea') { if (h < .1) add(i, j, 'ship', v); continue; } if (k === 'paddy' || k === 'field') { if (h < .06) add(i, j, 'farm', v); continue; }
+      const town = k === 'town'; if (h > (town ? .74 : .5)) { if (h > .9) add(i, j, 'bush'); continue; }
+      if (town) add(i, j, [['house', 'house', 'pine'], ['house', 'brick', 'cherry'], ['brick', 'factory', 'house']][leg][Math.floor(h / .74 * 3)], v);
+      else add(i, j, h < .06 ? 'torii' : h < .14 ? 'farm' : leg === 1 && h < .3 ? 'cherry' : 'pine', v);
+    }
+    if (leg) for (let i = -5; i < end + 2; i += 3) { const j = [0, 4, -1].find(j => !taken.has(i + ',' + j) && kindAt(i, j) !== 'sea' && !props.some(p => Math.abs(p.s - (i + .5) * T) < 30 && Math.abs(p.u - (j + .5) * T) < 30)); if (j != null) add(i, j, 'pole'); }
+  }
+  const camAt = () => { const p = spot(d); return p.s - (wide ? 150 : 118); };
+
+  function draw() {
+    if (!box) return; size(); if (street) return drawStreet();
+    const calm = G.motionEnabled && !G.motionEnabled(), sh = shake > 0 && !calm ? Math.round(Math.sin(G.t * 60) * 2) : 0;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false; if (sh) c.translate(sh, 0);
+    const i0 = Math.floor(cam / T) - 1, i1 = Math.ceil((cam + LONG) / T) + 1, seen = p => p.s > cam - 90 && p.s < cam + LONG + 90;
+    const cell = (im, i, j) => { const [x, y] = at((i + .5) * T, (j + .5) * T); c.drawImage(im, Math.round(x - T / 2), Math.round(y - T / 2)); };
+    for (let i = i0; i <= i1; i++) for (let j = -1; j <= 5; j++) { const k = kindAt(i, j); cell(ground(k, Math.floor(hash(i, j + 40) * 3)), i, j); }
+    // a beach where the land meets the sea, and light on the water
+    for (let i = i0; i <= i1; i++) for (let j = -1; j <= 5; j++) if (kindAt(i, j) === 'sea') {
+      const [x, y] = at((i + .5) * T, (j + .5) * T), X = Math.round(x - T / 2), Y = Math.round(y - T / 2);
+      for (let q = 0; q < 4; q++) { const n = kindAt(i + DI[q], j + DJ[q]); if (n === 'sea') continue; const [vx, vy] = wide ? [DI[q], DJ[q]] : [DJ[q], -DI[q]], w = 5 + Math.round(Math.sin(t * 1.5 + i) * 1);
+        for (const [m, col] of [[w + 4, '#a7dbe0'], [w, '#e3cf98']]) { c.fillStyle = col; if (vx) c.fillRect(vx > 0 ? X + T - m : X, Y, m, T); else c.fillRect(X, vy > 0 ? Y + T - m : Y, T, m); } }
+      if (Math.sin(t * 1.4 + i * 2 + j) > .3) { c.fillStyle = 'rgba(230,250,250,.6)'; c.fillRect(X + 14 + Math.round(hash(i, j) * 20), Y + 20 + Math.round(hash(j, i) * 20), 11, 1); }
+    }
+    // the track
+    const n = nose(), base = wide ? 1 : 0;
+    const rail = (p, rot, curve, alpha) => { const [x, y] = at((p.i + .5) * T, (p.j + .5) * T); c.save(); c.globalAlpha = alpha == null ? 1 : alpha; c.translate(Math.round(x), Math.round(y)); c.rotate((rot + base) * Math.PI / 2); c.drawImage(curve ? SPR.curve() : SPR.straight(), -T / 2, -T / 2); c.restore(); };
+    const curveRot = (a, b) => (a + 1) % 4 === b ? a : b;
+    tiles.forEach(p => {
+      if (p.i < i0 || p.i > i1) return; if (kindAt(p.i, p.j) === 'sea') cell(ground('sand', 0), p.i, p.j); // a bank of earth in the sea
+      if (p.kind === 'switch' || p.kind === 'merge') { const on = p.curve, r = p.kind === 'switch' ? curveRot(2, p.side) : curveRot(p.side, 0); if (on) { rail(p, 0, false, .45); rail(p, r, true); } else { rail(p, r, true, .45); rail(p, 0, false); } if (p.kind === 'switch' && way.indexOf(p) > n && state === 'ride') { const [x, y] = at((p.i + .5) * T, (p.j + .5) * T); c.drawImage(SPR.swap(), Math.round(x - 11), Math.round(y - 11)); } return; }
+      if (p.kind === 'ask') { const k = seg[seg.length - 1].pick; [[3, 0], [1, 1]].forEach(([s, q]) => { if (q !== k) rail(p, curveRot(2, s), true, k < 0 ? 1 : .5); }); if (k >= 0) rail(p, curveRot(2, k ? 1 : 3), true); return; }
+      const ok = fits(p); p.ang += (p.rot - p.ang) * .35; if (!ok) cell(SPR.plate(), p.i, p.j); rail(p, p.ang, p.curve);
+      if (!ok) { const [x, y] = at((p.i + .5) * T, (p.j + .5) * T); c.drawImage(SPR.spin(), Math.round(x + T / 2 - 21), Math.round(y - T / 2 + 2)); }
+    });
+    const nx = todo();
+    if (state === 'ride' && nx) { const [x, y] = at((nx.i + .5) * T, (nx.j + .5) * T), g = Math.round(Math.sin(t * 6) * 1.5); c.strokeStyle = held === nx ? '#ff5a3c' : '#fff'; c.lineWidth = 3; c.strokeRect(Math.round(x - T / 2) - g + 1.5, Math.round(y - T / 2) - g + 1.5, T - 3 + g * 2, T - 3 + g * 2); }
+    tiles.forEach(p => { if (p.box && p.i >= i0 && p.i <= i1) stand(SPR.box(), (p.i + .5) * T, (p.j + .5) * T, 9 + Math.round(Math.sin(t * 3 + p.i) * 2)); });
+    // the train
+    const cars = [null, SPR.coach, SPR.silk, SPR.army][leg + 1]; for (let q = 3; q > 0; q--) { const p = spot(d - q * .88 - .02); if (seen(p)) put(cars(), p.s, p.u, turn(p.hs, p.hu)); }
+    const e = spot(d); put(SPR.engine(), e.s, e.u, turn(e.hs, e.hu));
+    // things that stand on the land, far things first
+    const up = []; props.forEach(p => { if (seen(p)) up.push([p, () => stand(SPR[p.type](p.v), p.s, p.u)]); });
+    tiles.forEach(p => { if (p.block && p.i >= i0 && p.i <= i1) up.push([{ s: (p.i + .5) * T, u: (p.j + .5) * T }, () => stand(p.block.type === 'cow' ? SPR.cow() : SPR.rock(p.block.hp), (p.i + .5) * T, (p.j + .5) * T, 17 + (p.block.type === 'cow' ? Math.round(Math.max(0, Math.sin(t * 3)) * -2) : 0))]); });
+    gone = gone.filter(g => (g.t += 1 / 60) < 1.4); gone.forEach(g => up.push([g, () => stand(SPR.cow(), g.s - g.t * 20, g.u + g.to * g.t * 50, 17 - Math.abs(Math.round(Math.sin(g.t * 14) * 3)))]));
+    const a = seg[seg.length - 1], hs = (a.arms[0][3].i + .9) * T;
+    if (lane && lane.tries && !lane.ok) { const m = a.arms[lane.i][2]; up.push([{ s: (m.i + .2) * T, u: (m.j + .5) * T }, () => stand(SPR.stopper(), (m.i + .2) * T, (m.j + .5) * T, 12)]); }
+    up.sort((x, y) => wide ? x[0].u - y[0].u : y[0].s - x[0].s).forEach(x => x[1]());
+    if (hs < cam + LONG + 60) mountain(hs);
+    smoke(e, calm);
+    bits = bits.filter(b => (b.t += 1 / 60) < .5); bits.forEach(b => { const [x, y] = at(b.s + Math.cos(b.a) * b.t * 80, b.u + Math.sin(b.a) * b.t * 80); c.globalAlpha = 1 - b.t * 2; R(c, b.col, Math.round(x) - 2, Math.round(y) - 2, 5, 5); c.globalAlpha = 1; });
+    if (leg === 2) night(e);
+    if (state === 'ride' && keysOn && sel) { const [x, y] = at((sel.i + .5) * T, (sel.j + .5) * T); c.strokeStyle = '#1d5fd0'; c.lineWidth = 4; c.strokeRect(Math.round(x - T / 2) - 1, Math.round(y - T / 2) - 1, T + 2, T + 2); }
+    if (state === 'ride' && !taught && nx) { const [x, y] = at((nx.i + .5) * T, (nx.j + .5) * T); c.font = '30px system-ui'; c.textAlign = 'center'; c.fillText('👆', Math.round(x + 6), Math.round(y + 38 + Math.sin(t * 6) * 4)); }
+  }
+  function mountain(s0) { // one wooded mountain over the ends of both tracks; it hides the train
+    const lo = T * .55, hi = T * 4.45, deep = 420; // across: from lo to hi; it goes on past the edge of the picture
+    if (wide) { const x0 = Math.round(s0 - cam); for (let x = 0; x < deep; x += 2) { const k = Math.min(1, x / 90), up = Math.round(Math.sqrt(k) * 40 + Math.sin(x / 23 + seed) * 5 + Math.sin(x / 9) * 2), y = OFF + lo + 26 - up, b = OFF + hi + Math.round(Math.sin(x / 31) * 3); R(c, '#294b2b', x0 + x, y - 2, 2, 2); R(c, '#7dab58', x0 + x, y, 2, 12); R(c, '#5f9149', x0 + x, y + 12, 2, 40); R(c, '#4b783d', x0 + x, y + 52, 2, b - y - 52); R(c, '#294b2b', x0 + x, b, 2, 3); } }
+    else { const y0 = Math.round(LONG - (s0 - cam)); for (let x = Math.round(lo); x < hi; x += 2) { R(c, '#4b783d', x, y0 - deep, 2, deep + 8); R(c, '#294b2b', x, y0 + 8, 2, 3); } for (let x = Math.round(lo); x < hi; x += 2) R(c, '#5f9149', x, y0 - 70 + Math.round(Math.sin(x / 11) * 5), 2, 40); }
+    for (let i = 0; i < 70; i++) { const s = s0 + 16 + hash(i, 3) * (deep - 50), u = lo + 14 + hash(i, 4) * (hi - lo - 28), [x, y] = at(s, u); R(c, i % 2 ? '#8cbb66' : '#3f6b36', Math.round(x), Math.round(y), 4, 2); }
+    [1.5, 3.5].forEach(j => { const [x, y] = at(s0, j * T), X = Math.round(x), Y = Math.round(y); c.fillStyle = '#5b544c';
+      if (wide) { R(c, '#5b544c', X - 5, Y - 27, 16, 54); R(c, '#a79d90', X - 4, Y - 26, 6, 52); R(c, '#8d8478', X + 2, Y - 26, 8, 52); R(c, '#0c0906', X - 4, Y - 18, 14, 36); for (let q = -24; q < 24; q += 8) if (Math.abs(q) > 17) R(c, '#5b544c', X - 4, Y + q, 14, 1); }
+      else { c.beginPath(); c.arc(X, Y - 14, 26, Math.PI, 0); c.lineTo(X + 26, Y + 10); c.lineTo(X - 26, Y + 10); c.fill(); c.fillStyle = '#a79d90'; c.beginPath(); c.arc(X, Y - 14, 24, Math.PI, 0); c.lineTo(X + 24, Y + 9); c.lineTo(X - 24, Y + 9); c.fill(); c.fillStyle = '#0c0906'; c.beginPath(); c.arc(X, Y - 13, 17, Math.PI, 0); c.lineTo(X + 17, Y + 10); c.lineTo(X - 17, Y + 10); c.fill(); } });
+    [[1.0, .95], [1.5, 2.5], [2.5, 1.5], [2.7, 3.2], [3.6, 2.4], [4.2, 1.3], [4.5, 3.3], [5.4, 2.2], [6, 1.2], [6.2, 3.2]].sort((p, q) => wide ? p[1] - q[1] : q[0] - p[0]).forEach(([q, j], i) => stand(SPR.pine(i % 2), s0 + q * T, (j + .4) * T));
+  }
+  function smoke(e, calm) {
+    if (state === 'ride' && !held || state === 'lane' && !lane.back) if (!puffs.length || t - puffs[puffs.length - 1].t0 > (steam ? .11 : .2)) puffs.push({ s: e.s + e.hs * 14, u: e.u + e.hu * 14, t0: t, r: Math.random() });
+    puffs = puffs.filter(p => t - p.t0 < 1.5); puffs.forEach(p => { const a = (t - p.t0) / 1.5, [x, y] = at(p.s, p.u), r = Math.round(4 + a * 8), X = Math.round(x + (p.r - .5) * 14 * a), Y = Math.round(y - a * 30); c.fillStyle = `rgba(245,243,238,${(1 - a) * (calm ? .4 : .62)})`; c.fillRect(X - r, Y - r + 2, r * 2, r * 2 - 4); c.fillRect(X - r + 2, Y - r, r * 2 - 4, r * 2); });
+  }
+  function night(e) { // dark blue, with light around the engine; the pieces always stay easy to see
+    const [x, y] = at(e.s + 110, e.u), g = c.createRadialGradient(x, y, 40, x, y, 360); g.addColorStop(0, 'rgba(255,214,120,.10)'); g.addColorStop(.35, 'rgba(20,26,78,.42)'); g.addColorStop(1, 'rgba(12,16,56,.72)'); c.fillStyle = g; c.fillRect(-4, -4, c.canvas.width + 8, c.canvas.height + 8);
+    const hill = (seg[seg.length - 1].arms[0][3].i + .9) * T - 20; props.forEach(p => { if (/brick|factory|station|house|farm/.test(p.type) && p.s < hill && p.s > cam - 60 && p.s < cam + LONG + 60) { const [a, b] = at(p.s, p.u); c.fillStyle = 'rgba(255,206,96,.85)'; c.fillRect(Math.round(a - 9), Math.round(b + 2), 5, 6); c.fillRect(Math.round(a + 5), Math.round(b + 2), 5, 6); } });
+    tiles.forEach(p => { if (!ready(p) && p.s !== 0) { const [a, b] = at((p.i + .5) * T, (p.j + .5) * T); c.fillStyle = 'rgba(255,226,130,.30)'; c.fillRect(Math.round(a - T / 2), Math.round(b - T / 2), T, T); } });
+  }
+
+  function drawStreet() { // the same place in 1853 (left of the line: already 1895)
+    const w = c.canvas.width, h = c.canvas.height, X = Math.round(w * street.k), g = Math.round(h * .74); c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false;
+    const part = (a, b, fn) => { if (b <= a) return; c.save(); c.beginPath(); c.rect(a, 0, b - a, h); c.clip(); fn(); c.restore(); };
+    const sky = (a, b) => { const k = c.createLinearGradient(0, 0, 0, g); k.addColorStop(0, a); k.addColorStop(1, b); c.fillStyle = k; c.fillRect(0, 0, w, h); };
+    const fuji = (col, snow) => { const m = w * .66, top = g - 128; for (let y = 0; y < 100; y++) { const q = Math.round(12 + y * 1.25 + y * y * .006); R(c, y < 24 + (hash(y, 3) * 6) ? snow : col, Math.round(m - q), top + y, q * 2, 1); } };
+    const row = (im, x, y, z) => c.drawImage(im, Math.round(x), Math.round(y - im.height * z), im.width * z, im.height * z), z = 2, step = 84, n = Math.ceil(w / step) + 1;
+    part(X, w, () => { sky('#8cc4e6', '#fbe7c0'); fuji('#7f97b4', '#fbfbff'); R(c, '#8fb569', 0, g - 30, w, h); for (let i = 0; i < n; i++) row(SPR.pine(hash(i, 2)), i * 62 - 14, g - 6, 1.4); R(c, '#d3bd8a', 0, g, w, h - g); R(c, '#bfa772', 0, g, w, 3);
+      for (let i = 0; i < n; i++) row(i % 3 === 1 ? SPR.farm() : SPR.house(hash(i, 4)), i * step - 6, g + 16, z); row(SPR.torii(), w * .7, g + 30, 1.8);
+      for (let i = 0; i < 60; i++) R(c, i % 2 ? '#c2ab78' : '#e4d3a4', Math.round(hash(i, 1) * w), g + 18 + Math.round(hash(i, 2) * (h - g - 20)), 4, 1); [[.18, 1], [.45, 0], [.86, 1]].forEach(([q, s], i) => walker(((q * w + t * (s ? 9 : -9)) % (w + 40) + w + 40) % (w + 40) - 20, g + 46 + i * 9, 0, i)); });
+    part(0, X, () => { sky('#9db3c4', '#f1d9b8'); fuji('#8d9aac', '#eef0f4'); for (let i = 0; i < 4; i++) { const x = w * (.1 + i * .26); R(c, '#8f4a3a', Math.round(x), g - 112 + i % 2 * 18, 9, 130); for (let q = 0; q < 6; q++) { const a = (t * .16 + q / 6 + i * .3) % 1; c.fillStyle = `rgba(90,86,92,${(1 - a) * .5})`; const r = 5 + a * 13; c.fillRect(Math.round(x + 4 + a * 34 - r), Math.round(g - 116 + i % 2 * 18 - a * 44 - r), r * 2, r * 2); } }
+      R(c, '#b9ab93', 0, g - 34, w, h); R(c, '#8f8573', 0, g - 36, w, 3); const tx = (t * 46) % (w + 260) - 230; for (let q = 0; q < 4; q++) { const x = Math.round(tx + q * 46), last = q === 3; R(c, '#1b1a1f', x, g - 57, 42, 19); R(c, last ? '#2f6a4a' : '#7b3b2a', x + 1, g - 56, 40, 15); if (last) R(c, '#1b1a1f', x + 30, g - 68, 6, 12); else R(c, '#ffe594', x + 6, g - 53, 7, 6, x + 18, g - 53, 7, 6, x + 30, g - 53, 7, 6); }
+      R(c, '#cfc6b4', 0, g, w, h - g); R(c, '#a59b88', 0, g, w, 3, 0, g + 18, w, 2); for (let i = 0; i < n; i++) row(i % 4 === 2 ? SPR.factory() : SPR.brick(hash(i, 6)), i * (step + 14) - 20, g + 18, z); for (let i = 0; i < n; i++) row(i % 2 ? SPR.lamp() : SPR.pole(), i * 74 + 40, g + 40, 1.6);
+      [[.25, 1], [.6, 0], [.8, 1]].forEach(([q, s], i) => walker(((q * w + t * (s ? 13 : -13)) % (w + 40) + w + 40) % (w + 40) - 20, g + 50 + i * 9, 1, i)); });
+    if (street.k > 0 && street.k < 1) R(c, '#fff8d8', X - 2, 0, 4, h);
+    const tag = (x, text) => { c.font = 'bold 34px Georgia,serif'; c.textAlign = 'center'; c.lineWidth = 7; c.strokeStyle = '#20180e'; c.fillStyle = '#ffe9b8'; c.lineJoin = 'round'; c.strokeText(text, x, Math.round(h * .4)); c.fillText(text, x, Math.round(h * .4)); };
+    if (street.k < .7) tag(Math.max(X + 40, w / 2 + X / 2), year('1853')); if (street.k > .3) tag(Math.min(X - 40, X / 2), year('1895'));
+  }
+  function walker(x, y, now, i) { x = Math.round(x); y = Math.round(y); const q = Math.sin(t * 7 + i) > 0 ? 1 : 0; R(c, 'rgba(30,25,15,.3)', x - 7, y, 16, 3); R(c, '#2b1d14', x - 3, y - 6 + q, 3, 7, x + 2, y - 5 - q, 3, 7); R(c, now ? ['#33343c', '#5a3f5e', '#4a4f3c'][i] : ['#4a74ad', '#8c5a3b', '#5a6b52'][i], x - 5, y - 22, 11, 17); R(c, '#e9b98a', x - 4, y - 31, 9, 9); R(c, '#221718', x - 4, y - 32, 9, 4); if (now) R(c, '#1c1a20', x - 7, y - 32, 15, 2, x - 4, y - 38, 9, 6); else if (i === 0) R(c, '#c9a55c', x - 9, y - 32, 19, 2, x - 5, y - 35, 11, 3); }
+
+  /* ---------- the scene ---------- */
+  G.scenes.tokyo = {
+    enter() {
+      G.bar(true); G.setPlace(LEGS[0].from); G.setGoal('Turn the track so the train can go.'); G.song('realm4'); open(); dark = darkTo = 0; afterDark = null; ready0Quiet(); state = 'wait';
+      const at0 = keep, fresh = () => begin();
+      if (at0 > 0 && at0 < 3) return G.choose(HANA, 'Welcome back, Davis! The train waited for you.', [
+        { text: 'Go on from the last trip', fn: () => { const p = G.S.tkRun || {}; waits = p.waits || 0; got = p.got || 0; first = p.first || 0; taught = true; counts(); start(at0); } }, { text: 'Start again from 1872', fn: fresh }, { text: 'Not now', fn: leave }]);
+      if (f('tkMet')) return G.choose(HANA, 'Hello, Davis! Do you want to help with the train again?', [{ text: 'Yes, let’s go!', fn: fresh }, { text: 'Not now', fn: leave }]);
+      fresh();
+    },
+    leave() { state = 'off'; close(); },
+    update(dt) {
+      if (!box) return; t += dt; shake = Math.max(0, shake - dt); if (msgT > 0 && (msgT -= dt) <= 0) hideMsg(); shade(dt);
+      if (state === 'wait') { if (!G.busy()) this.enter(); return; } // the first question was closed with Escape
+      if (state === 'ride') ride(dt); else if (state === 'lane') takeLane(dt); else if (state === 'tunnel') d += .8 * dt; else if (state === 'street') streetStep(dt);
+      if (state === 'ride' || state === 'lane') progress();
+      if (!street && way.length) cam += (camAt() - cam) * Math.min(1, dt * 4);
+    },
+    draw() { if (G.busy()) t += 1 / 60; draw(); },
+    click() { }, move() { },
+    key(k) {
+      if (state === 'ask') { const b = document.querySelectorAll('#tkAsk .lanes button'), i = /^(ArrowLeft|ArrowUp|a|w|1)$/.test(k) ? 0 : /^(ArrowRight|ArrowDown|d|s|2)$/.test(k) ? 1 : -1; if (i >= 0 && b[i]) b[i].focus(); return; }
+      if (state !== 'ride') return;
+      if (/^(ArrowRight|ArrowUp|d|w)$/.test(k)) { keysOn = true; keySel(1); } else if (/^(ArrowLeft|ArrowDown|a|s)$/.test(k)) { keysOn = true; keySel(-1); }
+      else if (/^( |Enter|e)$/.test(k)) { keysOn = true; if (!sel || !keyList().includes(sel)) keySel(0); if (sel) { const p = sel; touch(p); if (ready(p) && p.kind !== 'switch') { sel = null; keySel(0); } } }
+    }
+  };
+  let keep = 0;
+  function ready0Quiet() { keep = G.S.f.tkLeg || 0; ready0(0); G.S.f.tkLeg = keep; G.save(); }
+  G.tokyoTrain = () => ({ make: build, state, leg, d, waits, got, first, wide, way, seg, taught, end: way.length ? endAt() : 0, todo, ready, touch, jump: x => { d = x; }, screen: p => { const r = cv.getBoundingClientRect(), [x, y] = at((p.i + .5) * T, (p.j + .5) * T); return [r.left + x / cv.width * r.width, r.top + y / cv.height * r.height]; } }); // for tests
+
+  /* ---------- world map and hint ---------- */
+  Object.assign(G.WORLD.nodes.tokyo, { name: 'Tokyo, Japan', game: true, done: () => f('tkDone'), stars: () => { const n = G.S.f.tkStars || 0; return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : ''; }, enter: () => G.go('tokyo') });
+  const hint = G.hint;
+  G.hint = function () {
+    if (G.sceneName !== 'tokyo') return hint.apply(this, arguments);
+    G.sfx('talk'); if (state === 'ask') return say([[L.wrong[0], L.wrong[1].replace(/^No\. /, '')]]);
+    say([[HANA, G.phone ? 'Tap a yellow piece to turn it. Do the piece with the white line first.' : 'Tap a yellow piece to turn it. Do the piece with the white line first. The arrow keys and Space work too.'], [HANA, 'Touch the blue circle to change the way. The long way has boxes.']]);
+  };
+})();
+
+;
 /* ===== content/classroom-fun.js ===== */
 /* Classroom extras (Gabriel 2026-12-23): an Earth Science objective on the whiteboard, a close-up of the board
    with a student's stick-figure doodle of bald Mr. Elias, and funny lines on the things in the room.
@@ -10438,6 +10989,788 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
+/* ===== content/story.js ===== */
+/* Davis Unit 4 · the story that joins the places (2026-12-27, from the script Gabriel approved the same day).
+   One question goes through the whole game: "Who pays for an empire?"
+   1. Classroom: Ms. Coughlin's hoodie talk, new talks with her and Jaylen after 1, 3 and 5 finished places, the call to Grandma, the desk.
+   2. Each place: a closing scene with one small choice (G.placeEnd). No choice is wrong. The finale brings it back as a memory.
+   3. Travel lines: one line about what joins the last finished place and the next one (G.linkLine), and the captions when Davis comes home.
+   4. Journal page "Who pays for an empire?": one row for every finished place. World map: goal, lock, hints, the short thought below.
+   Gabriel's own lines are in content/unit4.js (G.CLASS_LINES) and stay word for word.
+   Saved: S.choices[place] 'a'|'b', S.doneOrder, S.linkFrom, S.returnN, S.lastPlace, S.rowSeen and flags bigQ, metJaylen, cDelhi, c1/c3/c5, j1/j3/j5, grandmaCalled.
+   Spanish and Dari: content/story-locales.js. The finale: content/canton.js. */
+(function () {
+  const G = window.G, S = G.S, PL = G.PLACES, ORDER = G.CS_PLANTS;
+  const f = k => !!S.f[k], set = k => { S.f[k] = 1; G.save(); };
+  const say = (lines, done) => G.say(lines.map(([who, text]) => ({ who, text })), done);
+  const done = p => f(PL[p].done), count = () => ORDER.filter(done).length, all = () => count() === ORDER.length;
+  // like the cut-scenes, the detours stay out of automated tests that do not ask for them
+  const auto = () => window.__forceCutscenes || !(navigator.webdriver || /[?&]nocutscenes\b/.test(location.search));
+  S.choices = S.choices || {}; S.linkFrom = S.linkFrom || {}; S.returnN = S.returnN || {}; S.rowSeen = S.rowSeen || {};
+  G.storyCount = count;
+
+  /* ---------- the order of the places ----------
+     An older save does not know its order: those places are listed together, followed by null ("not known"). */
+  function order() {
+    const list = S.doneOrder = S.doneOrder || [], fresh = ORDER.filter(p => done(p) && !list.includes(p));
+    if (fresh.length) { list.push(...fresh); if (fresh.length > 1) list.push(null); G.save(); }
+    return list;
+  }
+  const lastDone = () => { const list = order().filter(p => p === null || done(p)); return list[list.length - 1] || null; };
+  order();
+  G.leftPlace = p => { order(); if (PL[p]) { S.lastPlace = p; G.save(); } };
+
+  /* ---------- travel lines ---------- */
+  const LINK = {
+    first: {
+      manchester: 'There is coal on the rock shelf in our classroom. In 1842, coal like that ran the machines in Manchester.',
+      delhi: 'I have pajamas at home. English people learned that word in India, when the British traded and ruled there.',
+      goldcoast: 'I have a chocolate bar in my bag. Most of the world’s cocoa comes from West Africa, and the Gold Coast is there.'
+    },
+    manchester: {
+      delhi: 'Annie’s mill turns American cotton into cloth. British ships carry cloth like that to India.',
+      tea: 'Annie had cold tea in her dinner pail. British workers drank a lot of tea, and somebody had to pick it.',
+      goldcoast: 'The engine at Annie’s mill needed oil. British factories also bought palm oil from West Africa for their machines.',
+      congo: 'It rained in Manchester, and a factory there made raincoats with rubber. By the 1890s, factories wanted much more rubber.',
+      berlin: 'I have Will’s drawing of a locomotive. In 1842, British engines were sold all over Europe.',
+      canton: 'Steam ran Martha’s mill. In 1839, a shipyard near Liverpool built a steam warship, and it went to China.'
+    },
+    delhi: {
+      manchester: 'The mill cloth in Delhi came from Manchester. Now I am going to see who makes it.',
+      tea: 'Sushila gave me a train ticket to the tea hills. Trains bring people up and carry tea down.',
+      goldcoast: 'The silver coin in Delhi had Queen Victoria’s face on it. In 1900, she was queen of the Gold Coast too.',
+      congo: 'In India, trains carried cotton to the ports. In 1897, workers were building a railway in the Congo too.',
+      berlin: 'In 1870, a telegraph wire joined London to India. It went through the city that I see in the glass.',
+      canton: 'Opium grew in British India too. By 1839, ships carried thousands of chests of it to China.'
+    },
+    tea: {
+      manchester: 'Mira picks tea for British cups. In 1842, factory workers in England already drank tea with their bread.',
+      goldcoast: 'Near Mira’s hills, the British grew trees to make quinine, a malaria medicine. They used quinine in Africa too.',
+      congo: 'In India, steamboats carried tea down the rivers. On the Congo River, steamboats carried rubber and ivory.',
+      berlin: 'After the Opium War, China had to open more ports. In 1861, Prussia sent ships and got a trade treaty too.',
+      canton: 'For many years, Britain paid silver for its tea. Mira told me where they bought it: Canton.'
+    },
+    goldcoast: {
+      manchester: 'Ships took enslaved people from the Gold Coast to America. In 1842, enslaved people in America picked Manchester’s cotton.',
+      delhi: 'Mr. Hammond’s telegraph wire brought the news fast. The British had wires like that across India by 1856.',
+      tea: 'Gold Coast farmers grew cocoa to sell across the sea. In India’s hills, the British wanted a crop to sell too: tea.',
+      congo: 'My atlas page has a new border around the Congo. Nana Ama said no Africans were invited to the Berlin meeting.',
+      berlin: 'My atlas page shows the empires that claimed Africa. In 1871, one of those empires was brand new.',
+      canton: 'European traders had castles on the Gold Coast. In Canton, China only let them rent houses near the river.'
+    },
+    congo: {
+      manchester: 'Lukeni made his ball from rubber. In 1842, a factory in Manchester was already making raincoats with rubber.',
+      delhi: 'I saw ivory at the wharf in Boma. African ivory went to India too, and artists in Delhi carved it.',
+      tea: 'On the Congo River, steamboats carried rubber to sell in Europe. In India, steamboats carried tea.',
+      berlin: 'European leaders gave the Congo to King Leopold at a meeting. I am going to that city, 13 years before the meeting.',
+      canton: 'In the Congo, a trader wanted rubber and ivory. In Canton, British traders wanted tea, and they sold opium.'
+    },
+    berlin: {
+      delhi: 'In 1871, the king of Prussia became an emperor. Five years later, Queen Victoria became Empress of India.',
+      tea: 'Paul builds big locomotives in Berlin. The first little engines for the tea hills came from Manchester, where Will worked.',
+      goldcoast: 'In 1683, the ruler of the land around Berlin sent ships to the Gold Coast. His men built a fort there.',
+      congo: 'In 1884, leaders from many countries came to Frau Lindner’s city for a big meeting. They talked about the Congo.',
+      canton: 'Karl Gützlaff was a missionary from Prussia, and he spoke Chinese. In the 1830s, he translated for British opium ships.'
+    }
+  };
+  const SURE = { berlin: 'manchester', tea: 'delhi', congo: 'goldcoast' }; // the map only opens these three after the place named here
+  G.linkLine = function (to) {
+    let from = S.linkFrom[to]; // "watch again" shows the same line
+    if (!from) {
+      from = to === 'canton' ? S.lastPlace || lastDone() || 'tea' : lastDone();
+      if (!from || !LINK[from] || !LINK[from][to]) from = SURE[to] || 'first';
+      S.linkFrom[to] = from; G.save();
+    }
+    return LINK[from][to];
+  };
+
+  /* ---------- home again: the first picture ---------- */
+  const HOME = [
+    'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.',
+    'The terrarium glowed again. I was back in class. Everyone was still on question two.',
+    'The terrarium glowed again. I was back in class. Jaylen was looking at me. Then he looked away.',
+    'The terrarium glowed again. I was back in class. Nobody asked where I was. I almost told them.',
+    'The terrarium glowed again. I was back in class. I was thinking about my grandma.',
+    'The terrarium glowed again. I was back in class. My hands were shaking again. This time I did not hide them.'
+  ];
+  G.returnLine = p => { if (!S.returnN[p]) { S.returnN[p] = Math.max(1, count()); G.save(); } return HOME[Math.min(6, S.returnN[p]) - 1]; };
+  // after places 1, 3, 5 and 6 he comes home to the classroom, and not to the map
+  G.landsInClass = function (p) {
+    if (!PL[p] || !done(p) || S.f['home_' + p] || !auto()) return false;
+    const first = !G.csSeen('return-' + p); set('home_' + p);
+    return first && [1, 3, 5, 6].includes(count());
+  };
+
+  /* ---------- the end of each place: something stays lost, and the student makes one small choice ---------- */
+  const END = {
+    manchester: { who: 'Martha',
+      lines: [['Martha', 'That’s the seven o’clock bell. Annie will be home soon.'],
+        ['Martha', 'I keep all her fines slips in this old tin. There are twenty-five now.'],
+        ['Davis', 'Can she get the two pennies back?'],
+        ['Martha', 'No, love. They’re gone. And she starts again at six tomorrow.'],
+        ['Martha', 'You can take today’s slip, if you want. Or it can stay here with the others.']],
+      ask: 'What do I do with Annie’s slip?',
+      a: ['Take the slip home with me.', 'Then somebody far away will read it. But my tin will always be one short.', 'I took Annie’s fines slip home. Two pennies, for talking.'],
+      b: ['Leave it in the tin.', 'Then they stay together. But not many people will ever open this tin.', 'I left Annie’s fines slip in the tin with the others.'],
+      bye: [['Martha', 'Keep Will’s drawing dry. Follow the railway east. That’s where his engines are going.']],
+      old: 'I carried Annie’s pay slip in my hand.' },
+    delhi: { who: 'Sushila',
+      lines: [['Sushila', 'I have my answer for the man. He can have the loom. He will come for it tomorrow.'],
+        ['Davis', 'But your grandmother was a weaver, too.'],
+        ['Sushila', 'Yes. And my family needs rice.'],
+        ['Sushila', 'Your orange shirt is bright, like a marigold. Tell me. Did it cost a lot?']],
+      ask: 'My hoodie cost eight dollars. A machine made it. What do I tell her?',
+      a: ['Tell her the truth. It was very cheap.', 'Thank you for the truth. It hurts a little. Somebody made it, child. Do you know who?', 'I told Sushila my hoodie was cheap. The truth hurt her.'],
+      b: ['Say nothing.', 'You are quiet. That is all right. But I think it was cheap, and I wanted to hear it from you.', 'I did not tell Sushila that my hoodie was cheap.'],
+      bye: [['Sushila', 'Go on, then. Mr. Singh at the station gate will let you through with that ticket.']],
+      old: 'I saw Sushila’s loom. It was quiet.' },
+    tea: { who: 'Mira',
+      lines: [['Mira', 'Here is my pay for today. Two small coins.'],
+        ['Davis', 'That’s all? For the whole day?'],
+        ['Mira', 'That is all. The catalog lists every chest of tea. It does not say what they pay us.'],
+        ['Mira', 'Tomorrow I pick again, early in the morning.']],
+      ask: 'Somebody should know about those two coins. Who do I tell?',
+      a: ['Tell Raman at the station.', 'Raman is kind. He will listen. But he cannot change my pay.', 'I told Raman about Mira’s two coins. He could not help.'],
+      b: ['Tell people back home.', 'Then people far away will know. But here, nobody will hear it.', 'I promised to tell people at home about Mira’s two coins.'],
+      bye: [['Mira', 'Go well, Davis. The road east leads to Japan.']],
+      old: 'I carried one small basket for Mira.' },
+    goldcoast: { who: 'Nana Ama',
+      lines: [['Nana Ama', 'Tomorrow I will watch the road again. Maybe a letter will come. Maybe not.'],
+        ['Nana Ama', 'Take this atlas page. It shows the lines that Europe drew. It does not show my sister.'],
+        ['Nana Ama', 'Do you have an old person at home? Someone who remembers?'],
+        ['Davis', 'My grandma. Her family is from Africa, too, far south of here. I never asked her about it.']],
+      ask: 'What do I promise Nana Ama?',
+      a: ['I will ask Grandma soon.', 'Good. But some memories hurt. If she cries, stay and listen.', 'I promised to ask Grandma about her family in Zimbabwe.'],
+      b: ['I will wait until Grandma wants to talk.', 'That is kind. But do not wait too long. My mother died, and I never heard all her stories.', 'I promised to wait until Grandma is ready to talk.'],
+      bye: [['Nana Ama', 'There is another road now, to the Congo River. Go well, child.']],
+      old: 'I listened to Nana Ama talk about Kumasi.' },
+    congo: { who: 'Mama Nsimba',
+      lines: [['Mama Nsimba', 'At sunrise the boat will go, and the book will go with it. Your page stays here with me.'],
+        ['Mama Nsimba', 'It does not help my village tonight. They must still bring the rubber.'],
+        ['Mama Nsimba', 'Take this notebook. It is empty.'],
+        ['Davis', 'I don’t know how to start.'],
+        ['Mama Nsimba', 'Start with one true thing.']],
+      ask: 'What do I write first?',
+      a: ['The numbers from the page.', 'Write them carefully. But numbers do not show the people. Leave room for them.', 'I wrote down the numbers. They do not show the people.'],
+      b: ['The words you told me.', 'Write them the way I said them. Some people will not believe you. Write them anyway.', 'I wrote down Mama Nsimba’s words, just as she said them.'],
+      bye: [],
+      old: 'I copied the page of numbers.' },
+    berlin: { who: 'Frau Lindner',
+      lines: [['Frau Lindner', 'The poster is almost ready. It says “One Germany!” There is a little space at the bottom.'],
+        ['Frau Lindner', 'I could print Emil’s name there. He was learning my job.'],
+        ['Davis', 'Will the city like that?'],
+        ['Frau Lindner', 'No. They want flags, not dead soldiers. Maybe they will not pay me.'],
+        ['Frau Lindner', 'I have thought about it all day. What would you do?']],
+      ask: 'What do I say about Emil’s name?',
+      a: ['“Print his name.”', 'Then help me with the letters. I may lose the money. But people will read his name.', 'I helped Frau Lindner print Emil’s name. She may lose money.'],
+      b: ['“Leave it out. I will write his name in my notebook.”', 'Then I can pay for my paper. But people will see only the flags, not him.', 'I wrote Emil’s name in my notebook. The poster left him out.'],
+      bye: [['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']],
+      old: 'I heard about people nobody asked.' }
+  };
+  G.PLACE_END = END;
+  G.placeOwed = p => done(p) && !S.choices[p];
+  G.placeEnd = function (p, then) {
+    const E = END[p]; order();
+    const ask = () => { set('endHeard_' + p); G.choose('Davis', E.ask, ['a', 'b'].map(k => ({ text: E[k][0], fn: () => {
+      S.choices[p] = k; G.save();
+      const six = all() && !f('sixSaid'); if (six) set('sixSaid');
+      say([[E.who, E[k][1]], ...E.bye, ...(six ? [['Davis', 'Six places. The same question. I think I can answer it now.']] : [])], () => { if (then) then(); rowNews(); if (G.scene && G.scene.def && G.scene.def.goal) G.setGoal(G.scene.def.goal()); });
+    } }))); };
+    if (f('endHeard_' + p)) ask(); else say(E.lines, ask); // Escape leaves the question: the storyteller asks it again
+  };
+  // what Davis remembers in the finale: his own choice, or a line for a save from before the choices
+  G.memoryOf = p => S.choices[p] ? END[p][S.choices[p]][2] : END[p].old;
+
+  /* ---------- the journal page ---------- */
+  const ROWS = {
+    manchester: ['Manchester, 1842', 'Mill owners and cotton merchants.', 'Children in the mills. Enslaved people who picked cotton in America.', 'Workers joined labor unions. The Chartists asked for the vote.'],
+    delhi: ['Delhi, 1886', 'Mills and merchants in Britain.', 'Weavers like Sushila lost their work.', 'The rebellion of 1857. The Indian National Congress in 1885.'],
+    tea: ['Tea Hills, 1886', 'Tea companies in London.', 'The Lepcha people lost land. Tea pickers got low pay.', 'In Assam, workers stopped work for better pay. Thousands ran away.'],
+    goldcoast: ['Gold Coast, 1900', 'British traders and the British government.', 'The Asante: a burned city, a lost king, and gold.', 'Yaa Asantewaa led a war. The Asante hid the Golden Stool.'],
+    congo: ['Congo, 1897', 'King Leopold and the rubber companies.', 'Villages forced to collect rubber. Millions of people died.', 'Villages hid or fought. Witnesses told the world.'],
+    berlin: ['Berlin, 1871', 'Factory owners. The king of Prussia got more power.', 'Dead soldiers. Poles, Danes and Alsace had no choice.', 'The 1848 revolution. Polish families taught Polish at home.'],
+    canton: ['Canton, 1839–1842', 'Opium traders.', 'Chinese families, and China: silver and Hong Kong.', 'Lin Zexu destroyed the opium. Villagers fought.']
+  };
+  const HEADS = ['Who got rich?', 'Who paid?', 'How did they fight back?'];
+  G.payRow = p => `<div class="payrow${S.rowSeen[p] ? '' : ' new'}"><b>${ROWS[p][0]}</b>${HEADS.map((h, i) => `<div><i>${h}</i> <span>${ROWS[p][i + 1]}</span></div>`).join('')}</div>`;
+  function payPage() {
+    const rows = ORDER.map(p => done(p) ? G.payRow(p) : `<div class="payrow empty"><b>${ROWS[p][0]}</b><div>You have not finished this place yet.</div></div>`);
+    if (f('canRow')) rows.push(G.payRow('canton'));
+    return `<h3>📓 Who pays for an empire?</h3><p>My hoodie cost eight dollars. Who paid the rest?<br>An empire is a country that rules other lands and people.<br>“Pay” can mean money. It can also mean losing work, land, health, freedom or family.</p><div class="paypage">${rows.join('')}</div>`;
+  }
+  function rowNews() { const t = `📓 New in your journal: Who pays for an empire? (${count()} of 6)`; if (G.toastQ) G.toastQ(t, 4500, true); else G.toast(t, 4500); }
+  const css = document.createElement('style');
+  css.textContent = `.payrow{display:grid;grid-template-columns:1fr 1.2fr 1.5fr 1.5fr;gap:4px 12px;padding:8px 6px;border-top:1px solid rgba(120,90,50,.4);text-align:start;line-height:1.35}
+    .payrow i{display:block;font-size:.82em;opacity:.8}.payrow.empty{opacity:.65}.payrow.empty div{grid-column:2/5}.payrow.new{animation:payin 1.6s ease-out}
+    @keyframes payin{from{background:rgba(255,214,80,.65);clip-path:inset(0 100% 0 0)}to{background:transparent;clip-path:inset(0)}}
+    [dir=rtl] .payrow.new,.rtl-text .payrow.new{animation-name:payinr}@keyframes payinr{from{background:rgba(255,214,80,.65);clip-path:inset(0 0 0 100%)}to{background:transparent;clip-path:inset(0)}}
+    @media (prefers-reduced-motion:reduce){.payrow.new{animation:none}}
+    ${G.phone ? '.payrow{display:block;border:1px solid rgba(120,90,50,.4);border-radius:10px;margin:8px 0;padding:10px}.payrow>div{margin-top:6px}' : ''}
+    .memory .payrow{display:block;border:1px solid rgba(120,90,50,.5);border-radius:10px;padding:10px}.memory .payrow>div{margin-top:5px}.memory .payrow i{display:inline;font-weight:bold}`;
+  document.head.appendChild(css);
+  const journal = G.journal;
+  G.journal = function () {
+    journal.apply(this, arguments);
+    const card = G.$('panel').querySelector('.card'), h2 = card && card.querySelector('h2'); if (!card) return;
+    const box = document.createElement('div'); box.id = 'payPage'; box.innerHTML = G.tr(payPage());
+    card.insertBefore(box, h2 ? h2.nextSibling : card.firstChild);
+    ORDER.concat('canton').forEach(p => { if (p === 'canton' ? f('canRow') : done(p)) S.rowSeen[p] = 1; }); G.save();
+  };
+  const segs = G.exportSegments;
+  G.exportSegments = function (pending) {
+    const rows = segs(pending), list = ORDER.filter(done).concat(f('canRow') ? ['canton'] : []);
+    if (list.length) rows.push({ text: '' }, { text: 'Who pays for an empire?' });
+    list.forEach(p => { rows.push({ text: '• ' + G.tr(ROWS[p][0]) }); HEADS.forEach((h, i) => rows.push({ text: '  ' + G.tr(h) + ' ' + G.tr(ROWS[p][i + 1]) })); if (END[p]) rows.push({ text: '  ' + G.tr('Davis remembers:') + ' ' + G.tr(G.memoryOf(p)) }); });
+    return rows;
+  };
+
+  /* ---------- the notebook: why he writes ---------- */
+  G.notebookLine = p => {
+    const list = order().filter(Boolean), n = list.includes(p) ? list.indexOf(p) + 1 : count();
+    return n <= 1 ? 'I grab my notebook. Nobody will believe me, so I write it down.'
+      : n === 2 ? 'Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.'
+      : n <= 4 ? 'I grab my notebook. I write the names first. I don’t want to forget them.'
+      : 'I grab my notebook. I was there. Somebody should know this.';
+  };
+
+  /* ---------- the classroom ---------- */
+  const L = G.CLASS_LINES, HUB = G.scenes.hub.def, npc = id => HUB.npcs.find(n => n.id === id);
+  const MS = 'Ms. Coughlin', J = 'Jaylen', D = 'Davis', GM = 'Grandma';
+  const HOODIE = [[D, 'Yeah. Only eight dollars!'], [MS, 'That is cheap. Maybe the workers got very little money.'], [D, 'So who paid the rest?'],
+    [MS, 'Mr. Elias asks, “Who pays for an empire?” An empire rules many lands.'], [D, 'Not my problem. I just bought a hoodie.']];
+  const SEED = [[MS, 'Is that hoodie new?'], ...HOODIE], SEED2 = [[MS, 'Wait, Davis! Is that hoodie new?'], ...HOODIE];
+  const NOTEBOOK = [[D, 'I have a notebook. I just don’t show people.'], [MS, 'Show me sometime.']];
+  const C = {
+    1: [[MS, 'You are quiet today, Davis. Are you sick?'], [D, 'No. I met people who work harder than me.'], [MS, 'That is a lot of people, Davis.'], [D, 'I know. But now I know their names.']],
+    3: [[D, 'Can I ask a question?'], [MS, 'You? A question? In my class?'], [D, 'I met people who paid for everything. Why are they not in our books?'], [MS, 'Somebody has to write them down. You have a pen.']]
+  };
+  const REST = [[D, 'What did people do?'], [GM, 'In 1896 they fought back. They lost that war. But she remembered it, and she told me.'], [GM, 'Now I am telling you.'], [D, 'Slow down, Grandma. I am writing.']];
+  const CALL = { // he asks her, or he waits until she is ready: what he promised Nana Ama
+    a: [[D, 'Can I go out and call my grandma?'], [MS, 'Now? This is Earth Science, Davis.'], [D, 'It is about Zimbabwe. I never asked her.'], [MS, 'Go. You have three minutes.'],
+      [D, 'Grandma, what happened to our family in the 1890s?'], [GM, 'You never asked me that before.'], [GM, 'My grandmother was a little girl then. Rhodes’s company took our land and our cattle.'], ...REST],
+    b: [[D, 'My grandma is calling me. She never calls me at school. Can I go out?'], [MS, 'Go. You have three minutes.'], [GM, 'Davis, I want to tell you about our family. It is time.'], [D, 'I am ready, Grandma.'],
+      [GM, 'My grandmother was a little girl in the 1890s. Rhodes’s company took our land and our cattle.'], ...REST]
+  };
+  const JT = {
+    1: [[[J, 'You did it again. You look all different.'], [D, 'I was only gone three minutes.'], [J, 'I am moving my chair.'], [D, 'Your chair is already far away.']], 'I can still see that plant from here.'],
+    3: [[[J, 'I watched you this time. What do you write in that notebook?'], [D, 'Names. People I met.'], [J, 'Can I read it?'], [D, 'Yes. Don’t get pizza on it.']], 'I read one page. I am still not touching that plant.'],
+    5: [[[J, 'I read your notebook. All of it.'], [D, 'And?'], [J, 'My shoes were twelve dollars. Now I keep looking at them.'], [D, 'Sit down. I will tell you what I saw.']], 'Go on. I am listening. But keep the plant over there.']
+  };
+  const next = k => [1, 3, 5].find(n => count() >= n && !f(k + n)); // the oldest talk that is ready and not heard
+  const newTalk = { teacher: () => count() ? (f('fbDone') && !f('cDelhi')) || !!next('c') : !f('metTeacher'), jaylen: () => count() > 0 && (!f('metJaylen') || !!next('j')) };
+  const refresh = () => { if (G.sceneName === 'hub') G.setGoal(HUB.goal()); };
+  G.callGrandma = then => { set('c5'); set('grandmaCalled'); say(CALL[S.choices.goldcoast === 'b' ? 'b' : 'a'], () => { refresh(); if (then) then(); }); };
+
+  G.classroom = {
+    teacher() {
+      if (G.finaleClass && G.finaleClass()) return;
+      if (!f('metTeacher') && !f('fbDone')) { set('metTeacher'); return say(L.morning, () => { if (!count() && !f('bigQ')) say(SEED, () => set('bigQ')); }); }
+      if (f('fbDone') && !f('cDelhi')) { set('cDelhi'); if (count() === 1) set('c1'); return say([...L.delhi, ...NOTEBOOK], refresh); }
+      const k = next('c');
+      if (k === 5) return G.callGrandma();
+      if (k) { set('c' + k); return say(C[k], refresh); }
+      say(f('fbDone') ? L.delhi : f('c3') ? C[3] : f('c1') ? C[1] : count() ? L.morning : SEED, () => { if (!count()) set('bigQ'); });
+    },
+    jaylen() {
+      if (!f('metJaylen')) { set('metJaylen'); return say(L.jaylen, refresh); }
+      const k = next('j'); if (k) { set('j' + k); return say(JT[k][0], refresh); }
+      const h = [5, 3, 1].find(n => f('j' + n)); say(h ? [[J, JT[h][1]]] : L.jaylen);
+    },
+    glass() {
+      if (G.finaleGlass && G.finaleGlass()) return;
+      const go = () => { G.sfx('door'); G.go('world'); };
+      const ask = text => G.choose('Terrarium', text, [{ text: 'Touch the glass (open the world map)', fn: go }, { text: 'Not yet', fn: () => { } }]);
+      const asks = !f('bigQ') && !count(); // she calls from her desk if he never talked to her
+      if (f('seenTerr')) { const open = () => ask('The glass shimmers. A map of the world swims across it. You start to feel dizzy.'); return asks ? say(SEED2, () => { set('bigQ'); open(); }) : open(); }
+      set('seenTerr');
+      say(asks ? [...L.glass, ...SEED2] : L.glass, () => { set('bigQ'); ask('The glass is warm under your hand. Feels a little sus tbh.'); });
+    },
+    // the desk: his own line first, then his notebook. The pizza goes, and the names stay.
+    desk() {
+      const n = count(), t = S.f.deskTalk = (S.f.deskTalk || 0) + 1; G.save();
+      if (!n || t % 2) return L.desk;
+      if (n >= 3) setTimeout(function names() { if (G.sceneName !== 'hub') return; if (G.talking()) return setTimeout(names, 150); if (G.busy()) return;
+        G.panel(`<h2>📓 People I met</h2><ul class="met">${order().filter(p => p && done(p)).map(p => `<li>${END[p].who}</li>`).join('')}</ul>`); }, 300);
+      return n <= 2 ? 'My notebook. On the first page I drew a pizza. It is a good pizza.' : n === 3 ? 'I tore out the pizza page. I needed a clean page for names.'
+        : n <= 5 ? 'First page: the names of the people I met. My water cycle worksheet is still blank.' : 'First page: all the names. I can say them without looking.';
+    }
+  };
+  npc('teacher').mark = () => newTalk.teacher() || !!(G.finaleWaits && G.finaleWaits());
+  npc('jaylen').mark = newTalk.jaylen;
+  npc('terr').mark = () => !count() || all() && !f('canMet');
+  // Jaylen first moves his chair away, and at the end he stands beside Davis's desk
+  const enter = G.scenes.hub.enter;
+  G.scenes.hub.enter = function () { const j = npc('jaylen'); [j.x, j.y] = f('j5') ? [24, 14] : f('j1') ? [31, 16] : [30, 14]; return enter.apply(this, arguments); };
+  HUB.goal = () => G.finaleWaits && G.finaleWaits() ? 'Talk to Ms. Coughlin and write your answer.'
+    : f('canAnswer') ? 'You finished the story. Visit any place again, or export your work.'
+    : all() && !f('canMet') ? 'All six places are finished. Touch the glass.'
+    : !count() ? 'Check the glowing terrarium on your desk.'
+    : newTalk.teacher() || newTalk.jaylen() ? 'Talk to Ms. Coughlin and Jaylen, or touch the glass.' : 'Step into the terrarium for the world map.';
+  const guide = G.guideTarget;
+  G.guideTarget = function () {
+    if (G.sceneName === 'hub' && G.finaleWaits && G.finaleWaits()) { const n = npc('teacher'); return { x: n.px, y: n.py, label: n.name }; }
+    return guide.apply(this, arguments);
+  };
+
+  /* ---------- the world map ---------- */
+  const W = G.WORLD, SHORT = { manchester: 'Manchester', delhi: 'Delhi', tea: 'the Tea Hills', goldcoast: 'the Gold Coast', congo: 'the Congo', berlin: 'Berlin' };
+  const isOpen = p => { const n = W.nodes[PL[p].node]; return !n.open || n.open(); };
+  W.goal = () => f('canAnswer') ? 'You finished the story. Visit any place again, or export your work.'
+    : f('canDone') ? 'Go to class and finish your answer.'
+    : f('canMet') ? 'Go back to Canton. Auntie Leung is waiting.'
+    : all() ? 'All six places are finished. Canton is open.'
+    : !count() ? 'Pick a place: Delhi in Asia, Manchester in Europe, or the Gold Coast in Africa.'
+    : 'Open now: ' + ORDER.filter(p => !done(p) && isOpen(p)).map(p => G.tr(SHORT[p])).join(' · ');
+  const thought = W.reflection;
+  W.reflection = () => {
+    if (f('canDone')) return 'You asked one question in seven places: Who pays for an empire?';
+    if (all()) return 'Six places are finished. Tea, silver and opium lead to one more place: Canton.';
+    const p = lastDone();
+    return p === 'manchester' ? 'Manchester’s mills need cotton from America. They sell cloth to many countries.'
+      : p === 'berlin' ? 'Railways, trade and three wars made one Germany. Soon it wanted colonies too.'
+      : p === 'delhi' ? 'India’s weavers face competition from British factory cloth. The same trade connects distant lives.'
+      : p === 'tea' ? 'Tea and opium link India, China and Britain; railways carry crops toward overseas markets.'
+      : p === 'goldcoast' ? 'Gold, cocoa, medicine, and messages connect coastal trade with conquest and resistance.' : thought();
+  };
+  const hint = G.hint; let level = 0;
+  G.hint = function () {
+    if (G.sceneName === 'hub' && (count() || G.finaleWaits && G.finaleWaits())) { G.sfx('talk'); return say([[D, HUB.goal()]]); }
+    if (G.sceneName !== 'world') return hint.apply(this, arguments);
+    G.sfx('talk'); if (all()) return say([[D, W.goal()]]);
+    const i = level++ % 3;
+    say([[D, '<span class="muted">Hint ' + (i + 1) + ' of 3</span><br>' + ['Some places are open. Some are finished.', 'A gold circle means finished. A red circle means open.', 'Tap a place with a red circle.'][i]]]);
+  };
+  // Canton used to open after the Congo. One message for a save from that time; no work is lost.
+  const mapIn = W.onEnter;
+  W.onEnter = function () {
+    if (mapIn) mapIn.apply(this, arguments);
+    if (done('congo') && !S.choices.congo && !all() && !f('cantonTold')) { set('cantonTold'); setTimeout(() => G.toast('Canton has a new story now. Finish all six places to open it.', 6500), 900); }
+  };
+})();
+
+;
+/* ===== content/canton.js ===== */
+/* Davis Unit 4 · the finale: Canton 1839, the opium pits at Humen, the war, Canton 1842, and the student's own answer
+   (2026-12-27, from the script Gabriel approved the same day: "Build Canton into finale").
+   It opens when all six places are finished. It is not one of G.PLACES: it has no storyteller, no stars, no pests and no hearts to lose.
+   Mr. Reed, a friendly opium trader, gives six excuses. For each one the student opens the jar and picks the plant from the place
+   that proved it wrong. Nobody in Canton knows the other stories (most have not happened yet): only the student sees the memory card.
+   Lin Zexu is a real person. He never speaks here; his words come only from his real letter.
+   Saved flags: canMet, canEx (0 to 6), canLetter, canPaid, canHo, canSalt, canLime, canGate, can42, canAuntie42, canTreaty, canPikeLast,
+   canRow, canDone, canClass, canAnswer. Spanish and Dari: content/story-locales.js. Travel lines, classroom, journal: content/story.js.
+   The pictures are stand-ins put together from pictures of this game (tools/canton-art). A new picture with the same name replaces one. */
+(function () {
+  const G = window.G, S = G.S, ORDER = G.CS_PLANTS, T = 40;
+  const f = k => !!S.f[k], set = (k, v = 1) => { S.f[k] = v; G.save(); };
+  const D = 'Davis', AU = 'Auntie Leung', LAN = 'Lan', REED = 'Mr. Reed', PUN = 'Mr. Pun', HO = 'Ho', MS = 'Ms. Coughlin';
+  const say = (lines, done) => G.say(lines.map(([who, text]) => ({ who, text })), done);
+  const refresh = () => { const d = G.scene && G.scene.def; if (d && d.goal) G.setGoal(d.goal()); };
+  const all = () => ORDER.every(p => f(G.PLACES[p].done));
+  G.FINALE = { name: 'Canton', node: 'canton', scenes: ['canton', 'humen'], done: 'canDone' };
+
+  /* ---------- pictures: loaded when the finale opens ---------- */
+  Object.assign(G.ASSET_BOUNDS = G.ASSET_BOUNDS || {}, {"spr-leung.png":{"width":192,"height":208,"trim":{"x":30,"y":12,"w":132,"h":196}},"spr-lan.png":{"width":192,"height":204,"trim":{"x":26,"y":12,"w":116,"h":192}},"spr-reed.png":{"width":192,"height":208,"trim":{"x":56,"y":0,"w":79,"h":207}},"spr-pun.png":{"width":192,"height":208,"trim":{"x":60,"y":8,"w":73,"h":196}},"spr-leung-side.png":{"width":341,"height":546,"trim":{"x":10,"y":7,"w":252,"h":539}},"spr-lan-side.png":{"width":341,"height":546,"trim":{"x":87,"y":7,"w":203,"h":539}},"spr-ho-side.png":{"width":341,"height":512,"trim":{"x":81,"y":1,"w":165,"h":511}},"spr-salt.png":{"width":324,"height":138,"trim":{"x":1,"y":1,"w":322,"h":137}},"spr-lime.png":{"width":324,"height":138,"trim":{"x":1,"y":1,"w":322,"h":137}},"item-button.png":{"width":192,"height":192,"trim":{"x":27,"y":27,"w":138,"h":160}}});
+  const PICS = {"spr-leung.png":"assets/play/spr-leung.png","spr-lan.png":"assets/play/spr-lan.png","spr-reed.png":"assets/play/spr-reed.png","spr-pun.png":"assets/play/spr-pun.png","spr-leung-side.png":"assets/play/spr-leung-side.png","spr-lan-side.png":"assets/play/spr-lan-side.png","spr-ho-side.png":"assets/play/spr-ho-side.png","spr-salt.png":"assets/play/spr-salt.png","spr-lime.png":"assets/play/spr-lime.png","item-button.png":"assets/play/item-button.png","map-canton.png":"assets/play/map-canton.webp","map-canton-evening.png":"assets/play/map-canton-evening.webp","humen-1.png":"assets/play/humen-1.webp","humen-2.png":"assets/play/humen-2.webp","face-leung.png":"assets/play/face-leung.webp","face-lan.png":"assets/play/face-lan.webp","face-reed.png":"assets/play/face-reed.webp","face-pun.png":"assets/play/face-pun.webp","face-ho.png":"assets/play/face-ho.webp","cs-arrive-canton-1.png":"assets/play/cs-arrive-canton-1.webp","cs-war-letter.png":"assets/play/cs-war-letter.webp","cs-war-ships.png":"assets/play/cs-war-ships.webp","cs-war-rain.png":"assets/play/cs-war-rain.webp","cs-canton-1842.png":"assets/play/cs-canton-1842.webp","cs-finale-hoodie.png":"assets/play/cs-finale-hoodie.webp"};
+  Object.assign(G.PLAY_ASSETS = G.PLAY_ASSETS || {}, PICS);
+  Object.assign(G.FACES, { [AU]: 'face-leung.png', [LAN]: 'face-lan.png', [REED]: 'face-reed.png', [PUN]: 'face-pun.png', [HO]: 'face-ho.png' });
+  let loaded = false;
+  function load() {
+    if (loaded || G.phone) return; loaded = true; // the phone loads every picture when it is first drawn
+    Object.keys(PICS).filter(n => !G.imgs[n]).forEach(n => { const im = new Image(); im.slot = n; im.onload = () => { G.imgs[n] = im; }; im.src = PICS[n]; });
+  }
+  if (all()) load();
+  ['hub', 'world'].forEach(id => { const enter = G.scenes[id].enter; G.scenes[id].enter = function () { if (all()) load(); return enter.apply(this, arguments); }; });
+  G.ITEMS.button = { name: 'Button from Lan’s coat', icon: '🔴', img: 'item-button.png', word: 'Cost', def: 'what you lose or pay to get something. It can be money, health or family.',
+    look: 'A red button from Lan’s winter coat. It is all they have left of it.' };
+
+  /* ---------- the world map ---------- */
+  Object.defineProperties(Object.assign(G.WORLD.nodes.canton, { open: all, done: () => f('canDone'), enter: () => G.go('canton') }), {
+    lockText: { configurable: true, enumerable: true, get: () => 'Finish all six places to open Canton. ' + G.storyCount() + ' of 6 finished.' }
+  });
+
+  /* ---------- the jar: six plants, one for each place ---------- */
+  const PLANT = { manchester: 'Cotton · Manchester', delhi: 'Marigold · Delhi', tea: 'Tea bush · Tea Hills', goldcoast: 'Cocoa · Gold Coast', congo: 'Rubber vine · Congo', berlin: 'Linden · Berlin' };
+  // plant: the right one · clues: after a first and a second wrong plant · near: a kinder answer for a good idea
+  const EXCUSES = [
+    { plant: 'delhi', q: 'Cheap is good for everyone.',
+      before: [[REED, 'Look at this cloth. It comes from the mills in England.'], [REED, 'It is very cheap. <i>Cheap is good for everyone.</i>']],
+      clues: ['Not that one. Where did cheap cloth take away somebody’s work?', 'I remember a loom. It was quiet. Whose loom was it?'],
+      near: { manchester: 'Good idea. The cloth came from there. But where did weavers lose their work?' },
+      after: [[D, 'Who made cloth before yours came? Do they still have work?'], [REED, 'I do not know. I never asked.']] },
+    { plant: 'manchester', q: 'He is small, and he costs very little.',
+      before: [[REED, 'A boy carries my boxes. He is nine years old.'], [REED, '<i>He is small, and he costs very little.</i> His family needs the money.']],
+      clues: ['Not that one. Where did children work all day for a few coins?', 'I remember a girl in a loud mill. Her name was Annie.'],
+      near: { tea: 'Good idea. The pay was low there, too. But look for a working child.' },
+      after: [[D, 'You get rich from his work. What does he get?'], [REED, 'He gets a little rice. That is normal.'], [D, 'Normal for you, or for him?']] },
+    { plant: 'congo', q: 'I only write the numbers.',
+      before: [[REED, 'This is my book. Forty chests of opium. Sixty chests. Good numbers.'], [REED, 'What happens to the people later? <i>I only write the numbers.</i>']],
+      clues: ['Not that one. Where did a book of numbers hide people who were hurt?', 'I copied a page on a boat. Every line was a village.'],
+      near: { tea: 'Good idea. The tea catalog had numbers, too. But where were villages forced to work?' },
+      after: [[D, 'Where are the people in your book?'], [REED, 'They are not in it.'], [D, 'Auntie Leung is not in it. Ten trips.'], [REED, 'Here. One silver coin for the boat woman. Now please go.']] },
+    { plant: 'tea', q: 'The farmers there get paid.',
+      before: [[REED, 'Opium comes from a flower. It grows in India.'], [REED, 'It is only a crop. <i>The farmers there get paid.</i>']],
+      clues: ['Not that one. Where did workers grow a crop for a company far away?', 'I remember green hills, and a big basket on Mira’s back.'],
+      near: Object.fromEntries(['manchester', 'goldcoast', 'congo'].map(p => [p, 'Good idea. That is a crop to sell, too. But where did pickers get low pay on green hills?'])),
+      after: [[D, 'How much do the farmers get? Who gets the rest?'], [REED, 'The farmers get a little. The company gets the rest.']] },
+    { plant: 'berlin', q: 'Every family is proud.',
+      before: [[REED, 'Britain won! There are flags and songs.'], [REED, 'War makes a country strong. <i>Every family is proud.</i>']],
+      clues: ['Not that one. Where did I see a flag in every window?', 'I remember a new country, three wars, and Frau Lindner.'],
+      near: { goldcoast: 'Good idea. There was a war there, too. But where did people cheer for a new country?' },
+      after: [[D, 'Are the families of the dead soldiers proud, too?'], [REED, 'I do not know. Nobody sings about them.']] },
+    { plant: 'goldcoast', q: 'When people lose a war, they obey.',
+      before: [[REED, 'China lost. So now it is finished.'], [REED, '<i>When people lose a war, they obey.</i>']],
+      clues: ['Not that one. Where did people lose, but hide something important?', 'I remember a golden stool. The British never got it.'],
+      near: Object.fromEntries(['delhi', 'congo'].map(p => [p, 'Good idea. People fought back there, too. But where did they hide a golden stool?'])),
+      after: [[D, 'Do people really stop, Mr. Reed? Are the villages quiet now?'], [REED, 'No. They are still angry. They remember.']] }
+  ];
+  G.CANTON_EXCUSES = EXCUSES;
+  const style = document.createElement('style');
+  style.textContent = `.jarcard .excuse{font-size:1.15em;font-style:italic;margin:4px 0 10px}.jarplants{display:grid;grid-template-columns:repeat(${G.phone ? 2 : 3},1fr);gap:10px;margin:10px 0;padding:12px;border:3px solid #b9d8c4;border-radius:${G.phone ? 26 : 60}px;background:linear-gradient(#f2fff4,#cfe9c8)}
+    .jarplants button{font:inherit;color:#2b2116;background:#fffbe9;border:2px solid #7c9a62;border-radius:14px;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;transition:opacity .3s,filter .3s}
+    .jarplants button:hover,.jarplants button:focus-visible{border-color:#e0662a;outline:3px solid #ffd94a}.jarplants img{height:62px;object-fit:contain}.jarplants button:disabled{opacity:.35;filter:grayscale(1) brightness(.6);cursor:default}
+    .jarplants.dark{background:linear-gradient(#59655c,#2f3a33)}.jarplants.dark button{opacity:.5;filter:grayscale(1) brightness(.45)}.jarclue{min-height:2.6em;margin:6px 0;font-weight:600}.panelnote{font-size:.95em;opacity:.85}.memory .payrow{animation:none!important}.memory{max-width:520px;margin:0 auto}.memory .own{margin-top:8px}`;
+  document.head.appendChild(style);
+  const plantPic = p => (G.url && G.url('terr-plant-' + p + '.png')) || (G.PLAY_ASSETS || {})['terr-plant-' + p + '.png'] || 'assets/play/terr-plant-' + p + '.png';
+  const jarHtml = (excuse, dark) => `<div class="jarcard"><h2>🫙 The jar</h2><p class="excuse">“${excuse}”</p>${dark ? '' : '<p>Which place taught you that this is not true?</p>'}
+    <div class="jarplants${dark ? ' dark' : ''}">${ORDER.map(p => `<button type="button" data-plant="${p}"${dark ? ' disabled' : ''}><img src="${plantPic(p)}" alt=""><span>${PLANT[p]}</span></button>`).join('')}</div>
+    <p class="jarclue" role="status"></p></div>`;
+  // Escape or "Back" closes the jar. Mr. Reed says his excuse again when Davis talks to him.
+  G.jar = function (i, done) {
+    const E = EXCUSES[i]; let wrong = 0;
+    G.panel(jarHtml(E.q), [{ text: 'Back', alt: true }]);
+    const box = G.$('panel').querySelector('.jarplants'), clue = G.$('panel').querySelector('.jarclue'), buttons = [...box.children];
+    buttons.forEach(b => b.onclick = e => {
+      e.stopPropagation(); const p = b.dataset.plant; S.canTry = S.canTry || {};
+      if (p !== E.plant) {
+        S.canTry[i] = 1; G.save(); wrong++; b.disabled = true;
+        clue.textContent = G.tr('Davis:') + ' ' + G.tr(E.near[p] || E.clues[Math.min(wrong, 2) - 1]);
+        // after two wrong plants only two stay bright
+        if (wrong === 2) { const left = buttons.filter(x => !x.disabled && x.dataset.plant !== E.plant); left.slice(1).forEach(x => { x.disabled = true; }); }
+        return;
+      }
+      const quiet = p === 'congo'; if (!quiet) G.sfx('glass'); // no sound for the Congo
+      G.closePanel(); done();
+    });
+  };
+  const jarRule = then => G.panel(`<h2>🫙 The jar</h2><p>An <b>excuse</b> is a reason people give when they do something wrong.</p><p>Mr. Reed will give you an excuse. Which place taught you that it is not true? Pick the plant from that place.</p>`, [{ text: 'Open the jar', fn: then }]);
+  function memory(p, then) {
+    G.panel(`<h2>${PLANT[p]}</h2><p class="panelnote">Only you and Davis can see this.</p><div class="memory">${G.payRow(p)}<p class="own"><b>Davis remembers:</b> ${G.memoryOf(p)}</p></div>`, [{ text: 'Go on', fn: then }]);
+  }
+  function excuse(i, then) {
+    const E = EXCUSES[i];
+    say(E.before, () => G.jar(i, () => memory(E.plant, () => say(E.after, () => {
+      S.f.canEx = i + 1; const tries = S.canTry || {};
+      S.checks = S.checks || {}; S.checks.canton = { title: 'Canton: the six excuses', firstTry: i + 1 - Object.keys(tries).filter(k => +k <= i).length, total: 6 };
+      G.save(); then();
+    }))));
+  }
+  const excuses = (to, then) => { const i = S.f.canEx || 0; if (i >= to) return then(); excuse(i, () => excuses(to, then)); };
+
+  /* a question with one right answer: a wrong one gets a kind reply, and then the question comes back */
+  function ask(who, text, list, then) {
+    G.choose(who, text, list.map(([answer, reply, ok]) => ({ text: answer, fn: () => { G.sfx(ok ? 'right' : 'glass'); const go = ok ? then : () => ask(who, text, list, then); if (reply) say([[who, reply]], go); else go(); } })));
+  }
+
+  /* ---------- the people of Canton ---------- */
+  const FIRST = [[D, 'I should talk to Auntie Leung first.']];
+  function auntie() {
+    if (f('can42')) return auntie42();
+    if (!f('canMet')) return say([
+      [AU, 'You carry a garden in a jar. Sit down. You look tired.'], [D, 'Thank you. Do you live on this boat?'],
+      [AU, 'Yes, with my granddaughter Lan. We row people across the river.'], [AU, 'We had a big boat before. My son Wing sold it.'], [D, 'Why did he sell it?'],
+      [AU, 'To buy <b>opium</b>. It is a strong drug. He could not stop.'], [AU, 'He sold the boat. Then he sold Lan’s winter coat.'], [D, 'Where is he now?'],
+      [AU, 'In a house for people who are sick from opium.'], [AU, 'Commissioner Lin works for the emperor. He took the traders’ opium.'],
+      [AU, 'Now he is destroying it at Humen, down the river. I want to see it.'], [AU, 'But I need money for rice first. Mr. Reed did not pay me.'], [D, 'I will ask him.']
+    ], () => { set('canMet'); refresh(); });
+    if (!f('canPaid')) return say([[AU, 'Mr. Reed is at the trading houses. He owes me for ten trips.']]);
+    if (!f('canLetter')) return say([[AU, 'Thank you! Now see Mr. Pun at the gate. He has news about Lin.']]);
+    if (f('canRowed')) return say([[AU, 'We will row all night. Bring your garden.']], () => G.go('humen'));
+    say([[AU, 'He paid! What did you say to him?'], [D, 'I asked him some questions.'], [AU, 'Good. Lan, untie the boat. We are going to Humen.'], [D, 'Is it far?'], [AU, 'We will row all night. Bring your garden.']],
+      () => { set('canRowed'); G.go('humen', 'fresh'); });
+  }
+  function lan() {
+    if (f('canDone')) return say([[LAN, 'Goodbye, Davis! Next time, I will row you home!']]);
+    if (f('can42')) return say([[LAN, 'I can row this boat alone. Grandma says I am too fast.']]);
+    say([[LAN, 'I can row this boat alone. Grandma says I am too fast.'], [D, 'Are you cold on the river in winter?'], [LAN, 'Yes. But I row, and then I am warm.']]);
+  }
+  function reed() {
+    if (!f('canMet') || f('can42') && !f('canAuntie42')) return say(FIRST);
+    if (f('can42')) return reed42();
+    if (f('canPaid')) return say([[REED, 'Did I forget? I am a busy man. I buy tea. I sell cloth.']]);
+    const go = () => excuses(3, () => { set('canPaid'); refresh(); });
+    if (f('canReed')) return go();
+    say([[REED, 'You speak like an American! I am Mr. Reed, from Boston.'], [D, 'Auntie Leung rowed you ten times. You did not pay her.'], [REED, 'Did I forget? I am a busy man. I buy tea. I sell cloth.'], [D, 'And opium?'],
+      [REED, 'Yes, until March. Then Lin took it all.'], [D, 'Opium is against the law here.'], [REED, 'At home, people drink wine. I think it is the same.'], [D, 'Her son sold their boat to buy it.'], [REED, 'That is sad. But I am not a bad man. Let me explain.']],
+      () => { set('canReed'); jarRule(go); });
+  }
+  const LETTER = `<h2>📜 From Lin Zexu’s letter to Queen Victoria, 1839</h2><p class="panelnote">(in easy words)</p><p>Our tea and silk are good for your people. Why do your traders send us poison? You do not let people hurt your country. Do not let them hurt other countries.</p>
+    <p>His own words, put into English: “Let us ask, where is your conscience?”</p><p><b>Conscience:</b> the voice inside you that tells you what is right and wrong.</p>`;
+  function pun() {
+    if (f('can42')) return pun42();
+    if (!f('canMet')) return say(FIRST);
+    if (f('canLetter')) return say([[PUN, 'We will give copies to ship captains. We hope one will arrive.']]);
+    const card = () => { set('canPun'); G.panel(LETTER, [{ text: 'Go on', fn: () => ask(PUN, 'What does he want from the queen?', [
+      ['He wants her to stop the opium.', 'Yes. He thinks she can stop it.', true],
+      ['He wants her to buy more tea.', 'No, she has a lot of tea. Look at the word “poison.”'],
+      ['He wants her to send soldiers.', 'No! He does not want a war. Look at the word “poison.”']],
+      () => { set('canLetter'); say([[D, 'Will she read it?'], [PUN, 'I do not know. England is months away.']], refresh); }) }]); };
+    if (f('canPun')) return card();
+    say([[PUN, 'Careful, please! The ink is wet. I am copying a letter.'], [D, 'Who is it for?'], [PUN, 'The queen of England. It is from Commissioner Lin Zexu. He is still working on it.'],
+      [PUN, 'We will give copies to ship captains. We hope one will arrive.'], [PUN, 'Here. I will tell you what it says in easy words.']], card);
+  }
+
+  /* ---------- 1842 ---------- */
+  function auntie42() {
+    if (!f('canAuntie42')) return say([
+      [AU, 'It is you! You still have your garden.'], [D, 'Auntie Leung! Are you all right?'], [AU, 'I am here. My brother was a soldier in a river fort. He died there.'], [D, 'I am so sorry. And Wing?'],
+      [AU, 'He stopped the opium. It was slow and very hard.'], [AU, 'Then he went to help the villages fight. He came home. He rows with us now.'], [D, 'And the war?'], [AU, 'It is over. Mr. Pun has the paper. Ask him what we lost.']],
+      () => { set('canAuntie42'); refresh(); });
+    if (!f('canTreaty')) return say([[AU, 'It is over. Mr. Pun has the paper. Ask him what we lost.']]);
+    if (!f('canPikeLast')) return say([[AU, 'Mr. Reed is back at the trading houses. Ask him who won.']]);
+    if (f('canDone')) return say([[AU, 'Take care of Lan’s button. And write our names.']]);
+    const row = () => {
+      const Q = [['Who got rich?', [['Opium traders.', '', true], ['Boat families.', 'Us? Look at my boat! Try again.'], ['Commissioner Lin.', 'No. He destroyed the opium. He did not sell it.']]],
+        ['Who paid?', [['Mr. Reed.', 'He paid me one coin. Who lost much more?'], ['Chinese families, and China: silver and Hong Kong.', '', true], ['The queen.', 'No. Her country got the silver. Try again.']]],
+        ['How did they fight back?', [['They did nothing.', 'No! Ask my son. Try again.'], ['They sold more opium.', 'No, that hurt us. Think about Humen.'], ['Lin Zexu destroyed the opium, and villagers fought.', '', true]]]];
+      const i = S.f.canQ || 0; if (i < 3) return ask(AU, Q[i][0], Q[i][1], () => { set('canQ', i + 1); row(); });
+      set('canRow'); button();
+    };
+    const button = () => say([[AU, 'Take this button. It is from Lan’s coat. It is all we have left of it.'], [D, 'I will not lose it.'], [LAN, 'Goodbye, Davis! Next time, I will row you home!']], () => {
+      set('canDone'); G.give('button'); refresh(); goHome();
+    });
+    if (f('canRow')) return button();
+    if (f('canBook')) return row();
+    say([[AU, 'What do you write in that book?'], [D, 'A question. Who pays for an empire?'], [AU, 'Not the people who get rich. Write that down.'], [D, 'Can I write about you?'], [AU, 'Yes. Write our names. Leung, Wing and Lan.']], () => { set('canBook'); row(); });
+  }
+  // when the button is his and every card is closed, the glass takes him back to class
+  function goHome() { setTimeout(function wait() { if (G.sceneName !== 'canton' || f('canClass')) return; if (G.busy() || G.talking()) return setTimeout(wait, 300); G.go('hub', 'terr'); }, 1500); }
+  function pun42() {
+    if (!f('canAuntie42')) return say(FIRST);
+    if (f('canTreaty')) return say([[PUN, 'The emperor blamed him. He sent him far away, to the west.']]);
+    const card = () => { set('canPaper'); G.panel(`<h2>📜 The Treaty of Nanjing, August 1842</h2><ol class="treaty"><li>Britain takes Hong Kong Island.</li><li>Five ports must open to British traders. Canton is one.</li><li>China must pay 21 million silver dollars.</li><li>Six million of that is for the opium that Lin destroyed.</li><li>The treaty does not stop the opium trade.</li></ol>`,
+      [{ text: 'Go on', fn: () => ask(PUN, 'So who paid for the opium in the end?', [
+        ['The traders.', 'No. The traders will get money back. Read the fourth line again.'],
+        ['China.', 'Yes. It hurt our families. Then we had to pay for it.', true],
+        ['The queen.', 'No. Britain got the money. Read the fourth line again.']],
+        () => say([[D, 'What happened to Commissioner Lin?'], [PUN, 'The emperor blamed him. He sent him far away, to the west.']], () => { set('canTreaty'); refresh(); })) }]); };
+    if (f('canPaper')) return card();
+    say([[PUN, 'This is the <b>treaty</b>. A treaty is an agreement between countries.'], [D, 'Did China agree?'], [PUN, 'British warships were near the city of Nanjing. So China signed.']], card);
+  }
+  function reed42() {
+    if (!f('canTreaty')) return say([[D, 'I should ask Mr. Pun about the treaty first.']]);
+    const last = () => say([[REED, 'Listen, boy. If I stop, another man will sell it.']], () => G.panel(jarHtml('If I stop, another man will sell it.', true), [{ text: 'Close the jar', fn: () =>
+      say([[D, 'The jar has no answer. This one is for me.'], [D, 'Maybe. But then it will not be you.'], ['Narrator', 'Mr. Reed says nothing. He picks up his book and goes inside.']], () => { set('canPikeLast'); hideReed(); refresh(); }) }]));
+    const go = () => excuses(6, last);
+    if (f('canReed42')) return go();
+    say([[REED, 'The boy with the jar! Business is good. Soon more ports will open.'], [D, 'People here lost their families, Mr. Reed.'], [REED, 'I did not fight. And it is not so bad. Listen.']], () => { set('canReed42'); go(); });
+  }
+  const hideReed = () => { G.scenes.canton.def.npcs.find(n => n.id === 'reed').hidden = f('canPikeLast'); };
+
+  /* ---------- the riverfront ---------- */
+  const home = () => { S.node = 'canton'; G.save(); if (f('canDone') && !f('canAnswer')) return G.go('hub', 'terr'); G.go('world'); };
+  const step = () => !f('can42') ? !f('canMet') ? 'auntie' : !f('canPaid') ? 'reed' : !f('canLetter') ? 'pun' : 'auntie'
+    : !f('canAuntie42') ? 'auntie' : !f('canTreaty') ? 'pun' : !f('canPikeLast') ? 'reed' : !f('canDone') ? 'auntie' : 'home';
+  const GOAL = { auntie: 'Talk to Auntie Leung at the river steps.', reed: 'Talk to Mr. Reed at the trading houses.', pun: 'Talk to Mr. Pun at the gate.', home: 'Canton is finished. Go home to class.' };
+  const goal = () => f('canPaid') && f('canLetter') && !f('can42') ? 'Go to Humen with Auntie Leung.' : f('canAnswer') && step() === 'home' ? 'Canton is finished. Leave by the left side.' : GOAL[step()];
+  const trunk = (x, y) => ({ x: x * 1.25 - 14, y: y * 1.25 - 12, w: 28, h: 16 }); // tree trunks, in pixels of the picture
+  G.scenes.canton = G.makeTopdown({
+    id: 'canton', get name() { return f('can42') ? 'Canton, China · 1842' : 'Canton, China · 1839'; }, art: 'map-canton.png', eveningArt: 'map-canton-evening.png', eveningWhen: () => f('can42'), song: 'realm3', charH: 78, w: 1920, h: 1280, goal,
+    rects: [
+      { t: 'c', x: 0, y: 12, w: 48, h: 14 }, { t: 't', x: 0, y: 0, w: 48, h: 4 },
+      { t: 'b', x: 0, y: 4, w: 48, h: 8, label: 'Trading houses', look: 'Foreign traders must live and work in these houses, next to the river.' },
+      { t: 'b', x: 1, y: 14, w: 12, h: 6, label: 'City gate', look: 'The city is behind this gate. Foreign traders may not go in.' },
+      { t: 's', x: 15, y: 15, w: 5, h: 3, label: 'Fruit stall', look: 'Oranges and apples. My stomach is making noise.' }, { t: 's', x: 35, y: 15, w: 6, h: 3 }, { t: 'x', x: 20, y: 17, w: 4, h: 2, label: 'Tea boxes', look: 'Boxes of tea. They are going to a ship.' }, { t: 'x', x: 24, y: 16, w: 3, h: 2 },
+      { t: 'b', x: 40, y: 17, w: 8, h: 5 }, { t: 'x', x: 32, y: 23, w: 3, h: 2 }, { t: 'x', x: 35, y: 23, w: 4, h: 2 }, { t: 'x', x: 15, y: 23, w: 3, h: 2 },
+      { t: 'w', x: 0, y: 26, w: 23, h: 6, label: 'Boats', look: 'Families live on these boats. I can smell rice and fish.' }, { t: 'w', x: 25, y: 26, w: 23, h: 6, label: 'Boats', look: 'Families live on these boats. I can smell rice and fish.' }, { t: 'w', x: 23, y: 27, w: 2, h: 5 }],
+    boxes: [trunk(1061, 596), trunk(96, 794), trunk(1504, 834)],
+    spawns: { start: [700, 960, 'right'], river: [860, 960, 'right'] },
+    zones: [{ x: 0, y: 12, w: 1, h: 14, fn: home }],
+    npcs: [
+      { id: 'auntie', name: AU, x: 23.5, y: 24.6, reach: 78, spr: 'spr-leung.png', pal: { skin: '#e0b088', hair: '#9a948c', top: '#3f6488', bottom: '#2f4c6a' }, mark: () => step() === 'auntie', look: 'She lives on the river. She has a wide straw hat.', talk: auntie },
+      { id: 'lan', name: LAN, kid: true, x: 27, y: 24.4, reach: 66, spr: 'spr-lan.png', pal: { skin: '#e8b48c', hair: '#1c120a', top: '#5f9a90', bottom: '#3c4a72' }, look: 'She is about ten. She is pulling a long rope.', talk: lan },
+      { id: 'reed', name: REED, x: 25, y: 13.2, reach: 70, spr: 'spr-reed.png', pal: { skin: '#f0c8a8', hair: '#6a4a2a', top: '#3a5038', bottom: '#8a7658' }, mark: () => step() === 'reed', look: 'A trader with a black hat. He holds his book very close.', talk: reed },
+      { id: 'pun', name: PUN, x: 6.9, y: 20.3, reach: 70, spr: 'spr-pun.png', pal: { skin: '#e8b890', hair: '#1c120a', top: '#3a4a78', bottom: '#2a3658' }, mark: () => step() === 'pun', look: 'A man with ink on his fingers. He writes very carefully.', talk: pun }],
+    onEnter() {
+      load(); S.node = 'canton'; hideReed();
+      if (!f('can42') && f('canGate') && f('canSad')) return war();
+      if (!f('seenCanton')) { set('seenCanton'); return say([[D, 'The jar came with me. All six plants are in it.'], [D, 'But this is 1839. My six places all come later.'], [D, 'Nobody here knows Annie or Sushila. I can’t tell their stories.'], [D, 'But I can ask the questions I learned from them.']]); }
+      if (f('canDone') && !f('canAnswer')) goHome();
+    }
+  });
+
+  /* ---------- the pits at Humen ---------- */
+  const actor = (file, x, h) => c => G.sprite(c, file, x, 500, h * .62, h, k => G.sidePerson(k, { skin: '#d8a880', hair: '#1c120a', top: '#6a7488', bottom: '#b8a888' }, h, 0, {}));
+  const HO_FIRST = [[D, 'I should talk to Ho first.']];
+  let boil = 0, drain = 0;
+  const HU = () => G.scenes.humen.def.hotspots;
+  function ho() {
+    if (f('canGate')) return sad();
+    if (f('canLime')) return gate();
+    if (f('canHo')) return say([[HO, f('canSalt') ? 'Now the lime. Stay behind the rope. I will pour.' : 'First salt. Then opium. Then lime. Lime is a white powder. It gets very hot.']]);
+    say([[HO, 'You with the jar! Do you want to help or just look?'], [D, 'I want to help.'], [HO, 'We have more than 20,000 boxes of opium. It takes 23 days.'], [D, 'Why don’t you burn it?'], [HO, 'Then people can dig up the pieces and sell them. This way, nothing is left.'],
+      [HO, 'First salt. Then opium. Then lime. Lime is a white powder. It gets very hot.'], [HO, 'Bring me the baskets. Stay behind the rope. I will pour.']], () => { set('canHo'); refresh(); });
+  }
+  function salt() {
+    if (!f('canHo')) return say(HO_FIRST);
+    if (f('canSalt')) return say([[D, 'This basket is empty now.']]);
+    G.sfx('step'); set('canSalt'); say([[HO, 'Good. Salt water first. Now the opium goes in.']], refresh);
+  }
+  function lime() {
+    if (!f('canHo')) return say(HO_FIRST);
+    if (!f('canSalt')) return say([[HO, 'Not yet. Salt goes first. Keep the lime in the basket.']]);
+    if (f('canLime')) return say([[D, 'This basket is empty now.']]);
+    set('canLime'); boil = G.t; say([[HO, 'Stand back! Look, it is boiling. Now the opium is breaking up.']], () => { refresh(); gate(); });
+  }
+  function gate() {
+    if (!f('canLime')) return say(f('canHo') ? [[HO, 'Not yet. First salt. Then opium. Then lime.']] : HO_FIRST);
+    if (f('canGate')) return sad();
+    ask(HO, 'Now we open the gate, and the sea takes it away. When do we open it?', [
+      ['When the sea is coming in.', 'No, then the water comes back to us. Think again.'],
+      ['When the sea is going out.', 'Yes! Open it!', true]], () => { set('canGate'); drain = G.t; refresh(); G.song(null); setTimeout(sad, navigator.webdriver ? 100 : 2600); });
+  }
+  function sad() { // the water runs out. It is quiet, with no victory music.
+    if (G.sceneName !== 'humen' || G.busy() || G.talking()) return;
+    if (f('can42')) return say([[D, 'The pits are empty now.']]);
+    G.song(null);
+    say([[LAN, 'Is that our boat, Grandma?'], [AU, 'Yes. That is our boat, and your coat. Nobody will sell it now.'], [D, '(thinking) Mira told me what comes next. A war. I want to warn them.'], [D, '(thinking) But I am one kid with a jar. I cannot stop a war.'],
+      [AU, 'You look sad. What is wrong?'], [D, 'Nothing. Please stay safe, Auntie.']], () => { set('canSad'); war(); });
+  }
+  const steam = (c, x, y, w, n, a) => { for (let i = 0; i < n; i++) { const q = (G.t * .35 + i / n) % 1, px = x + (i * 97 % w) + Math.sin(G.t + i) * 6; c.globalAlpha = a * (1 - q); c.fillStyle = '#fff'; c.beginPath(); c.arc(px, y - q * 90, 10 + q * 22, 0, 7); c.fill(); } c.globalAlpha = 1; };
+  const humenGoal = () => !f('canHo') ? 'Talk to Ho.' : !f('canSalt') ? 'Bring Ho the salt.' : !f('canLime') ? 'Bring Ho the lime.' : !f('canGate') ? 'Open the gate at the right time.' : 'Talk to Auntie Leung.';
+  G.scenes.humen = G.makeSide({
+    id: 'humen', name: 'The opium pits at Humen · June 1839', panels: ['humen-1.png', 'humen-2.png'], panelW: 810, groundY: 500, davisH: 190, startX: 380, minX: 60, maxX: 1560, song: 'realm3',
+    goal: humenGoal, lookAround: 'Three big pits, next to the sea. There are hundreds of workers.', paint(c, i, x0) { c.fillStyle = '#9cc4e0'; c.fillRect(x0, 0, 810, 300); c.fillStyle = '#9a6a42'; c.fillRect(x0, 300, 810, 240); },
+    noUse: () => 'That item does not help here. Your item is still in your satchel.',
+    hotspots: [
+      { id: 'exit', name: 'Back to Canton', x: 0, y: 140, w: 70, h: 380, at: 64, act: () => G.go('canton', 'river'), look: 'Our boat is here.' },
+      { id: 'lin', name: 'Commissioner Lin', x: 138, y: 20, w: 100, h: 200, at: 250, act: () => say([[D, 'That is Commissioner Lin. He is real. He watches the work all day. I know his words from the letter.']]) },
+      { id: 'pit', name: 'Opium pit', x: 380, y: 280, w: 330, h: 140, at: 560, look: 'Three big pits, next to the sea. There are hundreds of workers.',
+        draw(c) { if (f('canLime') && !f('canGate')) steam(c, 400, 400, 320, 16, .55); else if (f('canSalt') && !f('canGate')) steam(c, 430, 400, 260, 5, .25); } },
+      { id: 'gate', name: 'Water gate', x: 1100, y: 240, w: 265, h: 180, at: 1090, look: 'A wooden gate between the pits and the sea.', act: gate,
+        draw(c) {
+          const up = f('canGate') ? drain ? Math.min(1, (G.t - drain) / 2) : 1 : 0, top = 262 - up * 60; // the doors go up, and the water runs out
+          c.save(); c.beginPath(); c.rect(1126, 262, 203, 163); c.clip();
+          for (let i = 0; i < 7; i++) { c.fillStyle = i % 2 ? '#7d5432' : '#8d6039'; c.fillRect(1126 + i * 29, top - up * 90, 28, 163); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(1152 + i * 29, top - up * 90, 3, 163); }
+          c.fillStyle = '#5a3a20'; c.fillRect(1126, top + 24 - up * 90, 203, 12); c.fillRect(1126, top + 120 - up * 90, 203, 12);
+          if (up) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = 1130 + (i * 41 + G.t * 90) % 200, y = 372 + i * 6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 16, y - 5, x + 32, y); c.stroke(); } }
+          c.restore(); } },
+      { id: 'auntie', name: AU, x: 165, y: 270, w: 80, h: 230, at: 270, draw: actor('spr-leung-side.png', 205, 196), act: () => f('canGate') ? sad() : say([[AU, 'That is the opium. All those boxes.']]), look: 'She is holding the rope of the boat.' },
+      { id: 'lan', name: LAN, x: 290, y: 310, w: 66, h: 190, at: 350, draw: c => G.sprite(c, 'spr-lan-side.png', 322, 502, 92, 156, k => G.sidePerson(k, { skin: '#d8a880', hair: '#1c120a', top: '#5f9a90', bottom: '#5f9a90' }, 156, 0, {})), act: lan, look: 'She is about ten. She is looking for something in the boxes.' },
+      { id: 'salt', name: 'Salt', x: 590, y: 415, w: 120, h: 90, at: 580, look: 'A basket of salt.', act: salt, draw(c) { basket(c, 'spr-salt.png', 650, f('canSalt')); } },
+      { id: 'lime', name: 'Lime', x: 990, y: 415, w: 120, h: 90, at: 980, look: 'A basket of white powder. It gets very hot.', act: lime, draw(c) { basket(c, 'spr-lime.png', 1050, f('canLime')); } },
+      { id: 'ho', name: HO, x: 800, y: 270, w: 85, h: 230, at: 770, draw: actor('spr-ho-side.png', 845, 190), act: ho, look: 'A worker. His hands are white from the salt.' }],
+    onEnter() {
+      load();
+      if (f('canGate') && !f('can42')) return f('canSad') ? war() : setTimeout(sad, 400);
+      if (!f('seenHumen')) { set('seenHumen'); say([[D, 'Three big pits, next to the sea. There are hundreds of workers.'], [AU, 'That is the opium. All those boxes.']]); }
+    }
+  });
+  function basket(c, file, x, empty) {
+    c.save(); G.sprite(c, file, x, 506, 116, 50, k => { k.fillStyle = '#b88a4a'; k.fillRect(-50, -40, 100, 40); });
+    if (empty) { c.fillStyle = '#6a4826'; c.beginPath(); c.ellipse(x, 472, 45, 10, 0, 0, 7); c.fill(); }
+    c.restore();
+  }
+
+  /* ---------- cut-scenes: arriving, the war, going home, the last three pictures ---------- */
+  const CS = G.CUTSCENES;
+  CS['arrive-canton'] = { title: 'Arriving: Canton', shots: [
+    { img: 'cs-arrive-canton-1.png', cap: 'The water became a wide river, full of small boats.', pan: 'in' },
+    { img: 'cs-travel.png', cap: () => G.linkLine('canton'), pan: 'still', hold: 6, sound: false },
+    { img: 'cs-travel.png', cap: 'The glass glowed. Then my classroom was gone.', pan: 'in', hold: 2.5, sound: 'travel' },
+    { img: 'fb-mira-1.png', cap: 'River water and wet rope. Canton, 1839. It’s China. There are boats everywhere. Families live on them. And the jar is still in my hands.', pan: 'out', hold: 8, mood: 'fog', sound: 'landed' }] };
+  const WAR = ['The jar went cold. The glass showed me three years, very fast.', 'No answer came from the queen. Most historians think she never saw the letter.',
+    'The opium traders wanted money. Many people in London said a war was wrong. Britain sent warships.', 'One ship was made of iron. It had steam engines, built in England. I know those engines.',
+    'Villagers near Canton fought back in 1841. Thousands stood around the British soldiers in the rain.', 'But China lost the war. Thousands of Chinese people died.', 'Then the jar was warm again. It was the same river. It was 1842.'];
+  let warSeen = false;
+  CS['canton-war'] = { title: 'The war, 1839 to 1842', song: false, shots: ['cs-travel', 'cs-war-letter', 'cs-war-ships', 'puzzle-3', 'cs-war-rain', 'cs-quiet', 'cs-canton-1842'].map((img, i) => (
+    { img: img + '.png', cap: i === 6 ? () => { warSeen = true; return WAR[6]; } : WAR[i], wait: true, pan: 'still', sound: false, mood: i === 5 ? 'dim' : 'glow' })) };
+  function war() {
+    warSeen = false;
+    G.cutscene('canton-war', () => {
+      set('can42'); const told = warSeen; G.go('canton', 'river');
+      if (!told) say([1, 2, 4, 5].map(i => [D, WAR[i]])); // skipped, or cut-scenes are off: the story needs these four
+    });
+  }
+  CS['return-canton'] = { title: 'Back from Canton', shots: [
+    { img: 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. The clock said only three minutes had passed.', hold: 6 },
+    { img: 'cs-terr-base.png', plants: true, pan: 'still', sound: 'landed', cap: 'Six plants were in the glass. A small button was in my hand.', hold: 6 }] };
+  // the first sentence the student wrote, at most 140 letters
+  function firstSentence() {
+    const d = (S.dispatches || {}).canton; if (!d) return '';
+    let t = d.text; Object.values((window.DAVIS_TEXT || {})[G.DISPATCH.canton.open] || { en: G.DISPATCH.canton.open }).forEach(o => { if (typeof o === 'string' && t.startsWith(o)) t = t.slice(o.length); });
+    t = t.replace(/^[\s…]+/, ''); const m = t.match(/^[^.!?؟\n]+[.!?؟]*/); t = (m ? m[0] : t).trim();
+    return t.length > 140 ? t.slice(0, 140).replace(/\s+\S*$/, '') + ' …' : t;
+  }
+  const END = [{ img: 'cs-return.png', cap: 'I wrote:', own: firstSentence, wait: true, pan: 'in' },
+    { img: 'cs-end-1.png', cap: '“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', wait: true, pan: 'still' },
+    { img: 'cs-finale-hoodie.png', cap: 'I paid eight dollars for my hoodie. Who paid the rest?', wait: true, pan: 'in' }];
+  CS['finale-end'] = { title: 'Who pays for an empire?', get shots() { return firstSentence() ? END : END.slice(1); } };
+
+  /* ---------- the classroom: the last light, and the student's answer ---------- */
+  G.finaleWaits = () => f('canDone') && !f('canAnswer');
+  G.finaleGlass = function () {
+    if (!all() || f('canMet')) return false;
+    if (!f('grandmaCalled')) { G.callGrandma(() => G.finaleGlass()); return true; }
+    const light = () => say([['Terrarium', 'All six plants are growing. Now one more light comes on.'], ['Terrarium', 'The light says: Canton, China, 1839.'], [D, 'One more? Okay. I still have a question.'], [D, 'Who pays for an empire?']],
+      () => { G.sfx('door'); S.node = 'canton'; G.go('canton'); });
+    // one joke, but not straight after the Congo, and not if he has already painted his hair
+    if (!f('eliasHat') && !f('eliasHair') && S.lastPlace !== 'congo') { set('eliasHat'); say([['Mr. Elias', 'Davis, look! I painted a hat on my head.'], [D, 'Mr. Elias, the paint is still wet.'], ['Mr. Elias', 'I know. Please do not touch my hat.']], light); } else light();
+    return true;
+  };
+  G.finaleClass = function () {
+    if (!G.finaleWaits()) return false;
+    const write = () => G.writeDispatch('canton');
+    if (f('canClass')) { write(); return true; }
+    say([[MS, 'Davis, you have your pen out.'], [D, 'I have a question. I think I have an answer, too.'], [MS, 'Is it about the water cycle?'], [D, 'No.'], [MS, 'Write it anyway.']], () => { set('canClass'); write(); });
+    return true;
+  };
+  G.DISPATCH.canton = {
+    title: 'Who pays for an empire?', davis: 'I went to seven places. Now I write my answer.', min: 25, save: 'Save my answer', kept: 'Your answer is in your journal.',
+    help: 'Write at least 4 sentences in your own words. Use two places or people you met. Tap a starter to add it.',
+    open: 'I asked one question in every place: Who pays for an empire? My answer is …',
+    starters: ['The people who got rich were …', 'The people who paid were … They lost …', 'In …, I met … I remember …', 'People fought back when they …', 'Today, I still see this when …'],
+    nudge: 'Can you add a place or a person? Then save again.', // the game asks this one time and never says that an opinion is right or wrong
+    names: /manchester|m[aá]nchester|delhi|darjeeling|tea hill|colinas|gold ?coast|costa de oro|cape coast|kumasi|asante|congo|boma|berl[ií]n|germany|alemania|canton|cant[oó]n|china|humen|india|africa|[aá]frica|england|inglaterra|britain|breta[nñ]a|zimbabwe|annie|martha|will\b|sushila|arjun|mira\b|raman|ama\b|kofi|yaa|nsimba|lukeni|lindner|emil|paul|leung|wing\b|lan\b|reed|pun\b|lin\b|leopold|grandma|abuela|منچستر|دهلی|دارجیلینگ|تپه|ساحل طلا|کیپ|کوماسی|آسانته|کانگو|بوما|برلین|آلمان|کانتون|چین|هند|افریقا|انگلستان|بریتانیا|انی|مارتا|سوشیلا|میرا|رامن|آما|کوفی|نسیمبا|لوکنی|لیندنر|امیل|لیونگ|وینگ|لان|رید|لین|لئوپولد|زیمبابوه/i,
+    after() {
+      if (f('canAnswer')) return; set('canAnswer');
+      const finish = () => { G.journeyPanel(); refresh(); };
+      setTimeout(() => say([[MS, 'Can I read it?'], [D, 'Yes. This time I want people to read it.']], () => {
+        if (G.csEnabled()) G.cutscene('finale-end', finish); else say([[D, 'I paid eight dollars for my hoodie. Who paid the rest?']], finish);
+      }), 500);
+    }
+  };
+
+  /* ---------- the yellow mark, hints, the teacher's menu ---------- */
+  const guide = G.guideTarget;
+  G.guideTarget = function () {
+    if (G.sceneName === 'canton') { const s = step(); if (s === 'home') return { x: 20, y: 900, label: 'World map' }; const n = G.scenes.canton.def.npcs.find(n => n.id === s); return { x: n.px, y: n.py, label: n.name }; }
+    if (G.sceneName === 'humen') { const id = !f('canHo') ? 'ho' : !f('canSalt') ? 'salt' : !f('canLime') ? 'lime' : !f('canGate') ? 'gate' : 'auntie', h = HU().find(h => h.id === id); return { x: h.x + h.w / 2, y: h.y + h.h / 2, label: h.name }; }
+    return guide.apply(this, arguments);
+  };
+  const HINT = { auntie: 'Auntie Leung stands on the stone steps by the river. She wears a straw hat.', reed: 'Mr. Reed is outside the big trading house with the red lanterns. He wears a black hat.', pun: 'Mr. Pun stands in front of the red gate, on the left.', home: 'Walk to the left end of the street.' };
+  const hint = G.hint;
+  G.hint = function () {
+    if (G.sceneName !== 'canton' && G.sceneName !== 'humen') return hint.apply(this, arguments);
+    G.sfx('talk'); say([[D, G.sceneName === 'canton' ? HINT[step()] : humenGoal()]]);
+  };
+  const FLAGS39 = ['canMet', 'canEx', 'canReed', 'canLetter', 'canPun', 'canPaid', 'canRowed', 'seenCanton'], HUMEN = ['seenHumen', 'canHo', 'canSalt', 'canLime', 'canGate', 'canSad'], FLAGS42 = ['can42', 'canAuntie42', 'canTreaty', 'canPaper', 'canReed42', 'canPikeLast', 'canBook', 'canQ', 'canRow', 'canDone', 'canClass', 'canAnswer'];
+  function jump(part) { // for the teacher: start the finale at one of its four parts
+    [...FLAGS39, ...HUMEN, ...FLAGS42].forEach(k => delete S.f[k]); S.canTry = {}; boil = drain = 0;
+    if (part > 1) FLAGS39.forEach(k => { S.f[k] = 1; }), S.f.canEx = 3;
+    if (part > 2) HUMEN.forEach(k => { S.f[k] = 1; }), S.f.can42 = 1;
+    if (part > 3) FLAGS42.slice(0, 10).forEach(k => { S.f[k] = 1; }), S.f.canEx = 6, S.f.canQ = 3;
+    G.save(); G.closePanel(); load(); if (part === 2) G.go('humen', 'fresh'); else if (part === 4) { if (!G.has('button')) G.give('button', true); G.go('hub', 'terr'); } else G.go('canton', part === 1 ? 'start' : 'river');
+  }
+  G.cantonJump = jump;
+  const menu = G.menu;
+  G.menu = function () {
+    const panel = G.panel;
+    G.panel = (html, btns) => { G.panel = panel; btns.splice(Math.max(0, btns.length - 1), 0, ...['Canton 1839', 'Humen', 'Canton 1842', 'Final answer'].map((text, i) => ({ text, alt: true, fn: () => jump(i + 1) }))); panel(html, btns); };
+    try { menu.apply(this, arguments); } finally { G.panel = panel; }
+  };
+})();
+
+;
 /* ===== content/fun-locales.js ===== */
 /* Spanish and Dari for the fun layer (engine/fun.js, content/manchester-fun.js) and the reworded Manchester goals.
    Machine-drafted by Claude on 2026-12-19: needs a native-speaker check before classroom use, like the rest of the ES/Dari text.
@@ -10457,7 +11790,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['Story finished', 'Historia terminada', 'داستان تمام شد'],
     ['4 or more quiz answers right on the first try', '4 o más respuestas correctas al primer intento', '۴ جواب درست یا بیشتر در بار اول'],
     ['Every hidden artifact found', 'Todos los objetos escondidos encontrados', 'همهٔ اشیای پنهان پیدا شد'],
-    ['❤️ Heart container! Davis has one more heart.', '❤️ ¡Contenedor de corazón! Davis tiene un corazón más.', '❤️ ظرف قلب! دیویس یک قلب بیشتر دارد.'],
+    ['❤️ Heart container! Davis has one more heart.', '❤️ ¡Un corazón más para Davis!', '❤️ ظرف قلب! دیویس یک قلب بیشتر دارد.'],
     ['Play settings', 'Ajustes de juego', 'تنظیمات بازی'],
     ['Story mode: unlimited hearts', 'Modo historia: corazones ilimitados', 'حالت داستان: قلب‌های بی‌پایان'],
     ['Always show the yellow guide arrow', 'Mostrar siempre la flecha amarilla de guía', 'تیر زرد راهنما همیشه نشان داده شود'],
@@ -10487,7 +11820,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['The wharf is clear. Someone will be pleased.', 'El muelle está despejado. Alguien se alegrará.', 'بارانداز پاک شد. کسی خوشحال خواهد شد.'],
     ['Now you have business at the mill.', 'Ahora tienes un asunto en la fábrica.', 'حالا در کارخانه کاری داری.'],
     ['The whole mill is shaking. Find out why.', 'Toda la fábrica está temblando. Averigua por qué.', 'تمام کارخانه می‌لرزد. بفهم چرا.'],
-    ['The spinning mules have stopped. Help get the power flowing again.', 'Las hiladoras se han parado. Ayuda a que la energía vuelva a llegar.', 'ماشین‌های ریسندگی ایستاده‌اند. کمک کن نیرو دوباره جریان پیدا کند.'],
+    ['The big spinning machines have stopped. Help get the power flowing again.', 'Las hiladoras se han parado. Ayuda a que la energía vuelva a llegar.', 'ماشین‌های ریسندگی ایستاده‌اند. کمک کن نیرو دوباره جریان پیدا کند.'],
     ['Annie still hasn’t had her dinner.', 'Annie todavía no ha comido.', 'انی هنوز غذایش را نخورده است.'],
     ['Martha is waiting for news of Annie.', 'Martha espera noticias de Annie.', 'مارتا منتظر خبری از انی است.'],
     ['The engine runs, but the power isn’t reaching the machines.', 'La máquina funciona, pero la energía no llega a las máquinas.', 'ماشین بخار کار می‌کند، اما نیرو به ماشین‌ها نمی‌رسد.'],
@@ -10495,8 +11828,8 @@ Object.assign(window.DAVIS_TEXT, {
     ['Tap the line shaft (or talk to Mr. Hughes), then put the steps in order: from the coal to the spinning mules.', 'Toca el eje (o habla con el señor Hughes) y pon los pasos en orden: del carbón a las hiladoras.', 'روی میلهٔ انتقال لمس کن (یا با آقای هیوز گپ بزن)، بعد مرحله‌ها را به ترتیب بگذار: از زغال تا ماشین‌های ریسندگی.'],
     ['Every belt is spinning. Clack-clack-clack.', 'Todas las correas giran. Clac-clac-clac.', 'همهٔ تسمه‌ها می‌چرخند. تق‌تق‌تق.'],
     ['The shaft shudders with the engine. Something has to be fixed first.', 'El eje tiembla con la máquina. Primero hay que arreglar algo.', 'میله با ماشین بخار می‌لرزد. اول باید چیزی درست شود.'],
-    ['The mules have stopped dead and the overseer’s shouting. The belt’s off the shaft! Mr. Hughes can fix it.', 'Las hiladoras se han parado del todo y el capataz está gritando. ¡La correa se salió del eje! El señor Hughes puede arreglarla.', 'ماشین‌های ریسندگی کاملاً ایستاده‌اند و سرکارگر داد می‌زند. تسمه از میله افتاده! آقای هیوز می‌تواند درستش کند.'],
-    ['The mules have stopped! The belt’s off the shaft.', '¡Las hiladoras se pararon! La correa se salió del eje.', 'ماشین‌های ریسندگی ایستادند! تسمه از میله افتاده.'],
+    ['The big machines have stopped, and the overseer is shouting. The belt’s off the shaft! Mr. Hughes can fix it.', 'Las hiladoras se han parado del todo y el capataz está gritando. ¡La correa se salió del eje! El señor Hughes puede arreglarla.', 'ماشین‌های ریسندگی کاملاً ایستاده‌اند و سرکارگر داد می‌زند. تسمه از میله افتاده! آقای هیوز می‌تواند درستش کند.'],
+    ['The big machines have stopped! The belt’s off the shaft.', '¡Las hiladoras se pararon! La correa se salió del eje.', 'ماشین‌های ریسندگی ایستادند! تسمه از میله افتاده.'],
     ['But she shook so hard the main belt jumped off the line shaft. The spinning room upstairs has stopped dead.', 'Pero tembló tanto que la correa principal se salió del eje. La sala de hilado de arriba se ha parado del todo.', 'اما آن‌قدر لرزید که تسمهٔ اصلی از میلهٔ انتقال افتاد. اتاق ریسندگی طبقهٔ بالا کاملاً ایستاده است.'],
     ['I’ll climb up and fix it. First, show me you understand the mill. Tell me how the power gets from the coal to Annie’s machine. Tap the line shaft when you’re ready.', 'Yo subiré a arreglarla. Primero, demuéstrame que entiendes la fábrica. Dime cómo llega la energía del carbón a la máquina de Annie. Toca el eje cuando estés listo.', 'من بالا می‌روم و درستش می‌کنم. اول نشانم بده که کارخانه را می‌فهمی. بگو نیرو چطور از زغال به ماشین انی می‌رسد. هر وقت آماده بودی روی میلهٔ انتقال لمس کن.'],
 
@@ -11068,6 +12401,114 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
+/* ===== content/tokyo-locales.js ===== */
+/* Spanish and Dari for the Tokyo mini-game (content/tokyo.js). Written by Claude, 2026-12-27. */
+(function () {
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  [
+    ['Yokohama, Japan · 1872', 'Yokohama, Japón · 1872', 'یوکوهاما، جاپان · ۱۸۷۲'], ['Tokyo, Japan · 1872', 'Tokio, Japón · 1872', 'توکیو، جاپان · ۱۸۷۲'],
+    ['Takasaki, Japan · 1885', 'Takasaki, Japón · 1885', 'تاکاساکی، جاپان · ۱۸۸۵'], ['Yokohama, Japan · 1885', 'Yokohama, Japón · 1885', 'یوکوهاما، جاپان · ۱۸۸۵'],
+    ['Tokyo, Japan · 1894', 'Tokio, Japón · 1894', 'توکیو، جاپان · ۱۸۹۴'], ['Hiroshima, Japan · 1894', 'Hiroshima, Japón · 1894', 'هیروشیما، جاپان · ۱۸۹۴'],
+    ['Tokyo, Japan · 1853', 'Tokio, Japón · 1853', 'توکیو، جاپان · ۱۸۵۳'], ['Tokyo, Japan · 1895', 'Tokio, Japón · 1895', 'توکیو، جاپان · ۱۸۹۵'], ['Tokyo, Japan', 'Tokio, Japón', 'توکیو، جاپان'],
+    ['Hana', 'Hana', 'هانا'], ['Mr. Sato', 'Señor Sato', 'آقای ساتو'], ['Kenji', 'Kenji', 'کنجی'],
+    ['The railway in Japan', 'El ferrocarril en Japón', 'راه آهن در جاپان'],
+    ['Turn the track so the train can go.', 'Gira las vías para que el tren pueda pasar.', 'خط آهن را بچرخان تا قطار بتواند برود.'],
+    ['Tap the yellow pieces to turn them. Make one long track.', 'Toca las piezas amarillas para girarlas. Haz una vía larga.', 'توته‌های زرد را لمس کن تا بچرخند. یک خط دراز بساز.'],
+    ['Tap the yellow pieces to turn them. Make one long track.', 'Toca las piezas amarillas para girarlas. Haz una vía larga.', 'روی توته‌های زرد لمس کن تا بچرخند. یک خط دراز بساز.'],
+    ['Touch the blue circle to change the way. The long way has boxes of silk.', 'Toca el círculo azul para cambiar el camino. El camino largo tiene cajas de seda.', 'دایرهٔ آبی را لمس کن تا راه عوض شود. راه دراز صندوق‌های ابریشم دارد.'],
+    ['It is night. Look for big rocks on the track!', 'Es de noche. ¡Busca rocas grandes en la vía!', 'شب است. ببین که روی خط سنگ کلان نباشد!'],
+    ['A cow is on the track! Touch the cow.', '¡Hay una vaca en la vía! Toca la vaca.', 'یک گاو روی خط است! گاو را لمس کن.'],
+    ['A rock is on the track! Hit it three times.', '¡Hay una roca en la vía! Golpéala tres veces.', 'یک سنگ روی خط است! سه بار آن را بزن.'],
+    ['The train is waiting. Turn this piece.', 'El tren está esperando. Gira esta pieza.', 'قطار منتظر است. این توته را بچرخان.'],
+    ['The track is ready. Full speed!', 'La vía está lista. ¡A toda velocidad!', 'خط آماده است. با تمام سرعت!'],
+    ['Moo! The cow is leaving.', '¡Muu! La vaca se va.', 'ماع! گاو می‌رود.'],
+    ['This track is closed.', 'Esta vía está cerrada.', 'این خط بسته است.'],
+    ['I smell the sea. Where am I?', 'Huelo el mar. ¿Dónde estoy?', 'بوی بحر می‌آید. من کجا هستم؟'],
+    ['This is Yokohama, in Japan. I am Hana. I am ten years old.', 'Esto es Yokohama, en Japón. Soy Hana. Tengo diez años.', 'این‌جا یوکوهاما است، در جاپان. من هانا هستم. ده ساله هستم.'],
+    ['This is my father. He was a samurai, a soldier with a sword.', 'Este es mi padre. Él era un samurái, un soldado con espada.', 'این پدرم است. او سامورایی بود، یک سرباز با شمشیر.'],
+    ['A samurai! Where is your sword?', '¡Un samurái! ¿Dónde está su espada?', 'یک سامورایی! شمشیرت کجاست؟'],
+    ['I sold it. I bought this hat.', 'La vendí. Compré este sombrero.', 'آن را فروختم. این کلاه را خریدم.'],
+    ['It is a very good hat.', 'Es un sombrero muy bueno.', 'کلاه بسیار خوبی است.'],
+    ['Thank you. Now I build the new train line to Tokyo. But the track is not ready!', 'Gracias. Ahora construyo la nueva línea de tren a Tokio. ¡Pero la vía no está lista!', 'تشکر. حالا خط نو قطار به توکیو را می‌سازم. ولی خط آماده نیست!'],
+    ['Help us, Davis! Turn the pieces of track. Then the train can go.', '¡Ayúdanos, Davis! Gira las piezas de la vía. Así el tren puede pasar.', 'کمک ما کن، دیویس! توته‌های خط را بچرخان. بعد قطار می‌تواند برود.'],
+    ['We are in Tokyo! This trip takes almost a day on foot. The train takes one hour.', '¡Estamos en Tokio! Este viaje a pie dura casi un día. El tren tarda una hora.', 'ما در توکیو هستیم! این راه پیاده تقریباً یک روز است. قطار یک ساعت می‌گیرد.'],
+    ['Why is Japan building trains so fast?', '¿Por qué Japón construye trenes tan rápido?', 'چرا جاپان این‌قدر زود قطار می‌سازد؟'],
+    ['When I was a boy, Japan was closed. Only a few foreign ships could come.', 'Cuando yo era niño, Japón estaba cerrado. Solo podían venir pocos barcos extranjeros.', 'وقتی من پسر خوردی بودم، جاپان بسته بود. فقط چند کشتی خارجی می‌توانست بیاید.'],
+    ['In 1853, American warships came with big guns. They said: open your country!', 'En 1853 vinieron barcos de guerra de Estados Unidos con cañones grandes. Dijeron: ¡abran su país!', 'در سال ۱۸۵۳ کشتی‌های جنگی امریکا با توپ‌های کلان آمدند. گفتند: کشورتان را باز کنید!'],
+    ['We saw the British beat China in a war. We were afraid. We did not want that here.', 'Vimos a los británicos ganarle una guerra a China. Teníamos miedo. No queríamos eso aquí.', 'دیدیم که بریتانیایی‌ها چین را در جنگ شکست دادند. ترسیدیم. ما آن را این‌جا نمی‌خواستیم.'],
+    ['So in 1868, Japan got a new government. It wanted to <b>modernize</b>.', 'Por eso, en 1868, Japón tuvo un gobierno nuevo. Quería <b>modernizarse</b>.', 'پس در سال ۱۸۶۸ جاپان یک حکومت نو پیدا کرد. می‌خواست <b>مدرن شود</b>.'],
+    ['Modernize means: change to new ways and new machines. Trains, factories, schools and a strong army!', 'Modernizar significa: cambiar a formas nuevas y máquinas nuevas. ¡Trenes, fábricas, escuelas y un ejército fuerte!', 'مدرن شدن یعنی: رفتن به راه‌های نو و ماشین‌های نو. قطار، فابریکه، مکتب و یک اردوی قوی!'],
+    ['Why did Japan want to modernize?', '¿Por qué quería Japón modernizarse?', 'چرا جاپان می‌خواست مدرن شود؟'],
+    ['To be strong and stay free', 'Para ser fuerte y seguir libre', 'تا قوی باشد و آزاد بماند'], ['To make its old ships look nice', 'Para que sus barcos viejos se vieran bonitos', 'تا کشتی‌های کهنه‌اش زیبا شوند'],
+    ['Yes. Japan did not want a strong country to control it.', 'Sí. Japón no quería que un país fuerte lo controlara.', 'بلی. جاپان نمی‌خواست یک کشور قوی آن را کنترول کند.'],
+    ['No. Think about the American warships. We were afraid.', 'No. Piensa en los barcos de guerra de Estados Unidos. Teníamos miedo.', 'نه. به کشتی‌های جنگی امریکا فکر کن. ما ترسیده بودیم.'],
+    ['Think about the American warships. We were afraid.', 'Piensa en los barcos de guerra de Estados Unidos. Teníamos miedo.', 'به کشتی‌های جنگی امریکا فکر کن. ما ترسیده بودیم.'],
+    ['That was a long tunnel. Wait. Hana? You are tall!', 'Qué túnel tan largo. Espera. ¿Hana? ¡Eres alta!', 'چه تونل درازی. صبر کن. هانا؟ تو قدبلند شدی!'],
+    ['Davis! It is 1885. I am 23 years old now. You look the same!', '¡Davis! Es 1885. Ahora tengo 23 años. ¡Tú estás igual!', 'دیویس! سال ۱۸۸۵ است. من حالا ۲۳ ساله هستم. تو هیچ فرق نکردی!'],
+    ['I drink a lot of water.', 'Bebo mucha agua.', 'من آب زیاد می‌نوشم.'],
+    ['I work in a <b>silk</b> factory. Silk is a soft, shiny cloth. A small worm makes the thread.', 'Trabajo en una fábrica de <b>seda</b>. La seda es una tela suave y brillante. Un gusano pequeño hace el hilo.', 'من در فابریکهٔ <b>ابریشم</b> کار می‌کنم. ابریشم یک تکهٔ نرم و جلادار است. یک کرم خورد تار آن را می‌سازد.'],
+    ['A worm made your ribbon?', '¿Un gusano hizo tu cinta?', 'فیتهٔ تو را یک کرم ساخته؟'], ['Yes. Many worms.', 'Sí. Muchos gusanos.', 'بلی. کرم‌های زیاد.'],
+    ['This train takes our silk to the ships in Yokohama. Is the track ready?', 'Este tren lleva nuestra seda a los barcos de Yokohama. ¿Está lista la vía?', 'این قطار ابریشم ما را به کشتی‌های یوکوهاما می‌برد. خط آماده است؟'],
+    ['Yes! But my cow is on it.', '¡Sí! Pero mi vaca está en la vía.', 'بلی! ولی گاو من روی آن است.'],
+    ['We are in Yokohama. Big ships take our silk to America and Europe.', 'Estamos en Yokohama. Barcos grandes llevan nuestra seda a América y Europa.', 'ما در یوکوهاما هستیم. کشتی‌های کلان ابریشم ما را به امریکا و اروپا می‌برند.'],
+    ['Is it hard to work in the silk factory?', '¿Es duro trabajar en la fábrica de seda?', 'کار در فابریکهٔ ابریشم سخت است؟'],
+    ['Yes. Most of the workers are girls. We work twelve hours or more every day. The pay is low.', 'Sí. La mayoría de las trabajadoras son niñas y chicas. Trabajamos doce horas o más cada día. Nos pagan poco.', 'بلی. بیشتر کارگران دختر هستند. ما هر روز دوازده ساعت یا بیشتر کار می‌کنیم. مزد کم است.'],
+    ['Japan sells the silk. Then it has money to buy machines, trains and ships.', 'Japón vende la seda. Así tiene dinero para comprar máquinas, trenes y barcos.', 'جاپان ابریشم را می‌فروشد. بعد پول دارد که ماشین، قطار و کشتی بخرد.'],
+    ['The farmers pay too. Their taxes are very high.', 'Los campesinos también pagan. Sus impuestos son muy altos.', 'دهقان‌ها هم پول می‌دهند. مالیهٔ آن‌ها بسیار زیاد است.'],
+    ['Japan gets rich. But my hands hurt every night.', 'Japón se hace rico. Pero a mí me duelen las manos cada noche.', 'جاپان ثروتمند می‌شود. ولی دست‌های من هر شب درد می‌کند.'],
+    ['How did Japan get money to buy machines?', '¿Cómo consiguió Japón dinero para comprar máquinas?', 'جاپان پول خریدن ماشین را از کجا پیدا کرد؟'],
+    ['It sold silk', 'Vendió seda', 'ابریشم فروخت'], ['America gave it a big present', 'Estados Unidos le dio un gran regalo', 'امریکا به آن یک تحفهٔ کلان داد'],
+    ['Yes. Girls like Hana made the silk, and Japan sold it.', 'Sí. Chicas como Hana hicieron la seda, y Japón la vendió.', 'بلی. دخترانی مثل هانا ابریشم ساختند و جاپان آن را فروخت.'],
+    ['No. Nobody gave us money. Think about my work.', 'No. Nadie nos dio dinero. Piensa en mi trabajo.', 'نه. هیچ کس به ما پول نداد. به کار من فکر کن.'], ['Nobody gave us money. Think about my work.', 'Nadie nos dio dinero. Piensa en mi trabajo.', 'هیچ کس به ما پول نداد. به کار من فکر کن.'],
+    ['Hello, Davis. It is 1894. This is my little brother, Kenji.', 'Hola, Davis. Es 1894. Este es mi hermano menor, Kenji.', 'سلام، دیویس. سال ۱۸۹۴ است. این برادر خوردم کنجی است.'],
+    ['I am a soldier now. This train takes us to the ships.', 'Ahora soy soldado. Este tren nos lleva a los barcos.', 'من حالا سرباز هستم. این قطار ما را به کشتی‌ها می‌برد.'],
+    ['A soldier? Is there a war?', '¿Soldado? ¿Hay una guerra?', 'سرباز؟ جنگ است؟'],
+    ['Yes. Japan is fighting China. Do not worry, Hana. I will come home.', 'Sí. Japón está en guerra con China. No te preocupes, Hana. Voy a volver a casa.', 'بلی. جاپان با چین می‌جنگد. تشویش نکن، هانا. من به خانه برمی‌گردم.'],
+    ['I do not want to take him to a war.', 'No quiero llevarlo a una guerra.', 'من نمی‌خواهم او را به جنگ ببرم.'],
+    ['I do not want it either. But nobody asked me.', 'Yo tampoco lo quiero. Pero nadie me preguntó.', 'من هم نمی‌خواهم. ولی هیچ کس از من نپرسید.'],
+    ['It is dark. Rocks fall on the track at night. Please be careful with my son.', 'Está oscuro. De noche caen rocas en la vía. Por favor, ten cuidado con mi hijo.', 'تاریک است. شب سنگ روی خط می‌افتد. لطفاً متوجه پسرم باش.'],
+    ['This is Hiroshima. I see the ships. Goodbye, Father. Goodbye, Hana.', 'Esto es Hiroshima. Veo los barcos. Adiós, padre. Adiós, Hana.', 'این‌جا هیروشیما است. کشتی‌ها را می‌بینم. خداحافظ، پدر. خداحافظ، هانا.'],
+    ['Why are Japan and China fighting?', '¿Por qué pelean Japón y China?', 'چرا جاپان و چین می‌جنگند؟'],
+    ['Both countries want to control <b>Korea</b>.', 'Los dos países quieren controlar <b>Corea</b>.', 'هر دو کشور می‌خواهند <b>کوریا</b> را کنترول کنند.'],
+    ['In 1876, Japan sent warships to Korea. We said: open your country!', 'En 1876, Japón mandó barcos de guerra a Corea. Dijimos: ¡abran su país!', 'در سال ۱۸۷۶ جاپان کشتی‌های جنگی به کوریا فرستاد. ما گفتیم: کشورتان را باز کنید!'],
+    ['Wait. The Americans did that to you!', 'Espera. ¡Los estadounidenses les hicieron eso a ustedes!', 'صبر کن. امریکایی‌ها همین کار را با شما کردند!'],
+    ['Yes. It is the same thing. I was afraid of those ships. Now the ships are ours.', 'Sí. Es lo mismo. Yo tenía miedo de esos barcos. Ahora los barcos son nuestros.', 'بلی. همان کار است. من از آن کشتی‌ها می‌ترسیدم. حالا کشتی‌ها از ما هستند.'],
+    ['What did Japan do when it was strong?', '¿Qué hizo Japón cuando fue fuerte?', 'وقتی جاپان قوی شد، چه کرد؟'],
+    ['It used warships against Korea', 'Usó barcos de guerra contra Corea', 'کشتی‌های جنگی را در برابر کوریا به کار برد'], ['It gave all of its new warships to Korea', 'Le regaló a Corea todos sus barcos de guerra nuevos', 'همهٔ کشتی‌های جنگی نو خود را به کوریا بخشید'],
+    ['Yes. Japan did not want to be controlled. Then it controlled others.', 'Sí. Japón no quería ser controlado. Después controló a otros.', 'بلی. جاپان نمی‌خواست کنترول شود. بعد خودش دیگران را کنترول کرد.'],
+    ['No. Think about 1876. Our warships went to Korea.', 'No. Piensa en 1876. Nuestros barcos de guerra fueron a Corea.', 'نه. به سال ۱۸۷۶ فکر کن. کشتی‌های جنگی ما به کوریا رفتند.'], ['Think about 1876. Our warships went to Korea.', 'Piensa en 1876. Nuestros barcos de guerra fueron a Corea.', 'به سال ۱۸۷۶ فکر کن. کشتی‌های جنگی ما به کوریا رفتند.'],
+    ['This is Tokyo in 1853. People called it Edo.', 'Esto es Tokio en 1853. La gente la llamaba Edo.', 'این توکیو در سال ۱۸۵۳ است. مردم آن را ادو می‌گفتند.'],
+    ['This is Tokyo in 1895. The city changed in only 42 years. Mr. Sato saw all of it.', 'Esto es Tokio en 1895. La ciudad cambió en solo 42 años. El señor Sato lo vio todo.', 'این توکیو در سال ۱۸۹۵ است. شهر تنها در ۴۲ سال تغییر کرد. آقای ساتو همه را دید.'],
+    ['It is 1895, Davis. Japan won the war. China had to give us Taiwan.', 'Es 1895, Davis. Japón ganó la guerra. China tuvo que darnos Taiwán.', 'سال ۱۸۹۵ است، دیویس. جاپان جنگ را برد. چین مجبور شد تایوان را به ما بدهد.'],
+    ['Nobody asked the people of Taiwan.', 'Nadie le preguntó a la gente de Taiwán.', 'هیچ کس از مردم تایوان نپرسید.'],
+    ['And Kenji? Did he come home?', '¿Y Kenji? ¿Volvió a casa?', 'و کنجی؟ او به خانه برگشت؟'],
+    ['Yes. He is home. But he is very quiet now.', 'Sí. Está en casa. Pero ahora está muy callado.', 'بلی. او در خانه است. ولی حالا بسیار خاموش است.'],
+    ['When I was young, we were afraid of strong countries. Now other countries are afraid of us.', 'Cuando yo era joven, teníamos miedo de los países fuertes. Ahora otros países tienen miedo de nosotros.', 'وقتی جوان بودم، ما از کشورهای قوی می‌ترسیدیم. حالا کشورهای دیگر از ما می‌ترسند.'],
+    ['Is that better?', '¿Eso es mejor?', 'این بهتر است؟'],
+    ['I think about that every day. Here, Davis. Take my hat.', 'Pienso en eso todos los días. Toma, Davis. Llévate mi sombrero.', 'هر روز به این فکر می‌کنم. بگیر، دیویس. کلاه من را بگیر.'],
+    ['Your hat? But you love that hat!', '¿Su sombrero? ¡Pero le encanta ese sombrero!', 'کلاهت؟ ولی تو آن کلاه را بسیار دوست داری!'],
+    ['It is fine. I have six hats.', 'No importa. Tengo seis sombreros.', 'پروا ندارد. من شش کلاه دارم.'],
+    ['You helped us again, Davis. Thank you!', 'Nos ayudaste otra vez, Davis. ¡Gracias!', 'تو باز کمک ما کردی، دیویس. تشکر!'],
+    ['Welcome back, Davis! The train waited for you.', '¡Bienvenido otra vez, Davis! El tren te esperó.', 'خوش آمدی، دیویس! قطار منتظر تو بود.'],
+    ['Go on from the last trip', 'Seguir desde el último viaje', 'از آخرین سفر ادامه بده'], ['Start again from 1872', 'Empezar otra vez desde 1872', 'از سال ۱۸۷۲ دوباره شروع کن'],
+    ['Hello, Davis! Do you want to help with the train again?', '¡Hola, Davis! ¿Quieres ayudar con el tren otra vez?', 'سلام، دیویس! می‌خواهی باز در کار قطار کمک کنی؟'],
+    ['The railway is ready!', '¡El ferrocarril está listo!', 'راه آهن آماده است!'], ['The train waited:', 'El tren esperó:', 'قطار منتظر ماند:'], ['Boxes:', 'Cajas:', 'صندوق‌ها:'], ['Play again', 'Jugar otra vez', 'دوباره بازی کن'],
+    ['New word:</b> modernize. 📄 Your journal has a new page.', 'Palabra nueva:</b> modernizar. 📄 Tu diario tiene una página nueva.', 'واژهٔ نو:</b> مدرن شدن. 📄 دفترچه‌ات یک صفحهٔ نو دارد.'],
+    ['Japan: the country that changed fast', 'Japón: el país que cambió rápido', 'جاپان: کشوری که زود تغییر کرد'],
+    ['In <b>1853</b>, American warships came to Japan. They forced Japan to open its ports.', 'En <b>1853</b> llegaron a Japón barcos de guerra de Estados Unidos. Obligaron a Japón a abrir sus puertos.', 'در سال <b>۱۸۵۳</b> کشتی‌های جنگی امریکا به جاپان آمدند. آن‌ها جاپان را مجبور کردند بندرهایش را باز کند.'],
+    ['In <b>1868</b>, Japan got a new government. It wanted to <b>modernize</b>, so no strong country could control Japan. This time is called the <b>Meiji</b> period.', 'En <b>1868</b>, Japón tuvo un gobierno nuevo. Quería <b>modernizarse</b> para que ningún país fuerte controlara a Japón. Esta época se llama <b>Meiji</b>.', 'در سال <b>۱۸۶۸</b> جاپان یک حکومت نو پیدا کرد. می‌خواست <b>مدرن شود</b> تا هیچ کشور قوی جاپان را کنترول نکند. این زمان را دورهٔ <b>میجی</b> می‌گویند.'],
+    ['Japan sold <b>silk</b> to buy machines. Girls and young women made the silk. They worked long days for low pay. Farmers paid high taxes.', 'Japón vendió <b>seda</b> para comprar máquinas. Niñas y mujeres jóvenes hacían la seda. Trabajaban días largos por poco dinero. Los campesinos pagaban impuestos altos.', 'جاپان <b>ابریشم</b> فروخت تا ماشین بخرد. دختران و زنان جوان ابریشم را می‌ساختند. آن‌ها روزهای دراز با مزد کم کار می‌کردند. دهقان‌ها مالیهٔ زیاد می‌دادند.'],
+    ['Then Japan used its new power on others. In <b>1876</b>, its warships forced Korea to open its ports. In <b>1895</b>, it took Taiwan from China.', 'Después Japón usó su nuevo poder contra otros. En <b>1876</b>, sus barcos de guerra obligaron a Corea a abrir sus puertos. En <b>1895</b> le quitó Taiwán a China.', 'بعد جاپان قدرت نو خود را بالای دیگران به کار برد. در سال <b>۱۸۷۶</b> کشتی‌های جنگی‌اش کوریا را مجبور کردند بندرهایش را باز کند. در سال <b>۱۸۹۵</b> تایوان را از چین گرفت.'],
+    ['Mr. Sato’s hat', 'El sombrero del señor Sato', 'کلاه آقای ساتو'], ['Modernize', 'Modernizar', 'مدرن شدن'],
+    ['To change to new ways and new machines.', 'Cambiar a formas nuevas y máquinas nuevas.', 'رفتن به راه‌های نو و ماشین‌های نو.'],
+    ['A black hat from Japan. Mr. Sato sold his sword to buy it.', 'Un sombrero negro de Japón. El señor Sato vendió su espada para comprarlo.', 'یک کلاه سیاه از جاپان. آقای ساتو شمشیرش را فروخت تا آن را بخرد.'],
+    ['Tap a yellow piece to turn it. Do the piece with the white line first.', 'Toca una pieza amarilla para girarla. Haz primero la pieza con la línea blanca.', 'یک توتهٔ زرد را لمس کن تا بچرخد. اول توته‌ای را درست کن که خط سفید دارد.'],
+    ['Tap a yellow piece to turn it. Do the piece with the white line first. The arrow keys and Space work too.', 'Toca una pieza amarilla para girarla. Haz primero la pieza con la línea blanca. También puedes usar las flechas y Espacio.', 'روی یک توتهٔ زرد لمس کن تا بچرخد. اول توته‌ای را درست کن که خط سفید دارد. کلیدهای جهت و Space هم کار می‌کنند.'],
+    ['Touch the blue circle to change the way. The long way has boxes.', 'Toca el círculo azul para cambiar el camino. El camino largo tiene cajas.', 'دایرهٔ آبی را لمس کن تا راه عوض شود. راه دراز صندوق دارد.']
+  ].forEach(([en, es, fa]) => { window.DAVIS_TEXT[en] = { en, es, fa }; });
+})();
+
+;
 /* ===== content/feel-locales.js ===== */
 /* Spanish and Dari for the closer camera and one-click changes of 2026-12-26. */
 (function () {
@@ -11107,7 +12548,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['The office of the Congo Free State. King Leopold of Belgium says this land is his, but he never came here.', 'La oficina del Estado Libre del Congo. El rey Leopoldo de Bélgica dice que esta tierra es suya, pero nunca vino aquí.', 'دفتر دولت آزاد کانگو. لئوپولد، پادشاه بلژیک، می‌گوید این سرزمین از اوست، اما هیچ وقت این‌جا نیامد.'],
     ['The company keeps rubber and ivory here. Ships take them to Europe.', 'La compañía guarda aquí caucho y marfil. Los barcos los llevan a Europa.', 'شرکت رابر و عاج را این‌جا نگه می‌دارد. کشتی‌ها آن‌ها را به اروپا می‌برند.'],
     ['The wharf. Workers load rubber onto the steamboat here.', 'El muelle. Aquí los trabajadores cargan caucho en el barco de vapor.', 'بندرگاه. کارگرها این‌جا رابر را در کشتی بخار بار می‌کنند.'],
-    ['🏺 The jar shakes when a hidden treasure is near. Tap it for a clue.', '🏺 La vasija tiembla cuando hay un tesoro escondido cerca. Haz clic en ella para ver una pista.', '🏺 وقتی یک گنج پنهان نزدیک باشد، کوزه می‌لرزد. برای راهنمایی روی آن لمس کن.'],
+    ['🏺 The jar shakes when a hidden treasure is near. Tap it or press C for a clue.', '🏺 La vasija tiembla cuando hay un tesoro escondido cerca. Haz clic en ella o pulsa C para ver una pista.', '🏺 وقتی یک گنج پنهان نزدیک باشد، کوزه می‌لرزد. برای راهنمایی روی آن لمس کن.'],
     ['You found every treasure here!', '¡Encontraste todos los tesoros de aquí!', 'همهٔ گنج‌های این‌جا را پیدا کردی!'],
     ['Good timing!', '¡Buen momento!', 'به‌موقع زدی!'],
     ['Good timing! Swing while you see the yellow ring to win 2 coins.', '¡Buen momento! Golpea cuando veas el anillo amarillo para ganar 2 monedas.', 'به‌موقع زدی! وقتی حلقهٔ زرد را می‌بینی بزن تا ۲ سکه ببری.'],
@@ -11128,7 +12569,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['You won every star!', '¡Ganaste todas las estrellas!', 'همهٔ ستاره‌ها را بردی!'],
     ['You can go back to any place and win the missing stars.', 'Puedes volver a cualquier lugar y ganar las estrellas que faltan.', 'می‌توانی به هر جا برگردی و ستاره‌های باقی‌مانده را ببری.'],
     ['🎧 You listened well! +1 🪙', '🎧 ¡Escuchaste bien! +1 🪙', '🎧 خوب گوش دادی! +1 🪙'],
-    ['You listened well: ', 'Escuchaste bien: ', 'خوب گوش دادی: '],
+    ['Story parts where you asked every question: ', 'Partes donde hiciste todas las preguntas: ', 'بخش‌هایی که همهٔ سؤال‌ها را پرسیدی: '],
     ['Which word goes with it?', '¿Qué palabra va con esto?', 'کدام کلمه با این می‌آید؟'],
     ['❔ Not found yet: ', '❔ Aún sin encontrar: ', '❔ هنوز پیدا نشده: '],
     ['Interesting guess. You will hear my story soon.', 'Interesante idea. Pronto oirás mi historia.', 'حدس جالبی است. به‌زودی داستان مرا می‌شنوی.'],
@@ -11146,8 +12587,784 @@ Object.assign(window.DAVIS_TEXT, {
     ['Planter’s bungalow', 'La casa del dueño', 'خانهٔ صاحب مزرعه'],
     ['Workers’ lines', 'Casas de los trabajadores', 'خانه‌های کارگران'],
     ['Forest', 'Bosque', 'جنگل'],
+    ['Catch the thief!', '¡Atrapa al ladrón!', 'دزد را بگیر!'], ['Hurry!', '¡Corre!', 'عجله کن!'],
+    ['That’s right! One coin for the second try.', '¡Correcto! Una moneda por el segundo intento.', 'درست است! یک سکه برای بار دوم.'],
+    ['Go in', 'Entrar', 'داخل شو'],
+    ['⚠️ Watch out! Some animals can hurt you. Tap them, or press Space, to swing your bag.', '⚠️ ¡Cuidado! Algunos animales pueden hacerte daño. Haz clic en ellos, o pulsa Espacio, para golpear con tu bolsa.', '⚠️ مراقب باش! بعضی حیوان‌ها آسیب می‌زنند. روی آن‌ها لمس کن یا Space را بزن تا کیفت را بچرخانی.'],
+    ['Follow the yellow mark on the screen. Tap it and Davis goes there.', 'Sigue la marca amarilla en la pantalla. Haz clic en ella y Davis va allí.', 'نشانِ زرد روی صفحه را دنبال کن. رویش لمس کن و دیویس به آنجا می‌رود.'],
+    ['Tap a word with dots to see what it means.', 'Toca una palabra con puntos para ver qué significa.', 'روی یک کلمهٔ نقطه‌دار لمس کن تا معنایش را ببینی.'],
     ['Place</th>', 'Lugar</th>', 'جا</th>']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
+})();
+
+;
+/* ===== content/story-locales.js ===== */
+/* Spanish and Dari for the story pass of 2026-12-27: "Who pays for an empire?" and the Canton finale. */
+(function () {
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  [
+    ["India is part of the British Empire right now. An older woman is sitting beside a loom. But the loom is not moving.", "La India es parte del Imperio británico ahora mismo. Una mujer mayor está sentada junto a un telar. Pero el telar no se mueve.", "هند حالا بخشی از امپراتوری بریتانیاست. یک زن سالخورده کنار دستگاه بافندگی نشسته است. اما دستگاه کار نمی‌کند."],
+    ["Namaste, young traveler. A man wants to buy my loom. He only wants the wood.", "Namasté, joven viajero. Un hombre quiere comprar mi telar. Solo quiere la madera.", "نمسته، مسافر جوان. مردی می‌خواهد دستگاه بافندگی‌ام را بخرد. او فقط چوبش را می‌خواهد."],
+    ["Why sell it? Is it broken?", "¿Por qué venderlo? ¿Está roto?", "چرا آن را می‌فروشید؟ خراب است؟"],
+    ["No. But the shops are full of cloth from British mills. It is cheaper than mine. I must give the man my answer tonight.", "No. Pero las tiendas están llenas de tela de las fábricas británicas. Es más barata que la mía. Tengo que darle mi respuesta a ese hombre esta noche.", "نه. اما دکان‌ها پر از پارچهٔ کارخانه‌های بریتانیاست. از پارچهٔ من ارزان‌تر است. امشب باید به آن مرد جواب بدهم."],
+    ["First, I want to hold that mill cloth in my hands. Bring me some from the bazaar. Then I will tell you how this happened.", "Primero quiero tener esa tela de fábrica en mis manos. Tráeme un poco del bazar. Después te contaré cómo pasó esto.", "اول می‌خواهم آن پارچهٔ کارخانه را در دست‌هایم بگیرم. کمی از بازار برایم بیاور. بعد برایت می‌گویم که چطور این‌طور شد."],
+    ["Who pays for an empire?", "¿Quién paga por un imperio?", "بهای یک امپراتوری را چه کسی می‌پردازد؟"],
+    ["I pay with my work. My grandmother taught these hands to make fine cloth.", "Yo pago con mi trabajo. Mi abuela les enseñó a estas manos a hacer tela fina.", "من با کارم می‌پردازم. مادرکلانم به این دست‌ها یاد داد که پارچهٔ نفیس ببافند."],
+    ["Now few people buy it. The mills in Britain get the money.", "Ahora pocas personas la compran. Las fábricas de Gran Bretaña reciben el dinero.", "حالا کم کسی آن را می‌خرد. پولش را کارخانه‌های بریتانیا می‌گیرند."],
+    ["<b>Who paid?</b> Indian weavers paid with their work. Mills and merchants in Britain got richer.", "<b>¿Quién pagó?</b> Los tejedores indios pagaron con su trabajo. Las fábricas y los comerciantes de Gran Bretaña se hicieron más ricos.", "<b>چه کسی بها را پرداخت؟</b> بافندگان هندی با کارشان پرداختند. کارخانه‌ها و تاجران بریتانیا ثروتمندتر شدند."],
+    ["Coal smoke, rain, and a noise like a thousand sewing machines. So this is the Industrial Revolution.", "Humo de carbón, lluvia y un ruido como mil máquinas de coser. Así que esta es la Revolución Industrial.", "دود زغال، باران و صدایی مثل هزار ماشین خیاطی. پس انقلاب صنعتی همین است."],
+    ["A woman is sitting by the little brick houses. She looks at the mill again and again. Something is wrong.", "Una mujer está sentada junto a las casitas de ladrillo. Mira la fábrica una y otra vez. Algo va mal.", "زنی کنار خانه‌های کوچک خشتی نشسته است. بار بار به کارخانه نگاه می‌کند. مشکلی هست."],
+    ["No, lad. My granddaughter Annie forgot her dinner. She’s twelve. She went to the mill at six, and she works till seven tonight.", "No, muchacho. Mi nieta Annie olvidó su comida. Tiene doce años. Entró a la fábrica a las seis y trabaja hasta las siete de la noche.", "نه، بچه‌جان. نواسه‌ام انی غذایش را فراموش کرده. دوازده ساله است. ساعت شش صبح به کارخانه رفت و تا هفت شام کار می‌کند."],
+    ["They won’t let me through the gate. I’m too old for the mill now. They might let you in if you have business there. Will you take her this pail?", "No me dejan pasar por la entrada. Ya soy muy vieja para la fábrica. A ti quizá te dejen entrar si tienes algo que hacer allí. ¿Le llevas esta comida?", "مرا از دروازه نمی‌گذارند. من دیگر برای کارخانه پیر هستم. شاید تو را بگذارند، اگر آن‌جا کاری داشته باشی. این سطل غذا را برایش می‌بری؟"],
+    ["Children pay, lad. A machine took the end of this finger. I was ten.", "Los niños pagan, muchacho. Una máquina me quitó la punta de este dedo. Yo tenía diez años.", "کودکان می‌پردازند، بچه‌جان. یک ماشین سر این انگشتم را برید. ده ساله بودم."],
+    ["And enslaved people in America pick our cotton. Nobody pays them. The mill owner gets rich.", "Y en América, personas esclavizadas recogen nuestro algodón. Nadie les paga. El dueño de la fábrica se hace rico.", "و در امریکا مردم برده‌شده پنبهٔ ما را می‌چینند. هیچ‌کس به آن‌ها پول نمی‌دهد. صاحب کارخانه ثروتمند می‌شود."],
+    ["<b>Who paid?</b> Mill children paid with their health. Enslaved people in America picked the cotton for no pay.", "<b>¿Quién pagó?</b> Los niños de la fábrica pagaron con su salud. En América, personas esclavizadas recogían el algodón sin recibir pago.", "<b>چه کسی بها را پرداخت؟</b> کودکان کارخانه با صحت‌شان پرداختند. در امریکا مردم برده‌شده پنبه را بدون مزد می‌چیدند."],
+    ["Sushila’s ticket brought me here. Cold air, clouds below me, and green rows all the way down the mountain.", "El boleto de Sushila me trajo aquí. Aire frío, nubes debajo de mí y filas verdes por toda la montaña.", "تکت سوشیلا مرا این‌جا آورد. هوای سرد، ابرها زیر پایم، و قطارهای سبز تا پایین کوه."],
+    ["Somebody is calling from up the hill. She sounds worried.", "Alguien llama desde lo alto de la colina. Parece preocupada.", "کسی از بالای تپه صدا می‌زند. نگران به نظر می‌رسد."],
+    ["The leaves were in time! Thank you, Davis. I will get my pay. Do you know how far this tea will go?", "¡Las hojas llegaron a tiempo! Gracias, Davis. Me van a pagar. ¿Sabes hasta dónde irá este té?", "برگ‌ها به وقت رسید! تشکر، دیویس. مزدم را می‌گیرم. می‌دانی این چای تا کجا می‌رود؟"],
+    ["Please hurry. Take the basket down to the station. The leaves must be processed today.", "Date prisa, por favor. Lleva la canasta a la estación. Hay que procesar las hojas hoy.", "لطفاً عجله کن. سبد را پایین به ایستگاه ببر. برگ‌ها باید همین امروز آماده شوند."],
+    ["You, on the path! I am Mira. Can you carry this basket? My leaves are late.", "¡Tú, el del camino! Soy Mira. ¿Puedes llevar esta canasta? Mis hojas van tarde.", "تو که در راه هستی! من میرا هستم. می‌توانی این سبد را ببری؟ برگ‌هایم ناوقت شده."],
+    ["I’m Davis. What happens if they are late?", "Soy Davis. ¿Qué pasa si llegan tarde?", "من دیویس هستم. اگر ناوقت برسد، چه می‌شود؟"],
+    ["They go bad, and I get no pay today. I cannot leave my work.", "Se echan a perder y hoy no me pagan. No puedo dejar mi trabajo.", "خراب می‌شوند و امروز مزد نمی‌گیرم. نمی‌توانم کارم را رها کنم."],
+    ["We grow tea to sell, not for our families. That makes it a <b>cash crop</b>. Take these leaves to the packing shed. Ask Raman how the tea travels.", "Cultivamos té para vender, no para nuestras familias. Por eso es un <b>cultivo comercial</b>. Lleva estas hojas al cobertizo de empaque. Pregúntale a Raman cómo viaja el té.", "ما چای را برای فروش می‌کاریم، نه برای خانواده‌های خود. به این <b>کشت تجارتی</b> می‌گویند. این برگ‌ها را به انبار بسته‌بندی ببر. از رامان بپرس چای چطور سفر می‌کند."],
+    ["The Lepcha people paid first. They lost their forest to the tea gardens.", "El pueblo lepcha pagó primero. Perdió su bosque por las plantaciones de té.", "مردم لپچا اول بها را پرداختند. جنگل‌شان را به باغ‌های چای از دست دادند."],
+    ["I pay, too. This basket strap marks my head. My pay is small.", "Yo también pago. La correa de esta canasta me deja una marca en la cabeza. Mi paga es pequeña.", "من هم می‌پردازم. تسمهٔ این سبد روی سرم داغ می‌ماند. مزدم کم است."],
+    ["<b>Who paid?</b> The Lepcha people lost land. Pickers worked for low pay. Some fought back: in Assam, workers stopped work for better pay, and thousands ran away.", "<b>¿Quién pagó?</b> El pueblo lepcha perdió tierra. Los recolectores trabajaban por poco dinero. Algunos se resistieron: en Assam, los trabajadores dejaron de trabajar para pedir mejor paga, y miles huyeron.", "<b>چه کسی بها را پرداخت؟</b> مردم لپچا زمین از دست دادند. چای‌چین‌ها با مزد کم کار می‌کردند. بعضی‌ها مقاومت کردند: در آسام کارگران برای مزد بهتر دست از کار کشیدند و هزاران نفر فرار کردند."],
+    ["Take the brass goldweight to Kofi by the cocoa store.", "Lleva la pesa de latón a Kofi, junto al almacén de cacao.", "وزنهٔ برنجی طلا را به Kofi کنار دکان کاکائو ببر."],
+    ["Traders, fishing canoes, and a castle. An older woman is watching the road. She looks worried.", "Comerciantes, canoas de pesca y un castillo. Una mujer mayor mira el camino. Parece preocupada.", "تاجران، قایق‌های ماهیگیری و یک قلعه. زنی سالخورده به سرک نگاه می‌کند. نگران به نظر می‌رسد."],
+    ["An older woman in a courtyard, beside a bench of small brass weights. She is watching the road.", "Una mujer mayor en un patio, junto a un banco con pequeñas pesas de latón. Mira el camino.", "زنی سالخورده در یک حویلی، کنار درازچوکی‌ای با وزنه‌های کوچک برنجی. او به سرک نگاه می‌کند."],
+    ["I am Nana Ama. My sister lives in Kumasi. Her letters have stopped, and I am afraid.", "Soy Nana Ama. Mi hermana vive en Kumasi. Sus cartas ya no llegan, y tengo miedo.", "من Nana Ama هستم. خواهرم در Kumasi زندگی می‌کند. نامه‌هایش دیگر نمی‌آید و می‌ترسم."],
+    ["My brass weights once measured gold dust. Take this bird weight to my nephew Kofi at the cocoa store. He can help.", "Antes mis pesas de latón medían polvo de oro. Lleva esta pesa de pájaro a mi sobrino Kofi, en el almacén de cacao. Él puede ayudar.", "وزنه‌های برنجی من زمانی خاک طلا را وزن می‌کرد. این وزنهٔ پرنده را به خواهرزاده‌ام Kofi در دکان کاکائو ببر. او می‌تواند کمک کند."],
+    ["So there is fighting in Kumasi. It says nothing about my sister. Sit with me. I will tell you how this began.", "Entonces hay combates en Kumasi. No dice nada de mi hermana. Siéntate conmigo. Te contaré cómo empezó esto.", "پس در Kumasi جنگ است. دربارهٔ خواهرم چیزی نمی‌گوید. کنارم بنشین. برایت می‌گویم این چطور شروع شد."],
+    ["Have you met Nana Ama? Go and see her first. She has a little brass bird, and I will know it.", "¿Ya conoces a Nana Ama? Ve a verla primero. Tiene un pajarito de latón, y yo lo reconoceré.", "Nana Ama را دیده‌ای؟ اول نزد او برو. او یک پرندهٔ کوچک برنجی دارد و من آن را می‌شناسم."],
+    ["Nana Ama’s bird! She wants news from Kumasi. The telegraph is in the castle.", "¡El pájaro de Nana Ama! Quiere noticias de Kumasi. El telégrafo está en el castillo.", "پرندهٔ Nana Ama! او از Kumasi خبر می‌خواهد. تلگراف در قلعه است."],
+    ["Now cocoa brings money to farmers and traders. Take these pods to Mr. Quayson at the castle store. Then you can go in.", "Ahora el cacao da dinero a agricultores y comerciantes. Lleva estas vainas al señor Quayson, en el almacén del castillo. Entonces podrás entrar.", "حالا کاکائو به دهقانان و تاجران پول می‌رساند. این میوه‌های کاکائو را به آقای Quayson در انبار قلعه ببر. بعد می‌توانی داخل شوی."],
+    ["British soldiers burned my city. Then Britain told us to pay for the war, in gold.", "Los soldados británicos quemaron mi ciudad. Después Gran Bretaña nos dijo que pagáramos la guerra, en oro.", "سربازان بریتانیایی شهرم را سوزاندند. بعد بریتانیا به ما گفت که هزینهٔ جنگ را با طلا بپردازیم."],
+    ["They took our king, too. But they do not have the Golden Stool.", "También se llevaron a nuestro rey. Pero no tienen el Taburete de Oro.", "پادشاه ما را هم بردند. اما تخت زرین را ندارند."],
+    ["<b>Who paid?</b> The Asante lost their city and their king. Britain also made them promise 50,000 ounces of gold.", "<b>¿Quién pagó?</b> Los asante perdieron su ciudad y a su rey. Gran Bretaña también les hizo prometer 50,000 onzas de oro.", "<b>چه کسی بها را پرداخت؟</b> مردم آسانته شهر و پادشاه‌شان را از دست دادند. بریتانیا آن‌ها را مجبور کرد که ۵۰ هزار اونس طلا هم وعده بدهند."],
+    ["Rubber and ivory wait at the wharf, beside a steamboat. A woman is selling bread and watching the boat.", "El caucho y el marfil esperan en el muelle, junto a un barco de vapor. Una mujer vende pan y mira el barco.", "رابر و عاج در اسکله، کنار یک کشتی بخار منتظر است. زنی نان می‌فروشد و به کشتی نگاه می‌کند."],
+    ["I am Mama Nsimba. The state’s agents make my home village bring rubber. That boat has a book about it.", "Soy Mama Nsimba. Los agentes del Estado obligan a mi pueblo a llevar caucho. En ese barco hay un libro sobre eso.", "من Mama Nsimba هستم. مأموران دولت روستای مرا مجبور می‌کنند رابر بیاورد. در آن کشتی کتابی دربارهٔ این کار است."],
+    ["The boat leaves at sunrise, and they will not show me the book. Ask my grandson Lukeni about his rubber ball. Then follow the rubber.", "El barco sale al amanecer, y no me quieren mostrar el libro. Pregúntale a mi nieto Lukeni por su pelota de caucho. Después sigue el caucho.", "کشتی هنگام طلوع آفتاب می‌رود، و آن کتاب را به من نشان نمی‌دهند. از نواسه‌ام Lukeni دربارهٔ توپ رابری‌اش بپرس. بعد دنبال رابر برو."],
+    ["You copied it. Good. A quota is an amount they force us to bring. Sit beside me. I will explain what it means for our villages.", "Lo copiaste. Bien. Una cuota es una cantidad que nos obligan a llevar. Siéntate a mi lado. Te explicaré qué significa para nuestros pueblos.", "آن را نقل کردی. خوب است. سهمیه مقداری است که ما را مجبور می‌کنند بیاوریم. کنارم بنشین. برایت می‌گویم که این برای روستاهای ما چه معنا دارد."],
+    ["A woman selling cassava bread by the wharf. She is watching the steamboat.", "Una mujer que vende pan de yuca junto al muelle. Mira el barco de vapor.", "زنی که کنار اسکله نان کاساوا می‌فروشد. به کشتی بخار نگاه می‌کند."],
+    ["📓 The Congo story is recorded.", "📓 La historia del Congo está anotada.", "📓 سرگذشت کانگو یادداشت شد."],
+    ["Go to another open place on the world map.", "Ve a otro lugar abierto en el mapa del mundo.", "در نقشهٔ جهان به جای باز دیگری برو."],
+    ["Agents took my sister. They kept her until her husband brought enough rubber.", "Los agentes se llevaron a mi hermana. La tuvieron encerrada hasta que su esposo llevó suficiente caucho.", "مأموران خواهرم را بردند. او را نگه داشتند تا شوهرش رابر کافی آورد."],
+    ["She came home. Many people did not. We pay with our families and our lives.", "Ella volvió a casa. Muchas personas no volvieron. Pagamos con nuestras familias y nuestras vidas.", "او به خانه برگشت. بسیاری برنگشتند. ما با خانواده‌ها و جان‌های خود می‌پردازیم."],
+    ["<b>Who paid?</b> Villages paid with their families and their lives. Some people hid in the forest. Some fought back.", "<b>¿Quién pagó?</b> Los pueblos pagaron con sus familias y sus vidas. Algunas personas se escondieron en el bosque. Otras se defendieron.", "<b>چه کسی بها را پرداخت؟</b> روستاها با خانواده‌ها و جان‌های خود پرداختند. بعضی‌ها در جنگل پنهان شدند. بعضی‌ها جنگیدند."],
+    ["Flags on every window, and a newspaper in every hand. Will’s drawing brought me here.", "Banderas en cada ventana y un periódico en cada mano. El dibujo de Will me trajo aquí.", "در هر کلکین یک بیرق و در هر دست یک روزنامه. نقاشی Will مرا این‌جا آورد."],
+    ["Everybody looks happy. But one old woman with ink on her hands does not.", "Todos parecen contentos. Pero una mujer mayor con tinta en las manos no.", "همه خوشحال به نظر می‌رسند. اما یک زن سالخورده که دست‌هایش رنگی است، نه."],
+    ["The city wants five hundred victory posters tonight. My helper Emil was killed in the war in France.", "La ciudad quiere quinientos carteles de la victoria esta noche. Mi ayudante Emil murió en la guerra en Francia.", "شهر امشب پنجصد پوستر پیروزی می‌خواهد. شاگردم Emil در جنگ فرانسه کشته شد."],
+    ["I’m sorry. I’m Davis. What are the posters for?", "Lo siento. Soy Davis. ¿Para qué son los carteles?", "متأسفم. من دیویس هستم. پوسترها برای چیست؟"],
+    ["Since January, our German states are one empire. Many dreamed of one language, one nation. That is called <b>nationalism</b>.", "Desde enero, nuestros estados alemanes son un solo imperio. Muchos soñaban con una lengua y una nación. Eso se llama <b>nacionalismo</b>.", "از جنوری به این طرف، ایالت‌های آلمانی ما یک امپراتوری شده‌اند. بسیاری آرزوی یک زبان و یک ملت داشتند. به این <b>ملی‌گرایی</b> می‌گویند."],
+    ["Was the dream enough? Take this Extra to my grandson Paul at the Borsig locomotive works. Ask him what really pulled the states together.", "¿Bastó con el sueño? Lleva este Extra a mi nieto Paul, en la fábrica de locomotoras Borsig. Pregúntale qué unió de verdad a los estados.", "آیا آرزو کافی بود؟ این شمارهٔ فوق‌العاده را به نواسه‌ام Paul در کارخانهٔ لوکوموتیف‌سازی Borsig ببر. از او بپرس که واقعاً چه چیز ایالت‌ها را با هم یکجا کرد."],
+    ["One nation, one language, they say. At school my little brother must speak German. Nationalism makes some people feel at home and others feel like strangers.", "Una nación, una lengua, dicen. En la escuela mi hermano menor tiene que hablar alemán. El nacionalismo hace que unos se sientan en casa y otros se sientan extraños.", "می‌گویند یک ملت، یک زبان. برادر کوچکم در مکتب باید آلمانی گپ بزند. ملی‌گرایی باعث می‌شود بعضی‌ها احساس کنند در خانهٔ خودند و بعضی‌ها احساس بیگانگی کنند."],
+    ["I was born in 1806, the year Napoleon’s armies beat Prussia. Being ruled by the French made many Germans feel, for the first time, that they were one people.", "Nací en 1806, el año en que los ejércitos de Napoleón vencieron a Prusia. Vivir bajo el dominio francés hizo que muchos alemanes sintieran, por primera vez, que eran un solo pueblo.", "من در ۱۸۰۶ به دنیا آمدم، سالی که لشکرهای ناپلئون پروس را شکست دادند. زندگی زیر حکومت فرانسوی‌ها باعث شد بسیاری از آلمانی‌ها برای اولین بار احساس کنند یک ملت‌اند."],
+    ["In March 1848 we built barricades in these very streets. I set type for pamphlets all night, and my daughter gave them out. We wanted a free, united Germany with a constitution.", "En marzo de 1848 levantamos barricadas en estas mismas calles. Yo componía panfletos toda la noche, y mi hija los repartía. Queríamos una Alemania libre y unida, con una constitución.", "در مارچ ۱۸۴۸ در همین سرک‌ها سنگر ساختیم. من تمام شب برای شب‌نامه‌ها حروف می‌چیدم و دخترم آن‌ها را پخش می‌کرد. ما یک آلمان آزاد و متحد با قانون اساسی می‌خواستیم."],
+    ["We won three wars. I printed the names of our dead soldiers.", "Ganamos tres guerras. Yo imprimí los nombres de nuestros soldados muertos.", "ما در سه جنگ پیروز شدیم. من نام سربازان کشته‌شدهٔ ما را چاپ کردم."],
+    ["Emil was on the list. He was nineteen. The winners pay, too.", "Emil estaba en la lista. Tenía diecinueve años. Los ganadores también pagan.", "نام Emil در فهرست بود. نوزده ساله بود. برنده‌ها هم بها می‌پردازند."],
+    ["Other empires have colonies in Africa and Asia. Some men here want colonies, too.", "Otros imperios tienen colonias en África y Asia. Aquí algunos hombres también quieren colonias.", "امپراتوری‌های دیگر در افریقا و آسیا مستعمره دارند. این‌جا هم بعضی مردها مستعمره می‌خواهند."],
+    ["In 1884 and 1885, European leaders met in Berlin and made rules to divide Africa. No African leaders were invited.", "En 1884 y 1885, líderes europeos se reunieron en Berlín y pusieron reglas para repartirse África. No invitaron a ningún líder africano.", "در ۱۸۸۴ و ۱۸۸۵ رهبران اروپایی در برلین جمع شدند و برای تقسیم افریقا قاعده ساختند. هیچ رهبر افریقایی دعوت نشد."],
+    ["<b>Who paid?</b> Soldiers paid with their lives. Poles, Danes and the people of Alsace had no choice.", "<b>¿Quién pagó?</b> Los soldados pagaron con sus vidas. Los polacos, los daneses y la gente de Alsacia no pudieron elegir.", "<b>چه کسی بها را پرداخت؟</b> سربازان با جان‌شان پرداختند. پولندی‌ها، دنمارکی‌ها و مردم آلزاس حق انتخاب نداشتند."],
+    ["There is coal on the rock shelf in our classroom. In 1842, coal like that ran the machines in Manchester.", "Hay carbón en el estante de rocas de nuestra clase. En 1842, un carbón así movía las máquinas de Mánchester.", "در الماری سنگ‌های صنف ما زغال هست. در ۱۸۴۲ چنین زغالی ماشین‌های منچستر را به کار می‌انداخت."],
+    ["I have pajamas at home. English people learned that word in India, when the British traded and ruled there.", "Tengo un pijama en casa. Los ingleses aprendieron esa palabra en la India, cuando los británicos comerciaban y gobernaban allí.", "من در خانه پیژامه دارم. انگلیس‌ها این کلمه را در هند یاد گرفتند، وقتی بریتانیایی‌ها آن‌جا تجارت و حکومت می‌کردند."],
+    ["I have a chocolate bar in my bag. Most of the world’s cocoa comes from West Africa, and the Gold Coast is there.", "Tengo una barra de chocolate en la mochila. La mayor parte del cacao del mundo viene de África Occidental, y allí está la Costa de Oro.", "در بکسم یک چاکلیت دارم. بیشتر کاکائوی جهان از غرب افریقا می‌آید، و ساحل طلا همان‌جاست."],
+    ["Annie’s mill turns American cotton into cloth. British ships carry cloth like that to India.", "La fábrica de Annie convierte algodón americano en tela. Los barcos británicos llevan tela así a la India.", "کارخانهٔ انی از پنبهٔ امریکا پارچه می‌سازد. کشتی‌های بریتانیا چنین پارچه‌ای را به هند می‌برند."],
+    ["Annie had cold tea in her dinner pail. British workers drank a lot of tea, and somebody had to pick it.", "Annie tenía té frío con su comida. Los trabajadores británicos bebían mucho té, y alguien tenía que recogerlo.", "انی همراه غذایش چای سرد داشت. کارگران بریتانیا بسیار چای می‌نوشیدند، و کسی باید آن را می‌چید."],
+    ["The engine at Annie’s mill needed oil. British factories also bought palm oil from West Africa for their machines.", "La máquina de la fábrica de Annie necesitaba aceite. Las fábricas británicas también compraban aceite de palma de África Occidental para sus máquinas.", "ماشین کارخانهٔ انی روغن کار داشت. کارخانه‌های بریتانیا برای ماشین‌های خود از غرب افریقا روغن پالم هم می‌خریدند."],
+    ["It rained in Manchester, and a factory there made raincoats with rubber. By the 1890s, factories wanted much more rubber.", "En Mánchester llovía, y una fábrica de allí hacía impermeables con caucho. En la década de 1890, las fábricas querían mucho más caucho.", "در منچستر باران می‌بارید، و کارخانه‌ای در آن‌جا با رابر بارانی می‌ساخت. در دههٔ ۱۸۹۰ کارخانه‌ها رابر بسیار بیشتری می‌خواستند."],
+    ["I have Will’s drawing of a locomotive. In 1842, British engines were sold all over Europe.", "Tengo el dibujo de una locomotora que hizo Will. En 1842, las máquinas británicas se vendían por toda Europa.", "من نقاشی لوکوموتیف Will را دارم. در ۱۸۴۲ لوکوموتیف‌های بریتانیایی در سراسر اروپا فروخته می‌شد."],
+    ["Steam ran Martha’s mill. In 1839, a shipyard near Liverpool built a steam warship, and it went to China.", "El vapor movía la fábrica de Martha. En 1839, un astillero cerca de Liverpool construyó un barco de guerra de vapor, y ese barco fue a China.", "بخار کارخانهٔ مارتا را می‌چرخاند. در ۱۸۳۹ یک کارگاه کشتی‌سازی نزدیک لیورپول یک کشتی جنگی بخار ساخت، و آن کشتی به چین رفت."],
+    ["The mill cloth in Delhi came from Manchester. Now I am going to see who makes it.", "La tela de fábrica de Delhi venía de Mánchester. Ahora voy a ver quién la hace.", "پارچهٔ کارخانه در دهلی از منچستر آمده بود. حالا می‌روم ببینم چه کسی آن را می‌سازد."],
+    ["Sushila gave me a train ticket to the tea hills. Trains bring people up and carry tea down.", "Sushila me dio un boleto de tren para las colinas del té. Los trenes suben gente y bajan té.", "سوشیلا به من تکت قطار تپه‌های چای را داد. قطارها مردم را بالا می‌برند و چای را پایین می‌آورند."],
+    ["The silver coin in Delhi had Queen Victoria’s face on it. In 1900, she was queen of the Gold Coast too.", "La moneda de plata de Delhi tenía la cara de la reina Victoria. En 1900, ella también era reina de la Costa de Oro.", "روی سکهٔ نقرهٔ دهلی چهرهٔ ملکه ویکتوریا بود. در ۱۹۰۰ او ملکهٔ ساحل طلا هم بود."],
+    ["In India, trains carried cotton to the ports. In 1897, workers were building a railway in the Congo too.", "En la India, los trenes llevaban algodón a los puertos. En 1897, unos trabajadores también construían un ferrocarril en el Congo.", "در هند قطارها پنبه را به بندرها می‌بردند. در ۱۸۹۷ کارگران در کانگو هم خط آهن می‌ساختند."],
+    ["In 1870, a telegraph wire joined London to India. It went through the city that I see in the glass.", "En 1870, un cable de telégrafo unió Londres con la India. Pasaba por la ciudad que veo en el vidrio.", "در ۱۸۷۰ یک سیم تلگراف لندن را به هند وصل کرد. از همان شهری می‌گذشت که در شیشه می‌بینم."],
+    ["Opium grew in British India too. By 1839, ships carried thousands of chests of it to China.", "En la India británica también crecía opio. En 1839, los barcos llevaban miles de cajones de opio a China.", "در هند بریتانیایی تریاک هم کشت می‌شد. تا ۱۸۳۹ کشتی‌ها هزاران صندوق آن را به چین می‌بردند."],
+    ["Mira picks tea for British cups. In 1842, factory workers in England already drank tea with their bread.", "Mira recoge té para las tazas británicas. En 1842, los obreros de Inglaterra ya bebían té con su pan.", "میرا برای پیاله‌های بریتانیا چای می‌چیند. در ۱۸۴۲ کارگران کارخانه در انگلستان با نان‌شان چای می‌نوشیدند."],
+    ["Near Mira’s hills, the British grew trees to make quinine, a malaria medicine. They used quinine in Africa too.", "Cerca de las colinas de Mira, los británicos cultivaban árboles para hacer quinina, una medicina contra la malaria. También usaban quinina en África.", "نزدیک تپه‌های میرا، بریتانیایی‌ها درخت‌هایی برای ساختن کینین، دوای ملاریا، می‌کاشتند. آن‌ها در افریقا هم کینین به کار می‌بردند."],
+    ["In India, steamboats carried tea down the rivers. On the Congo River, steamboats carried rubber and ivory.", "En la India, los barcos de vapor llevaban té por los ríos. En el río Congo, los barcos de vapor llevaban caucho y marfil.", "در هند کشتی‌های بخار چای را از راه دریاها می‌بردند. در دریای کانگو کشتی‌های بخار رابر و عاج می‌بردند."],
+    ["After the Opium War, China had to open more ports. In 1861, Prussia sent ships and got a trade treaty too.", "Después de la Guerra del Opio, China tuvo que abrir más puertos. En 1861, Prusia envió barcos y también consiguió un tratado comercial.", "پس از جنگ تریاک، چین مجبور شد بندرهای بیشتری را باز کند. در ۱۸۶۱ پروس کشتی فرستاد و یک معاهدهٔ تجارتی هم گرفت."],
+    ["For many years, Britain paid silver for its tea. Mira told me where they bought it: Canton.", "Durante muchos años, Gran Bretaña pagó su té con plata. Mira me contó dónde lo compraban: Cantón.", "سال‌های زیاد بریتانیا برای چای خود نقره می‌پرداخت. میرا به من گفت که آن را از کجا می‌خریدند: کانتون."],
+    ["Ships took enslaved people from the Gold Coast to America. In 1842, enslaved people in America picked Manchester’s cotton.", "Los barcos llevaban personas esclavizadas de la Costa de Oro a América. En 1842, personas esclavizadas en América recogían el algodón de Mánchester.", "کشتی‌ها مردم برده‌شده را از ساحل طلا به امریکا می‌بردند. در ۱۸۴۲ مردم برده‌شده در امریکا پنبهٔ منچستر را می‌چیدند."],
+    ["Mr. Hammond’s telegraph wire brought the news fast. The British had wires like that across India by 1856.", "El cable de telégrafo del señor Hammond trajo la noticia muy rápido. En 1856, los británicos ya tenían cables así por toda la India.", "سیم تلگراف آقای Hammond خبر را زود رساند. تا ۱۸۵۶ بریتانیایی‌ها در سراسر هند چنین سیم‌هایی داشتند."],
+    ["Gold Coast farmers grew cocoa to sell across the sea. In India’s hills, the British wanted a crop to sell too: tea.", "Los agricultores de la Costa de Oro cultivaban cacao para venderlo al otro lado del mar. En las colinas de la India, los británicos también querían un cultivo para vender: el té.", "دهقانان ساحل طلا کاکائو می‌کاشتند تا آن‌سوی بحر بفروشند. در تپه‌های هند، بریتانیایی‌ها هم کشتی برای فروش می‌خواستند: چای."],
+    ["My atlas page has a new border around the Congo. Nana Ama said no Africans were invited to the Berlin meeting.", "En mi página de atlas hay una frontera nueva alrededor del Congo. Nana Ama dijo que no invitaron a ningún africano a la reunión de Berlín.", "برگ اطلس من دور کانگو سرحد تازه‌ای دارد. Nana Ama گفت که هیچ افریقایی به جلسهٔ برلین دعوت نشده بود."],
+    ["My atlas page shows the empires that claimed Africa. In 1871, one of those empires was brand new.", "Mi página de atlas muestra los imperios que reclamaron África. En 1871, uno de esos imperios era nuevo.", "برگ اطلس من امپراتوری‌هایی را نشان می‌دهد که افریقا را از خود خواندند. در ۱۸۷۱ یکی از آن امپراتوری‌ها کاملاً تازه بود."],
+    ["European traders had castles on the Gold Coast. In Canton, China only let them rent houses near the river.", "Los comerciantes europeos tenían castillos en la Costa de Oro. En Cantón, China solo les dejaba alquilar casas cerca del río.", "تاجران اروپایی در ساحل طلا قلعه داشتند. در کانتون، چین فقط اجازه می‌داد نزدیک دریا خانه کرایه کنند."],
+    ["Lukeni made his ball from rubber. In 1842, a factory in Manchester was already making raincoats with rubber.", "Lukeni hizo su pelota de caucho. En 1842, una fábrica de Mánchester ya hacía impermeables con caucho.", "Lukeni توپش را از رابر ساخت. در ۱۸۴۲ کارخانه‌ای در منچستر با رابر بارانی می‌ساخت."],
+    ["I saw ivory at the wharf in Boma. African ivory went to India too, and artists in Delhi carved it.", "Vi marfil en el muelle de Boma. El marfil africano también iba a la India, y los artistas de Delhi lo tallaban.", "در اسکلهٔ Boma عاج دیدم. عاج افریقا به هند هم می‌رفت، و هنرمندان دهلی آن را حکاکی می‌کردند."],
+    ["On the Congo River, steamboats carried rubber to sell in Europe. In India, steamboats carried tea.", "En el río Congo, los barcos de vapor llevaban caucho para venderlo en Europa. En la India, los barcos de vapor llevaban té.", "در دریای کانگو کشتی‌های بخار رابر را برای فروش در اروپا می‌بردند. در هند کشتی‌های بخار چای می‌بردند."],
+    ["European leaders gave the Congo to King Leopold at a meeting. I am going to that city, 13 years before the meeting.", "Los líderes europeos le dieron el Congo al rey Leopoldo en una reunión. Voy a esa ciudad, 13 años antes de la reunión.", "رهبران اروپایی در یک جلسه کانگو را به شاه لئوپولد دادند. من به همان شهر می‌روم، ۱۳ سال پیش از آن جلسه."],
+    ["In the Congo, a trader wanted rubber and ivory. In Canton, British traders wanted tea, and they sold opium.", "En el Congo, un comerciante quería caucho y marfil. En Cantón, los comerciantes británicos querían té, y vendían opio.", "در کانگو تاجری رابر و عاج می‌خواست. در کانتون تاجران بریتانیایی چای می‌خواستند و تریاک می‌فروختند."],
+    ["In 1871, the king of Prussia became an emperor. Five years later, Queen Victoria became Empress of India.", "En 1871, el rey de Prusia se convirtió en emperador. Cinco años después, la reina Victoria se convirtió en emperatriz de la India.", "در ۱۸۷۱ پادشاه پروس امپراتور شد. پنج سال بعد ملکه ویکتوریا امپراتریس هند شد."],
+    ["Paul builds big locomotives in Berlin. The first little engines for the tea hills came from Manchester, where Will worked.", "Paul construye locomotoras grandes en Berlín. Las primeras locomotoras pequeñas para las colinas del té venían de Mánchester, donde trabajaba Will.", "Paul در برلین لوکوموتیف‌های کلان می‌سازد. اولین لوکوموتیف‌های کوچک تپه‌های چای از منچستر آمد، جایی که Will کار می‌کرد."],
+    ["In 1683, the ruler of the land around Berlin sent ships to the Gold Coast. His men built a fort there.", "En 1683, el gobernante de las tierras de Berlín envió barcos a la Costa de Oro. Sus hombres construyeron un fuerte allí.", "در ۱۶۸۳ حاکم سرزمین اطراف برلین کشتی‌هایی به ساحل طلا فرستاد. مردانش آن‌جا قلعه‌ای ساختند."],
+    ["In 1884, leaders from many countries came to Frau Lindner’s city for a big meeting. They talked about the Congo.", "En 1884, líderes de muchos países fueron a la ciudad de Frau Lindner para una gran reunión. Hablaron del Congo.", "در ۱۸۸۴ رهبران کشورهای زیادی برای یک جلسهٔ بزرگ به شهر Frau Lindner آمدند. آن‌ها دربارهٔ کانگو گپ زدند."],
+    ["Karl Gützlaff was a missionary from Prussia, and he spoke Chinese. In the 1830s, he translated for British opium ships.", "Karl Gützlaff era un misionero de Prusia y hablaba chino. En la década de 1830, tradujo para barcos británicos de opio.", "کارل گوتسلاف یک مبلغ مذهبی از پروس بود و چینایی گپ می‌زد. در دههٔ ۱۸۳۰ برای کشتی‌های تریاک بریتانیا ترجمانی می‌کرد."],
+    ["The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.", "El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos. El reloj decía que solo habían pasado tres minutos.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم می‌لرزید. ساعت نشان می‌داد که فقط سه دقیقه گذشته است."],
+    ["The terrarium glowed again. I was back in class. Everyone was still on question two.", "El terrario brilló otra vez. Estaba de vuelta en clase. Todos seguían en la pregunta dos.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. همه هنوز سر سؤال دوم بودند."],
+    ["The terrarium glowed again. I was back in class. Jaylen was looking at me. Then he looked away.", "El terrario brilló otra vez. Estaba de vuelta en clase. Jaylen me estaba mirando. Después miró a otro lado.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. جیلن به من نگاه می‌کرد. بعد رویش را گرداند."],
+    ["The terrarium glowed again. I was back in class. Nobody asked where I was. I almost told them.", "El terrario brilló otra vez. Estaba de vuelta en clase. Nadie preguntó dónde estaba. Casi se lo conté.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. هیچ‌کس نپرسید کجا بودم. نزدیک بود به آن‌ها بگویم."],
+    ["The terrarium glowed again. I was back in class. I was thinking about my grandma.", "El terrario brilló otra vez. Estaba de vuelta en clase. Pensaba en mi abuela.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. به مادرکلانم فکر می‌کردم."],
+    ["The terrarium glowed again. I was back in class. My hands were shaking again. This time I did not hide them.", "El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos otra vez. Esta vez no las escondí.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم باز می‌لرزید. این بار آن‌ها را پنهان نکردم."],
+    ["That’s the seven o’clock bell. Annie will be home soon.", "Esa es la campana de las siete. Annie llegará pronto a casa.", "این زنگ ساعت هفت است. انی به‌زودی به خانه می‌آید."],
+    ["I keep all her fines slips in this old tin. There are twenty-five now.", "Guardo todas sus papeletas de multa en esta lata vieja. Ya hay veinticinco.", "همهٔ رسیدهای جریمه‌اش را در این قوطی کهنه نگه می‌دارم. حالا بیست و پنج تا شده."],
+    ["Can she get the two pennies back?", "¿Puede recuperar los dos peniques?", "می‌تواند آن دو پنی را پس بگیرد؟"],
+    ["No, love. They’re gone. And she starts again at six tomorrow.", "No, cariño. Ya se perdieron. Y mañana empieza otra vez a las seis.", "نه، عزیزم. رفت که رفت. و فردا باز ساعت شش کار را شروع می‌کند."],
+    ["You can take today’s slip, if you want. Or it can stay here with the others.", "Puedes llevarte la papeleta de hoy, si quieres. O puede quedarse aquí con las otras.", "اگر می‌خواهی، رسید امروز را ببر. یا همین‌جا با رسیدهای دیگر بماند."],
+    ["What do I do with Annie’s slip?", "¿Qué hago con la papeleta de Annie?", "با رسید انی چه کنم؟"],
+    ["Take the slip home with me.", "Llevarme la papeleta a casa.", "رسید را با خودم به خانه می‌برم."],
+    ["Then somebody far away will read it. But my tin will always be one short.", "Entonces alguien muy lejos la leerá. Pero en mi lata siempre faltará una.", "پس کسی در جای دور آن را می‌خواند. اما قوطی من همیشه یکی کم خواهد داشت."],
+    ["I took Annie’s fines slip home. Two pennies, for talking.", "Me llevé a casa la papeleta de multa de Annie. Dos peniques, por hablar.", "رسید جریمهٔ انی را به خانه بردم. دو پنی، برای گپ زدن."],
+    ["Leave it in the tin.", "Dejarla en la lata.", "آن را در قوطی می‌گذارم."],
+    ["Then they stay together. But not many people will ever open this tin.", "Entonces siguen juntas. Pero no mucha gente abrirá esta lata.", "پس همه با هم می‌مانند. اما آدم‌های زیادی این قوطی را باز نخواهند کرد."],
+    ["I left Annie’s fines slip in the tin with the others.", "Dejé la papeleta de multa de Annie en la lata, con las otras.", "رسید جریمهٔ انی را در قوطی با رسیدهای دیگر گذاشتم."],
+    ["Keep Will’s drawing dry. Follow the railway east. That’s where his engines are going.", "No dejes que se moje el dibujo de Will. Sigue el ferrocarril hacia el este. Allí van sus máquinas.", "نقاشی Will را خشک نگه دار. خط آهن را به طرف شرق دنبال کن. لوکوموتیف‌هایش همان‌جا می‌رود."],
+    ["I carried Annie’s pay slip in my hand.", "Llevé la papeleta de Annie en la mano.", "رسید انی را در دستم بردم."],
+    ["I have my answer for the man. He can have the loom. He will come for it tomorrow.", "Ya tengo mi respuesta para el hombre. Puede llevarse el telar. Vendrá por él mañana.", "جوابم به آن مرد آماده است. دستگاه را به او می‌دهم. فردا دنبالش می‌آید."],
+    ["But your grandmother was a weaver, too.", "Pero su abuela también era tejedora.", "اما مادرکلان شما هم بافنده بود."],
+    ["Yes. And my family needs rice.", "Sí. Y mi familia necesita arroz.", "بله. و خانواده‌ام برنج کار دارد."],
+    ["Your orange shirt is bright, like a marigold. Tell me. Did it cost a lot?", "Tu camisa naranja brilla como una caléndula. Dime. ¿Costó mucho?", "پیراهن نارنجی‌ات مثل گل جعفری روشن است. بگو. قیمتش زیاد بود؟"],
+    ["My hoodie cost eight dollars. A machine made it. What do I tell her?", "Mi sudadera costó ocho dólares. La hizo una máquina. ¿Qué le digo?", "هودی من هشت دالر قیمت داشت. یک ماشین آن را ساخته. به او چه بگویم؟"],
+    ["Tell her the truth. It was very cheap.", "Decirle la verdad. Fue muy barata.", "راستش را می‌گویم. بسیار ارزان بود."],
+    ["Thank you for the truth. It hurts a little. Somebody made it, child. Do you know who?", "Gracias por la verdad. Duele un poco. Alguien la hizo, hijo. ¿Sabes quién?", "تشکر که راست گفتی. کمی درد دارد. کسی آن را ساخته، فرزندم. می‌دانی چه کسی؟"],
+    ["I told Sushila my hoodie was cheap. The truth hurt her.", "Le dije a Sushila que mi sudadera era barata. La verdad le dolió.", "به سوشیلا گفتم که هودی‌ام ارزان بود. راستی او را آزرد."],
+    ["Say nothing.", "No decir nada.", "چیزی نمی‌گویم."],
+    ["You are quiet. That is all right. But I think it was cheap, and I wanted to hear it from you.", "Estás callado. Está bien. Pero creo que fue barata, y quería oírlo de ti.", "چپ هستی. خیر است. اما فکر می‌کنم ارزان بوده، و می‌خواستم از خودت بشنوم."],
+    ["I did not tell Sushila that my hoodie was cheap.", "No le dije a Sushila que mi sudadera era barata.", "به سوشیلا نگفتم که هودی‌ام ارزان بود."],
+    ["I saw Sushila’s loom. It was quiet.", "Vi el telar de Sushila. Estaba en silencio.", "دستگاه بافندگی سوشیلا را دیدم. خاموش بود."],
+    ["Here is my pay for today. Two small coins.", "Aquí está mi paga de hoy. Dos monedas pequeñas.", "این مزد امروز من است. دو سکهٔ کوچک."],
+    ["That’s all? For the whole day?", "¿Eso es todo? ¿Por todo el día?", "همین؟ برای تمام روز؟"],
+    ["That is all. The catalog lists every chest of tea. It does not say what they pay us.", "Eso es todo. El catálogo anota cada cajón de té. No dice cuánto nos pagan.", "همین. فهرست هر صندوق چای را نشان می‌دهد. نمی‌گوید به ما چقدر می‌دهند."],
+    ["Tomorrow I pick again, early in the morning.", "Mañana recojo té otra vez, muy temprano.", "فردا صبح وقت باز چای می‌چینم."],
+    ["Somebody should know about those two coins. Who do I tell?", "Alguien debe saber de esas dos monedas. ¿A quién se lo digo?", "کسی باید از آن دو سکه خبر شود. به چه کسی بگویم؟"],
+    ["Tell Raman at the station.", "Decírselo a Raman, en la estación.", "به رامان در ایستگاه می‌گویم."],
+    ["Raman is kind. He will listen. But he cannot change my pay.", "Raman es amable. Te va a escuchar. Pero no puede cambiar mi paga.", "رامان مهربان است. گوش می‌دهد. اما نمی‌تواند مزدم را تغییر بدهد."],
+    ["I told Raman about Mira’s two coins. He could not help.", "Le conté a Raman de las dos monedas de Mira. No pudo ayudar.", "به رامان از دو سکهٔ میرا گفتم. نتوانست کمک کند."],
+    ["Tell people back home.", "Decírselo a la gente de mi país.", "به مردم کشور خودم می‌گویم."],
+    ["Then people far away will know. But here, nobody will hear it.", "Entonces lo sabrá gente que está lejos. Pero aquí nadie lo oirá.", "پس مردم جاهای دور خبر می‌شوند. اما این‌جا هیچ‌کس نمی‌شنود."],
+    ["I promised to tell people at home about Mira’s two coins.", "Prometí contarle a la gente de mi país sobre las dos monedas de Mira.", "وعده دادم که به مردم کشورم از دو سکهٔ میرا بگویم."],
+    ["I carried one small basket for Mira.", "Llevé una canasta pequeña para Mira.", "یک سبد کوچک را برای میرا بردم."],
+    ["Tomorrow I will watch the road again. Maybe a letter will come. Maybe not.", "Mañana miraré el camino otra vez. Quizá llegue una carta. Quizá no.", "فردا باز به سرک نگاه می‌کنم. شاید نامه‌ای بیاید. شاید نه."],
+    ["Take this atlas page. It shows the lines that Europe drew. It does not show my sister.", "Toma esta página de atlas. Muestra las líneas que dibujó Europa. No muestra a mi hermana.", "این برگ اطلس را بگیر. خط‌هایی را نشان می‌دهد که اروپا کشیده. خواهرم را نشان نمی‌دهد."],
+    ["Do you have an old person at home? Someone who remembers?", "¿Hay una persona mayor en tu casa? ¿Alguien que recuerde?", "در خانه‌ات آدم سالخورده‌ای هست؟ کسی که به یاد داشته باشد؟"],
+    ["My grandma. Her family is from Africa, too, far south of here. I never asked her about it.", "Mi abuela. Su familia también es de África, muy al sur de aquí. Nunca le pregunté sobre eso.", "مادرکلانم. خانوادهٔ او هم از افریقاست، بسیار دور در جنوب این‌جا. هیچ‌وقت از او نپرسیدم."],
+    ["What do I promise Nana Ama?", "¿Qué le prometo a Nana Ama?", "به Nana Ama چه وعده بدهم؟"],
+    ["I will ask Grandma soon.", "Voy a preguntarle pronto a mi abuela.", "به‌زودی از مادرکلانم می‌پرسم."],
+    ["Good. But some memories hurt. If she cries, stay and listen.", "Bien. Pero algunos recuerdos duelen. Si llora, quédate y escucha.", "خوب است. اما بعضی خاطره‌ها درد دارد. اگر گریه کرد، بمان و گوش بده."],
+    ["I promised to ask Grandma about her family in Zimbabwe.", "Prometí preguntarle a mi abuela por su familia en Zimbabue.", "وعده دادم از مادرکلانم دربارهٔ خانواده‌اش در زیمبابوی بپرسم."],
+    ["I will wait until Grandma wants to talk.", "Voy a esperar hasta que mi abuela quiera hablar.", "صبر می‌کنم تا مادرکلانم خودش بخواهد گپ بزند."],
+    ["That is kind. But do not wait too long. My mother died, and I never heard all her stories.", "Eso es amable. Pero no esperes demasiado. Mi madre murió, y nunca oí todas sus historias.", "این مهربانی است. اما بسیار صبر نکن. مادرم مرد و من هیچ‌وقت همهٔ قصه‌هایش را نشنیدم."],
+    ["I promised to wait until Grandma is ready to talk.", "Prometí esperar hasta que mi abuela esté lista para hablar.", "وعده دادم صبر کنم تا مادرکلانم آمادهٔ گپ زدن شود."],
+    ["There is another road now, to the Congo River. Go well, child.", "Ahora hay otro camino, al río Congo. Que te vaya bien, hijo.", "حالا راه دیگری هست، به دریای کانگو. به خیر بروی، فرزندم."],
+    ["I listened to Nana Ama talk about Kumasi.", "Escuché a Nana Ama hablar de Kumasi.", "به گپ‌های Nana Ama دربارهٔ Kumasi گوش دادم."],
+    ["At sunrise the boat will go, and the book will go with it. Your page stays here with me.", "Al amanecer se irá el barco, y el libro se irá con él. Tu página se queda aquí conmigo.", "هنگام طلوع آفتاب کشتی می‌رود و کتاب هم با آن می‌رود. ورق تو این‌جا نزد من می‌ماند."],
+    ["It does not help my village tonight. They must still bring the rubber.", "Esta noche no ayuda a mi pueblo. Todavía tienen que llevar el caucho.", "این امشب به روستای من کمک نمی‌کند. آن‌ها هنوز باید رابر بیاورند."],
+    ["Take this notebook. It is empty.", "Toma este cuaderno. Está vacío.", "این کتابچه را بگیر. خالی است."],
+    ["I don’t know how to start.", "No sé cómo empezar.", "نمی‌دانم چطور شروع کنم."],
+    ["Start with one true thing.", "Empieza con una cosa verdadera.", "با یک چیز راست شروع کن."],
+    ["What do I write first?", "¿Qué escribo primero?", "اول چه بنویسم؟"],
+    ["The numbers from the page.", "Los números de la página.", "عددهای آن صفحه را."],
+    ["Write them carefully. But numbers do not show the people. Leave room for them.", "Escríbelos con cuidado. Pero los números no muestran a las personas. Déjales espacio.", "آن‌ها را با دقت بنویس. اما عددها مردم را نشان نمی‌دهد. برای آن‌ها جا بگذار."],
+    ["I wrote down the numbers. They do not show the people.", "Anoté los números. No muestran a las personas.", "عددها را نوشتم. مردم را نشان نمی‌دهد."],
+    ["The words you told me.", "Las palabras que usted me dijo.", "گپ‌هایی را که شما به من گفتید."],
+    ["Write them the way I said them. Some people will not believe you. Write them anyway.", "Escríbelas como las dije yo. Algunas personas no te creerán. Escríbelas de todos modos.", "همان‌طور بنویس که من گفتم. بعضی‌ها باور نمی‌کنند. باز هم بنویس."],
+    ["I wrote down Mama Nsimba’s words, just as she said them.", "Anoté las palabras de Mama Nsimba, tal como ella las dijo.", "گپ‌های Mama Nsimba را همان‌طور نوشتم که خودش گفت."],
+    ["I copied the page of numbers.", "Copié la página de números.", "صفحهٔ عددها را نقل کردم."],
+    ["The poster is almost ready. It says “One Germany!” There is a little space at the bottom.", "El cartel está casi listo. Dice «¡Una sola Alemania!». Queda un pequeño espacio abajo.", "پوستر تقریباً آماده است. نوشته: «یک آلمان!» در پایینش کمی جا هست."],
+    ["I could print Emil’s name there. He was learning my job.", "Podría imprimir ahí el nombre de Emil. Estaba aprendiendo mi oficio.", "می‌توانم نام Emil را آن‌جا چاپ کنم. او کار مرا یاد می‌گرفت."],
+    ["Will the city like that?", "¿Le gustará eso a la ciudad?", "شهر از این خوشش می‌آید؟"],
+    ["No. They want flags, not dead soldiers. Maybe they will not pay me.", "No. Quieren banderas, no soldados muertos. Quizá no me paguen.", "نه. آن‌ها بیرق می‌خواهند، نه سربازان مرده. شاید پولم را ندهند."],
+    ["I have thought about it all day. What would you do?", "Lo he pensado todo el día. ¿Qué harías tú?", "تمام روز به این فکر کرده‌ام. تو چه می‌کردی؟"],
+    ["What do I say about Emil’s name?", "¿Qué digo sobre el nombre de Emil?", "دربارهٔ نام Emil چه بگویم؟"],
+    ["“Print his name.”", "«Imprima su nombre».", "«نامش را چاپ کنید.»"],
+    ["Then help me with the letters. I may lose the money. But people will read his name.", "Entonces ayúdame con las letras. Quizá pierda el dinero. Pero la gente leerá su nombre.", "پس در چیدن حروف کمکم کن. شاید پول را از دست بدهم. اما مردم نامش را می‌خوانند."],
+    ["I helped Frau Lindner print Emil’s name. She may lose money.", "Ayudé a Frau Lindner a imprimir el nombre de Emil. Quizá pierda dinero.", "به Frau Lindner کمک کردم نام Emil را چاپ کند. شاید پول از دست بدهد."],
+    ["“Leave it out. I will write his name in my notebook.”", "«No lo ponga. Yo escribiré su nombre en mi cuaderno».", "«آن را نگذارید. من نامش را در کتابچه‌ام می‌نویسم.»"],
+    ["Then I can pay for my paper. But people will see only the flags, not him.", "Entonces puedo pagar mi papel. Pero la gente verá solo las banderas, no a él.", "پس می‌توانم پول کاغذم را بدهم. اما مردم فقط بیرق‌ها را می‌بینند، نه او را."],
+    ["I wrote Emil’s name in my notebook. The poster left him out.", "Escribí el nombre de Emil en mi cuaderno. No estaba en el cartel.", "نام Emil را در کتابچه‌ام نوشتم. در پوستر نبود."],
+    ["I heard about people nobody asked.", "Escuché sobre personas a las que nadie les preguntó.", "از مردمی شنیدم که هیچ‌کس از آن‌ها نپرسیده بود."],
+    ["Six places. The same question. I think I can answer it now.", "Seis lugares. La misma pregunta. Creo que ahora puedo responderla.", "شش جا. همان یک سؤال. فکر می‌کنم حالا می‌توانم جواب بدهم."],
+    ["Mill owners and cotton merchants.", "Los dueños de las fábricas y los comerciantes de algodón.", "صاحبان کارخانه‌ها و تاجران پنبه."],
+    ["Children in the mills. Enslaved people who picked cotton in America.", "Los niños de las fábricas. Las personas esclavizadas que recogían algodón en América.", "کودکان کارخانه‌ها. مردم برده‌شده که در امریکا پنبه می‌چیدند."],
+    ["Workers joined labor unions. The Chartists asked for the vote.", "Los trabajadores formaron sindicatos. Los cartistas pidieron el voto.", "کارگران به اتحادیه‌های کارگری پیوستند. چارتیست‌ها حق رأی خواستند."],
+    ["Mills and merchants in Britain.", "Las fábricas y los comerciantes de Gran Bretaña.", "کارخانه‌ها و تاجران بریتانیا."],
+    ["Weavers like Sushila lost their work.", "Tejedores como Sushila perdieron su trabajo.", "بافندگانی مثل سوشیلا کارشان را از دست دادند."],
+    ["The rebellion of 1857. The Indian National Congress in 1885.", "La rebelión de 1857. El Congreso Nacional Indio en 1885.", "شورش ۱۸۵۷. کنگرهٔ ملی هند در ۱۸۸۵."],
+    ["Tea companies in London.", "Las compañías de té de Londres.", "شرکت‌های چای در لندن."],
+    ["The Lepcha people lost land. Tea pickers got low pay.", "El pueblo lepcha perdió tierra. Los recolectores de té recibían poca paga.", "مردم لپچا زمین از دست دادند. چای‌چین‌ها مزد کم می‌گرفتند."],
+    ["In Assam, workers stopped work for better pay. Thousands ran away.", "En Assam, los trabajadores dejaron de trabajar para pedir mejor paga. Miles huyeron.", "در آسام کارگران برای مزد بهتر دست از کار کشیدند. هزاران نفر فرار کردند."],
+    ["British traders and the British government.", "Los comerciantes británicos y el gobierno británico.", "تاجران بریتانیایی و دولت بریتانیا."],
+    ["The Asante: a burned city, a lost king, and gold.", "Los asante: una ciudad quemada, un rey perdido y oro.", "مردم آسانته: شهری سوخته، پادشاهی از دست‌رفته و طلا."],
+    ["Yaa Asantewaa led a war. The Asante hid the Golden Stool.", "Yaa Asantewaa dirigió una guerra. Los asante escondieron el Taburete de Oro.", "Yaa Asantewaa جنگی را رهبری کرد. مردم آسانته تخت زرین را پنهان کردند."],
+    ["King Leopold and the rubber companies.", "El rey Leopoldo y las compañías de caucho.", "شاه لئوپولد و شرکت‌های رابر."],
+    ["Villages forced to collect rubber. Millions of people died.", "Los pueblos obligados a recoger caucho. Murieron millones de personas.", "روستاهایی که مجبور بودند رابر جمع کنند. میلیون‌ها نفر مردند."],
+    ["Villages hid or fought. Witnesses told the world.", "Los pueblos se escondieron o lucharon. Los testigos se lo contaron al mundo.", "مردم روستاها پنهان شدند یا جنگیدند. شاهدان به جهان گفتند."],
+    ["Factory owners. The king of Prussia got more power.", "Los dueños de fábricas. El rey de Prusia ganó más poder.", "صاحبان کارخانه‌ها. پادشاه پروس قدرت بیشتری گرفت."],
+    ["Dead soldiers. Poles, Danes and Alsace had no choice.", "Los soldados muertos. Polacos, daneses y Alsacia no pudieron elegir.", "سربازان کشته‌شده. پولندی‌ها، دنمارکی‌ها و آلزاس حق انتخاب نداشتند."],
+    ["The 1848 revolution. Polish families taught Polish at home.", "La revolución de 1848. Las familias polacas enseñaban polaco en casa.", "انقلاب ۱۸۴۸. خانواده‌های پولندی در خانه زبان پولندی یاد می‌دادند."],
+    ["Opium traders.", "Los comerciantes de opio.", "تاجران تریاک."],
+    ["Chinese families, and China: silver and Hong Kong.", "Las familias chinas, y China: plata y Hong Kong.", "خانواده‌های چینایی، و چین: نقره و هانگ‌کانگ."],
+    ["Lin Zexu destroyed the opium. Villagers fought.", "Lin Zexu destruyó el opio. Los aldeanos lucharon.", "لین زه‌شو تریاک را نابود کرد. مردم روستا جنگیدند."],
+    ["Who got rich?", "¿Quién se hizo rico?", "چه کسی ثروتمند شد؟"],
+    ["Who paid?", "¿Quién pagó?", "چه کسی بها را پرداخت؟"],
+    ["How did they fight back?", "¿Cómo se defendieron?", "چطور مقاومت کردند؟"],
+    ["I grab my notebook. Nobody will believe me, so I write it down.", "Agarro mi cuaderno. Nadie me va a creer, así que lo escribo.", "کتابچه‌ام را می‌گیرم. هیچ‌کس حرفم را باور نمی‌کند، پس می‌نویسم."],
+    ["Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.", "Antes de que el terrario me lleve de vuelta, agarro mi cuaderno. Quiero escribir lo que vi.", "پیش از آن‌که تراریوم مرا برگرداند، کتابچه‌ام را می‌گیرم. می‌خواهم آنچه را دیدم بنویسم."],
+    ["I grab my notebook. I write the names first. I don’t want to forget them.", "Agarro mi cuaderno. Primero escribo los nombres. No quiero olvidarlos.", "کتابچه‌ام را می‌گیرم. اول نام‌ها را می‌نویسم. نمی‌خواهم فراموش‌شان کنم."],
+    ["I grab my notebook. I was there. Somebody should know this.", "Agarro mi cuaderno. Yo estuve allí. Alguien debe saber esto.", "کتابچه‌ام را می‌گیرم. من آن‌جا بودم. کسی باید این را بداند."],
+    ["Yeah. Only eight dollars!", "Sí. ¡Solo ocho dólares!", "بله. فقط هشت دالر!"],
+    ["That is cheap. Maybe the workers got very little money.", "Eso es barato. Quizá los trabajadores recibieron muy poco dinero.", "این ارزان است. شاید به کارگران پول بسیار کمی داده‌اند."],
+    ["So who paid the rest?", "Entonces, ¿quién pagó el resto?", "پس باقی پول را چه کسی پرداخت؟"],
+    ["Mr. Elias asks, “Who pays for an empire?” An empire rules many lands.", "El señor Elias pregunta: «¿Quién paga por un imperio?». Un imperio gobierna muchas tierras.", "آقای الیاس می‌پرسد: «بهای یک امپراتوری را چه کسی می‌پردازد؟» یک امپراتوری بر سرزمین‌های زیادی حکومت می‌کند."],
+    ["Not my problem. I just bought a hoodie.", "No es mi problema. Yo solo compré una sudadera.", "به من ربطی ندارد. من فقط یک هودی خریدم."],
+    ["Is that hoodie new?", "¿Es nueva esa sudadera?", "این هودی نو است؟"],
+    ["Wait, Davis! Is that hoodie new?", "¡Espera, Davis! ¿Es nueva esa sudadera?", "صبر کن، دیویس! این هودی نو است؟"],
+    ["I have a notebook. I just don’t show people.", "Tengo un cuaderno. Es solo que no se lo muestro a la gente.", "من یک کتابچه دارم. فقط به کسی نشانش نمی‌دهم."],
+    ["Show me sometime.", "Muéstramelo algún día.", "یک روز نشانم بده."],
+    ["You are quiet today, Davis. Are you sick?", "Hoy estás callado, Davis. ¿Estás enfermo?", "امروز چپ هستی، دیویس. مریضی؟"],
+    ["No. I met people who work harder than me.", "No. Conocí a personas que trabajan más que yo.", "نه. با کسانی آشنا شدم که از من بیشتر کار می‌کنند."],
+    ["That is a lot of people, Davis.", "Esas son muchas personas, Davis.", "چنین آدم‌ها زیادند، دیویس."],
+    ["I know. But now I know their names.", "Lo sé. Pero ahora sé sus nombres.", "می‌دانم. اما حالا نام‌هایشان را می‌دانم."],
+    ["You? A question? In my class?", "¿Tú? ¿Una pregunta? ¿En mi clase?", "تو؟ سؤال؟ در صنف من؟"],
+    ["I met people who paid for everything. Why are they not in our books?", "Conocí a personas que pagaron por todo. ¿Por qué no están en nuestros libros?", "با کسانی آشنا شدم که بهای همه‌چیز را پرداختند. چرا در کتاب‌های ما نیستند؟"],
+    ["Somebody has to write them down. You have a pen.", "Alguien tiene que escribir sobre ellas. Tú tienes un bolígrafo.", "کسی باید آن‌ها را بنویسد. تو قلم داری."],
+    ["What did people do?", "¿Qué hizo la gente?", "مردم چه کردند؟"],
+    ["In 1896 they fought back. They lost that war. But she remembered it, and she told me.", "En 1896 se defendieron. Perdieron esa guerra. Pero ella la recordaba, y me lo contó.", "در ۱۸۹۶ جنگیدند. آن جنگ را باختند. اما او آن را به یاد داشت و به من گفت."],
+    ["Now I am telling you.", "Ahora te lo cuento yo a ti.", "حالا من به تو می‌گویم."],
+    ["Slow down, Grandma. I am writing.", "Más despacio, abuela. Estoy escribiendo.", "آهسته‌تر، مادرکلان. دارم می‌نویسم."],
+    ["Can I go out and call my grandma?", "¿Puedo salir a llamar a mi abuela?", "می‌توانم بیرون بروم و به مادرکلانم زنگ بزنم؟"],
+    ["Now? This is Earth Science, Davis.", "¿Ahora? Esta es la clase de Ciencias de la Tierra, Davis.", "حالا؟ این ساعت علوم زمین است، دیویس."],
+    ["It is about Zimbabwe. I never asked her.", "Es sobre Zimbabue. Nunca le pregunté.", "دربارهٔ زیمبابوی است. هیچ‌وقت از او نپرسیدم."],
+    ["Go. You have three minutes.", "Ve. Tienes tres minutos.", "برو. سه دقیقه وقت داری."],
+    ["Grandma, what happened to our family in the 1890s?", "Abuela, ¿qué le pasó a nuestra familia en la década de 1890?", "مادرکلان، در دههٔ ۱۸۹۰ بر خانوادهٔ ما چه گذشت؟"],
+    ["You never asked me that before.", "Nunca me habías preguntado eso.", "تو هیچ‌وقت این را از من نپرسیده بودی."],
+    ["My grandmother was a little girl then. Rhodes’s company took our land and our cattle.", "Mi abuela era una niña entonces. La compañía de Rhodes nos quitó la tierra y el ganado.", "مادرکلان من آن زمان دختر کوچکی بود. شرکت رودز زمین و گاوهای ما را گرفت."],
+    ["My grandma is calling me. She never calls me at school. Can I go out?", "Me está llamando mi abuela. Nunca me llama a la escuela. ¿Puedo salir?", "مادرکلانم زنگ می‌زند. او هیچ‌وقت در مکتب به من زنگ نمی‌زند. می‌توانم بیرون بروم؟"],
+    ["Davis, I want to tell you about our family. It is time.", "Davis, quiero contarte sobre nuestra familia. Ya es hora.", "دیویس، می‌خواهم دربارهٔ خانوادهٔ ما برایت بگویم. وقتش رسیده."],
+    ["I am ready, Grandma.", "Estoy listo, abuela.", "آماده‌ام، مادرکلان."],
+    ["My grandmother was a little girl in the 1890s. Rhodes’s company took our land and our cattle.", "Mi abuela era una niña en la década de 1890. La compañía de Rhodes nos quitó la tierra y el ganado.", "مادرکلان من در دههٔ ۱۸۹۰ دختر کوچکی بود. شرکت رودز زمین و گاوهای ما را گرفت."],
+    ["You did it again. You look all different.", "Lo hiciste otra vez. Te ves muy diferente.", "باز همان کار را کردی. بسیار فرق کرده‌ای."],
+    ["I was only gone three minutes.", "Solo me fui tres minutos.", "من فقط سه دقیقه رفته بودم."],
+    ["I am moving my chair.", "Voy a mover mi silla.", "من چوکی‌ام را دورتر می‌برم."],
+    ["Your chair is already far away.", "Tu silla ya está muy lejos.", "چوکی تو از پیش هم دور است."],
+    ["I can still see that plant from here.", "Todavía veo esa planta desde aquí.", "هنوز هم آن گیاه را از این‌جا می‌بینم."],
+    ["I watched you this time. What do you write in that notebook?", "Esta vez te observé. ¿Qué escribes en ese cuaderno?", "این بار تو را تماشا کردم. در آن کتابچه چه می‌نویسی؟"],
+    ["Can I read it?", "¿Puedo leerlo?", "می‌توانم آن را بخوانم؟"],
+    ["Yes. Don’t get pizza on it.", "Sí. No lo manches de pizza.", "بله. پیتزا رویش نریز."],
+    ["I read one page. I am still not touching that plant.", "Leí una página. Igual no voy a tocar esa planta.", "یک صفحه خواندم. باز هم به آن گیاه دست نمی‌زنم."],
+    ["I read your notebook. All of it.", "Leí tu cuaderno. Todo.", "کتابچه‌ات را خواندم. تمامش را."],
+    ["My shoes were twelve dollars. Now I keep looking at them.", "Mis zapatos costaron doce dólares. Ahora los miro todo el tiempo.", "بوت‌هایم دوازده دالر بود. حالا همیشه به آن‌ها نگاه می‌کنم."],
+    ["Sit down. I will tell you what I saw.", "Siéntate. Te contaré lo que vi.", "بنشین. برایت می‌گویم چه دیدم."],
+    ["Go on. I am listening. But keep the plant over there.", "Sigue. Te escucho. Pero deja la planta allá.", "بگو. گوش می‌دهم. اما گیاه همان‌جا باشد."],
+    ["My notebook. On the first page I drew a pizza. It is a good pizza.", "Mi cuaderno. En la primera página dibujé una pizza. Es una buena pizza.", "کتابچهٔ من. در صفحهٔ اول یک پیتزا کشیده‌ام. پیتزای خوبی است."],
+    ["I tore out the pizza page. I needed a clean page for names.", "Arranqué la página de la pizza. Necesitaba una página limpia para los nombres.", "صفحهٔ پیتزا را پاره کردم. برای نام‌ها یک صفحهٔ پاک کار داشتم."],
+    ["First page: the names of the people I met. My water cycle worksheet is still blank.", "Primera página: los nombres de las personas que conocí. Mi hoja del ciclo del agua sigue en blanco.", "صفحهٔ اول: نام کسانی که با آن‌ها آشنا شدم. ورق چرخهٔ آب من هنوز سفید است."],
+    ["First page: all the names. I can say them without looking.", "Primera página: todos los nombres. Puedo decirlos sin mirar.", "صفحهٔ اول: همهٔ نام‌ها. می‌توانم بدون نگاه کردن بگویم."],
+    ["Talk to Ms. Coughlin and write your answer.", "Habla con la profesora Coughlin y escribe tu respuesta.", "با خانم کافلین گپ بزن و جوابت را بنویس."],
+    ["You finished the story. Visit any place again, or export your work.", "Terminaste la historia. Vuelve a cualquier lugar o exporta tu trabajo.", "داستان را تمام کردی. دوباره به هر جا برو یا کارت را بیرون ببر."],
+    ["All six places are finished. Touch the glass.", "Los seis lugares están terminados. Toca el vidrio.", "هر شش جا تمام شد. به شیشه دست بزن."],
+    ["Talk to Ms. Coughlin and Jaylen, or touch the glass.", "Habla con la profesora Coughlin y con Jaylen, o toca el vidrio.", "با خانم کافلین و جیلن گپ بزن، یا به شیشه دست بزن."],
+    ["the Congo", "el Congo", "کانگو"],
+    ["Go to class and finish your answer.", "Ve a clase y termina tu respuesta.", "به صنف برو و جوابت را تمام کن."],
+    ["Go back to Canton. Auntie Leung is waiting.", "Vuelve a Cantón. La tía Leung te espera.", "به کانتون برگرد. خاله لیونگ منتظر است."],
+    ["All six places are finished. Canton is open.", "Los seis lugares están terminados. Cantón está abierto.", "هر شش جا تمام شد. کانتون باز است."],
+    ["Open now:", "Abiertos ahora:", "حالا باز است:"],
+    ["You asked one question in seven places: Who pays for an empire?", "Hiciste una pregunta en siete lugares: ¿Quién paga por un imperio?", "در هفت جا یک سؤال کردی: بهای یک امپراتوری را چه کسی می‌پردازد؟"],
+    ["Six places are finished. Tea, silver and opium lead to one more place: Canton.", "Seis lugares están terminados. El té, la plata y el opio llevan a un lugar más: Cantón.", "شش جا تمام شد. چای، نقره و تریاک به یک جای دیگر می‌رسد: کانتون."],
+    ["Manchester’s mills need cotton from America. They sell cloth to many countries.", "Las fábricas de Mánchester necesitan algodón de América. Venden tela a muchos países.", "کارخانه‌های منچستر به پنبهٔ امریکا نیاز دارد. به کشورهای زیادی پارچه می‌فروشد."],
+    ["Railways, trade and three wars made one Germany. Soon it wanted colonies too.", "Los ferrocarriles, el comercio y tres guerras hicieron una sola Alemania. Pronto también quiso colonias.", "خط آهن، تجارت و سه جنگ یک آلمان ساخت. به‌زودی آلمان هم مستعمره خواست."],
+    ["Some places are open. Some are finished.", "Algunos lugares están abiertos. Algunos están terminados.", "بعضی جاها باز است. بعضی‌ها تمام شده."],
+    ["A gold circle means finished. A red circle means open.", "Un círculo dorado significa terminado. Un círculo rojo significa abierto.", "دایرهٔ طلایی یعنی تمام شده. دایرهٔ سرخ یعنی باز است."],
+    ["Tap a place with a red circle.", "Toca un lugar con un círculo rojo.", "روی جایی با دایرهٔ سرخ لمس کن."],
+    ["Canton has a new story now. Finish all six places to open it.", "Cantón tiene ahora una historia nueva. Termina los seis lugares para abrirla.", "کانتون حالا داستان تازه‌ای دارد. هر شش جا را تمام کن تا باز شود."],
+    ["Auntie Leung", "Tía Leung", "خاله لیونگ"],
+    ["Button from Lan’s coat", "Botón del abrigo de Lan", "دکمهٔ بالاپوش لان"],
+    ["what you lose or pay to get something. It can be money, health or family.", "lo que pierdes o pagas para conseguir algo. Puede ser dinero, salud o familia.", "آنچه برای به‌دست‌آوردن چیزی از دست می‌دهی یا می‌پردازی. می‌تواند پول، صحت یا خانواده باشد."],
+    ["A red button from Lan’s winter coat. It is all they have left of it.", "Un botón rojo del abrigo de invierno de Lan. Es todo lo que les queda de él.", "یک دکمهٔ سرخ از بالاپوش زمستانی لان. فقط همین از آن برایشان مانده است."],
+    ["Finish all six places to open Canton.", "Termina los seis lugares para abrir Cantón.", "هر شش جا را تمام کن تا کانتون باز شود."],
+    ["Cheap is good for everyone.", "Barato es bueno para todos.", "ارزان برای همه خوب است."],
+    ["Look at this cloth. It comes from the mills in England.", "Mira esta tela. Viene de las fábricas de Inglaterra.", "این پارچه را ببین. از کارخانه‌های انگلستان می‌آید."],
+    ["It is very cheap. <i>Cheap is good for everyone.</i>", "Es muy barata. <i>Barato es bueno para todos.</i>", "بسیار ارزان است. <i>ارزان برای همه خوب است.</i>"],
+    ["Not that one. Where did cheap cloth take away somebody’s work?", "Esa no. ¿Dónde le quitó el trabajo a alguien la tela barata?", "این نه. پارچهٔ ارزان در کجا کار کسی را گرفت؟"],
+    ["I remember a loom. It was quiet. Whose loom was it?", "Recuerdo un telar. Estaba en silencio. ¿De quién era ese telar?", "یک دستگاه بافندگی یادم می‌آید. خاموش بود. از چه کسی بود؟"],
+    ["Good idea. The cloth came from there. But where did weavers lose their work?", "Buena idea. La tela venía de allí. Pero ¿dónde perdieron su trabajo los tejedores?", "فکر خوبی است. پارچه از آن‌جا آمده بود. اما بافندگان در کجا کارشان را از دست دادند؟"],
+    ["Who made cloth before yours came? Do they still have work?", "¿Quién hacía la tela antes de que llegara la suya? ¿Todavía tienen trabajo?", "پیش از آمدن پارچهٔ شما چه کسی پارچه می‌بافت؟ آن‌ها هنوز کار دارند؟"],
+    ["I do not know. I never asked.", "No lo sé. Nunca pregunté.", "نمی‌دانم. هیچ‌وقت نپرسیدم."],
+    ["He is small, and he costs very little.", "Es pequeño y cuesta muy poco.", "او کوچک است و خرجش بسیار کم است."],
+    ["A boy carries my boxes. He is nine years old.", "Un niño lleva mis cajas. Tiene nueve años.", "پسری صندوق‌هایم را می‌برد. نه ساله است."],
+    ["<i>He is small, and he costs very little.</i> His family needs the money.", "<i>Es pequeño y cuesta muy poco.</i> Su familia necesita el dinero.", "<i>او کوچک است و خرجش بسیار کم است.</i> خانواده‌اش پول کار دارد."],
+    ["Not that one. Where did children work all day for a few coins?", "Esa no. ¿Dónde trabajaban los niños todo el día por unas pocas monedas?", "این نه. کودکان در کجا تمام روز برای چند سکه کار می‌کردند؟"],
+    ["I remember a girl in a loud mill. Her name was Annie.", "Recuerdo a una niña en una fábrica ruidosa. Se llamaba Annie.", "دختری در یک کارخانهٔ پرسروصدا یادم می‌آید. نامش انی بود."],
+    ["Good idea. The pay was low there, too. But look for a working child.", "Buena idea. Allí también pagaban poco. Pero busca a un niño que trabaja.", "فکر خوبی است. آن‌جا هم مزد کم بود. اما دنبال یک کودک کارگر بگرد."],
+    ["You get rich from his work. What does he get?", "Usted se hace rico con su trabajo. ¿Qué recibe él?", "شما از کار او ثروتمند می‌شوید. او چه می‌گیرد؟"],
+    ["He gets a little rice. That is normal.", "Recibe un poco de arroz. Eso es normal.", "کمی برنج می‌گیرد. این عادی است."],
+    ["Normal for you, or for him?", "¿Normal para usted o para él?", "برای شما عادی است یا برای او؟"],
+    ["I only write the numbers.", "Yo solo escribo los números.", "من فقط عددها را می‌نویسم."],
+    ["This is my book. Forty chests of opium. Sixty chests. Good numbers.", "Este es mi libro. Cuarenta cajones de opio. Sesenta cajones. Buenos números.", "این کتاب من است. چهل صندوق تریاک. شصت صندوق. عددهای خوب."],
+    ["What happens to the people later? <i>I only write the numbers.</i>", "¿Qué le pasa después a la gente? <i>Yo solo escribo los números.</i>", "بعد بر سر مردم چه می‌آید؟ <i>من فقط عددها را می‌نویسم.</i>"],
+    ["Not that one. Where did a book of numbers hide people who were hurt?", "Esa no. ¿Dónde un libro de números escondía a personas que sufrían?", "این نه. در کجا یک کتاب پر از عدد، مردم رنج‌دیده را پنهان می‌کرد؟"],
+    ["I copied a page on a boat. Every line was a village.", "Copié una página en un barco. Cada línea era un pueblo.", "در یک کشتی صفحه‌ای را نقل کردم. هر سطر یک روستا بود."],
+    ["Good idea. The tea catalog had numbers, too. But where were villages forced to work?", "Buena idea. El catálogo de té también tenía números. Pero ¿dónde obligaban a los pueblos a trabajar?", "فکر خوبی است. فهرست چای هم عدد داشت. اما روستاها در کجا مجبور به کار بودند؟"],
+    ["Where are the people in your book?", "¿Dónde está la gente en su libro?", "مردم در کتاب شما کجا هستند؟"],
+    ["They are not in it.", "No está en él.", "در آن نیستند."],
+    ["Auntie Leung is not in it. Ten trips.", "La tía Leung no está en él. Diez viajes.", "خاله لیونگ در آن نیست. ده سفر."],
+    ["Here. One silver coin for the boat woman. Now please go.", "Toma. Una moneda de plata para la mujer del bote. Ahora vete, por favor.", "بگیر. یک سکهٔ نقره برای زن قایقران. حالا لطفاً برو."],
+    ["The farmers there get paid.", "A los agricultores de allí les pagan.", "به دهقانان آن‌جا پول می‌دهند."],
+    ["Opium comes from a flower. It grows in India.", "El opio viene de una flor. Crece en la India.", "تریاک از یک گل به دست می‌آید. در هند می‌روید."],
+    ["It is only a crop. <i>The farmers there get paid.</i>", "Es solo un cultivo. <i>A los agricultores de allí les pagan.</i>", "فقط یک کشت است. <i>به دهقانان آن‌جا پول می‌دهند.</i>"],
+    ["Not that one. Where did workers grow a crop for a company far away?", "Esa no. ¿Dónde cultivaban los trabajadores algo para una compañía muy lejana?", "این نه. کارگران در کجا برای شرکتی در جای دور کشت می‌کردند؟"],
+    ["I remember green hills, and a big basket on Mira’s back.", "Recuerdo colinas verdes y una canasta grande en la espalda de Mira.", "تپه‌های سبز و سبد کلانی بر پشت میرا یادم می‌آید."],
+    ["Good idea. That is a crop to sell, too. But where did pickers get low pay on green hills?", "Buena idea. Ese también es un cultivo para vender. Pero ¿dónde recibían poca paga los recolectores en colinas verdes?", "فکر خوبی است. آن هم کشتی برای فروش است. اما چیننده‌ها در کجا روی تپه‌های سبز مزد کم می‌گرفتند؟"],
+    ["How much do the farmers get? Who gets the rest?", "¿Cuánto reciben los agricultores? ¿Quién recibe el resto?", "دهقانان چقدر می‌گیرند؟ باقی‌اش را چه کسی می‌گیرد؟"],
+    ["The farmers get a little. The company gets the rest.", "Los agricultores reciben un poco. La compañía recibe el resto.", "دهقانان کمی می‌گیرند. باقی را شرکت می‌گیرد."],
+    ["Every family is proud.", "Todas las familias están orgullosas.", "همهٔ خانواده‌ها افتخار می‌کنند."],
+    ["Britain won! There are flags and songs.", "¡Gran Bretaña ganó! Hay banderas y canciones.", "بریتانیا برد! بیرق‌ها و آهنگ‌هاست."],
+    ["War makes a country strong. <i>Every family is proud.</i>", "La guerra hace fuerte a un país. <i>Todas las familias están orgullosas.</i>", "جنگ یک کشور را قوی می‌کند. <i>همهٔ خانواده‌ها افتخار می‌کنند.</i>"],
+    ["Not that one. Where did I see a flag in every window?", "Esa no. ¿Dónde vi una bandera en cada ventana?", "این نه. در کجا در هر کلکین بیرق دیدم؟"],
+    ["I remember a new country, three wars, and Frau Lindner.", "Recuerdo un país nuevo, tres guerras y a Frau Lindner.", "یک کشور تازه، سه جنگ و Frau Lindner یادم می‌آید."],
+    ["Good idea. There was a war there, too. But where did people cheer for a new country?", "Buena idea. Allí también hubo una guerra. Pero ¿dónde celebraba la gente un país nuevo?", "فکر خوبی است. آن‌جا هم جنگ بود. اما مردم در کجا برای یک کشور تازه خوشحالی می‌کردند؟"],
+    ["Are the families of the dead soldiers proud, too?", "¿También están orgullosas las familias de los soldados muertos?", "خانواده‌های سربازان کشته‌شده هم افتخار می‌کنند؟"],
+    ["I do not know. Nobody sings about them.", "No lo sé. Nadie canta sobre ellas.", "نمی‌دانم. هیچ‌کس دربارهٔ آن‌ها آهنگ نمی‌خواند."],
+    ["When people lose a war, they obey.", "Cuando la gente pierde una guerra, obedece.", "وقتی مردم جنگ را می‌بازند، اطاعت می‌کنند."],
+    ["China lost. So now it is finished.", "China perdió. Así que ya se acabó.", "چین باخت. پس حالا تمام شد."],
+    ["<i>When people lose a war, they obey.</i>", "<i>Cuando la gente pierde una guerra, obedece.</i>", "<i>وقتی مردم جنگ را می‌بازند، اطاعت می‌کنند.</i>"],
+    ["Not that one. Where did people lose, but hide something important?", "Esa no. ¿Dónde la gente perdió, pero escondió algo importante?", "این نه. مردم در کجا باختند، اما چیز مهمی را پنهان کردند؟"],
+    ["I remember a golden stool. The British never got it.", "Recuerdo un taburete de oro. Los británicos nunca lo consiguieron.", "یک تخت زرین یادم می‌آید. بریتانیایی‌ها هیچ‌وقت آن را به دست نیاوردند."],
+    ["Good idea. People fought back there, too. But where did they hide a golden stool?", "Buena idea. Allí la gente también se defendió. Pero ¿dónde escondieron un taburete de oro?", "فکر خوبی است. مردم آن‌جا هم مقاومت کردند. اما در کجا یک تخت زرین را پنهان کردند؟"],
+    ["Do people really stop, Mr. Reed? Are the villages quiet now?", "¿La gente de verdad se rinde, señor Reed? ¿Están tranquilos ahora los pueblos?", "مردم واقعاً دست می‌کشند، آقای رید؟ روستاها حالا آرام است؟"],
+    ["No. They are still angry. They remember.", "No. Todavía están enojados. Recuerdan.", "نه. هنوز خشمگین‌اند. به یاد دارند."],
+    ["<h2>🫙 The jar</h2><p>An <b>excuse</b> is a reason people give when they do something wrong.</p><p>Mr. Reed will give you an excuse. Which place taught you that it is not true? Pick the plant from that place.</p>", "<h2>🫙 El frasco</h2><p>Una <b>excusa</b> es una razón que la gente da cuando hace algo malo.</p><p>El señor Reed te dará una excusa. ¿Qué lugar te enseñó que no es verdad? Elige la planta de ese lugar.</p>", "<h2>🫙 مرتبان</h2><p><b>بهانه</b> دلیلی است که مردم وقتی کار بدی می‌کنند می‌آورند.</p><p>آقای رید یک بهانه می‌آورد. کدام جا به تو یاد داد که این راست نیست؟ گیاه همان جا را انتخاب کن.</p>"],
+    ["Open the jar", "Abrir el frasco", "مرتبان را باز کن"],
+    ["Canton: the six excuses", "Cantón: las seis excusas", "کانتون: شش بهانه"],
+    ["I should talk to Auntie Leung first.", "Primero debo hablar con la tía Leung.", "اول باید با خاله لیونگ گپ بزنم."],
+    ["You carry a garden in a jar. Sit down. You look tired.", "Llevas un jardín en un frasco. Siéntate. Pareces cansado.", "تو باغچه‌ای را در مرتبان می‌بری. بنشین. مانده به نظر می‌رسی."],
+    ["Thank you. Do you live on this boat?", "Gracias. ¿Usted vive en este bote?", "تشکر. شما در این قایق زندگی می‌کنید؟"],
+    ["Yes, with my granddaughter Lan. We row people across the river.", "Sí, con mi nieta Lan. Llevamos a la gente al otro lado del río, a remo.", "بله، با نواسه‌ام لان. ما مردم را با پارو از دریا می‌گذرانیم."],
+    ["We had a big boat before. My son Wing sold it.", "Antes teníamos un bote grande. Mi hijo Wing lo vendió.", "پیش از این قایق کلانی داشتیم. پسرم وینگ آن را فروخت."],
+    ["Why did he sell it?", "¿Por qué lo vendió?", "چرا آن را فروخت؟"],
+    ["To buy <b>opium</b>. It is a strong drug. He could not stop.", "Para comprar <b>opio</b>. Es una droga fuerte. No podía parar.", "برای خریدن <b>تریاک</b>. یک مادهٔ مخدر قوی است. نمی‌توانست ترک کند."],
+    ["He sold the boat. Then he sold Lan’s winter coat.", "Vendió el bote. Después vendió el abrigo de invierno de Lan.", "قایق را فروخت. بعد بالاپوش زمستانی لان را فروخت."],
+    ["Where is he now?", "¿Dónde está él ahora?", "او حالا کجاست؟"],
+    ["In a house for people who are sick from opium.", "En una casa para personas enfermas por el opio.", "در خانه‌ای برای کسانی که از تریاک مریض شده‌اند."],
+    ["Commissioner Lin works for the emperor. He took the traders’ opium.", "El comisionado Lin trabaja para el emperador. Les quitó el opio a los comerciantes.", "کمیشنر لین برای امپراتور کار می‌کند. او تریاک تاجران را گرفت."],
+    ["Now he is destroying it at Humen, down the river. I want to see it.", "Ahora lo está destruyendo en Humen, río abajo. Quiero verlo.", "حالا آن را در هومن، پایین دریا، نابود می‌کند. می‌خواهم ببینم."],
+    ["But I need money for rice first. Mr. Reed did not pay me.", "Pero primero necesito dinero para arroz. El señor Reed no me pagó.", "اما اول برای برنج پول کار دارم. آقای رید پولم را نداد."],
+    ["I will ask him.", "Yo se lo pediré.", "من از او می‌خواهم."],
+    ["Mr. Reed is at the trading houses. He owes me for ten trips.", "El señor Reed está en las casas de comercio. Me debe diez viajes.", "آقای رید در تجارت‌خانه‌هاست. پول ده سفر را از من قرضدار است."],
+    ["Thank you! Now see Mr. Pun at the gate. He has news about Lin.", "¡Gracias! Ahora ve a ver al señor Pun en la puerta. Tiene noticias de Lin.", "تشکر! حالا نزد آقای پون در دروازه برو. او از لین خبر دارد."],
+    ["We will row all night. Bring your garden.", "Remaremos toda la noche. Trae tu jardín.", "تمام شب پارو می‌زنیم. باغچه‌ات را بیاور."],
+    ["He paid! What did you say to him?", "¡Pagó! ¿Qué le dijiste?", "پول داد! به او چه گفتی؟"],
+    ["I asked him some questions.", "Le hice unas preguntas.", "چند سؤال از او کردم."],
+    ["Good. Lan, untie the boat. We are going to Humen.", "Bien. Lan, desata el bote. Nos vamos a Humen.", "خوب است. لان، ریسمان قایق را باز کن. به هومن می‌رویم."],
+    ["Is it far?", "¿Está lejos?", "دور است؟"],
+    ["Goodbye, Davis! Next time, I will row you home!", "¡Adiós, Davis! ¡La próxima vez te llevaré a casa en mi bote!", "خداحافظ، دیویس! بار دیگر خودم تو را با قایق به خانه می‌رسانم!"],
+    ["I can row this boat alone. Grandma says I am too fast.", "Puedo remar este bote sola. La abuela dice que voy demasiado rápido.", "من می‌توانم این قایق را تنها پارو بزنم. مادرکلان می‌گوید بسیار تیز می‌روم."],
+    ["Are you cold on the river in winter?", "¿Tienes frío en el río en invierno?", "در زمستان روی دریا خنکت می‌شود؟"],
+    ["Yes. But I row, and then I am warm.", "Sí. Pero remo, y entonces tengo calor.", "بله. اما پارو می‌زنم و گرم می‌شوم."],
+    ["Did I forget? I am a busy man. I buy tea. I sell cloth.", "¿Se me olvidó? Soy un hombre ocupado. Compro té. Vendo tela.", "یادم رفت؟ من آدم پرکاری هستم. چای می‌خرم. پارچه می‌فروشم."],
+    ["You speak like an American! I am Mr. Reed, from Boston.", "¡Hablas como un americano! Soy el señor Reed, de Boston.", "تو مثل امریکایی‌ها گپ می‌زنی! من آقای رید هستم، از بوستون."],
+    ["Auntie Leung rowed you ten times. You did not pay her.", "La tía Leung lo llevó diez veces en su bote. Usted no le pagó.", "خاله لیونگ ده بار شما را با قایق برد. شما پولش را ندادید."],
+    ["And opium?", "¿Y opio?", "و تریاک؟"],
+    ["Yes, until March. Then Lin took it all.", "Sí, hasta marzo. Entonces Lin se lo llevó todo.", "بله، تا ماه مارچ. بعد لین همه را گرفت."],
+    ["Opium is against the law here.", "El opio va contra la ley aquí.", "تریاک این‌جا خلاف قانون است."],
+    ["At home, people drink wine. I think it is the same.", "En mi país la gente bebe vino. Creo que es lo mismo.", "در کشور من مردم شراب می‌نوشند. فکر می‌کنم فرقی ندارد."],
+    ["Her son sold their boat to buy it.", "Su hijo vendió el bote de la familia para comprarlo.", "پسرش قایق خانواده را فروخت تا آن را بخرد."],
+    ["That is sad. But I am not a bad man. Let me explain.", "Eso es triste. Pero no soy un hombre malo. Déjame explicarte.", "این غم‌انگیز است. اما من آدم بدی نیستم. بگذار توضیح بدهم."],
+    ["<h2>📜 From Lin Zexu’s letter to Queen Victoria, 1839</h2><p class=\"panelnote\">(in easy words)</p><p>Our tea and silk are good for your people. Why do your traders send us poison? You do not let people hurt your country. Do not let them hurt other countries.</p>\n    <p>His own words, put into English: “Let us ask, where is your conscience?”</p><p><b>Conscience:</b> the voice inside you that tells you what is right and wrong.</p>", "<h2>📜 De la carta de Lin Zexu a la reina Victoria, 1839</h2><p class=\"panelnote\">(en palabras fáciles)</p><p>Nuestro té y nuestra seda son buenos para su gente. ¿Por qué sus comerciantes nos envían veneno? Usted no permite que nadie dañe su país. No permita que ellos dañen otros países.</p>\n    <p>Sus propias palabras: «Preguntemos: ¿dónde está su conciencia?»</p><p><b>Conciencia:</b> la voz dentro de ti que te dice qué está bien y qué está mal.</p>", "<h2>📜 از نامهٔ لین زه‌شو به ملکه ویکتوریا، ۱۸۳۹</h2><p class=\"panelnote\">(با کلمه‌های آسان)</p><p>چای و ابریشم ما برای مردم شما خوب است. چرا تاجران شما برای ما زهر می‌فرستند؟ شما نمی‌گذارید کسی به کشورتان ضرر برساند. نگذارید آن‌ها به کشورهای دیگر ضرر برسانند.</p>\n    <p>گپ خودش: «بیایید بپرسیم، وجدان شما کجاست؟»</p><p><b>وجدان:</b> صدای درونت که به تو می‌گوید چه درست است و چه نادرست.</p>"],
+    ["We will give copies to ship captains. We hope one will arrive.", "Les daremos copias a los capitanes de los barcos. Esperamos que una llegue.", "نقل‌های آن را به کپتان‌های کشتی می‌دهیم. امیدواریم یکی برسد."],
+    ["What does he want from the queen?", "¿Qué quiere él de la reina?", "او از ملکه چه می‌خواهد؟"],
+    ["He wants her to stop the opium.", "Quiere que ella detenga el opio.", "می‌خواهد که او جلو تریاک را بگیرد."],
+    ["Yes. He thinks she can stop it.", "Sí. Cree que ella puede detenerlo.", "بله. فکر می‌کند که او می‌تواند جلوش را بگیرد."],
+    ["He wants her to buy more tea.", "Quiere que ella compre más té.", "می‌خواهد که او چای بیشتری بخرد."],
+    ["No, she has a lot of tea. Look at the word “poison.”", "No, ella tiene mucho té. Mira la palabra «veneno».", "نه، او چای زیاد دارد. به کلمهٔ «زهر» نگاه کن."],
+    ["He wants her to send soldiers.", "Quiere que ella envíe soldados.", "می‌خواهد که او سرباز بفرستد."],
+    ["No! He does not want a war. Look at the word “poison.”", "¡No! Él no quiere una guerra. Mira la palabra «veneno».", "نه! او جنگ نمی‌خواهد. به کلمهٔ «زهر» نگاه کن."],
+    ["Will she read it?", "¿Ella la leerá?", "او آن را می‌خواند؟"],
+    ["I do not know. England is months away.", "No lo sé. Inglaterra está a meses de aquí.", "نمی‌دانم. راه انگلستان چند ماه است."],
+    ["Careful, please! The ink is wet. I am copying a letter.", "¡Cuidado, por favor! La tinta está fresca. Estoy copiando una carta.", "لطفاً احتیاط کن! رنگ هنوز تر است. نامه‌ای را نقل می‌کنم."],
+    ["Who is it for?", "¿Para quién es?", "برای کیست؟"],
+    ["The queen of England. It is from Commissioner Lin Zexu. He is still working on it.", "Para la reina de Inglaterra. Es del comisionado Lin Zexu. Él todavía la está escribiendo.", "برای ملکهٔ انگلستان. از طرف کمیشنر لین زه‌شو است. او هنوز روی آن کار می‌کند."],
+    ["Here. I will tell you what it says in easy words.", "Toma. Te diré lo que dice con palabras fáciles.", "بگیر. با کلمه‌های آسان برایت می‌گویم چه نوشته است."],
+    ["It is you! You still have your garden.", "¡Eres tú! Todavía tienes tu jardín.", "تو هستی! هنوز باغچه‌ات را داری."],
+    ["Auntie Leung! Are you all right?", "¡Tía Leung! ¿Está bien?", "خاله لیونگ! شما خوب هستید؟"],
+    ["I am here. My brother was a soldier in a river fort. He died there.", "Aquí estoy. Mi hermano era soldado en un fuerte del río. Murió allí.", "زنده هستم. برادرم در یک قلعهٔ کنار دریا سرباز بود. همان‌جا کشته شد."],
+    ["I am so sorry. And Wing?", "Lo siento mucho. ¿Y Wing?", "بسیار متأسفم. و وینگ؟"],
+    ["He stopped the opium. It was slow and very hard.", "Dejó el opio. Fue lento y muy difícil.", "تریاک را ترک کرد. آهسته بود و بسیار سخت."],
+    ["Then he went to help the villages fight. He came home. He rows with us now.", "Después fue a ayudar a los pueblos a luchar. Volvió a casa. Ahora rema con nosotras.", "بعد رفت تا در جنگ به روستاها کمک کند. به خانه برگشت. حالا با ما پارو می‌زند."],
+    ["And the war?", "¿Y la guerra?", "و جنگ؟"],
+    ["It is over. Mr. Pun has the paper. Ask him what we lost.", "Terminó. El señor Pun tiene el papel. Pregúntale qué perdimos.", "تمام شد. کاغذش نزد آقای پون است. از او بپرس چه از دست دادیم."],
+    ["Mr. Reed is back at the trading houses. Ask him who won.", "El señor Reed volvió a las casas de comercio. Pregúntale quién ganó.", "آقای رید دوباره در تجارت‌خانه‌هاست. از او بپرس چه کسی برد."],
+    ["Take care of Lan’s button. And write our names.", "Cuida el botón de Lan. Y escribe nuestros nombres.", "از دکمهٔ لان خوب نگهداری کن. و نام‌های ما را بنویس."],
+    ["Boat families.", "Las familias de los botes.", "خانواده‌های قایقران."],
+    ["Us? Look at my boat! Try again.", "¿Nosotros? ¡Mira mi bote! Intenta otra vez.", "ما؟ قایقم را ببین! دوباره کوشش کن."],
+    ["Commissioner Lin.", "El comisionado Lin.", "کمیشنر لین."],
+    ["No. He destroyed the opium. He did not sell it.", "No. Él destruyó el opio. No lo vendió.", "نه. او تریاک را نابود کرد. آن را نفروخت."],
+    ["He paid me one coin. Who lost much more?", "Me pagó una moneda. ¿Quién perdió mucho más?", "او به من یک سکه داد. چه کسی بسیار بیشتر از دست داد؟"],
+    ["The queen.", "La reina.", "ملکه."],
+    ["No. Her country got the silver. Try again.", "No. Su país recibió la plata. Intenta otra vez.", "نه. نقره را کشور او گرفت. دوباره کوشش کن."],
+    ["They did nothing.", "No hicieron nada.", "هیچ کاری نکردند."],
+    ["No! Ask my son. Try again.", "¡No! Pregúntale a mi hijo. Intenta otra vez.", "نه! از پسرم بپرس. دوباره کوشش کن."],
+    ["They sold more opium.", "Vendieron más opio.", "تریاک بیشتری فروختند."],
+    ["No, that hurt us. Think about Humen.", "No, eso nos hizo daño. Piensa en Humen.", "نه، آن به ما ضرر رساند. به هومن فکر کن."],
+    ["Lin Zexu destroyed the opium, and villagers fought.", "Lin Zexu destruyó el opio, y los aldeanos lucharon.", "لین زه‌شو تریاک را نابود کرد و مردم روستا جنگیدند."],
+    ["Take this button. It is from Lan’s coat. It is all we have left of it.", "Toma este botón. Es del abrigo de Lan. Es todo lo que nos queda de él.", "این دکمه را بگیر. از بالاپوش لان است. فقط همین از آن برای ما مانده."],
+    ["I will not lose it.", "No lo perderé.", "آن را گم نمی‌کنم."],
+    ["What do you write in that book?", "¿Qué escribes en ese libro?", "در آن کتابچه چه می‌نویسی؟"],
+    ["A question. Who pays for an empire?", "Una pregunta. ¿Quién paga por un imperio?", "یک سؤال. بهای یک امپراتوری را چه کسی می‌پردازد؟"],
+    ["Not the people who get rich. Write that down.", "No los que se hacen ricos. Escribe eso.", "نه آن‌هایی که ثروتمند می‌شوند. این را بنویس."],
+    ["Can I write about you?", "¿Puedo escribir sobre usted?", "می‌توانم دربارهٔ شما بنویسم؟"],
+    ["Yes. Write our names. Leung, Wing and Lan.", "Sí. Escribe nuestros nombres. Leung, Wing y Lan.", "بله. نام‌های ما را بنویس. لیونگ، وینگ و لان."],
+    ["The emperor blamed him. He sent him far away, to the west.", "El emperador le echó la culpa. Lo mandó muy lejos, al oeste.", "امپراتور او را مقصر دانست. او را به جای دور، به غرب، فرستاد."],
+    ["<h2>📜 The Treaty of Nanjing, August 1842</h2><ol class=\"treaty\"><li>Britain takes Hong Kong Island.</li><li>Five ports must open to British traders. Canton is one.</li><li>China must pay 21 million silver dollars.</li><li>Six million of that is for the opium that Lin destroyed.</li><li>The treaty does not stop the opium trade.</li></ol>", "<h2>📜 El Tratado de Nankín, agosto de 1842</h2><ol class=\"treaty\"><li>Gran Bretaña toma la isla de Hong Kong.</li><li>Cinco puertos deben abrirse a los comerciantes británicos. Cantón es uno.</li><li>China debe pagar 21 millones de dólares de plata.</li><li>Seis millones de esos son por el opio que Lin destruyó.</li><li>El tratado no detiene el comercio del opio.</li></ol>", "<h2>📜 معاهدهٔ نانجینگ، آگست ۱۸۴۲</h2><ol class=\"treaty\"><li>بریتانیا جزیرهٔ هانگ‌کانگ را می‌گیرد.</li><li>پنج بندر باید به روی تاجران بریتانیایی باز شود. کانتون یکی از آن‌هاست.</li><li>چین باید ۲۱ میلیون دالر نقره بپردازد.</li><li>شش میلیون آن برای تریاکی است که لین نابود کرد.</li><li>معاهده جلو تجارت تریاک را نمی‌گیرد.</li></ol>"],
+    ["So who paid for the opium in the end?", "Entonces, ¿quién pagó al final por el opio?", "پس در آخر پول تریاک را چه کسی داد؟"],
+    ["The traders.", "Los comerciantes.", "تاجران."],
+    ["No. The traders will get money back. Read the fourth line again.", "No. Los comerciantes recuperarán dinero. Lee otra vez la cuarta línea.", "نه. تاجران پول پس می‌گیرند. سطر چهارم را دوباره بخوان."],
+    ["Yes. It hurt our families. Then we had to pay for it.", "Sí. Hizo daño a nuestras familias. Y después tuvimos que pagarlo.", "بله. به خانواده‌های ما ضرر رساند. بعد مجبور شدیم پولش را هم بدهیم."],
+    ["No. Britain got the money. Read the fourth line again.", "No. Gran Bretaña recibió el dinero. Lee otra vez la cuarta línea.", "نه. پول را بریتانیا گرفت. سطر چهارم را دوباره بخوان."],
+    ["What happened to Commissioner Lin?", "¿Qué le pasó al comisionado Lin?", "بر سر کمیشنر لین چه آمد؟"],
+    ["This is the <b>treaty</b>. A treaty is an agreement between countries.", "Este es el <b>tratado</b>. Un tratado es un acuerdo entre países.", "این <b>معاهده</b> است. معاهده توافقی میان کشورهاست."],
+    ["Did China agree?", "¿China estuvo de acuerdo?", "چین موافقت کرد؟"],
+    ["British warships were near the city of Nanjing. So China signed.", "Había barcos de guerra británicos cerca de la ciudad de Nankín. Así que China firmó.", "کشتی‌های جنگی بریتانیا نزدیک شهر نانجینگ بود. پس چین امضا کرد."],
+    ["I should ask Mr. Pun about the treaty first.", "Primero debo preguntarle al señor Pun por el tratado.", "اول باید از آقای پون دربارهٔ معاهده بپرسم."],
+    ["Listen, boy. If I stop, another man will sell it.", "Escucha, muchacho. Si yo paro, otro hombre lo venderá.", "گوش کن، پسر. اگر من نفروشم، کس دیگری می‌فروشد."],
+    ["If I stop, another man will sell it.", "Si yo paro, otro hombre lo venderá.", "اگر من نفروشم، کس دیگری می‌فروشد."],
+    ["Close the jar", "Cerrar el frasco", "مرتبان را ببند"],
+    ["The jar has no answer. This one is for me.", "El frasco no tiene respuesta. Esta me toca a mí.", "مرتبان جوابی ندارد. این یکی کار خود من است."],
+    ["Maybe. But then it will not be you.", "Quizá. Pero entonces no será usted.", "شاید. اما آن وقت شما نخواهید بود."],
+    ["Mr. Reed says nothing. He picks up his book and goes inside.", "El señor Reed no dice nada. Recoge su libro y entra.", "آقای رید چیزی نمی‌گوید. کتابش را برمی‌دارد و داخل می‌رود."],
+    ["The boy with the jar! Business is good. Soon more ports will open.", "¡El muchacho del frasco! El negocio va bien. Pronto se abrirán más puertos.", "پسر مرتبان‌دار! کار و بار خوب است. به‌زودی بندرهای بیشتری باز می‌شود."],
+    ["People here lost their families, Mr. Reed.", "Aquí la gente perdió a sus familias, señor Reed.", "مردم این‌جا خانواده‌های خود را از دست دادند، آقای رید."],
+    ["I did not fight. And it is not so bad. Listen.", "Yo no luché. Y no es tan malo. Escucha.", "من نجنگیدم. و این‌قدر هم بد نیست. گوش کن."],
+    ["Talk to Auntie Leung at the river steps.", "Habla con la tía Leung en los escalones del río.", "با خاله لیونگ در زینه‌های کنار دریا گپ بزن."],
+    ["Talk to Mr. Reed at the trading houses.", "Habla con el señor Reed en las casas de comercio.", "با آقای رید در تجارت‌خانه‌ها گپ بزن."],
+    ["Talk to Mr. Pun at the gate.", "Habla con el señor Pun en la puerta.", "با آقای پون در دروازه گپ بزن."],
+    ["Canton is finished. Go home to class.", "Cantón está terminado. Vuelve a clase.", "کانتون تمام شد. به صنف برگرد."],
+    ["Go to Humen with Auntie Leung.", "Ve a Humen con la tía Leung.", "با خاله لیونگ به هومن برو."],
+    ["Canton is finished. Leave by the left side.", "Cantón está terminado. Sal por el lado izquierdo.", "کانتون تمام شد. از سمت چپ بیرون برو."],
+    ["Trading houses", "Casas de comercio", "تجارت‌خانه‌ها"],
+    ["Foreign traders must live and work in these houses, next to the river.", "Los comerciantes extranjeros deben vivir y trabajar en estas casas, junto al río.", "تاجران خارجی باید در این خانه‌ها، کنار دریا، زندگی و کار کنند."],
+    ["City gate", "Puerta de la ciudad", "دروازهٔ شهر"],
+    ["The city is behind this gate. Foreign traders may not go in.", "La ciudad está detrás de esta puerta. Los comerciantes extranjeros no pueden entrar.", "شهر پشت این دروازه است. تاجران خارجی اجازه ندارند داخل شوند."],
+    ["Oranges and apples. My stomach is making noise.", "Naranjas y manzanas. Mi estómago está haciendo ruido.", "مالته و سیب. شکمم صدا می‌دهد."],
+    ["Boxes of tea. They are going to a ship.", "Cajas de té. Van a un barco.", "صندوق‌های چای. به یک کشتی می‌رود."],
+    ["Families live on these boats. I can smell rice and fish.", "Hay familias que viven en estos botes. Huelo arroz y pescado.", "خانواده‌ها در این قایق‌ها زندگی می‌کنند. بوی برنج و ماهی می‌آید."],
+    ["She lives on the river. She has a wide straw hat.", "Vive en el río. Lleva un sombrero ancho de paja.", "او روی دریا زندگی می‌کند. کلاه حصیری پهنی دارد."],
+    ["She is about ten. She is pulling a long rope.", "Tiene unos diez años. Está tirando de una cuerda larga.", "حدود ده ساله است. ریسمان درازی را می‌کشد."],
+    ["A trader with a black hat. He holds his book very close.", "Un comerciante con sombrero negro. Sostiene su libro muy cerca.", "تاجری با کلاه سیاه. کتابش را محکم نزد خود گرفته است."],
+    ["A man with ink on his fingers. He writes very carefully.", "Un hombre con tinta en los dedos. Escribe con mucho cuidado.", "مردی با انگشت‌های رنگی. با دقت زیاد می‌نویسد."],
+    ["The jar came with me. All six plants are in it.", "El frasco vino conmigo. Las seis plantas están dentro.", "مرتبان با من آمد. هر شش گیاه در آن است."],
+    ["But this is 1839. My six places all come later.", "Pero estamos en 1839. Mis seis lugares vienen todos después.", "اما این سال ۱۸۳۹ است. هر شش جای من بعد از این می‌آید."],
+    ["Nobody here knows Annie or Sushila. I can’t tell their stories.", "Aquí nadie conoce a Annie ni a Sushila. No puedo contar sus historias.", "هیچ‌کس این‌جا انی یا سوشیلا را نمی‌شناسد. نمی‌توانم قصه‌های آن‌ها را بگویم."],
+    ["But I can ask the questions I learned from them.", "Pero puedo hacer las preguntas que aprendí de ellas.", "اما می‌توانم سؤال‌هایی را بپرسم که از آن‌ها یاد گرفتم."],
+    ["I should talk to Ho first.", "Primero debo hablar con Ho.", "اول باید با هو گپ بزنم."],
+    ["Now the lime. Stay behind the rope. I will pour.", "Ahora la cal. Quédate detrás de la cuerda. Yo la echaré.", "حالا آهک. پشت ریسمان بمان. من می‌ریزم."],
+    ["First salt. Then opium. Then lime. Lime is a white powder. It gets very hot.", "Primero sal. Después opio. Después cal. La cal es un polvo blanco. Se calienta mucho.", "اول نمک. بعد تریاک. بعد آهک. آهک پودر سفیدی است. بسیار داغ می‌شود."],
+    ["You with the jar! Do you want to help or just look?", "¡Tú, el del frasco! ¿Quieres ayudar o solo mirar?", "تو، پسر مرتبان‌دار! می‌خواهی کمک کنی یا فقط تماشا کنی؟"],
+    ["I want to help.", "Quiero ayudar.", "می‌خواهم کمک کنم."],
+    ["We have more than 20,000 boxes of opium. It takes 23 days.", "Tenemos más de 20,000 cajas de opio. Tardamos 23 días.", "بیشتر از ۲۰ هزار صندوق تریاک داریم. ۲۳ روز طول می‌کشد."],
+    ["Why don’t you burn it?", "¿Por qué no lo queman?", "چرا آن را نمی‌سوزانید؟"],
+    ["Then people can dig up the pieces and sell them. This way, nothing is left.", "Entonces la gente puede desenterrar los pedazos y venderlos. Así no queda nada.", "آن وقت مردم توته‌هایش را از زمین می‌کشند و می‌فروشند. این‌طور هیچ چیز نمی‌ماند."],
+    ["Bring me the baskets. Stay behind the rope. I will pour.", "Tráeme las canastas. Quédate detrás de la cuerda. Yo las echaré.", "سبدها را بیاور. پشت ریسمان بمان. من می‌ریزم."],
+    ["This basket is empty now.", "Esta canasta ya está vacía.", "این سبد حالا خالی است."],
+    ["Good. Salt water first. Now the opium goes in.", "Bien. Primero agua con sal. Ahora entra el opio.", "خوب است. اول آب نمک. حالا تریاک را می‌ریزیم."],
+    ["Not yet. Salt goes first. Keep the lime in the basket.", "Todavía no. Primero va la sal. Deja la cal en la canasta.", "هنوز نه. اول نمک. آهک را در سبد نگه دار."],
+    ["Stand back! Look, it is boiling. Now the opium is breaking up.", "¡Atrás! Mira, está hirviendo. Ahora el opio se deshace.", "عقب برو! ببین، می‌جوشد. حالا تریاک از هم می‌پاشد."],
+    ["Not yet. First salt. Then opium. Then lime.", "Todavía no. Primero sal. Después opio. Después cal.", "هنوز نه. اول نمک. بعد تریاک. بعد آهک."],
+    ["Now we open the gate, and the sea takes it away. When do we open it?", "Ahora abrimos la compuerta, y el mar se lo lleva. ¿Cuándo la abrimos?", "حالا دروازهٔ آب را باز می‌کنیم و بحر آن را می‌برد. چه وقت باز کنیم؟"],
+    ["When the sea is coming in.", "Cuando el mar está subiendo.", "وقتی آب بحر بالا می‌آید."],
+    ["No, then the water comes back to us. Think again.", "No, entonces el agua vuelve hacia nosotros. Piensa otra vez.", "نه، آن وقت آب به طرف ما برمی‌گردد. دوباره فکر کن."],
+    ["When the sea is going out.", "Cuando el mar está bajando.", "وقتی آب بحر پس می‌رود."],
+    ["Yes! Open it!", "¡Sí! ¡Ábrela!", "بله! بازش کن!"],
+    ["The pits are empty now.", "Los pozos ya están vacíos.", "چقری‌ها حالا خالی است."],
+    ["Is that our boat, Grandma?", "¿Ese es nuestro bote, abuela?", "این قایق ماست، مادرکلان؟"],
+    ["Yes. That is our boat, and your coat. Nobody will sell it now.", "Sí. Ese es nuestro bote, y tu abrigo. Ahora nadie lo venderá.", "بله. این قایق ماست، و بالاپوش تو. حالا هیچ‌کس آن را نمی‌فروشد."],
+    ["(thinking) Mira told me what comes next. A war. I want to warn them.", "(pensando) Mira me contó lo que viene después. Una guerra. Quiero avisarles.", "(در فکر) میرا به من گفت بعد چه می‌شود. جنگ. می‌خواهم به آن‌ها خبر بدهم."],
+    ["(thinking) But I am one kid with a jar. I cannot stop a war.", "(pensando) Pero soy solo un chico con un frasco. No puedo detener una guerra.", "(در فکر) اما من فقط یک پسر با یک مرتبان هستم. نمی‌توانم جلو جنگ را بگیرم."],
+    ["You look sad. What is wrong?", "Pareces triste. ¿Qué pasa?", "غمگین به نظر می‌رسی. چه شده؟"],
+    ["Nothing. Please stay safe, Auntie.", "Nada. Por favor, cuídese, tía.", "هیچ چیز. لطفاً مواظب خود باشید، خاله."],
+    ["Talk to Ho.", "Habla con Ho.", "با هو گپ بزن."],
+    ["Bring Ho the salt.", "Llévale la sal a Ho.", "نمک را به هو ببر."],
+    ["Bring Ho the lime.", "Llévale la cal a Ho.", "آهک را به هو ببر."],
+    ["Open the gate at the right time.", "Abre la compuerta en el momento correcto.", "دروازهٔ آب را در وقت درست باز کن."],
+    ["Talk to Auntie Leung.", "Habla con la tía Leung.", "با خاله لیونگ گپ بزن."],
+    ["The opium pits at Humen · June 1839", "Los pozos de opio en Humen · junio de 1839", "چقری‌های تریاک در هومن · جون ۱۸۳۹"],
+    ["Three big pits, next to the sea. There are hundreds of workers.", "Tres pozos grandes, junto al mar. Hay cientos de trabajadores.", "سه چقری کلان، کنار بحر. صدها کارگر هست."],
+    ["Our boat is here.", "Nuestro bote está aquí.", "قایق ما این‌جاست."],
+    ["Commissioner Lin", "Comisionado Lin", "کمیشنر لین"],
+    ["That is Commissioner Lin. He is real. He watches the work all day. I know his words from the letter.", "Ese es el comisionado Lin. Es real. Observa el trabajo todo el día. Conozco sus palabras por la carta.", "این کمیشنر لین است. او آدم واقعی است. تمام روز کار را تماشا می‌کند. گپ‌هایش را از نامه می‌شناسم."],
+    ["Opium pit", "Pozo de opio", "چقری تریاک"],
+    ["Water gate", "Compuerta", "دروازهٔ آب"],
+    ["A wooden gate between the pits and the sea.", "Una compuerta de madera entre los pozos y el mar.", "دروازه‌ای چوبی میان چقری‌ها و بحر."],
+    ["That is the opium. All those boxes.", "Eso es el opio. Todas esas cajas.", "این تریاک است. همهٔ آن صندوق‌ها."],
+    ["She is holding the rope of the boat.", "Sostiene la cuerda del bote.", "ریسمان قایق را گرفته است."],
+    ["She is about ten. She is looking for something in the boxes.", "Tiene unos diez años. Busca algo en las cajas.", "حدود ده ساله است. در صندوق‌ها چیزی می‌پالد."],
+    ["A basket of salt.", "Una canasta de sal.", "یک سبد نمک."],
+    ["A basket of white powder. It gets very hot.", "Una canasta de polvo blanco. Se calienta mucho.", "یک سبد پودر سفید. بسیار داغ می‌شود."],
+    ["A worker. His hands are white from the salt.", "Un trabajador. Tiene las manos blancas por la sal.", "یک کارگر. دست‌هایش از نمک سفید شده است."],
+    ["The water became a wide river, full of small boats.", "El agua se convirtió en un río ancho, lleno de botes pequeños.", "آب به دریای پهنی پر از قایق‌های کوچک تبدیل شد."],
+    ["The glass glowed. Then my classroom was gone.", "El vidrio brilló. Entonces mi clase desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."],
+    ["River water and wet rope. Canton, 1839. It’s China. There are boats everywhere. Families live on them. And the jar is still in my hands.", "Agua de río y cuerda mojada. Cantón, 1839. Es China. Hay botes por todas partes. Hay familias que viven en ellos. Y todavía tengo el frasco en las manos.", "بوی آب دریا و ریسمان تر. کانتون، ۱۸۳۹. این چین است. هر طرف قایق است. خانواده‌ها در آن‌ها زندگی می‌کنند. و مرتبان هنوز در دست‌هایم است."],
+    ["The jar went cold. The glass showed me three years, very fast.", "El frasco se enfrió. El vidrio me mostró tres años, muy rápido.", "مرتبان سرد شد. شیشه سه سال را بسیار تیز به من نشان داد."],
+    ["No answer came from the queen. Most historians think she never saw the letter.", "La reina no contestó. La mayoría de los historiadores creen que nunca vio la carta.", "از ملکه جوابی نیامد. بیشتر تاریخ‌نویسان فکر می‌کنند او هرگز نامه را ندید."],
+    ["The opium traders wanted money. Many people in London said a war was wrong. Britain sent warships.", "Los comerciantes de opio querían dinero. Mucha gente en Londres dijo que una guerra estaba mal. Gran Bretaña envió barcos de guerra.", "تاجران تریاک پول می‌خواستند. بسیاری از مردم در لندن گفتند جنگ نادرست است. بریتانیا کشتی‌های جنگی فرستاد."],
+    ["One ship was made of iron. It had steam engines, built in England. I know those engines.", "Un barco era de hierro. Tenía máquinas de vapor, hechas en Inglaterra. Conozco esas máquinas.", "یک کشتی از آهن بود. ماشین‌های بخار داشت، ساخت انگلستان. من آن ماشین‌ها را می‌شناسم."],
+    ["Villagers near Canton fought back in 1841. Thousands stood around the British soldiers in the rain.", "En 1841, los aldeanos cerca de Cantón se defendieron. Miles rodearon a los soldados británicos bajo la lluvia.", "در ۱۸۴۱ مردم روستاهای نزدیک کانتون مقاومت کردند. هزاران نفر در باران دور سربازان بریتانیایی ایستادند."],
+    ["But China lost the war. Thousands of Chinese people died.", "Pero China perdió la guerra. Murieron miles de chinos.", "اما چین جنگ را باخت. هزاران چینایی کشته شدند."],
+    ["Then the jar was warm again. It was the same river. It was 1842.", "Entonces el frasco volvió a estar tibio. Era el mismo río. Era 1842.", "بعد مرتبان دوباره گرم شد. همان دریا بود. سال ۱۸۴۲ بود."],
+    ["The war, 1839 to 1842", "La guerra, de 1839 a 1842", "جنگ، ۱۸۳۹ تا ۱۸۴۲"],
+    ["Back from Canton", "De vuelta de Cantón", "بازگشت از کانتون"],
+    ["The terrarium glowed again. I was back in class. The clock said only three minutes had passed.", "El terrario brilló otra vez. Estaba de vuelta en clase. El reloj decía que solo habían pasado tres minutos.", "تراریوم دوباره روشن شد. دوباره در صنف بودم. ساعت نشان می‌داد که فقط سه دقیقه گذشته است."],
+    ["Six plants were in the glass. A small button was in my hand.", "Había seis plantas en el vidrio. Tenía un botón pequeño en la mano.", "شش گیاه در شیشه بود. دکمهٔ کوچکی در دستم بود."],
+    ["“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”", "—¿Sabía que esto iba a pasar? —le pregunté. Mi maestra casi sonrió. —¿Se veían bonitas las plantas?", "پرسیدم: «می‌دانستید این اتفاق می‌افتد؟» معلمم تقریباً لبخند زد. «گیاه‌ها قشنگ بودند؟»"],
+    ["I paid eight dollars for my hoodie. Who paid the rest?", "Pagué ocho dólares por mi sudadera. ¿Quién pagó el resto?", "من هشت دالر برای هودی‌ام دادم. باقی‌اش را چه کسی پرداخت؟"],
+    ["All six plants are growing. Now one more light comes on.", "Las seis plantas están creciendo. Ahora se enciende una luz más.", "هر شش گیاه رشد می‌کند. حالا یک چراغ دیگر روشن می‌شود."],
+    ["The light says: Canton, China, 1839.", "La luz dice: Cantón, China, 1839.", "چراغ می‌گوید: کانتون، چین، ۱۸۳۹."],
+    ["One more? Okay. I still have a question.", "¿Uno más? Está bien. Todavía tengo una pregunta.", "یکی دیگر؟ خوب. من هنوز یک سؤال دارم."],
+    ["Davis, look! I painted a hat on my head.", "¡Davis, mira! Me pinté un sombrero en la cabeza.", "دیویس، ببین! روی سرم یک کلاه رنگ کردم."],
+    ["Mr. Elias, the paint is still wet.", "Señor Elias, la pintura todavía está fresca.", "آقای الیاس، رنگ هنوز تر است."],
+    ["I know. Please do not touch my hat.", "Lo sé. Por favor, no toques mi sombrero.", "می‌دانم. لطفاً به کلاهم دست نزن."],
+    ["Davis, you have your pen out.", "Davis, tienes el bolígrafo en la mano.", "دیویس، قلمت را بیرون کرده‌ای."],
+    ["I have a question. I think I have an answer, too.", "Tengo una pregunta. Creo que también tengo una respuesta.", "یک سؤال دارم. فکر می‌کنم جوابش را هم دارم."],
+    ["Is it about the water cycle?", "¿Es sobre el ciclo del agua?", "دربارهٔ چرخهٔ آب است؟"],
+    ["Write it anyway.", "Escríbela de todos modos.", "باز هم بنویسش."],
+    ["I went to seven places. Now I write my answer.", "Fui a siete lugares. Ahora escribo mi respuesta.", "به هفت جا رفتم. حالا جوابم را می‌نویسم."],
+    ["Save my answer", "Guardar mi respuesta", "جوابم را ذخیره کن"],
+    ["Your answer is in your journal.", "Tu respuesta está en tu diario.", "جوابت در یادداشت‌هایت است."],
+    ["Write at least 4 sentences in your own words. Use two places or people you met. Tap a starter to add it.", "Escribe al menos 4 oraciones con tus propias palabras. Usa dos lugares o personas que conociste. Toca un comienzo para agregarlo.", "دست‌کم ۴ جمله با کلمه‌های خودت بنویس. از دو جا یا دو نفری که دیدی استفاده کن. روی یک شروع بزن تا اضافه شود."],
+    ["I asked one question in every place: Who pays for an empire? My answer is …", "Hice una pregunta en cada lugar: ¿Quién paga por un imperio? Mi respuesta es …", "در هر جا یک سؤال کردم: بهای یک امپراتوری را چه کسی می‌پردازد؟ جواب من این است …"],
+    ["The people who got rich were …", "Las personas que se hicieron ricas fueron …", "کسانی که ثروتمند شدند … بودند"],
+    ["The people who paid were … They lost …", "Las personas que pagaron fueron … Perdieron …", "کسانی که بها را پرداختند … بودند. آن‌ها … را از دست دادند"],
+    ["People fought back when they …", "La gente se defendió cuando …", "مردم مقاومت کردند وقتی …"],
+    ["Today, I still see this when …", "Hoy todavía veo esto cuando …", "امروز هنوز این را می‌بینم وقتی …"],
+    ["Can you add a place or a person? Then save again.", "¿Puedes agregar un lugar o una persona? Después guarda otra vez.", "می‌توانی یک جا یا یک نفر را اضافه کنی؟ بعد دوباره ذخیره کن."],
+    ["Yes. This time I want people to read it.", "Sí. Esta vez quiero que la gente lo lea.", "بله. این بار می‌خواهم مردم آن را بخوانند."],
+    ["Auntie Leung stands on the stone steps by the river. She wears a straw hat.", "La tía Leung está en los escalones de piedra junto al río. Lleva un sombrero de paja.", "خاله لیونگ روی زینه‌های سنگی کنار دریا ایستاده است. کلاه حصیری دارد."],
+    ["Mr. Reed is outside the big trading house with the red lanterns. He wears a black hat.", "El señor Reed está afuera de la casa de comercio grande, con los faroles rojos. Lleva un sombrero negro.", "آقای رید بیرون تجارت‌خانهٔ کلان با چراغ‌های سرخ است. کلاه سیاه دارد."],
+    ["Mr. Pun stands in front of the red gate, on the left.", "El señor Pun está frente a la puerta roja, a la izquierda.", "آقای پون پیش دروازهٔ سرخ، در سمت چپ ایستاده است."],
+    ["Walk to the left end of the street.", "Camina hasta el extremo izquierdo de la calle.", "تا آخر سمت چپ سرک برو."],
+    ["Final answer", "Respuesta final", "جواب نهایی"],
+    ["A cotton plant grew in the glass. Enslaved people in America picked the cotton for Manchester’s mills.", "Una planta de algodón creció en el vidrio. Personas esclavizadas en América recogían el algodón para las fábricas de Mánchester.", "یک بوتهٔ پنبه در شیشه رویید. مردم برده‌شده در امریکا پنبهٔ کارخانه‌های منچستر را می‌چیدند."],
+    ["Two pennies for talking. That was Annie’s bread for a day, and I am still mad.", "Dos peniques por hablar. Ese era el pan de Annie para un día, y todavía estoy enojado.", "دو پنی برای گپ زدن. این نان یک روز انی بود، و من هنوز قهر هستم."],
+    ["A marigold grew in the glass. Cheap cloth from British mills took work from Delhi’s weavers.", "Una caléndula creció en el vidrio. La tela barata de las fábricas británicas les quitó trabajo a los tejedores de Delhi.", "یک گل جعفری در شیشه رویید. پارچهٔ ارزان کارخانه‌های بریتانیا کار بافندگان دهلی را گرفت."],
+    ["My hoodie was cheap, and I was proud of that. Now I look at it and see Sushila’s quiet loom.", "Mi sudadera fue barata, y yo estaba orgulloso de eso. Ahora la miro y veo el telar silencioso de Sushila.", "هودی‌ام ارزان بود و به آن افتخار می‌کردم. حالا به آن نگاه می‌کنم و دستگاه خاموش سوشیلا را می‌بینم."],
+    ["A tea bush grew in the glass. Workers picked the tea for low pay. Companies in London kept the profit.", "Un arbusto de té creció en el vidrio. Los trabajadores recogían el té por poca paga. Las compañías de Londres se quedaban con la ganancia.", "یک بوتهٔ چای در شیشه رویید. کارگران با مزد کم چای می‌چیدند. سودش را شرکت‌های لندن می‌گرفتند."],
+    ["I carried one small basket for Mira. She carries a big one all day, and I complain about my backpack.", "Llevé una canasta pequeña para Mira. Ella lleva una grande todo el día, y yo me quejo de mi mochila.", "یک سبد کوچک را برای میرا بردم. او تمام روز سبد کلانی را می‌برد، و من از بکس پشتی‌ام شکایت می‌کنم."],
+    ["A cocoa plant grew in the glass. Farmers here grew cocoa to sell. Britain fought the Asante for control.", "Una planta de cacao creció en el vidrio. Los agricultores de aquí cultivaban cacao para vender. Gran Bretaña luchó contra los asante por el control.", "یک بوتهٔ کاکائو در شیشه رویید. دهقانان این‌جا کاکائو را برای فروش می‌کاشتند. بریتانیا برای گرفتن قدرت با مردم آسانته جنگید."],
+    ["When soldiers burned Kumasi, Nana Ama’s family left with only what they could carry. I have a question for Grandma.", "Cuando los soldados quemaron Kumasi, la familia de Nana Ama se fue solo con lo que podía cargar. Tengo una pregunta para mi abuela.", "وقتی سربازان Kumasi را سوزاندند، خانوادهٔ Nana Ama فقط با چیزهایی رفت که می‌توانست ببرد. از مادرکلانم سؤالی دارم."],
+    ["A rubber vine grew in the glass. King Leopold’s men forced people to collect rubber. Many were hurt or killed.", "Una planta de caucho creció en el vidrio. Los hombres del rey Leopoldo obligaban a la gente a recoger caucho. A muchos los hirieron o los mataron.", "یک تاک رابر در شیشه رویید. مردان شاه لئوپولد مردم را مجبور می‌کردند رابر جمع کنند. بسیاری زخمی یا کشته شدند."],
+    ["Every line on that page was a village. I don’t want to talk right now.", "Cada línea de esa página era un pueblo. Ahora no quiero hablar.", "هر سطر آن صفحه یک روستا بود. حالا نمی‌خواهم گپ بزنم."],
+    ["A small linden branch grew in the glass. Three wars helped make Germany one country. Soon it wanted an empire too.", "Una pequeña rama de tilo creció en el vidrio. Tres guerras ayudaron a hacer de Alemania un solo país. Pronto también quiso un imperio.", "یک شاخهٔ کوچک زیزفون در شیشه رویید. سه جنگ کمک کرد که آلمان یک کشور شود. به‌زودی آلمان هم امپراتوری خواست."],
+    ["There were flags in every window, and I almost cheered. Then Frau Lindner told me about the people nobody asked.", "Había banderas en cada ventana, y casi grité de alegría. Entonces Frau Lindner me habló de las personas a las que nadie les preguntó.", "در هر کلکین بیرق بود و نزدیک بود من هم هورا بکشم. بعد Frau Lindner از مردمی گفت که هیچ‌کس از آن‌ها نپرسید."],
+    ["In …, I met … I remember …", "En …, conocí a … Recuerdo …", "در … با … آشنا شدم. یادم است که …"],
+    ["Lan", "Lan", "لان"],
+    ["Ho", "Ho", "هو"],
+    ["Mr. Reed", "Señor Reed", "آقای رید"],
+    ["Mr. Pun", "Señor Pun", "آقای پون"],
+    ["Grandma", "Abuela", "مادرکلان"],
+    ["Canton", "Cantón", "کانتون"],
+    ["Canton 1839", "Cantón 1839", "کانتون ۱۸۳۹"],
+    ["Canton 1842", "Cantón 1842", "کانتون ۱۸۴۲"],
+    ["Canton, 1839–1842", "Cantón, 1839–1842", "کانتون، ۱۸۳۹–۱۸۴۲"],
+    ["Canton, China · 1839", "Cantón, China · 1839", "کانتون، چین · ۱۸۳۹"],
+    ["Canton, China · 1842", "Cantón, China · 1842", "کانتون، چین · ۱۸۴۲"],
+    ["Humen", "Humen", "هومن"],
+    ["Back", "Volver", "برگرد"],
+    ["Go on", "Seguir", "ادامه بده"],
+    ["0 of 6 finished.", "0 de 6 terminados.", "۰ از ۶ تمام شده."],
+    ["1 of 6 finished.", "1 de 6 terminado.", "۱ از ۶ تمام شده."],
+    ["2 of 6 finished.", "2 de 6 terminados.", "۲ از ۶ تمام شده."],
+    ["3 of 6 finished.", "3 de 6 terminados.", "۳ از ۶ تمام شده."],
+    ["4 of 6 finished.", "4 de 6 terminados.", "۴ از ۶ تمام شده."],
+    ["5 of 6 finished.", "5 de 6 terminados.", "۵ از ۶ تمام شده."],
+    ["6 of 6 finished.", "6 de 6 terminados.", "۶ از ۶ تمام شده."],
+    ["Cost", "Costo", "بها"],
+    ["Marigold", "Caléndula", "گل جعفری"],
+    ["Tea bush", "Arbusto de té", "بوتهٔ چای"],
+    ["Rubber vine", "Planta de caucho", "تاک رابر"],
+    ["Linden", "Tilo", "زیزفون"],
+    ["Salt", "Sal", "نمک"],
+    ["Lime", "Cal", "آهک"],
+    ["🫙 The jar", "🫙 El frasco", "🫙 مرتبان"],
+    ["The jar", "El frasco", "مرتبان"],
+    ["Only you and Davis can see this.", "Solo tú y Davis pueden ver esto.", "فقط تو و دیویس این را می‌بینید."],
+    ["Davis remembers:", "Davis recuerda:", "یاد دیویس می‌آید:"],
+    ["China.", "China.", "چین."],
+    ["Which place taught you that this is not true?", "¿Qué lugar te enseñó que esto no es verdad?", "کدام جا به تو یاد داد که این راست نیست؟"],
+    ["You have not finished this place yet.", "Todavía no has terminado este lugar.", "این جا را هنوز تمام نکرده‌ای."],
+    ["From Lin Zexu’s letter to Queen Victoria, 1839", "De la carta de Lin Zexu a la reina Victoria, 1839", "از نامهٔ لین زه‌شو به ملکه ویکتوریا، ۱۸۳۹"],
+    ["(in easy words)", "(en palabras fáciles)", "(با کلمه‌های آسان)"],
+    ["Our tea and silk are good for your people. Why do your traders send us poison? You do not let people hurt your country. Do not let them hurt other countries.", "Nuestro té y nuestra seda son buenos para su gente. ¿Por qué sus comerciantes nos envían veneno? Usted no permite que nadie dañe su país. No permita que ellos dañen otros países.", "چای و ابریشم ما برای مردم شما خوب است. چرا تاجران شما برای ما زهر می‌فرستند؟ شما نمی‌گذارید کسی به کشورتان ضرر برساند. نگذارید آن‌ها به کشورهای دیگر ضرر برسانند."],
+    ["His own words, put into English: “Let us ask, where is your conscience?”", "Sus propias palabras: «Preguntemos: ¿dónde está su conciencia?»", "گپ خودش: «بیایید بپرسیم، وجدان شما کجاست؟»"],
+    ["Conscience:", "Conciencia:", "وجدان:"],
+    ["the voice inside you that tells you what is right and wrong.", "la voz dentro de ti que te dice qué está bien y qué está mal.", "صدای درونت که به تو می‌گوید چه درست است و چه نادرست."],
+    ["The Treaty of Nanjing, August 1842", "El Tratado de Nankín, agosto de 1842", "معاهدهٔ نانجینگ، آگست ۱۸۴۲"],
+    ["Britain takes Hong Kong Island.", "Gran Bretaña toma la isla de Hong Kong.", "بریتانیا جزیرهٔ هانگ‌کانگ را می‌گیرد."],
+    ["Five ports must open to British traders. Canton is one.", "Cinco puertos deben abrirse a los comerciantes británicos. Cantón es uno.", "پنج بندر باید به روی تاجران بریتانیایی باز شود. کانتون یکی از آن‌هاست."],
+    ["China must pay 21 million silver dollars.", "China debe pagar 21 millones de dólares de plata.", "چین باید ۲۱ میلیون دالر نقره بپردازد."],
+    ["Six million of that is for the opium that Lin destroyed.", "Seis millones de esos son por el opio que Lin destruyó.", "شش میلیون آن برای تریاکی است که لین نابود کرد."],
+    ["The treaty does not stop the opium trade.", "El tratado no detiene el comercio del opio.", "معاهده جلو تجارت تریاک را نمی‌گیرد."],
+    ["I wrote:", "Escribí:", "نوشتم:"],
+    ["My hoodie cost eight dollars. Who paid the rest?", "Mi sudadera costó ocho dólares. ¿Quién pagó el resto?", "هودی من هشت دالر بود. باقی‌اش را چه کسی پرداخت؟"],
+    ["An empire is a country that rules other lands and people.", "Un imperio es un país que gobierna otras tierras y a otras personas.", "امپراتوری کشوری است که بر سرزمین‌ها و مردم دیگر حکومت می‌کند."],
+    ["“Pay” can mean money. It can also mean losing work, land, health, freedom or family.", "«Pagar» puede ser con dinero. También puede ser perder el trabajo, la tierra, la salud, la libertad o la familia.", "«پرداختن» می‌تواند با پول باشد. از دست دادن کار، زمین، صحت، آزادی یا خانواده هم پرداختن است."],
+    ["Congo, 1897", "Congo, 1897", "کانگو، ۱۸۹۷"],
+    ["Goodbye", "Adiós", "خداحافظ"],
+    ["Opium", "Opio", "تریاک"],
+    ["Rubber vine · Congo", "Planta de caucho · Congo", "تاک رابر · کانگو"],
+    ["the Tea Hills", "las colinas del té", "تپه‌های چای"],
+    ["the Gold Coast", "la Costa de Oro", "ساحل طلا"]
+  ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
+})();
+
+;
+/* ===== content/hard-words.js ===== */
+/* Hard words: in talk boxes and stories the difficult words have dots under them. A click shows what the word means, and the line stays.
+   (First-time student test, 2026-12-27: a new reader clicked the purple word "enclosure" to learn it, and lost the line instead.)
+   One entry: [English forms, Spanish forms, English meaning, Spanish meaning, Dari meaning]. The first English form is the name on the card.
+   Bold words of the story cards are found through their "Words to know", in all three languages. */
+(function () {
+  'use strict';
+  const G = window.G; if (!G || typeof document === 'undefined') return;
+  const $ = id => document.getElementById(id);
+  const LIST = [
+    ['mule|mules|spinning mule|spinning mules', 'hiladora|hiladoras', 'a big machine that makes thread. It is not an animal here!', 'una máquina grande que hace hilo.', 'یک ماشین بزرگ که تار می‌سازد.'],
+    ['line shaft|shaft', 'eje', 'a long metal bar that turns. It gives power to the machines.', 'una barra larga de metal que gira. Da fuerza a las máquinas.', 'یک میلهٔ درازِ فلزی که می‌چرخد و به ماشین‌ها نیرو می‌دهد.'],
+    ['piston|pistons', 'pistón', 'a part inside an engine. Steam pushes it up and down.', 'una pieza dentro de un motor. El vapor la empuja arriba y abajo.', 'یک پرزه در داخل انجن که بخار آن را بالا و پایین می‌برد.'],
+    ['flywheel', 'volante', 'a big, heavy wheel that keeps an engine turning.', 'una rueda grande y pesada que mantiene el motor en marcha.', 'یک چرخ بزرگ و سنگین که انجن را در حرکت نگه می‌دارد.'],
+    ['boiler', 'caldera', 'a big tank where fire heats water and makes steam.', 'un tanque grande donde el fuego calienta agua y hace vapor.', 'یک تانکِ بزرگ که آتش در آن آب را بخار می‌کند.'],
+    ['overseer|overseers', 'capataz', 'a boss who watches the workers.', 'un jefe que vigila a los trabajadores.', 'رئیسی که کارگران را زیر نظر دارد.'],
+    ['wharf', 'muelle', 'a place by the water where boats stop and unload.', 'un lugar junto al agua donde los barcos paran y descargan.', 'جایی کنار آب که کشتی‌ها می‌ایستند و بار خالی می‌کنند.'],
+    ['bargeman', 'barquero', 'a man who works on a long, flat boat.', 'un hombre que trabaja en un barco largo y plano.', 'مردی که روی یک کشتیِ دراز و هموار کار می‌کند.'],
+    ['bale|bales', 'fardo|fardos|paca|pacas', 'a big, tight pack of cotton.', 'un paquete grande y apretado de algodón.', 'یک بستهٔ بزرگ و فشردهٔ پنبه.'],
+    ['fined|fines', 'multa|multas|multaban', 'money you must pay because you broke a rule.', 'dinero que debes pagar por romper una regla.', 'پولی که برای شکستنِ یک قانون باید بپردازی.'],
+    ['idling', '', 'not working; doing nothing.', 'no trabajar; no hacer nada.', 'کار نکردن.'],
+    ['strapped', '', 'hit with a leather belt, as a punishment.', 'golpeado con un cinturón, como castigo.', 'زدن با کمربند چرمی برای جزا.'],
+    ['piecer|piecers', '', 'a child who ties broken threads in a mill.', 'un niño que ata los hilos rotos en una fábrica.', 'کودکی که در فابریکه تارهای کنده‌شده را گره می‌زند.'],
+    ['mill|mills', '', 'a factory that makes thread or cloth.', 'una fábrica que hace hilo o tela.', 'فابریکه‌ای که تار یا تکه می‌سازد.'],
+    ['petition', 'petición', 'a paper that many people sign to ask for a change.', 'un papel que mucha gente firma para pedir un cambio.', 'کاغذی که مردم زیادی برای خواستنِ یک تغییر امضا می‌کنند.'],
+    ['Parliament', 'Parlamento', 'the people who make the laws in Britain.', 'las personas que hacen las leyes en Gran Bretaña.', 'کسانی که در بریتانیا قانون می‌سازند.'],
+    ['Chartist|Chartists', 'cartista|cartistas', 'a worker who asked for every man to have the vote.', 'un trabajador que pedía el voto para todos los hombres.', 'کارگری که می‌خواست همهٔ مردان حق رأی داشته باشند.'],
+    ['grazed', '', 'let animals eat the grass.', 'dejar que los animales coman hierba.', 'گذاشتنِ حیوانات تا علف بخورند.'],
+    ['cholera', 'cólera', 'a bad sickness that comes from dirty water.', 'una enfermedad grave que viene del agua sucia.', 'یک بیماری سخت که از آبِ کثیف می‌آید.'],
+    ['wages', 'salario|salarios|sueldo', 'the money you get for your work.', 'el dinero que recibes por tu trabajo.', 'پولی که برای کارت می‌گیری.'],
+    ['ledger|ledgers', 'libro de cuentas', 'a book where a business writes down its money.', 'un libro donde un negocio anota su dinero.', 'کتابی که حسابِ پول در آن نوشته می‌شود.'],
+    ['clerk|clerks', 'empleado|oficinista', 'an office worker who writes and counts.', 'un trabajador de oficina que escribe y cuenta.', 'کارمندِ دفتر که می‌نویسد و حساب می‌کند.'],
+    ['merchant|merchants', 'comerciante|comerciantes|mercader', 'a person who buys and sells things.', 'una persona que compra y vende cosas.', 'کسی که چیزها را می‌خرد و می‌فروشد.'],
+    ['loom|looms', 'telar|telares', 'a machine or frame for making cloth.', 'una máquina o marco para hacer tela.', 'دستگاهی برای بافتنِ تکه.'],
+    ['weaver|weavers', 'tejedor|tejedora|tejedores|tejedoras', 'a person who makes cloth.', 'una persona que hace tela.', 'کسی که تکه می‌بافد.'],
+    ['sepoy|sepoys', 'cipayo|cipayos', 'an Indian soldier in the British army.', 'un soldado indio en el ejército británico.', 'یک سربازِ هندی در اردوی بریتانیا.'],
+    ['Empress', 'emperatriz', 'a woman who rules many lands.', 'una mujer que gobierna muchas tierras.', 'زنی که بر سرزمین‌های زیادی حکومت می‌کند.'],
+    ['customs', 'aduana|aduanas', 'taxes you pay to bring goods into a country. (Customs can also mean traditions.)', 'impuestos por llevar productos a un país.', 'مالیه‌ای که برای آوردنِ مال به یک کشور می‌دهند.'],
+    ['telegraph', 'telégrafo', 'a machine that sends short messages through a wire.', 'una máquina que envía mensajes cortos por un cable.', 'دستگاهی که پیام‌های کوتاه را از راهِ سیم می‌فرستد.'],
+    ['opium', 'opio', 'a strong drug. People can’t stop taking it.', 'una droga fuerte. La gente no puede dejarla.', 'یک مادهٔ مخدرِ قوی که ترک کردنش سخت است.'],
+    ['addicted', 'adicta|adictas|adicto|adictos', 'when you can’t stop taking a drug.', 'cuando no puedes dejar una droga.', 'وقتی نمی‌توانی یک مادهٔ مخدر را ترک کنی.'],
+    ['treaty|treaties', 'tratado|tratados', 'a written promise between countries.', 'una promesa escrita entre países.', 'یک قولِ نوشته‌شده میانِ کشورها.'],
+    ['estate|estates', 'finca|fincas', 'a very big farm with one owner.', 'una granja muy grande con un dueño.', 'یک زمینِ بسیار بزرگ که یک صاحب دارد.'],
+    ['auction', 'subasta', 'a sale where the highest price wins.', 'una venta donde gana el precio más alto.', 'فروشی که بلندترین قیمت در آن برنده می‌شود.'],
+    ['governor', 'gobernador', 'the person who rules a colony or a region.', 'la persona que gobierna una colonia o región.', 'کسی که بر یک مستعمره یا ولایت حکومت می‌کند.'],
+    ['exile|exiled', 'exilio|exiliado|exiliada|desterrado', 'when someone is forced to leave their country.', 'cuando obligan a alguien a dejar su país.', 'وقتی کسی را مجبور می‌کنند کشورش را ترک کند.'],
+    ['rebellion', 'rebelión', 'a fight against the people who rule.', 'una lucha contra los que gobiernan.', 'جنگ در برابرِ کسانی که حکومت می‌کنند.'],
+    ['protectorate', 'protectorado', 'a land that a stronger country controls.', 'una tierra que controla un país más fuerte.', 'سرزمینی که یک کشورِ قوی‌تر آن را کنترل می‌کند.'],
+    ['quota|quotas', 'cuota|cuotas', 'the amount you must bring or make.', 'la cantidad que debes traer o hacer.', 'اندازه‌ای که باید بیاوری یا بسازی.'],
+    ['hostage|hostages', 'rehén|rehenes', 'a person kept prisoner until others obey.', 'una persona presa hasta que otros obedezcan.', 'کسی که زندانی می‌شود تا دیگران اطاعت کنند.'],
+    ['ivory', 'marfil', 'the hard white part of an elephant’s tusk.', 'la parte blanca y dura del colmillo de un elefante.', 'دندانِ سفید و سختِ فیل.'],
+    ['porter|porters', 'cargador|cargadores|porteador|porteadores', 'a person who carries heavy things for work.', 'una persona que carga cosas pesadas.', 'کسی که کارش بردنِ بارِ سنگین است.'],
+    ['reformer|reformers', 'reformador|reformadores|reformista|reformistas', 'a person who works to make laws fairer.', 'una persona que trabaja para hacer leyes más justas.', 'کسی که می‌کوشد قانون‌ها عادلانه‌تر شوند.'],
+    ['enslaved', 'esclavizadas|esclavizados', 'forced to work with no pay and no freedom.', 'obligado a trabajar sin pago y sin libertad.', 'کسی که بدونِ مزد و آزادی مجبور به کار است.'],
+    ['proclamation', 'proclamación|proclama', 'an important message for all the people.', 'un mensaje importante para todo el pueblo.', 'یک پیامِ مهم برای همهٔ مردم.'],
+    ['Crown', 'Corona', 'the king or queen, and their government.', 'el rey o la reina, y su gobierno.', 'پادشاه یا ملکه و حکومتِ او.'],
+    ['cartridge|cartridges', 'cartucho|cartuchos', 'a paper tube with the powder and bullet for a gun.', 'un tubo de papel con la pólvora y la bala de un fusil.', 'یک لولهٔ کاغذی با باروت و گلولهٔ تفنگ.'],
+    ['resistance', 'resistencia', 'fighting back; saying no to a ruler.', 'luchar y decir no al que gobierna.', 'ایستادگی؛ «نه» گفتن به حاکم.'],
+    ['conquest', 'conquista', 'taking a land by force.', 'tomar una tierra por la fuerza.', 'گرفتنِ یک سرزمین به زور.'],
+    ['annexed|annex', 'anexó|anexar|anexaron', 'took a land and made it part of another country.', 'tomó una tierra y la hizo parte de otro país.', 'سرزمینی را گرفت و بخشِ کشورِ دیگر ساخت.'],
+    ['warship|warships', 'barco de guerra|barcos de guerra', 'a ship with guns, for fighting.', 'un barco con cañones, para pelear.', 'یک کشتی با توپ برای جنگ.'],
+    ['samurai', 'samurái', 'a soldier of old Japan. He had a sword and worked for a lord.', 'un soldado del Japón antiguo. Tenía una espada y servía a un señor.', 'یک سرباز جاپان قدیم که شمشیر داشت و برای یک خان کار می‌کرد.'],
+    ['ribbon', 'cinta', 'a long, thin piece of cloth for the hair.', 'una tira de tela larga y fina para el pelo.', 'یک توتهٔ دراز و باریک تکه برای موی.'],
+    ['excuse|excuses', 'excusa|excusas', 'a reason people give when they do something wrong.', 'una razón que la gente da cuando hace algo malo.', 'دلیلی که مردم وقتی کار بدی می‌کنند می‌آورند.'],
+    ['silver', 'plata', 'a metal used as money. China sold tea for silver. Then opium took the silver out again.', 'un metal que se usaba como dinero. China vendía té por plata. Después el opio se llevó la plata otra vez.', 'فلزی که مثل پول استفاده می‌شد. چین چای را به نقره می‌فروخت. بعد تریاک نقره را دوباره بیرون برد.'],
+    ['conscience', 'conciencia', 'the voice inside you that tells you what is right and wrong.', 'la voz dentro de ti que te dice qué está bien y qué está mal.', 'صدای درونت که به تو می‌گوید چه درست است و چه نادرست.'],
+    ['poison', 'veneno', 'something that makes you very sick or kills you.', 'algo que te enferma mucho o te mata.', 'چیزی که تو را بسیار مریض می‌کند یا می‌کشد.'],
+    ['missionary', 'misionero', 'a person who travels to teach their religion.', 'una persona que viaja para enseñar su religión.', 'کسی که برای یاد دادن دین خود سفر می‌کند.'],
+    ['sacred', 'sagrado|sagrada', 'very holy and important to a people.', 'muy santo e importante para un pueblo.', 'مقدس و بسیار مهم برای یک مردم.'],
+    ['wheelhouse', '', 'the small room where a person steers the ship.', 'el cuarto pequeño donde se maneja el barco.', 'اتاقِ کوچکی که از آن کشتی را می‌رانند.'],
+    ['gangplank', 'pasarela', 'a board you walk on to get on a ship.', 'una tabla para subir a un barco.', 'تخته‌ای که از رویش به کشتی می‌روند.'],
+    ['cargo hold', 'bodega', 'the room for heavy things at the bottom of a ship.', 'el lugar para la carga en el fondo del barco.', 'جای بار در پایینِ کشتی.'],
+    ['cargo', 'carga', 'the things a ship or train carries.', 'las cosas que lleva un barco o un tren.', 'چیزهایی که کشتی یا ریل می‌برد.'],
+    ['locomotive|locomotives', 'locomotora|locomotoras', 'the engine that pulls a train.', 'la máquina que tira de un tren.', 'ماشینی که ریل را می‌کشد.'],
+    ['customs union', 'unión aduanera', 'states that trade with no border taxes.', 'estados que comercian sin impuestos en la frontera.', 'ایالت‌هایی که بدونِ مالیهٔ سرحدی تجارت می‌کنند.'],
+    ['proclaimed', 'proclamó|proclamaron|proclamado', 'told everyone in an official way.', 'anunció a todos de forma oficial.', 'به طورِ رسمی به همه اعلام کرد.'],
+    ['confederation', 'confederación', 'a loose group of states that help each other.', 'un grupo de estados que se ayudan.', 'گروهی از ایالت‌ها که به هم کمک می‌کنند.'],
+    ['advertisement', 'anuncio', 'a paper or picture that tries to sell something.', 'un papel o dibujo que quiere vender algo.', 'کاغذ یا تصویری که می‌خواهد چیزی بفروشد.'],
+    ['tenement|tenements', '', 'a crowded building with many poor families.', 'un edificio lleno de muchas familias pobres.', 'ساختمانِ شلوغ با خانواده‌های فقیر.'],
+    ['Reichstag', '', 'the German parliament.', 'el parlamento alemán.', 'پارلمانِ آلمان.'],
+    ['urbanization', 'urbanización', 'when many people move to cities.', 'cuando mucha gente se muda a las ciudades.', 'وقتی مردمِ زیادی به شهرها می‌روند.'],
+    ['cottage industry', '', 'making things at home, by hand.', 'hacer cosas en casa, a mano.', 'ساختنِ چیزها در خانه، با دست.'],
+    ['dispatch|dispatches', '', 'a short report from a faraway place.', 'un informe corto desde un lugar lejano.', 'یک گزارشِ کوتاه از یک جای دور.']
+  ];
+  const lang = () => ['en', 'es', 'fa'].indexOf(document.documentElement.lang) > 0 ? ['en', 'es', 'fa'].indexOf(document.documentElement.lang) : 0;
+  const low = s => s.toLowerCase().replace(/[.,;:!?“”"]/g, '').trim();
+  const finders = {};
+  function finder(l) { // one search for all words of a language, longest first
+    if (finders[l]) return finders[l]; const map = {};
+    if (l < 2) LIST.forEach(w => w[l].split('|').filter(Boolean).forEach(f => { map[low(f)] = { name: l ? f : w[0].split('|')[0], def: w[2 + l], key: w[0] }; }));
+    const all = Object.keys(map).sort((a, b) => b.length - a.length);
+    return finders[l] = { map, re: all.length ? new RegExp('(?<![\\p{L}’-])(?:' + all.join('|') + ')(?![\\p{L}])', 'giu') : null };
+  }
+  const bold = {}; // "Words to know" of the stories that have been opened
+  const flashback = G.flashback;
+  G.flashback = function (def, cb) { ((def.recap || {}).terms || []).forEach(t => { if (!/^england-/.test(def.id || '')) bold[t[0]] = t[1]; }); return flashback.call(this, def, cb); };
+  function forBold(text) {
+    const t = low(text); if (t.length < 3) return null;
+    for (const k in bold) { const n = low(G.tr(k)); if (n === t || n + 's' === t || t + 's' === n) return { name: G.tr(k), def: G.tr(bold[k]), key: k }; }
+    return null;
+  }
+  function mark(box) {
+    if (!box || box.querySelector('.hw')) return;
+    const l = lang(), f = finder(l), used = new Set();
+    const dress = (el, w) => { used.add(w.key); el.classList.add('hw'); el.onclick = e => { const now = box.parentElement.querySelector('.hwsay'); if (now && now.dataset.k === w.key) return; /* the meaning is open: the next click goes on with the talk, like everywhere else in the box */ e.stopPropagation(); show(box, w); }; };
+    box.querySelectorAll('b').forEach(b => { const w = f.map[low(b.textContent)] || forBold(b.textContent); if (w) dress(b, w); });
+    if (!f.re) return;
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = []; let n; while (n = walk.nextNode()) if (!n.parentElement.closest('.hw,button,.bi')) nodes.push(n);
+    nodes.forEach(node => {
+      const s = node.data; f.re.lastIndex = 0; let m, at = 0, out = null;
+      while (m = f.re.exec(s)) {
+        const w = f.map[low(m[0])]; if (!w || used.has(w.key)) continue;
+        out = out || document.createDocumentFragment(); out.append(s.slice(at, m.index)); const el = document.createElement('span'); el.textContent = m[0]; dress(el, w); out.append(el); at = m.index + m[0].length;
+      }
+      if (out) { out.append(s.slice(at)); node.replaceWith(out); }
+    });
+  }
+  function show(box, w) {
+    const old = box.parentElement.querySelector('.hwsay'); if (old) old.remove();
+    const say = document.createElement('div'); say.className = 'hwsay'; say.dataset.k = w.key; say.setAttribute('role', 'status'); say.onclick = e => { e.stopPropagation(); say.remove(); };
+    const b = document.createElement('b'); b.textContent = w.name; say.append('📖 ', b, ': ' + w.def); box.after(say); G.sfx('talk');
+    if (!G.S.f.knowsWords) { G.S.f.knowsWords = 1; G.save(); }
+  }
+  // W goes through the dotted words of the line, one after the other
+  G.nextWord = () => {
+    const box = [$('talktext'), $('fbtext')].find(b => b && b.offsetParent !== null), list = box ? [...box.querySelectorAll('.hw')] : []; if (!list.length) return false;
+    const at = list.findIndex(w => w.classList.contains('open')); list.forEach(w => w.classList.remove('open')); const say = box.parentElement.querySelector('.hwsay'); if (say) say.remove();
+    const next = list[at + 1]; if (next) { next.classList.add('open'); next.onclick({ stopPropagation() { } }); } return true;
+  };
+  G.hardWord = t => finder(0).map[low(t)] || null;
+  let told = 0;
+  function look(box) {
+    if (!box) return; const say = box.parentElement.querySelector('.hwsay'); if (say) say.remove(); // a new line: the old meaning goes away
+    mark(box);
+    if (!told && box.querySelector('.hw') && !G.S.f.knowsWords && !(navigator.webdriver && !window.__word)) { // until the first word is opened, say what the dots are for (once a visit)
+      told = 1; const tip = document.createElement('div'); tip.className = 'hwsay tip'; tip.textContent = '👆 ' + G.tr(G.phone ? 'Tap a word with dots to see what it means.' : 'Tap a word with dots (or press W) to see what it means.'); box.after(tip);
+    }
+  }
+  const watch = new MutationObserver(list => {
+    const boxes = new Set(); list.forEach(m => { const t = m.target; if (t.id === 'talktext' || t.id === 'fbtext') boxes.add(t); if (![...m.addedNodes].some(n => n.nodeType === 1 && n.classList.contains('hw'))) return; boxes.delete(t); });
+    boxes.forEach(look);
+  });
+  watch.observe($('talktext'), { childList: true }); if ($('flash')) watch.observe($('flash'), { childList: true, subtree: true });
+  const T = window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  T['Tap a word with dots to see what it means.'] = { en: 'Tap a word with dots to see what it means.', es: 'Toca una palabra con puntos para ver qué significa.', fa: 'روی یک کلمهٔ نقطه‌دار لمس کن تا معنایش را ببینی.' };
+  T['Tap a word with dots (or press W) to see what it means.'] = { en: 'Tap a word with dots (or press W) to see what it means.', es: 'Toca una palabra con puntos (o pulsa W) para ver qué significa.', fa: 'روی یک کلمهٔ نقطه‌دار لمس کن (یا W را بزن) تا معنایش را ببینی.' };
 })();
 
 ;
@@ -11164,7 +13381,7 @@ Object.assign(window.DAVIS_TEXT, {
   // Guard: a line with no Spanish/Dari entry is listed once in G.untranslated and the console (run tools/check-text.js before shipping).
   const EN=/\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b.*\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b/i;
   G.untranslated=new Set();
-  const src=/(\bsrc="[^"]*"|url\([^)]*\))/; // file names are never translated (the folder itself is called Davis…)
+  const src=/(\b(?:src|class|id|style|type)="[^"]*"|\bdata-[a-z]+="[^"]*"|url\([^)]*\))/; // class names (class="on" became "en" in Spanish and the quiz bars never turned green) and file names are never translated (the folder itself is called Davis…)
   G.tr=text=>{if(lang==='en')return String(text);const out=String(text).split(src).map((part,i)=>i%2?part:part.replace(pattern,en=>(lang==='fa'?dict[en].fa.replace(/▶/g,'◀'):dict[en][lang]))).join('');const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
   // User-initiated switching reloads the saved checkpoint so active conversations use one language throughout.
   const languages=document.createElement('div');languages.id='languages';languages.setAttribute('aria-label','Language');
@@ -11546,6 +13763,15 @@ Object.assign(window.DAVIS_TEXT, {
         return res;
       };
     }
+  }
+  // Every hint of Davis ends with the rule that always works (the first-time students read a hint and still did not know where to go).
+  if (!G.phone) {
+    const hint = G.hint;
+    G.hint = function () {
+      const say = G.say, g = G.sceneName !== 'world' && G.guideTarget && G.guideTarget();
+      if (g) G.say = function (lines, done) { const l = [].concat(lines); if (l.length === 1) l[0] = Object.assign({}, l[0], { text: l[0].text + '<br><span class="muted">💡 Follow the yellow mark on the screen. Click it and Davis goes there.</span>' }); return say(l, done); };
+      try { return hint.apply(this, arguments); } finally { G.say = say; }
+    };
   }
   const hookAll = () => { for (const n in G.scenes) hook(n, G.scenes[n]); };
   hookAll(); addEventListener('load', hookAll);

@@ -120,6 +120,8 @@
   $('panel').style.zIndex = 20;
 
   let itemTimer;
+  // a card never covers the yellow mark of the next goal: it moves to the other side
+  const sideOf = el => { const pins = G.scene && G.scene.goalPins ? G.scene.goalPins() : []; if (!pins.length) return; el.classList.toggle('left', pins.some(p => p.x > 500 && p.y > 240) && !pins.some(p => p.x < 460 && p.y > 240)); };
   const itemCard = document.createElement('div'); itemCard.id = 'itemCard'; itemCard.className = 'hidden'; itemCard.setAttribute('role','status'); $('stage').appendChild(itemCard);
   const give = G.give;
   G.give = function (id, quiet) {
@@ -132,7 +134,7 @@
     let left = Math.max(6500, 2500 + 330 * itemCard.textContent.split(/\s+/).length);
     const show = () => {
       if (G.phone) { itemCard.classList.remove('hidden'); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), left); return; }
-      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id));
+      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id)); sideOf(itemCard);
       if (left > 0 && (wait || G.has(id))) { if (!wait) left -= 120; itemTimer = setTimeout(show, 120); }
     };
     clearTimeout(itemTimer); if (G.phone) show(); else { itemCard.classList.add('hidden'); itemTimer = setTimeout(show, 30); }
@@ -149,7 +151,7 @@
     const known = G.S.words.filter(w => w !== id && G.ITEMS[w] && G.ITEMS[w].word !== it.word), all = known.concat(Object.keys(G.ITEMS).filter(w => G.ITEMS[w].word && G.ITEMS[w].word !== it.word && !known.includes(w)));
     const three = [id, ...all.slice(0, Math.max(2, Math.min(5, known.length))).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
     named.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div class="ask"><b>' + escape(it.name) + '</b><br><span>Which word goes with it?</span><div class="words"></div></div><button class="shut" aria-label="Dismiss item card">×</button>';
-    const place = G.sceneName; let left = 14000, first = true, free = 0, seen = 0;
+    let left = 14000, first = true, free = 0, seen = 0;
     const close = () => { clearTimeout(namedTimer); named.classList.add('hidden'); };
     three.forEach((w, i) => { const b = document.createElement('button'); b.className = 'word'; b.dataset.n = i + 1; b.textContent = (i + 1) + '. ' + G.ITEMS[w].word; named.querySelector('.words').appendChild(b);
       b.onclick = e => { e.stopPropagation(); b.blur(); if (performance.now() - seen < 700) return; /* a walking click that landed here */ const say = named.querySelector('span');
@@ -160,10 +162,10 @@
       const wait = G.busy() || !!G.scene?.isQuiet?.() || !itemCard.classList.contains('hidden');
       const shut = named.classList.contains('hidden'), talk = G.busy();
       // it belongs to the moment of the hand-over: later it only gets in the way
-      if (G.sceneName !== place || left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
+      if (left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
       if (!talk) free += 150;
       if (shut && !wait) seen = performance.now();
-      named.classList.toggle('hidden', wait); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
+      named.classList.toggle('hidden', wait); sideOf(named); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
     };
     clearTimeout(namedTimer); named.classList.add('hidden'); namedTimer = setTimeout(show, 1200);
   };

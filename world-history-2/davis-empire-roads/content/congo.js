@@ -13,11 +13,11 @@ const C={
   "clerkGoal": "Take the river chart to the clerk by the cargo-hold entrance.",
   "backGoal": "Bring the copied quota page to Mama Nsimba.",
   "doneGoal": "The Congo story is complete. Go back to the world map.",
-  "arrive": "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
-  "nsimbaIntro1": "I am Mama Nsimba. I sell cassava bread here. Upriver, my home village must bring in rubber for the state’s agents.",
-  "nsimbaIntro2": "Lukeni wonders why his rubber ball interests the traders. Ask him, then follow what the traders exchange. Bring back what you learn.",
+  "arrive": "Rubber and ivory wait at the wharf, beside a steamboat. A woman is selling bread and watching the boat.",
+  "nsimbaIntro1": "I am Mama Nsimba. The state’s agents make my home village bring rubber. That boat has a book about it.",
+  "nsimbaIntro2": "The boat leaves at sunrise, and they will not show me the book. Ask my grandson Lukeni about his rubber ball. Then follow the rubber.",
   "nsimbaWait": "A list of goods cannot tell you how people were treated. Ask questions, and look at what the cargo book records.",
-  "nsimbaBack": "This page records quotas, not free choices. Sit beside me, Davis. I will explain what the trade means for our villages.",
+  "nsimbaBack": "You copied it. Good. A quota is an amount they force us to bring. Sit beside me. I will explain what it means for our villages.",
   "nsimbaDone": "Remember it. Write it down. That is what witnesses do.",
   "lukeniNeed": "Please talk to my grandmother first. She is selling cassava bread by the wharf.",
   "lukeniTrade": "I made this from vine rubber. You may take it to the trader. Why does something I play with matter to him?",
@@ -94,7 +94,7 @@ const C={
   "b4b": "Food growing and family life suffer. This is forced labor, not free trade between equal partners.",
   "b4q1": "What happened to people who could not meet the quota?",
   "b4r1": "Terrible punishments. I won’t say more to a child.",
-  "b4r1b": "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
+  "nsimbaLook": "A woman selling cassava bread by the wharf. She is watching the steamboat.",
   "b4q2": "Why rubber?",
   "b4r2": "Factories need tires for bicycles and new motor cars. Growing demand brings profit to owners while villages bear the cost.",
   "band5": "Boma, 1897 · Witnesses and records",
@@ -143,12 +143,8 @@ const C={
   "c5c": "Leopold gave the colony to Britain.",
   "c5why": "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960.",
   "reward": "A witness notebook and journal page record what you learned. A new sprout grows in the terrarium.",
-  "toast": "📓 The Congo story is recorded. Canton is open on the map.",
+  "toast": "📓 The Congo story is recorded.",
   "locked": "Finish the Gold Coast to open the Congo River.",
-  "cantonTitle": "Canton, China",
-  "cantonLocked": "Finish the Congo to open Canton.",
-  "cantonTrade": "China sold to foreigners at only one port, Canton, and China wanted little that Britain made. The trade was all one way.",
-  "cantonWar": "When China’s government seized and destroyed the opium in 1839, Britain went to war. Britain won the <b>Opium War</b>, and in 1842 China had to give up Hong Kong and open more ports to foreign trade.",
   "reflection": "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
   "hintMama1": "Someone by the wharf knows the villages upriver.",
   "hintMama2": "Mama Nsimba sells cassava bread near the river landing.",
@@ -170,7 +166,7 @@ const C={
   "hintBack3": "Select Copied quota page and speak to Mama Nsimba to hear her story.",
   "hintDone1": "Your notebook keeps the witness’s story.",
   "hintDone2": "Return to the world map by the road at the left.",
-  "hintDone3": "Choose Canton on the world map, or go to another open place.",
+  "hintDone3": "Go to another open place on the world map.",
   "cargoGoal": "Go into the hold and copy a quota page from the cargo ledger.",
   "hintCargo2": "The cargo hold is the boat’s right-hand room.",
   "fb": {
@@ -256,8 +252,7 @@ const C={
           {
             "q": "What happened to people who could not meet the quota?",
             "a": [
-              "Terrible punishments. I won’t say more to a child.",
-              "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule."
+              "Terrible punishments. I won’t say more to a child."
             ]
           },
           {
@@ -273,7 +268,10 @@ const C={
         "band": "Boma, 1897 · Witnesses and records",
         "lines": [
           "People are writing things down. Missionaries take notes and photographs. Their reports show the world what officials hide.",
-          "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen."
+          "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen.",
+          ["Davis", "Who pays for an empire?"],
+          "Agents took my sister. They kept her until her husband brought enough rubber.",
+          "She came home. Many people did not. We pay with our families and our lives."
         ],
         "asks": [
           {
@@ -297,7 +295,9 @@ const C={
         "The Congo Free State was Leopold II’s personal colony from 1885 to 1908, not a government chosen by Congolese people.",
         "The rubber boom connected overseas demand with forced labor and exploitation. Quotas, hostage-taking, and violence harmed communities.",
         "Africans resisted and told what happened. Williams, missionaries and other witnesses wrote it down, and their reports helped force change.",
-        "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence."
+        "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence.",
+        "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
+        "<b>Who paid?</b> Villages paid with their families and their lives. Some people hid in the forest. Some fought back."
       ],
       "timeline": [
         [
@@ -417,7 +417,7 @@ if(f('congoDone')&&!G.has('notebook'))G.give('notebook',true);
 function step(){return f('congoDone')?'done':f('congoLedger')?'back':f('congoHoldOpen')?'cargo':f('congoChart')?'clerk':f('congoAdvert')?'captain':f('congoBall')?'agent':f('congoStarted')?'lukeni':'mama';}
 const goals={mama:C.startGoal,lukeni:C.lukeniGoal,agent:C.agentGoal,captain:C.captainGoal,clerk:C.clerkGoal,cargo:C.cargoGoal,back:C.backGoal,done:C.doneGoal},refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
-function nsimba(){if(f('congoDone'))return G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
+function nsimba(){if(f('congoDone'))return G.placeOwed('congo')?G.placeEnd('congo'):G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
 function lukeni(){if(!f('congoStarted'))return say('Lukeni',[C.lukeniNeed]);if(f('congoBall'))return say('Lukeni',[C.lukeniDone]);set('congoBall');G.give('ball');refresh();say('Lukeni',[C.lukeniTrade]);}
 function agent(){if(f('congoAdvert'))return say('Mr. Van Acker',[C.agentDone]);if(!G.has('ball'))return say('Mr. Van Acker',[C.agentNeed]);G.take('ball');set('congoAdvert');G.give('advert');refresh();say('Mr. Van Acker',[C.agentTrade]);}
 function captain(){if(f('congoChart'))return say('Captain Bangura',[C.captainDone]);if(!G.has('advert'))return say('Captain Bangura',[C.captainNeed]);G.take('advert');set('congoChart');G.give('chart');refresh();say('Captain Bangura',[C.captainTrade]);}
@@ -440,7 +440,7 @@ G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',evenin
  foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:17,y:26}],
  zones:[{x:0,y:16,w:1,h:3,fn:()=>{S.node='congo';G.go('world');}},{x:37,y:25,w:2,h:1,fn:()=>G.go('boat','fresh')}],
  npcs:[
- {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaIntro1},
+ {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaLook},
  {id:'lukeni',name:'Lukeni',x:13,y:8,reach:64,spr:'spr-lukeni.png',pal:{skin:'#623c25',hair:'#201c18',top:'#c0944a',bottom:'#3f4b46'},talk:lukeni,look:C.lukeniDone,use:id=>{say('Davis',[C.wrongLukeni]);return true;}},
  {id:'vanacker',name:'Mr. Van Acker',x:36,y:15,reach:72,spr:'spr-vanacker.png',pal:{skin:'#d5b292',hair:'#6f5440',top:'#eee6d2',bottom:'#ddd3bc'},talk:agent,accepts:['ball'],use:useOn('ball',agent,C.wrongAgent),look:C.agentDone}
  ],onEnter(){S.node='congo';if(f('congoFbPending')&&!f('congoDone'))return startFlashback();if(!f('seenCongo')){set('seenCongo');say('Davis',[C.arrive]);}}
@@ -456,11 +456,9 @@ G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png
  {id:'cargo',get name(){return f('congoHoldOpen')?'Clerk':C.hold;},x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
  ]});
 G.NSIMBA_FB=C.fb;
-function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
+function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.placeEnd('congo',()=>G.toast(C.toast,4500));});}
 G.teacherFlashbackCongo=()=>{G.go('congo','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),done:()=>f('congoDone'),lockText:C.locked,enter:()=>G.go('congo','west')});
-// Canton is a history card, like Port Said and Tokyo. Both facts are Mira's own words from the Tea Hills.
-Object.assign(G.WORLD.nodes.canton,{open:()=>f('congoDone'),lockText:C.cantonLocked,enter:()=>G.panel('<h2>🏮 '+C.cantonTitle+'</h2><p>'+C.cantonTrade+'</p><p>'+C.cantonWar+'</p>')});
 const oldReflection=G.WORLD.reflection;G.WORLD.reflection=()=>f('congoDone')?C.reflection:oldReflection?.();
 const hints={mama:[C.hintMama1,C.hintMama2,C.hintMama3],lukeni:[C.hintLukeni1,C.hintLukeni2,C.hintLukeni3],agent:[C.hintAgent1,C.hintAgent2,C.hintAgent3],captain:[C.hintCaptain1,C.hintCaptain2,C.hintCaptain3],clerk:[C.hintClerk1,C.hintClerk2,C.hintClerk3],cargo:[C.nsimbaWait,C.hintCargo2,C.cargoGoal],back:[C.hintBack1,C.hintBack2,C.hintBack3],done:[C.hintDone1,C.hintDone2,C.hintDone3]};
 const oldHint=G.hint;let hintKey='',hintLevel=0;G.hint=()=>{if(!['congo','boat'].includes(G.sceneName))return oldHint();const key=G.sceneName+':'+step();if(key!==hintKey){hintKey=key;hintLevel=0;}const i=Math.min(hintLevel++,2);say('Davis',['<span class="muted">Hint '+(i+1)+' of 3</span><br>'+hints[step()][i]]);};

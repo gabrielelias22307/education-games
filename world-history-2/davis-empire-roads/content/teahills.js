@@ -85,19 +85,20 @@
     onEnter() {
       G.S.node = 'tea';
       if (f('teaFbPending') && !f('teaFbDone')) { startFlashback(); return; }
-      if (!f('seenTea')) { set('seenTea'); say([['Davis', 'Sushila’s ticket brought me to the tea hills. Cold air, clouds below me, and green rows all the way down the mountain.'], ['Davis', 'I should meet the people who work here.']]); }
+      if (!f('seenTea')) { set('seenTea'); say([['Davis', 'Sushila’s ticket brought me here. Cold air, clouds below me, and green rows all the way down the mountain.'], ['Davis', 'Somebody is calling from up the hill. She sounds worried.']]); }
     }
   });
   G.scenes.teahills = garden;
 
   function talkMira() {
-    if (f('teaFbDone')) return G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
-    if (f('teaDone')) return say([['Mira', 'So the leaves are packed and on their way. Do you know how far they will go?'],
+    if (f('teaFbDone')) return G.placeOwed('tea') ? G.placeEnd('tea') : G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
+    if (f('teaDone')) return say([['Mira', 'The leaves were in time! Thank you, Davis. I will get my pay. Do you know how far this tea will go?'],
       ['Mira', 'Sit with me while I pick. I will tell you why there is tea on this mountain at all.']], startFlashback);
-    if (G.has('tea')) return say([['Mira', 'Take that basket down to the station. Fresh leaves must be processed before they travel.']]);
-    G.say([{ who: 'Mira', text: 'I pick tea here. We grow it mainly to sell, rather than to feed our families. That makes tea a cash crop.' },
-      { who: 'Mira', text: 'The trade brings wealth to owners, but that does not tell the workers’ whole story. In some colonial tea districts, especially Assam, harsh contracts restricted workers’ freedom.' },
-      { who: 'Mira', text: 'Will you take this basket to the packing shed? Ask Raman how the finished tea travels.' }], () => { set('teaBasket'); G.give('tea'); refreshGoal(); });
+    if (G.has('tea')) return say([['Mira', 'Please hurry. Take the basket down to the station. The leaves must be processed today.']]);
+    say([['Mira', 'You, on the path! I am Mira. Can you carry this basket? My leaves are late.'],
+      ['Davis', 'I’m Davis. What happens if they are late?'],
+      ['Mira', 'They go bad, and I get no pay today. I cannot leave my work.'],
+      ['Mira', 'We grow tea to sell, not for our families. That makes it a <b>cash crop</b>. Take these leaves to the packing shed. Ask Raman how the tea travels.']], () => { set('teaBasket'); G.give('tea'); refreshGoal(); });
   }
   function talkDawa() {
     const n = (S.f.dawaTalk || 0) % 3; S.f.dawaTalk = n + 1; G.save();
@@ -178,7 +179,10 @@
           { q: 'Where is the tea sold?', a: ['At the great auctions in Calcutta, since 1861, and then in London. Each garden’s chests are listed and sold to the highest bidder.'] }] },
       { img: 'fb-mira-5.png', band: 'Darjeeling, 1886 · Now',
         lines: ['Now the toy train carries our chests down the mountain, and Indian tea fills more British cups every year. Soon Britain will buy more tea from India than from China.',
-          'Britain wanted China’s tea, opened China with a war, then grew the tea in its own colony. That is how an empire works: it bends the world’s trade toward itself.'],
+          'Britain wanted China’s tea, opened China with a war, then grew the tea in its own colony. That is how an empire works: it bends the world’s trade toward itself.',
+          ['Davis', 'Who pays for an empire?'],
+          'The Lepcha people paid first. They lost their forest to the tea gardens.',
+          'I pay, too. This basket strap marks my head. My pay is small.'],
         asks: [{ q: 'What happened to China after the war?', a: ['More wars, more treaties, more foreign ports. Other countries watched closely. Japan, across the sea, decided it would build its own factories and railways so no one could do the same to it.'] },
           { q: 'What can I take with me?', a: ['Take this catalog from the Calcutta auction. Every number in it is a chest of tea, and every chest is the work of people like us.', 'If you are going east, to Japan, look at what they are building there.'] }] }
     ],
@@ -189,7 +193,8 @@
         'The East India Company sold <b>opium</b> grown in India to China. When China fought the trade, Britain won the <b>Opium War</b> (1839–1842); China gave up Hong Kong and opened more ports.',
         'Britain then grew its own tea in India, using land taken from local rulers and tea plants taken from China.',
         'Tea grew on <b>plantations</b>: large estates owned by British companies, worked by many laborers for low wages, some on harsh contracts.',
-        'Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.'
+        'Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.',
+        '<b>Who paid?</b> The Lepcha people lost land. Pickers worked for low pay. Some fought back: in Assam, workers stopped work for better pay, and thousands ran away.'
       ],
       timeline: [['1835', 'Britain takes the Darjeeling hills'], ['1839', 'Opium War begins'], ['1842', 'Treaty of Nanjing: Hong Kong to Britain'], ['1850s', 'Darjeeling tea plantations'], ['1861', 'Calcutta tea auctions'], ['1881', 'Darjeeling railway opens']],
       terms: [['Plantation', 'a large estate growing one cash crop for sale, with many laborers'], ['Cash crop', 'a crop grown to sell, like tea or cotton'],
@@ -217,7 +222,7 @@
       delete S.f.teaFbPending; set('teaFbDone');
       if (!S.journal.some(p => p.title === 'Tea, opium and empire')) S.journal.push({ title: 'Tea, opium and empire', html: '<ul>' + MIRA_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       G.give('catalog'); refreshGoal();
-      say([['Mira', 'Go well, Davis. The road east leads to Japan.']], () => G.toast('🗻 A new path is open: Tea Hills to Tokyo.', 4000));
+      G.placeEnd('tea', () => G.toast('🗻 A new path is open: Tea Hills to Tokyo.', 4000));
     });
   }
   G.teacherFlashbackTea = () => { G.go('teahills', 'west'); G.closePanel(); startFlashback(); };

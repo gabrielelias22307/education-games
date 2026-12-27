@@ -83,24 +83,25 @@
     onEnter() {
       G.S.node = 'berlin';
       if (f('berlinFbPending') && !f('berlinFbDone')) { startFlashback(); return; }
-      if (!f('seenBerlin')) { set('seenBerlin'); say([['Davis', 'Flags on every window, and a newspaper in every hand. Berlin, 1871. Will’s drawing brought me here.'], ['Davis', 'Twenty-nine years after Manchester. Something big just happened. I should ask somebody.']]); }
+      if (!f('seenBerlin')) { set('seenBerlin'); say([['Davis', 'Flags on every window, and a newspaper in every hand. Will’s drawing brought me here.'], ['Davis', 'Everybody looks happy. But one old woman with ink on her hands does not.']]); }
     }
   });
   G.scenes.berlin = street;
 
   function talkLindner() {
-    if (f('berlinFbDone')) return G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
+    if (f('berlinFbDone')) return G.placeOwed('berlin') ? G.placeEnd('berlin') : G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
     if (f('berlinDone')) return say([['Frau Lindner', 'So Paul showed you the map. Railways, a customs union, and three wars. That is how they did it.'],
       ['Frau Lindner', 'Sit with me. I set type for fifty years. I will tell you how the Germans became one nation, and what it cost.']], startFlashback);
     if (G.has('extra')) return say([['Frau Lindner', 'Take the Extra to Paul at the Borsig works. The gate is up the lane on the right.']]);
-    G.say([{ who: 'Frau Lindner', text: 'Extra! Extra! Have you heard, young man? Since January there is a German Empire. Our king of Prussia is now the German Kaiser!' },
-      { who: 'Frau Lindner', text: 'Bavarians, Saxons, Prussians: we spoke one language for centuries, but we lived in dozens of separate states. Many dreamed of one nation. That dream is called <b>nationalism</b>.' },
-      { who: 'Frau Lindner', text: 'Take this Extra to my grandson Paul at the Borsig locomotive works. Ask him what really pulled the states together.' }], () => { set('berlinExtra'); G.give('extra'); refreshGoal(); });
+    say([['Frau Lindner', 'The city wants five hundred victory posters tonight. My helper Emil was killed in the war in France.'],
+      ['Davis', 'I’m sorry. I’m Davis. What are the posters for?'],
+      ['Frau Lindner', 'Since January, our German states are one empire. Many dreamed of one language, one nation. That is called <b>nationalism</b>.'],
+      ['Frau Lindner', 'Was the dream enough? Take this Extra to my grandson Paul at the Borsig locomotive works. Ask him what really pulled the states together.']], () => { set('berlinExtra'); G.give('extra'); refreshGoal(); });
   }
   function talkJan() {
     const n = (S.f.janTalk || 0) % 3; S.f.janTalk = n + 1; G.save();
     say([[['Jan', 'I am Polish. My village is in Posen, which Prussia took when Poland was divided. Now they say I am a German citizen.'],
-      ['Jan', 'One nation, one language, they say. At school my little brother must speak German, even to pray. Nationalism makes some people feel at home and others feel like strangers.'],
+      ['Jan', 'One nation, one language, they say. At school my little brother must speak German. Nationalism makes some people feel at home and others feel like strangers.'],
       ['Jan', 'I build boilers at Borsig. Good work, long hours. Half the men in my shift came from the farms in the east.']][n]]);
   }
   function talkGreta() {
@@ -136,7 +137,7 @@
     if (!f('metPaul')) { paul(); return true; }
     G.askOnce('Paul', 'What really pulled the German states together?', [
       { text: 'All the German people voted to unite in a free election.', why: { who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' } },
-      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', ok: true, fn: finish },
+      { text: 'A shared language, trade with no border taxes, railways, and then Prussia’s wars.', ok: true, fn: finish },
       { text: 'Britain and France asked the German states to unite.', why: { who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' } }
     ]); return true;
   }
@@ -165,7 +166,7 @@
     id: 'berlin', who: 'Frau Lindner', song: 'flashback', backTo: 'Berlin',
     beats: [
       { img: 'fb-lindner-1.png', band: '1806 to 1815 · After Napoleon',
-        lines: ['When I was born, Napoleon’s armies had conquered the German lands. Being ruled by the French made many Germans feel, for the first time, that they were one people.',
+        lines: ['I was born in 1806, the year Napoleon’s armies beat Prussia. Being ruled by the French made many Germans feel, for the first time, that they were one people.',
           'Writers collected German songs and fairy tales, like the Grimm brothers. After Napoleon was beaten in 1815, the kings at the <b>Congress of Vienna</b> left us 39 separate states in a loose confederation, led by Austria.'],
         asks: [{ q: 'Why didn’t they make one Germany in 1815?', a: ['The kings and princes wanted to keep their thrones. And Austria and Prussia each wanted to be the leader.'] },
           { q: 'What made people feel German?', a: ['The same language, the same songs and stories, and a shared enemy. That feeling is nationalism.'] }] },
@@ -175,7 +176,7 @@
         asks: [{ q: 'Why does a customs union matter?', a: ['Because merchants and factories began to think of all the member states as one market. And they looked to Prussia, which led it.'] },
           { q: 'Why did Austria stay out?', a: ['Austria ruled many peoples who were not German, like Hungarians and Czechs. It did not want to tie itself to a German market led by Prussia.'] }] },
       { img: 'fb-lindner-3.png', band: '1848 to 1849 · The revolution',
-        lines: ['In March 1848 we built barricades in these very streets. I was a girl setting type for pamphlets all night. We wanted a free, united Germany with a constitution.',
+        lines: ['In March 1848 we built barricades in these very streets. I set type for pamphlets all night, and my daughter gave them out. We wanted a free, united Germany with a constitution.',
           'A parliament met in Frankfurt and wrote one. In 1849 it offered the crown of all Germany to the king of Prussia. He refused a crown from the people. The soldiers came back, and many of my friends fled to America.'],
         asks: [{ q: 'Why did the king say no?', a: ['He believed a crown came from God and from other princes, not from an elected parliament. He called it “a crown from the gutter.”'] },
           { q: 'Did the revolution change anything?', a: ['Germany did not unite in 1848. But Germans now knew that many people wanted one nation. Someone would use that.'] }] },
@@ -186,9 +187,12 @@
           { q: 'Why fight France?', a: ['Bismarck knew a war with France would make the southern German states, like Bavaria, join Prussia against a common enemy. It worked.'] }] },
       { img: 'fb-lindner-5.png', band: '18 January 1871 · The empire',
         lines: ['On 18 January 1871, in the Hall of Mirrors at Versailles, outside Paris, the princes proclaimed King Wilhelm of Prussia the <b>German Emperor</b>, the Kaiser. Berlin became the capital.',
-          'We got our one Germany. But it was made by the king and the army, from above, not by us in 1848. Poles, Danes and the people of Alsace were pulled in whether they wanted it or not. And soon this new empire will want colonies of its own.'],
+          'We got our one Germany. But it was made by the king and the army, from above, not by us in 1848. Poles, Danes and the people of Alsace were pulled in whether they wanted it or not. And soon this new empire will want colonies of its own.',
+          ['Davis', 'Who pays for an empire?'],
+          'We won three wars. I printed the names of our dead soldiers.',
+          'Emil was on the list. He was nineteen. The winners pay, too.'],
         asks: [{ q: 'Is that good or bad?', a: ['Both. Germans have one country, one market and great industry. But a nation made by war likes its army very much. Keep your eyes open.'] },
-          { q: 'What do you mean, colonies?', a: ['In 1884 Bismarck will host a conference here in Berlin, and the powers of Europe will divide Africa among themselves without asking a single African.', 'Take your map, Davis. The road south leads to Port Said and the canal.'] }] }
+          { q: 'What do you mean, colonies?', a: ['Other empires have colonies in Africa and Asia. Some men here want colonies, too.', 'Take your map, Davis. The road south leads to Port Said and the canal.'] }] }
     ],
     recap: {
       title: 'Nationalism and the unification of Germany (Unit 4.2)',
@@ -197,7 +201,9 @@
         'After 1815 there were 39 German states in a loose confederation led by Austria.',
         'The <b>Zollverein</b> (1834), a customs union led by Prussia, and the railways tied the German states together through trade and industry.',
         'The revolution of 1848 tried to unite Germany from below, with a parliament. It failed.',
-        '<b>Otto von Bismarck</b> used <b>Realpolitik</b> and three wars (1864, 1866, 1870–71) to unite Germany under Prussia. The <b>German Empire</b> was proclaimed in 1871, ten years after Italy was unified.'
+        '<b>Otto von Bismarck</b> used <b>Realpolitik</b> and three wars (1864, 1866, 1870–71) to unite Germany under Prussia. The <b>German Empire</b> was proclaimed in 1871, ten years after Italy was unified.',
+        'In 1884 and 1885, European leaders met in Berlin and made rules to divide Africa. No African leaders were invited.',
+        '<b>Who paid?</b> Soldiers paid with their lives. Poles, Danes and the people of Alsace had no choice.'
       ],
       timeline: [['1815', 'Congress of Vienna: 39 German states'], ['1834', 'Zollverein customs union'], ['1848', 'Revolution and Frankfurt Parliament'], ['1862', 'Bismarck leads Prussia'], ['1866', 'Prussia defeats Austria'], ['1871', 'German Empire proclaimed']],
       terms: [['Nationalism', 'the belief that a people who share a language and culture should have their own nation'], ['Unification', 'joining separate states into one country'],
@@ -225,7 +231,7 @@
       delete S.f.berlinFbPending; set('berlinFbDone');
       if (!S.journal.some(p => p.title === 'Nationalism and the unification of Germany')) S.journal.push({ title: 'Nationalism and the unification of Germany', html: '<ul>' + LINDNER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       refreshGoal();
-      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']]);
+      G.placeEnd('berlin');
     });
   }
   G.teacherFlashbackBerlin = () => { G.go('berlin', 'west'); G.closePanel(); startFlashback(); };

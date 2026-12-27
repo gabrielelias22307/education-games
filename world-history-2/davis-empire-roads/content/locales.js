@@ -63,12 +63,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Railway ticket": {
     "en": "Railway ticket",
-    "es": "Billete de tren",
+    "es": "Boleto de tren",
     "fa": "تکت قطار"
   },
   "A cardboard ticket: Delhi to the tea hills. Sushila’s grandson works on the railway.": {
     "en": "A cardboard ticket: Delhi to the tea hills. Sushila’s grandson works on the railway.",
-    "es": "Un billete de cartón de Delhi a las colinas del té. El nieto de Sushila trabaja en el ferrocarril.",
+    "es": "Un boleto de cartón de Delhi a las colinas del té. El nieto de Sushila trabaja en el ferrocarril.",
     "fa": "تکت مقوایی از دهلی تا تپه‌های چای. نواسهٔ سوشیلا در راه‌آهن کار می‌کند."
   },
   "tracks and trains that move goods and people. Britain built India’s railways to carry raw materials to the ports.": {
@@ -108,7 +108,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Show your railway ticket at the station gate (east side).": {
     "en": "Show your railway ticket at the station gate (east side).",
-    "es": "Muestra el billete en la entrada de la estación, al este.",
+    "es": "Muestra el boleto en la entrada de la estación, al este.",
     "fa": "تکت قطار را در دروازهٔ ایستگاه در سمت شرق نشان بده."
   },
   "Walk onto the platform and board the train.": {
@@ -198,7 +198,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "A ticket is useful only if someone checks it.": {
     "en": "A ticket is useful only if someone checks it.",
-    "es": "Un billete sirve cuando alguien lo revisa.",
+    "es": "Un boleto sirve cuando alguien lo revisa.",
     "fa": "تکت زمانی به کار می‌آید که کسی آن را بررسی کند."
   },
   "The gate is open. Listen for the whistle.": {
@@ -628,7 +628,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "The station gate. Only passengers with tickets may pass.": {
     "en": "The station gate. Only passengers with tickets may pass.",
-    "es": "La entrada de la estación. Solo pasan viajeros con billete.",
+    "es": "La entrada de la estación. Solo pasan viajeros con boleto.",
     "fa": "دروازهٔ ایستگاه. تنها مسافران دارای تکت می‌توانند بگذرند."
   },
   "Ouch! Soot sprites and monkeys slow you down. Press Space (or 👜 Swing) to chase them off.": {
@@ -728,12 +728,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "I have a ticket. Sushila’s grandson gave it to her for me.": {
     "en": "I have a ticket. Sushila’s grandson gave it to her for me.",
-    "es": "Tengo un billete. El nieto de Sushila se lo dio para mí.",
+    "es": "Tengo un boleto. El nieto de Sushila se lo dio para mí.",
     "fa": "تکت دارم. نواسهٔ سوشیلا آن را برای من به او داده است."
   },
   "Ah, young Raman’s ticket! He works the signals on this line. Through you go.": {
     "en": "Ah, young Raman’s ticket! He works the signals on this line. Through you go.",
-    "es": "¡El billete de Raman! Él trabaja en las señales de esta línea. Adelante.",
+    "es": "¡El boleto de Raman! Él trabaja en las señales de esta línea. Adelante.",
     "fa": "آه، تکت رامان جوان! او در بخش علامت‌های این خط کار می‌کند. بفرما بگذر."
   },
   "🚪 The station gate is open.": {
@@ -743,7 +743,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Platform for ticket holders only. The next train goes north-east, up to the tea hills.": {
     "en": "Platform for ticket holders only. The next train goes north-east, up to the tea hills.",
-    "es": "Andén solo para viajeros con billete. El siguiente tren va al noreste, a las colinas del té.",
+    "es": "Andén solo para viajeros con boleto. El siguiente tren va al noreste, a las colinas del té.",
     "fa": "سکو تنها برای دارندگان تکت است. قطار بعدی به تپه‌های چای در شمال‌شرق می‌رود."
   },
   "These tracks carry cotton to Bombay, and tea and grain to the ports. Most of the trains carry goods, not people.": {
@@ -848,7 +848,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "He grabbed the snack… and dropped the weight! Got it.": {
     "en": "He grabbed the snack… and dropped the weight! Got it.",
-    "es": "Cogió la merienda… ¡y soltó la pesa! La tengo.",
+    "es": "Agarró la comida… ¡y soltó la pesa! La tengo.",
     "fa": "خوردنی را گرفت… و وزنه را انداخت! گرفتمش."
   },
   "Cotton bales": {
@@ -858,7 +858,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Huge bales of raw cotton, picked in the fields and pressed tight. Each one is stamped for the port of Bombay.": {
     "en": "Huge bales of raw cotton, picked in the fields and pressed tight. Each one is stamped for the port of Bombay.",
-    "es": "Grandes balas de algodón crudo, recogido y prensado. Llevan la marca del puerto de Bombay.",
+    "es": "Grandes fardos de algodón crudo, recogido y prensado. Llevan la marca del puerto de Bombay.",
     "fa": "بسته‌های بزرگ پنبهٔ خام که از کشتزار چیده و فشرده شده‌اند. هر بسته برای بندر بمبئی نشان دارد."
   },
   "Cotton trader": {
@@ -878,7 +878,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Now I can weigh the bales before the railway agent comes. Here, a rupee for your trouble.": {
     "en": "Now I can weigh the bales before the railway agent comes. Here, a rupee for your trouble.",
-    "es": "Ya puedo pesar las balas antes de que venga el agente del tren. Toma una rupia por tu ayuda.",
+    "es": "Ya puedo pesar los fardos antes de que venga el agente del tren. Toma una rupia por tu ayuda.",
     "fa": "حالا پیش از آمدن مأمور راه‌آهن بسته‌ها را وزن می‌کنم. این یک روپیه برای زحمتت."
   },
   "Look at the coin: Queen Victoria, Empress of India. Her face is on our money, and our cotton is on her ships.": {
@@ -963,7 +963,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Then go to the merchant at the far end. Everyone buys his Manchester cloth now. My cousin was a weaver. Now he carries bales for the cotton trader.": {
     "en": "Then go to the merchant at the far end. Everyone buys his Manchester cloth now. My cousin was a weaver. Now he carries bales for the cotton trader.",
-    "es": "Ve al mercader del fondo. Todos compran su tela de Manchester. Mi primo tejía; ahora carga balas para el comerciante de algodón.",
+    "es": "Ve al mercader del fondo. Todos compran su tela de Manchester. Mi primo tejía; ahora carga fardos para el comerciante de algodón.",
     "fa": "به فروشندهٔ آخر بازار برو. همه پارچهٔ منچستر او را می‌خرند. پسرکاکایم بافنده بود؛ حالا برای تاجر پنبه بسته‌ها را حمل می‌کند."
   },
   "Speaking of the cotton trader, that rascal monkey on the awning stole the brass weight right off his scale. The poor man can’t sell a thing.": {
@@ -978,7 +978,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Weighing, weighing! These bales go by train to Bombay, and by ship to England.": {
     "en": "Weighing, weighing! These bales go by train to Bombay, and by ship to England.",
-    "es": "¡A pesar! Estas balas van a Bombay en tren y a Inglaterra en barco.",
+    "es": "¡A pesar! Estos fardos van a Bombay en tren y a Inglaterra en barco.",
     "fa": "وزن می‌کنم! این بسته‌ها با قطار به بمبئی و با کشتی به انگلستان می‌روند."
   },
   "Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.": {
@@ -1023,7 +1023,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.": {
     "en": "Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.",
-    "es": "Máquinas, amigo. Una fábrica de vapor hace más tela al día que cien tejedores. Y el tren la lleva a cada ciudad.",
+    "es": "Máquinas, amigo. Una fábrica con máquinas de vapor hace más tela al día que cien tejedores. Y el tren la lleva a cada ciudad.",
     "fa": "ماشین‌ها، دوست جوانم. یک کارخانهٔ بخار در یک روز بیش از صد بافنده پارچه می‌سازد. راه‌آهن آن را به هر شهر می‌رساند."
   },
   "You have a rupee? Then let us do business.": {
@@ -1183,7 +1183,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Why did Britain want India so much?": {
     "en": "Why did Britain want India so much?",
-    "es": "¿Por qué quería tanto India Gran Bretaña?",
+    "es": "¿Por qué Gran Bretaña quería tanto a la India?",
     "fa": "چرا بریتانیا هند را این‌قدر می‌خواست؟"
   },
   "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.": {
@@ -1233,7 +1233,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.": {
     "en": "And take this. My grandson Raman works on the railway. It is a ticket to the tea hills in the north-east, where our land grows tea for British cups. Go and see.",
-    "es": "Y toma esto. Mi nieto Raman trabaja en el ferrocarril. Es un billete a las colinas del noreste, donde se cultiva té para Gran Bretaña. Ve a verlo.",
+    "es": "Y toma esto. Mi nieto Raman trabaja en el ferrocarril. Es un boleto a las colinas del noreste, donde se cultiva té para Gran Bretaña. Ve a ver ese lugar.",
     "fa": "این را هم بگیر. نواسه‌ام رامان در راه‌آهن کار می‌کند. تکت تپه‌های چای در شمال‌شرق است؛ جایی که زمین ما برای پیاله‌های بریتانیایی چای می‌رویاند. برو ببین."
   },
   "Imperialism in India (Unit 4.3)": {
@@ -1478,7 +1478,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>": {
     "en": "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>",
-    "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Billete de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
+    "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Boleto de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
     "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیزم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
   },
   "Imperialism in India": {
@@ -1488,7 +1488,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   },
   "Go on, then. Mr. Singh at the station gate will let you through with that ticket.": {
     "en": "Go on, then. Mr. Singh at the station gate will let you through with that ticket.",
-    "es": "Adelante. El señor Singh te dejará pasar con ese billete.",
+    "es": "Adelante. El señor Singh te dejará pasar con ese boleto.",
     "fa": "برو، آقای سینگ با آن تکت اجازه می‌دهد بگذری."
   }
 });

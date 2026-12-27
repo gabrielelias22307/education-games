@@ -23,10 +23,10 @@
   const FEEL = {
     laugh: ['The painting can talk!', 'You are talking now.', 'Mr. Elias, your hair is green.', 'I found all six paintings!'],
     surprised: ['Whoa. Horse carts', 'Mr. Elias? You are here, too?', 'This man looks like Mr. Elias', 'How can it be cheaper?', 'Flags on every window', 'He grabbed the snack', 'Here we go again.'],
-    worried: ['Are you okay?', 'Okay… I need to be more careful', 'Too hot to get close', 'I’m… visiting. Is everything OK?', 'Coal smoke, rain', 'Do you think Parliament will listen?'],
-    sad: ['In a mill town, a fine could mean', 'I never asked her about that', 'The railway connects the garden', 'Grandma’s family is from Zimbabwe'],
-    thinking: ['Where does all this cotton', 'Where is your hat', 'Who is teaching your class', 'So the states were tied', 'Twenty-nine years after Manchester', 'That item does not help here', 'I should ask Raman', 'No, I’m from… far away', 'One engine, a thousand spindles'],
-    brave: ['The terrarium said Delhi', 'The terrarium said Manchester', 'I should meet the people who work here', 'I just need to bring something', 'Also, I have a dinner pail']
+    worried: ['Are you okay?', 'Okay… I need to be more careful', 'Too hot to get close', 'I’m… visiting. Is everything OK?', 'Coal smoke, rain', 'Do you think Parliament will listen?', 'Somebody is calling', 'I don’t know how to start', 'My grandma is calling me'],
+    sad: ['In a mill town, a fine could mean', 'I never asked her about that', 'The railway connects the garden', 'Grandma’s family is from Zimbabwe', 'I’m sorry. I’m Davis', 'That’s all?', 'My grandma. Her family', 'I am so sorry', 'Nothing. Please stay safe'],
+    thinking: ['Where does all this cotton', 'Where is your hat', 'Who is teaching your class', 'So the states were tied', 'Everybody looks happy', 'That item does not help here', 'I should ask Raman', 'Who pays for an empire?', 'The jar has no answer', 'One engine, a thousand spindles'],
+    brave: ['But I can ask the questions', 'Maybe. But then it will not be you', 'Six places. The same question', 'I just need to bring something', 'Also, I have a dinner pail']
   };
   G.faceFor = (who, text) => {
     const k = who === 'Davis' && typeof text === 'string' && Object.keys(FEEL).find(k => FEEL[k].some(s => text.startsWith(s)));

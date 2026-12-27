@@ -440,3 +440,17 @@ html, body { background: #131914; }
 .rtl-text .recap .more { right:auto; left:22px; }
 .rtl-text .timeline div::before { left:auto; right:4px; }
 .rtl-text .timeline b { direction:ltr; unicode-bidi:isolate; text-align:right; }
+
+/* hard words with dots under them: a click shows the meaning (content/hard-words.js) */
+.hw { cursor: help; border-bottom: 2.5px dotted #8a4f9e; }
+.hw:hover { background: #ffe58a; }
+.hwsay { margin: 6px 0 2px; padding: 5px 12px; border-radius: 9px; background: #efe2ff; border: 1.5px solid #8a4f9e; font-size: 16px; line-height: 1.35; width: fit-content; max-width: 92%; color: #2b1b3d; }
+.hwsay.tip { background: none; border: 0; padding: 0; font-size: 14px; color: #6b4a8a; }
+.recap .chipdef { padding: 4px 0; }
+.hw.open { background: #e3cbff; }
+/* the key for each button of the bar */
+.bb[data-key] { position: relative; }
+.bb[data-key]::after { content: attr(data-key); position: absolute; top: -9px; right: 5px; padding: 0 5px; border: 1px solid #b28c54; border-radius: 4px; background: #21170f; font: bold 10px/14px system-ui, sans-serif; color: #ffe6a3; letter-spacing: 0; }
+#fbgo::after, #fbend::after, #fbn::after { content: ' ⏎'; opacity: .55; font-size: .85em; }
+body.still .choice:hover:not(:focus):not(:disabled):not(.go) { background:#fff; border-color:#b99567; }
+#itemCard.left, #wordAsk.left { right:auto; left:16px; }

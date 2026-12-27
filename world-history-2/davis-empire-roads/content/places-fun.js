@@ -176,7 +176,7 @@
         ev.answered = true;
         if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); }
         else G.sfx('no');
-        G.say([{ who: A.name, text: o.ok ? A.right : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
+        G.say([{ who: A.name, text: o.ok ? (not ? 'That’s right! One coin for the second try.' : A.right) : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
       } }))));
     }
 

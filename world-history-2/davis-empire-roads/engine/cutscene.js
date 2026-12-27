@@ -75,13 +75,14 @@
     });
     const text = typeof shot.cap === 'function' ? shot.cap() : shot.cap;
     cap.textContent = G.tr(text || '');
+    if (shot.own) { const own = document.createElement('span'); own.dataset.userText = '1'; own.dir = 'auto'; own.textContent = '“' + shot.own() + '”'; cap.append(' ', own); } // the student's own words are never translated
     cap.dataset.en = text || '';
     if (G.stopSpeech) G.stopSpeech();
     goBtn.classList.toggle('hidden', !shot.wait);
     more.classList.toggle('hidden', !!shot.wait);
     clearTimeout(timer);
     if (!shot.wait) timer = setTimeout(autoNext, (shot.hold || Math.max(4.5, (text || '').split(/\s+/).length * .38)) * 1000);
-    if (G.sfx && i > 0 && !cur.quiet) G.sfx(shot.sound || 'glass');
+    if (G.sfx && i > 0 && !cur.quiet && shot.sound !== false) G.sfx(shot.sound || 'glass');
   }
   function showEffects(shot,pan) {
     const motion=!G.motionEnabled || G.motionEnabled();

@@ -36,28 +36,29 @@
     berlin: {
       title: 'Dispatch from Berlin, 1871',
       open: 'Today I was in Berlin, 1871. Germany had just become one country. The thing I can’t stop thinking about is …',
-      starters: ['The German states came together because …', 'Bismarck believed …', 'Jan felt like a stranger because …', 'This is nationalism because …']
+      starters: ['The German states came together because …', 'Bismarck believed …', 'Some people did not want to be German because …', 'This is nationalism because …']
     }
   };
   const MIN_WORDS = 15;
   const words = t => (t.trim().match(/\S+/g) || []).length;
   const saved = p => (S().dispatches || {})[p];
+  const finished = p => S().f[(PLACES[p] || G.FINALE || {}).done];
 
   G.writeDispatch = function (p, then) {
     const D = G.DISPATCH[p]; if (!D) { if (then) then(); return; }
     S().f['dispatchAsked_' + p] = 1; G.save();
-    const old = saved(p);
+    const old = saved(p), MIN = D.min || MIN_WORDS;
     G.panel(`<div class="dispatch"><h2>📓 ${D.title}</h2>
-      <p class="davisline"><b>Davis:</b> “${G.tr('Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.')}”</p>
-      <p class="muted">${G.tr('Write at least 3 sentences in your own words. Tap a starter to add it.')}</p>
+      <p class="davisline"><b>Davis:</b> “${G.tr(D.davis || G.notebookLine(p))}”</p>
+      <p class="muted">${G.tr(D.help || 'Davis wrote the first lines. Finish his sentence, then add more. A starter button helps you begin.')}</p>
       <div class="starters">${D.starters.map((s, i) => `<button type="button" class="btn alt" data-st="${i}">${G.tr(s)}</button>`).join('')}</div>
       <textarea id="dispText" rows="7" aria-label="${G.tr('My dispatch')}"></textarea>
       <p class="dmsg muted" role="status"></p></div>`,
-      [{ text: 'Save my dispatch', keep: true, fn: saveIt }, { text: 'Later', alt: true, fn: () => { if (then) then(); } }]);
+      [{ text: D.save || 'Save my dispatch', keep: true, fn: saveIt }, { text: 'Later', alt: true, fn: () => { if (then) then(); } }]);
     const ta = $('dispText'), msg = document.querySelector('#panel .dmsg');
     ta.value = old ? old.text : G.tr(D.open) + ' ';
     const ownWords=()=>{let text=ta.value.trim();const opening=G.tr(D.open);if(text.startsWith(opening))text=text.slice(opening.length);return words(text);};
-    const count = () => { const n = ownWords(); msg.textContent = n >= MIN_WORDS ? '✓ ' + G.tr('Ready to save.') : G.tr('Words so far:') + ' ' + Math.max(0, n) + ' / ' + MIN_WORDS; };
+    const count = () => { const n = ownWords(); msg.textContent = n >= MIN ? '✓ ' + G.tr('Ready to save.') : G.tr('Your own words:') + ' ' + Math.max(0, n) + ' / ' + MIN; };
     ta.oninput = count; count();
     document.querySelectorAll('#panel [data-st]').forEach(b => b.onclick = e => {
       e.stopPropagation(); const s = G.tr(D.starters[+b.dataset.st]);
@@ -65,14 +66,17 @@
       ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; count();
     });
     setTimeout(() => { ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; }, 50);
+    let nudged = false; // the game asks for a place or a person one time only
     function saveIt() {
       const n = ownWords();
-      if (n < MIN_WORDS) { G.sfx('no'); msg.textContent = G.tr('Add a little more: at least') + ' ' + MIN_WORDS + ' ' + G.tr('words of your own.'); return; }
+      if (n < MIN) { G.sfx('no'); msg.textContent = G.tr('Add a little more: at least') + ' ' + MIN + ' ' + G.tr('words of your own.'); return; }
+      if (D.nudge && !nudged && !D.names.test(ta.value)) { nudged = true; msg.textContent = G.tr(D.nudge); return; }
       const first = !old;
       S().dispatches = S().dispatches || {}; S().dispatches[p] = { title: D.title, text: ta.value.trim() }; G.save();
       G.closePanel(); G.sfx('right');
       if (first && G.addCoins) G.addCoins(3, true);
-      G.toast('📓 ' + G.tr('Dispatch saved in your journal.') + (first ? ' +3 🪙' : ''), 4000);
+      G.toast('📓 ' + G.tr(D.kept || 'Dispatch saved in your journal.') + (first ? ' +3 🪙' : ''), 4000);
+      if (D.after) D.after(first);
       if (then) setTimeout(then, 300);
     }
   };
@@ -100,7 +104,7 @@
     for (const p in G.DISPATCH) {
       const d = saved(p);
       if (d) html += `<div class="dispatch-saved"><b>${G.tr(d.title)}</b><p data-user-text>${d.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>')}</p><button type="button" class="btn alt" data-dp="${p}">${G.tr('Edit')}</button></div>`;
-      else if (G.S.f[PLACES[p].done]) todo.push(p);
+      else if (finished(p)) todo.push(p);
     }
     if (todo.length) html += todo.map(p => `<button type="button" class="btn" data-dp="${p}">✏️ ${G.tr('Write:')} ${G.tr(G.DISPATCH[p].title)}</button>`).join(' ');
     if (!todo.length && !Object.keys(G.S.dispatches || {}).length) html += `<p class="muted">${G.tr('Finish a place to write a dispatch about it.')}</p>`;
@@ -124,23 +128,26 @@
   [
     ['Before the terrarium takes me back, I grab my notebook. I want to write down what I saw.', 'Antes de que el terrario me lleve de vuelta, tomo mi cuaderno. Quiero escribir lo que vi.', 'پیش از آن‌که تراریوم مرا برگرداند، کتابچه‌ام را می‌گیرم. می‌خواهم آنچه را دیدم بنویسم.'],
     ['Write at least 3 sentences in your own words. Tap a starter to add it.', 'Escribe al menos 3 oraciones con tus propias palabras. Toca un inicio de oración para agregarlo.', 'دست‌کم ۳ جمله با کلمه‌های خودت بنویس. برای اضافه کردن یک شروع جمله، روی آن بزن.'],
-    ['My dispatch', 'Mi despacho', 'گزارش من'], ['My dispatches', 'Mis despachos', 'گزارش‌های من'],
-    ['Save my dispatch', 'Guardar mi despacho', 'گزارشم را ذخیره کن'], ['Later', 'Después', 'بعداً'],
+    ['Davis wrote the first lines. Finish his sentence, then add more. A starter button helps you begin.', 'Davis escribió las primeras líneas. Termina su oración y escribe más. Los botones te ayudan a empezar.', 'دیویس خط‌های اول را نوشته است. جملهٔ او را تمام کن و بیشتر بنویس. دکمه‌ها برای شروع کمکت می‌کنند.'],
+    ['Your own words:', 'Tus propias palabras:', 'کلمه‌های خودت:'],
+    ['Some people did not want to be German because …', 'Algunas personas no querían ser alemanas porque …', 'بعضی مردم نمی‌خواستند آلمانی باشند، چون …'],
+    ['My dispatch', 'Mi informe', 'گزارش من'], ['My dispatches', 'Mis informes', 'گزارش‌های من'],
+    ['Save my dispatch', 'Guardar mi informe', 'گزارشم را ذخیره کن'], ['Later', 'Después', 'بعداً'],
     ['Ready to save.', 'Listo para guardar.', 'آمادهٔ ذخیره است.'], ['Words so far:', 'Palabras hasta ahora:', 'کلمه‌ها تا حالا:'],
     ['Add a little more: at least', 'Escribe un poco más: al menos', 'کمی بیشتر بنویس: دست‌کم'], ['words of your own.', 'palabras tuyas.', 'کلمه از خودت.'],
-    ['Dispatch saved in your journal.', 'Despacho guardado en tu diario.', 'گزارش در یادداشت‌هایت ذخیره شد.'],
+    ['Dispatch saved in your journal.', 'Informe guardado en tu diario.', 'گزارش در یادداشت‌هایت ذخیره شد.'],
     ['Edit', 'Editar', 'ویرایش'], ['Write:', 'Escribir:', 'بنویس:'],
-    ['Finish a place to write a dispatch about it.', 'Termina un lugar para escribir un despacho sobre él.', 'یک جا را تمام کن تا دربارهٔ آن گزارش بنویسی.'],
-    ['Dispatch from Manchester, 1842', 'Despacho desde Mánchester, 1842', 'گزارش از منچستر، ۱۸۴۲'],
-    ['Dispatch from Delhi, 1886', 'Despacho desde Delhi, 1886', 'گزارش از دهلی، ۱۸۸۶'],
-    ['Dispatch from the Tea Hills, 1886', 'Despacho desde las colinas del té, 1886', 'گزارش از تپه‌های چای، ۱۸۸۶'],
-    ['Dispatch from the Gold Coast, 1900', 'Despacho desde la Costa de Oro, 1900', 'گزارش از ساحل طلا، ۱۹۰۰'],
-    ['Dispatch from the Congo, 1897', 'Despacho desde el Congo, 1897', 'گزارش از کانگو، ۱۸۹۷'],
-    ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. Lo que no dejo de pensar es …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. Lo que no dejo de pensar es …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. Lo que no dejo de pensar es …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. Lo que no dejo de pensar es …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Finish a place to write a dispatch about it.', 'Termina un lugar para escribir un informe sobre él.', 'یک جا را تمام کن تا دربارهٔ آن گزارش بنویسی.'],
+    ['Dispatch from Manchester, 1842', 'Informe desde Mánchester, 1842', 'گزارش از منچستر، ۱۸۴۲'],
+    ['Dispatch from Delhi, 1886', 'Informe desde Delhi, 1886', 'گزارش از دهلی، ۱۸۸۶'],
+    ['Dispatch from the Tea Hills, 1886', 'Informe desde las colinas del té, 1886', 'گزارش از تپه‌های چای، ۱۸۸۶'],
+    ['Dispatch from the Gold Coast, 1900', 'Informe desde la Costa de Oro, 1900', 'گزارش از ساحل طلا، ۱۹۰۰'],
+    ['Dispatch from the Congo, 1897', 'Informe desde el Congo, 1897', 'گزارش از کانگو، ۱۸۹۷'],
+    ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. No puedo dejar de pensar en …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. No puedo dejar de pensar en …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. No puedo dejar de pensar en …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. No puedo dejar de pensar en …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. No puedo dejar de pensar en …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Annie works in the mill because …', 'Annie trabaja en la fábrica porque …', 'انی در کارخانه کار می‌کند چون …'],
     ['One steam engine changed …', 'Una sola máquina de vapor cambió …', 'یک ماشین بخار … را تغییر داد'],
     ['The Chartists wanted … because …', 'Los cartistas querían … porque …', 'چارتیست‌ها … می‌خواستند چون …'],

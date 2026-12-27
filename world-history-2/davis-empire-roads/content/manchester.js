@@ -55,7 +55,7 @@
     bargeBack: 'The wharf is clear. Someone will be pleased.',
     pike: 'Now you have business at the mill.',
     engine: 'The whole mill is shaking. Find out why.',
-    belts: 'The spinning mules have stopped. Help get the power flowing again.',
+    belts: 'The big spinning machines have stopped. Help get the power flowing again.',
     annie: 'Annie still hasn’t had her dinner.',
     bring: 'Martha is waiting for news of Annie.',
     done: 'Manchester is done. The road to Berlin is open on the world map.'
@@ -183,15 +183,15 @@
       if (f('manFbPending') && !f('manDone')) { startFlashback(); return; }
       if (!f('seenMan')) {
         set('seenMan');
-        say([['Davis', 'Coal smoke, rain, and a noise like a thousand sewing machines. Every chimney in town is smoking.'],
-          ['Davis', 'The terrarium said Manchester, 1842. England, in the middle of the Industrial Revolution. Somebody here has a story.']]);
+        say([['Davis', 'Coal smoke, rain, and a noise like a thousand sewing machines. So this is the Industrial Revolution.'],
+          ['Davis', 'A woman is sitting by the little brick houses. She looks at the mill again and again. Something is wrong.']]);
       }
     }
   });
   G.scenes.manchester = man;
 
   function talkMartha() {
-    if (f('manDone')) return G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
+    if (f('manDone')) return G.placeOwed('manchester') ? G.placeEnd('manchester') : G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
     if (G.has('slip')) {
       return say([['Martha', 'You saw our Annie? A fines slip… two pennies for talking. Two pennies is bread for a day.'],
         ['Martha', 'Sit down, lad. I started in a mill younger than Annie. I’ll tell you how it all came to be, from the village to these chimneys.']],
@@ -201,8 +201,8 @@
       set('metMartha'); set('gotPail');
       return say([['Martha', 'You’re not from round here, love. Nobody in Manchester has shoes that clean.'],
         ['Davis', 'I’m… visiting. Is everything OK?'],
-        ['Martha', 'My granddaughter Annie went to the mill at six this morning and left her dinner on the table. She’s twelve. She works till seven tonight.'],
-        ['Martha', 'They won’t let me through the gate; I’m too old for the mill now. But they might let a sharp lad in if he has business there. Take her this pail?']],
+        ['Martha', 'No, lad. My granddaughter Annie forgot her dinner. She’s twelve. She went to the mill at six, and she works till seven tonight.'],
+        ['Martha', 'They won’t let me through the gate. I’m too old for the mill now. They might let you in if you have business there. Will you take her this pail?']],
         () => { G.give('pail'); refreshGoal(); });
     }
     say([['Martha', f('millIn') ? 'Annie’s in the spinning room, at the top of the mill. Bless you.' : 'The gate only opens for workers and deliveries. The cotton comes up the canal; maybe the wharf can help you.']]);
@@ -219,7 +219,7 @@
     }
     if (ratsLeft()) return say([['Bargeman', ratsLeft() > 1 ? 'Still two rats at my bales! Give them a swing of that bag.' : 'One more rat at my bales! Give it a swing of that bag.']]);
     set('gotCotton');
-    say([['Bargeman', 'That’s the last of them. Good lad. Here: a sample sack for Hartley’s mill.'],
+    say([['Bargeman', 'That’s enough. The others will hide now. Good lad. Here: a sample sack for Hartley’s mill.'],
       ['Bargeman', 'Take it to Mr. Pike at the mill gate. He signs for every pound of cotton that goes in.']],
       () => { G.give('cotton'); refreshGoal(); G.note('In 1842 most of Britain’s raw cotton came from the American South, grown by enslaved people.'); });
   }
@@ -298,7 +298,7 @@
         use: id => {
           if (id !== 'pail') return false;
           if (!f('engineFixed')) { say([['Annie', 'Not now! The threads keep snapping. If I stop, I’m fined. Can’t someone fix that shaking?']]); return true; }
-          if (!f('beltFixed')) { say([['Annie', 'The mules have stopped dead and the overseer’s shouting. The belt’s off the shaft! Mr. Hughes can fix it.']]); return true; }
+          if (!f('beltFixed')) { say([['Annie', 'The big machines have stopped, and the overseer is shouting. The belt’s off the shaft! Mr. Hughes can fix it.']]); return true; }
           G.take('pail'); set('gotSlip');
           say([['Annie', 'My dinner! Gran sent you? Thank you!'],
             ['Annie', 'The engine’s quiet now, so the threads aren’t snapping and the overseer’s calmed down. I can eat at one.'],
@@ -341,7 +341,7 @@
     if (f('gotSlip')) return say([['Annie', 'Tell Gran I’m all right. Twelve hours, then home. Under the new law I’m only meant to work nine, but who’s counting?']]);
     const annie = millDef.hotspots.find(h => h.id === 'annie');
     say([['Annie', 'Can’t talk, I’ll be fined! I’m a piecer: when a thread breaks, I tie it while the machine’s still moving.'],
-      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
+      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The big machines have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
   }
   function talkOverseer() {
     say([['Overseer', f('engineFixed') ? 'Machines are running smooth. Good. Back to work, everyone.' : 'Broken threads, broken threads! Every one costs Mr. Hartley money.'],
@@ -416,7 +416,10 @@
           { q: 'Could workers fight back themselves?', a: ['We formed <b>labor unions</b>, workers joining together to bargain for better pay and hours. They became legal in 1824. Bosses still sacked people for joining.'] }] },
       { img: 'fb-martha-5.png', band: 'Manchester, 1842 · Now',
         lines: ['Now look at it. Smoke so thick the sun goes brown. Houses built back to back with one pump for the whole street. Cholera killed hundreds here in 1832. Cities grew faster than anyone could build drains. That is <b>urbanization</b>.',
-          'And workers want a say. The <b>Chartists</b> asked for the vote for every man. This May, over three million people signed the petition. Parliament said no.'],
+          'And workers want a say. The <b>Chartists</b> asked for the vote for every man. This May, over three million people signed the petition. Parliament said no.',
+          ['Davis', 'Who pays for an empire?'],
+          'Children pay, lad. A machine took the end of this finger. I was ten.',
+          'And enslaved people in America pick our cotton. Nobody pays them. The mill owner gets rich.'],
         asks: [{ q: 'Will things ever change?', a: ['You’ve a strange look, lad, as if you know already. I think change comes slow, from many people pushing. <b>Reform</b>, one law at a time.'] },
           { q: 'What about your family now?', a: ['My son Will builds locomotives at the engine works. Steam on wheels! British engines are being sold all over Europe now, even to the German states.', 'Here. Will drew this one for me. Take it. Maybe you’ll see where it goes.'] }] }
     ],
@@ -428,7 +431,8 @@
         'Inventions such as the water frame, the spinning mule and Watt’s steam engine made the <b>factory system</b> possible, with strict hours, rules and fines.',
         'Cities like Manchester grew fast (<b>urbanization</b>), with crowded housing, smoke and disease.',
         'Children worked long hours. Reformers pushed for laws such as the <b>Factory Act of 1833</b>.',
-        'Workers organized in <b>labor unions</b> and the <b>Chartist</b> movement to demand better conditions and the vote.'
+        'Workers organized in <b>labor unions</b> and the <b>Chartist</b> movement to demand better conditions and the vote.',
+        '<b>Who paid?</b> Mill children paid with their health. Enslaved people in America picked the cotton for no pay.'
       ],
       timeline: [['1769', 'Arkwright’s water frame; Watt’s engine patent'], ['1779', 'Crompton’s spinning mule'], ['1830', 'Liverpool and Manchester Railway'], ['1833', 'Factory Act limits child labor'], ['1842', 'Chartist petition rejected; Mines Act']],
       terms: [['Industrial Revolution', 'the change to making goods with machines in factories'], ['Factory system', 'work in large buildings with machines, set hours and rules'],
@@ -460,8 +464,7 @@
         S.journal.push({ title: 'The Industrial Revolution in Britain', html: '<ul>' + MARTHA_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       }
       set('gotDrawing'); G.give('drawing'); refreshGoal();
-      say([['Martha', 'Off you go, then. Follow the railway east. That’s where the engines are going.']],
-        () => G.toast('🏛️ A new path is open: Manchester to Berlin.', 4000));
+      G.placeEnd('manchester', () => G.toast('🏛️ A new path is open: Manchester to Berlin.', 4000));
     });
   }
   G.teacherFlashbackManchester = () => { G.go('manchester', 'west'); G.closePanel(); startFlashback(); };

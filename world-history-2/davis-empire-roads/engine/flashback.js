@@ -51,23 +51,24 @@
     const left = b.asks.filter((a, i) => !asked.has(i));
     $('fbname').textContent = 'What does Davis say?';
     // the last thing the storyteller said stays in view: the questions are about it
-    const said = b.lines[b.lines.length - 1];
+    const said = spoken(b.lines[b.lines.length - 1])[1];
     $('fbtext').innerHTML = asked.size ? '<span class="muted">Ask more, or go on with the story.</span>' : said ? '<span class="muted said">' + G.tr(said) + '</span>' : ''; shownAt = performance.now();
-    const box = $('fbchoices'); box.innerHTML = '';
+    const box = $('fbchoices'); box.innerHTML = ''; if (G.stillPointer) G.stillPointer();
     const opts = [];
     b.asks.forEach((a, i) => { if (!asked.has(i)) opts.push({ text: '“' + a.q + '”', fn: () => { asked.add(i); G.S.questions = G.S.questions || []; if (!G.S.questions.some(x => x.story === (F.id || 'delhi') && x.beat === bi && x.q === a.q)) G.S.questions.push({story:F.id || 'delhi',beat: bi, q: a.q}); G.save(); queue = [['Davis', a.q]].concat(a.a.map(t => [F.who, t])); step(); } }); });
     if (asked.size || !left.length) opts.push({ text: bi < F.beats.length - 1 ? 'Go on ▶' : 'Finish the story ▶', go: true, fn: nextBeat });
     opts.forEach((o, i) => {
       const el = document.createElement('button'); el.className = 'choice' + (o.go ? ' go' : ''); el.innerHTML = G.tr((i + 1) + '. ' + o.text);
-      el.onclick = e => { e.stopPropagation(); if (!tooSoon(e, 500)) o.fn(); }; box.appendChild(el);
+      el.onclick = e => { e.stopPropagation(); if (!tooSoon(e, 800)) o.fn(); }; box.appendChild(el);
     });
     F._opts = opts; checkpoint('choice');
   }
+  const spoken = t => Array.isArray(t) ? t : [F.who, t]; // a story line is the storyteller's, or [who, text]
   function beat(i) {
     bi = i; asked = new Set(); hasty = false; const b = F.beats[i];
     pic(b.img, b.band);
     dots(i, F.beats.length);
-    queue = b.lines.map(t => [F.who, t]); step();
+    queue = b.lines.map(spoken); step();
     if (i === 0 && !isRoom() && !G.S.f.toldListen && G.toastQ && !navigator.webdriver) { G.S.f.toldListen = 1; G.toastQ('🎧 Read every line and ask every question. The dot turns gold and you win a coin.', 5000, true); }
   }
   const isRoom = () => /^england-/.test(F.id || ''); // the short room lessons have no recap and no closing card
@@ -85,17 +86,16 @@
     const el = card(`<h2>📜 ${r.title}</h2>
       <h3>What happened</h3><ul>${r.ideas.map(t => `<li>${t}</li>`).join('')}</ul>
       <h3>Dates</h3><div class="timeline">${r.timeline.map(([y, t]) => `<div><b>${y}</b>${t}</div>`).join('')}</div>
-      <h3>Words to know</h3><p class="muted">Tap a word to see what it means.</p>
+      <h3>Words to know</h3><div class="chipdef" aria-live="polite"><span class="muted">Tap a word to see what it means.</span></div>
       <div class="chips">${r.terms.map(([t, d], i) => `<button type="button" class="chip" data-i="${i}" aria-expanded="false">${t}</button>`).join('')}</div>
-      <div class="chipdef" aria-live="polite"></div>
       ${r.source ? `<h3>A voice from the time</h3><blockquote class="fbsource">${r.source.intro ? `<p class="muted">${r.source.intro}</p>` : ''}${r.source.quotes.map(q => `<p>“${q}”</p>`).join('')}<cite>${r.source.cite}</cite></blockquote>` : ''}
       <div class="btns"><button class="btn" id="fbgo">Quick check ▶</button></div>`);
     // word chips, like the glossary taps in Davis and the Dispatches (definitions are translated with the card)
-    const defs = r.terms.map(([t, d]) => [G.tr(t), G.tr(d)]), out = el.querySelector('.chipdef');
+    const defs = r.terms.map(([t, d]) => [G.tr(t), G.tr(d)]), out = el.querySelector('.chipdef'), tip = out.innerHTML; // above the words, so the bar at the bottom never covers the meaning
     el.querySelectorAll('.chip').forEach(b => b.onclick = e => {
       e.stopPropagation(); if (e.detail) b.blur(); const [t, d] = defs[+b.dataset.i], on = b.getAttribute('aria-expanded') !== 'true';
       el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-expanded', 'false'));
-      b.setAttribute('aria-expanded', String(on)); out.innerHTML = on ? `<b>${t}</b>: ${d}` : ''; if (on) G.sfx('talk');
+      b.setAttribute('aria-expanded', String(on)); out.innerHTML = on ? `<b>${t}</b>: ${d}` : tip; if (on) G.sfx('talk');
     });
     el.querySelector('#fbgo').onclick = e => { e.stopPropagation(); startCheck(); }; checkpoint('recap');
     // more below? say so, and let the arrow keys scroll
@@ -111,6 +111,7 @@
     const qi = feedback ? feedback.qi : checkQ[0], q = F.check[qi], n = feedback ? feedback.number : F.check.length - checkQ.length + 1;
     // the answers change places every time, so the same letter is never the trick
     const order = feedback && feedback.order || q.opts.map((o, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    if (!feedback && G.stillPointer) G.stillPointer();
     const el = card(`<h2>✅ Quick check</h2><p class="right-boxes" aria-label="${F.check.length - checkQ.length}/${F.check.length}">${F.check.map((x, i) => `<i class="${i < F.check.length - checkQ.length ? 'on' : ''}"></i>`).join('')}</p><p class="muted">Get each one right to finish. A wrong answer comes back at the end.</p>
       <div class="q">${q.q}</div><div class="opts">${order.map((i, at) => `<button class="choice" data-i="${i}">${String.fromCharCode(65 + at)}. ${q.opts[i]}</button>`).join('')}</div><div id="fbwhy"></div>`);
     function showFeedback() {
@@ -137,7 +138,7 @@
     const chk = G.S.checks[id], arts = (G.FUN[p] || {}).arts || [], found = arts.filter(a => G.S.arts.includes(a.id)).length, quiz = chk.firstTry >= Math.min(4, chk.total);
     if (!again) G.S.starSeen = Object.assign(G.S.starSeen || {}, { [p]: Math.max((G.S.starSeen || {})[p] || 0, 1 + (quiz ? 1 : 0) + (arts.length && found === arts.length ? 1 : 0)) }); // the card shows them: no second message
     const row = (on, t) => `<li class="${on ? 'on' : ''}">${on ? '★' : '☆'} ${t}</li>`;
-    return `<ul class="starlines">${row(true, 'Story finished')}${row(quiz, `Quiz: ${chk.firstTry}/${chk.total}` + (quiz ? '' : ' · You need 4. Talk again to try the quiz again.'))}${Object.keys(heard()).length ? `<li class="on">🎧 ${`You listened well: ${Object.keys(heard()).length}/${F.beats.length}`}</li>` : ''}${arts.length ? row(found === arts.length, `Hidden treasures: ${found}/${arts.length}`) : ''}</ul>`;
+    return `<ul class="starlines">${row(true, 'Story finished')}${row(quiz, `Quiz: ${chk.firstTry}/${chk.total}` + (quiz ? '' : ' · You need 4. Talk again to try the quiz again.'))}${Object.keys(heard()).length ? `<li class="on">🎧 ${`Story parts where you asked every question: ${Object.keys(heard()).length}/${F.beats.length}`}</li>` : ''}${arts.length ? row(found === arts.length, `Hidden treasures: ${found}/${arts.length}`) : ''}</ul>`;
   }
   function finish() {
     G.S.lastCheck = {firstTry, total: F.check.length};

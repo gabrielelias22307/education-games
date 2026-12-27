@@ -26,8 +26,10 @@
     if (n.enter) n.enter(); else G.toast(n.lockText || n.name);
   }
 
+  let cameAt = 0;
   G.scenes.world = {
     enter() {
+      cameAt = performance.now();
       G.setView(1); W = G.WORLD; at = G.S.node in W.nodes ? G.S.node : 'alex'; moving = null;
       document.getElementById('worldNodes')?.remove();
       const nodes = document.createElement('div'); nodes.id = 'worldNodes'; nodes.setAttribute('aria-label', G.tr('World map'));
@@ -60,6 +62,7 @@
     },
     key(k) {
       if (moving) return;
+      if ((k === 'Enter' || k === 'e' || k === ' ') && (!navigator.webdriver || window.__guard) && performance.now() - cameAt < 700) return; // one Enter too many at the end of a story does not send him straight back
       if (k === 'Enter' || k === 'e' || k === ' ') return enterHere();
       const d = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[k];
       if (!d) return;

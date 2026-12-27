@@ -36,52 +36,59 @@
   };
   // what grew in the glass, and what it means (Claude 2026-12-21, B3 of the Berlin/cut-scene handover)
   const BACK = {
-    manchester: "A cotton plant grew in the glass. That cotton came from America, picked by enslaved people, and was spun in Manchester's mills.",
-    delhi: "A marigold grew in the glass. In Delhi, weavers lost work when cheap cloth from British mills filled the bazaar.",
-    tea: "A tea bush grew in the glass. The tea in British cups was picked for low pay on hill plantations that the British ran.",
-    goldcoast: "A cocoa plant grew in the glass. Gold Coast farmers grew cocoa for Europe's chocolate, while Britain fought the Asante for control.",
-    congo: "A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.",
-    berlin: "A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too."
+    manchester: 'A cotton plant grew in the glass. Enslaved people in America picked the cotton for Manchester’s mills.',
+    delhi: 'A marigold grew in the glass. Cheap cloth from British mills took work from Delhi’s weavers.',
+    tea: 'A tea bush grew in the glass. Workers picked the tea for low pay. Companies in London kept the profit.',
+    goldcoast: 'A cocoa plant grew in the glass. Farmers here grew cocoa to sell. Britain fought the Asante for control.',
+    congo: 'A rubber vine grew in the glass. King Leopold’s men forced people to collect rubber. Many were hurt or killed.',
+    berlin: 'A small linden branch grew in the glass. Three wars helped make Germany one country. Soon it wanted an empire too.'
+  };
+  // the third picture: what Davis feels about it
+  const FEEL = {
+    manchester: 'Two pennies for talking. That was Annie’s bread for a day, and I am still mad.',
+    delhi: 'My hoodie was cheap, and I was proud of that. Now I look at it and see Sushila’s quiet loom.',
+    tea: 'I carried one small basket for Mira. She carries a big one all day, and I complain about my backpack.',
+    goldcoast: 'When soldiers burned Kumasi, Nana Ama’s family left with only what they could carry. I have a question for Grandma.',
+    congo: 'Every line on that page was a village. I don’t want to talk right now.',
+    berlin: 'There were flags in every window, and I almost cheered. Then Frau Lindner told me about the people nobody asked.'
   };
   G.CS_PLANTS.forEach(p => {
     CS['arrive-' + p] = { title: 'Arriving: ' + PLACE_NAME[p], shots: [
       { img: 'cs-arrive-' + p + '-1.png', cap: GLASS[p], pan: 'in' },
+      { img: 'cs-travel.png', cap: () => G.linkLine(p), pan: 'still', hold: 6, sound: false }, // how the last place and this one are joined (content/story.js)
       { img: 'cs-travel.png', cap: 'The glass glowed. Then my classroom was gone.', pan: 'in', hold: 2.5, sound: 'travel' },
       { img: 'cs-arrive-' + p + '-2.png', cap: ARRIVE[p], pan: 'out', mood: 'fog', sound: 'landed', fg:'cs-arrive-'+p+'-2-fg.png', air:{manchester:'rain',delhi:'dust',tea:'mist',goldcoast:'mist',congo:'smoke',berlin:'none'}[p], ambience:p==='tea'?'teahills':p }
     ] };
+    // places without their own homecoming picture yet share cs-return.png
+    const home = G.PLAY_ASSETS && G.PLAY_ASSETS['cs-return-' + p + '.png'] ? 'cs-return-' + p + '.png' : 'cs-return.png';
     CS['return-' + p] = { title: 'Back from ' + PLACE_NAME[p], shots: [
-      // places without their own homecoming picture yet share cs-return.png
-      { img: G.PLAY_ASSETS && G.PLAY_ASSETS['cs-return-' + p + '.png'] ? 'cs-return-' + p + '.png' : 'cs-return.png', cap: 'The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', hold: 6 },
-      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 }
+      { img: home, cap: () => G.returnLine(p), hold: 6 }, // changes with the number of finished places (content/story.js)
+      { img: 'cs-terr-base.png', plants: true, newPlant: p, pan: 'still', sound: 'landed', cap: BACK[p], hold: 7 },
+      Object.assign({ img: home, cap: FEEL[p], pan: 'in', hold: 7 }, p === 'congo' ? { wait: true, sound: false, pan: 'still' } : {})
     ] };
   });
   const quiet = { img: 'cs-quiet.png', mood: 'dim', pan: 'still', wait: true, cap: 'Some places are for remembering. Take a moment before you go on.' };
   CS['quiet-goldcoast'] = { title: 'A quiet glass (Cape Coast Castle)', sound: 'glass', song: false, shots: [quiet] };
   CS['quiet-congo'] = { title: 'A quiet glass (the cargo hold)', sound: 'glass', song: false, shots: [quiet] };
-  CS.end = { title: 'The roads keep going', shots: [
-    { img: 'cs-end-1.png', cap: '“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', hold: 6.5 },
-    { img: 'cs-end-2.png', cap: 'Port Said. Tokyo. Canton. The roads kept going.', pan: 'in', hold: 6, sound: 'landed' }
-  ] };
 
   /* ---------- when they play ---------- */
-  const placeOf = name => Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name));
-  const allDone = () => G.CS_PLANTS.every(p => f(G.PLACES[p].done));
+  const placeOf = name => Object.keys(G.PLACES).find(p => G.PLACES[p].scenes.includes(name)) || (G.FINALE && G.FINALE.scenes.includes(name) ? 'canton' : undefined);
+  const isDone = p => f((G.PLACES[p] || G.FINALE).done);
   const go = G.go;
   G.go = function (name, arg) {
     const from = G.sceneName, pFrom = placeOf(from), pTo = placeOf(name);
     const queue = [];
+    if (pFrom && pFrom !== pTo) G.leftPlace(pFrom);
+    // after places 1, 3, 5 and 6 he lands in the classroom, where people have something new to say (content/story.js)
+    if (pFrom && name === 'world' && G.landsInClass(pFrom)) { name = 'hub'; arg = 'terr'; G.S.node = 'alex'; delete G.S.mapFrom; }
     if (name === 'world' && from === 'hub' && !G.csSeen('wake')) queue.push('wake');
     // leaving a finished place: the terrarium brings Davis back, with something growing
-    if (pFrom && pFrom !== pTo && f(G.PLACES[pFrom].done) && !G.csSeen('return-' + pFrom)) {
-      queue.push('return-' + pFrom);
-      if (allDone() && !G.csSeen('end')) queue.push('end');
-    }
+    if (pFrom && pFrom !== pTo && isDone(pFrom) && !G.csSeen('return-' + pFrom)) queue.push('return-' + pFrom);
     if (pTo && pTo !== pFrom && !G.csSeen('arrive-' + pTo)) queue.push('arrive-' + pTo);
     // a trip through the terrarium (hub -> map, map -> a place) gets its travel sound when no scene plays
     const trip = (from === 'hub' && name === 'world') || (from === 'world' && pTo);
     if (!queue.length || !G.csEnabled()) { if (trip && G.sfx) G.sfx('travel'); return go(name, arg); }
-    const last = queue.includes('end');
-    const play = () => { const id = queue.shift(); if (!id) { go(name, arg); if (last && G.journeyPanel) setTimeout(G.journeyPanel, 700); return; } G.cutscene(id, play); };
+    const play = () => { const id = queue.shift(); if (!id) return go(name, arg); G.cutscene(id, play); };
     play();
   };
   // T4: the memorial spaces (Cape Coast dungeon passage; the Congo cargo hold once it is open)
@@ -158,7 +165,6 @@
     ["A rubber vine grew in the glass. In King Leopold's Congo, people were forced to collect rubber, and many were hurt or killed.", "Una enredadera de caucho creció en el vidrio. En el Congo del rey Leopoldo obligaban a la gente a recoger caucho, y muchos fueron heridos o asesinados.", "یک تاک کائوچو در شیشه رویید. در کانگوی پادشاه لئوپولد، مردم را مجبور می‌کردند کائوچو جمع کنند، و بسیاری زخمی یا کشته شدند."],
     ['Some places are for remembering. Take a moment before you go on.', 'Algunos lugares son para recordar. Tómate un momento antes de seguir.', 'بعضی جاها برای به یاد آوردن هستند. پیش از ادامه، لحظه‌ای مکث کن.'],
     ['Where did these come from, Davis?', '¿De dónde salieron estas plantas, Davis?', 'دیویس، این‌ها از کجا آمده‌اند؟'],
-    ['Berlin. Tokyo. Canton. The roads kept going.', 'Berlín. Tokio. Cantón. Los caminos seguían.', 'برلین. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Terrarium scenes', 'Escenas del terrario', 'صحنه‌های تراریوم'],
     ['Play terrarium scenes', 'Mostrar las escenas del terrario', 'نمایش صحنه‌های تراریوم'],
     ['The glass wakes', 'El cristal despierta', 'شیشه بیدار می‌شود'],
@@ -175,7 +181,6 @@
     ['A tiny stone gate rose out of the moss, with a road running through it.', 'Una diminuta puerta de piedra surgió del musgo, con un camino que la atravesaba.', 'یک دروازهٔ سنگی کوچک از میان خزه بالا آمد و راهی از میانش می‌گذشت.'],
     ["A linden sprig grew in the glass. In 1871 Germany became one country, made by “iron and blood,” and soon it wanted an empire too.", "Una ramita de tilo creció en el vidrio. En 1871 Alemania se volvió un solo país, hecho con «hierro y sangre», y pronto quiso también un imperio.", "یک شاخهٔ زیزفون در شیشه رویید. در سال ۱۸۷۱ آلمان یک کشور شد، با «آهن و خون» ساخته شد، و به زودی آن هم امپراتوری می‌خواست."],
     ['Arriving: Berlin', 'Llegada: Berlín', 'رسیدن: برلین'], ['Back from Berlin', 'De vuelta de Berlín', 'بازگشت از برلین'],
-    ['Port Said. Tokyo. Canton. The roads kept going.', 'Port Said. Tokio. Cantón. Los caminos seguían.', 'پورت سعید. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Skip ⏭', 'Saltar ⏭', 'رد شدن ⏭'], ['Continue', 'Continuar', 'ادامه']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
   [["Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.", "Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.", "باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد."], ["A hot, dusty street. Delhi, 1886. India was part of the British Empire.", "Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.", "یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود."], ["Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.", "Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.", "مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند."], ["Salt air and drums. Cape Coast, 1900. The Asante were fighting for the Golden Stool.", "Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.", "هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید."], ["Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.", "Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.", "گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت."], ["Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.", "Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.", "صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود."], ["The glass glowed. Then my classroom was gone.", "El cristal brilló. Luego mi salón desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."]].forEach(([en,es,fa])=>{window.DAVIS_TEXT[en]={en,es,fa};});

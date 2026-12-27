@@ -119,7 +119,7 @@
   });
   const directory=t('Visit the mill rooms','Visitar las salas de la fábrica','دیدن اتاق‌های فابریکه');
   const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')},{text:'Not now',fn(){}}]));
-  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
+  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.9)';G.rr(c,110,310,226,48,10);c.fill();c.strokeStyle='#f1d17c';c.lineWidth=2.5;c.stroke();c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText('🚪 '+G.tr(directory)+' ▸',223,339,212);c.restore();}});
   const prevHint=G.hint,prevGuide=G.guideTarget;
   G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:S.f[G.sceneName]?exit:goal}]):prevHint();
   G.guideTarget=()=>{if(!G.sceneName.startsWith('england-'))return prevGuide();if(S.f[G.sceneName])return {x:65,y:420,label:exit};const h=G.scene.def.hotspots.find(h=>h.id==='resident');return {x:h.x+h.w/2,y:h.y+h.h/2,label:h.name};};
