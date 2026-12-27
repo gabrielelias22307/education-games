@@ -2,7 +2,7 @@
    Every scene (world map, cozy map, landmark, flashback) is an object with
    enter(arg), leave(), update(dt), draw(c), click(x, y), move(x, y), key(k). */
 (function () {
-  const G = window.G = { W: 960, H: 540, Q: 2, scenes: {}, scene: null, sceneName: '', t: 0 };
+  const G = window.G = { W: 960, H: 540, VW: 960, VH: 540, Z: 1, Q: 2, scenes: {}, scene: null, sceneName: '', t: 0 };
   const $ = id => document.getElementById(id);
   G.$ = $; G.tr = text => String(text);
   // the student copy (published site, classroom zip) carries <meta name="davis-student">: no wall overlay, no dev console
@@ -18,6 +18,19 @@
     G.scale = s;
   }
   addEventListener('resize', fit); fit();
+
+  /* ---------- how close the picture is ----------
+     G.Z = zoom, G.VW x G.VH = how much of the scene (in map units) is on screen. Towns are seen close up and scroll with Davis
+     (like the phone version, Gabriel 2026-12-26); side scenes and the world map use the whole picture (zoom 1). */
+  G.ZOOMS = [1, 1.25, 1.5, 1.75, 2];
+  G.townZoom = () => G.ZOOMS.includes(G.S.zoom) ? G.S.zoom : 1.5;
+  G.setView = z => { G.Z = z; G.VW = 960 / z; G.VH = 540 / z; };
+  G.zoomBy = function (d) { // mouse wheel, + and - keys, menu
+    if (!G.scene || !G.scene.zooms) return;
+    const i = Math.max(0, Math.min(G.ZOOMS.length - 1, G.ZOOMS.indexOf(G.townZoom()) + d));
+    if (G.ZOOMS[i] === G.townZoom()) return;
+    G.S.zoom = G.ZOOMS[i]; G.save();
+  };
 
   /* ---------- pictures: every picture has a slot (a file name in assets/).
      If the file is there it is used; if not, the game draws a marked placeholder. ---------- */
@@ -76,7 +89,24 @@
     G.save(); G.drawInv(); G.sfx('item');
     if (!quiet && it) G.toast(`${it.icon} You got: ${it.name}` + (it.word ? ` · new word: ${it.word}` : ''));
   };
-  G.take = function (id) { G.S.inv = G.S.inv.filter(x => x !== id); if (G.S.sel === id) G.S.sel = null; G.save(); G.drawInv(); };
+  G.take = function (id) {
+    const el = G.has(id) && $('inv').querySelector('[data-id="' + id + '"]');
+    if (el) flyItem(id, el); // Davis hands it over
+    G.S.inv = G.S.inv.filter(x => x !== id); if (G.S.sel === id) G.S.sel = null; G.save(); G.drawInv();
+  };
+  // The item flies out of the satchel, over Davis, to whoever he faces.
+  function flyItem(id, from) {
+    const sc = G.scene, D = sc && sc.davis; if (!D || !G.motionEnabled || !G.motionEnabled()) return;
+    const st = $('stage').getBoundingClientRect(), k = st.width / 960, r = from.getBoundingClientRect(), side = !Array.isArray(sc.cam), z = G.Z || 1;
+    const x0 = (r.left + r.width / 2 - st.left) / k, y0 = (r.top + r.height / 2 - st.top) / k;
+    const x1 = side ? D.x - sc.cam : (D.x - sc.cam[0]) * z, y1 = side ? D.y - 120 : (D.y - sc.cam[1] - 40) * z;
+    const ahead = side ? [D.face * 95, -10] : { up: [0, -60], down: [0, 60], left: [-65, 0], right: [65, 0] }[D.dir] || [0, 0];
+    const el = document.createElement('div'); el.className = 'flyitem'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = G.itemIcon(id, 34); $('stage').appendChild(el);
+    const at = (x, y, s) => `translate(${x - 24}px,${y - 24}px) scale(${s})`;
+    el.animate([{ transform: at(x0, y0, .7), opacity: 1 }, { transform: at(x1, y1 - 30, 1.35), opacity: 1, offset: .55, easing: 'ease-in' }, { transform: at(x1 + ahead[0], y1 + ahead[1], .9), opacity: 1, offset: .9 }, { transform: at(x1 + ahead[0], y1 + ahead[1], 1.5), opacity: 0 }],
+      { duration: 900, easing: 'ease-out' }).onfinish = () => el.remove();
+    setTimeout(() => el.remove(), 1500);
+  }
   G.note = function (text) { if (!G.S.notes.includes(text)) { G.S.notes.push(text); G.save(); } };
   G.flag = (k, v) => { if (v === undefined) return !!G.S.f[k]; G.S.f[k] = v; G.save(); };
 
@@ -141,6 +171,8 @@
     talkQ = null; $('talk').classList.add('hidden');
     const d = talkDone; talkDone = null; if (d) d();
   };
+  // for a change of language in the middle of a talk: the lines not read yet
+  G.talkLeft = () => talkQ ? talkQ.slice() : null;
   // Leaving in the middle of a conversation: skip to its end, so an item or a flag given by the last line is never lost.
   G.finishTalk = function () { for (let i = 0; talkQ && i < 60; i++) G.next(); };
   // Escape closes a question without answering it
@@ -158,7 +190,8 @@
       box.appendChild(b);
     });
   };
-  $('talk').addEventListener('click', e => { e.stopPropagation(); G.next(); });
+  let shutAt = -1e9; // when a click closed the talk box
+  $('talk').addEventListener('click', e => { e.stopPropagation(); G.next(); if (e.detail && !G.talking()) shutAt = performance.now(); });
 
   let toastT = 0;
   G.toast = function (text, ms) {
@@ -170,8 +203,9 @@
   G.bar = on => { $('bar').style.visibility = on ? 'visible' : 'hidden'; };
 
   // a card on the dark panel: html, buttons [{text, fn, alt}]
+  let panelAt = 0;
   G.panel = function (html, btns) {
-    const p = $('panel'); p.classList.remove('hidden');
+    const p = $('panel'); p.classList.remove('hidden'); panelAt = performance.now();
     p.innerHTML = `<div class="card">${G.tr(html)}<div class="btns"></div></div>`;
     const row = p.querySelector('.btns');
     (btns || [{ text: 'Close' }]).forEach(b => {
@@ -179,6 +213,8 @@
       el.onclick = e => { e.stopPropagation(); if (!b.keep) G.closePanel(); if (b.fn) b.fn(); };
       row.appendChild(el);
     });
+    // Enter answers a panel at once (a moment later, so the key press that opened it does not)
+    setTimeout(() => { const b = row.querySelector('.btn:not(.alt)') || row.querySelector('.btn'); if (b && b.isConnected && !p.contains(document.activeElement)) b.focus({ preventScroll: true }); }, 80);
   };
   G.closePanel = () => { $('panel').classList.add('hidden'); $('panel').innerHTML = ''; };
 
@@ -211,6 +247,7 @@
     if (G.scene && G.scene.leave) G.scene.leave();
     G.keys = {}; G.touchKeys = {};
     if (G.stopSpeech) G.stopSpeech();
+    G.dropHold(); G.hideTag();
     G.closePanel(); $('talk').classList.add('hidden'); talkQ = null; talkChoices = null;
     G.S.sel = null; G.setMode(null);
     G.sceneName = name; G.scene = G.scenes[name];
@@ -232,11 +269,36 @@
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') e.preventDefault();
     G.wakeAudio();
-    if (G.talking()) { G.next(); return; }
-    if (G.busy()) return;
-    const [x, y] = stagePoint(e);
+    if (G.talking()) { G.next(); if (!G.talking()) shutAt = performance.now(); return; }
+    if (G.busy() || performance.now() - shutAt < 350) return; // one click too many at the end of a talk does not open the next one
+    const [x, y] = stagePoint(e); G.mouse = [x, y];
+    if (e.button) return;
+    if (pill && G.t - pill.t < .1 && Math.abs(x - 480) < pill.w / 2 && y > 500 && y < 534 && G.scene.key) { G.scene.key('e'); return; }
     if (G.scene && G.scene.click) G.scene.click(x, y);
+    // keep the button down and Davis walks toward the pointer (below); a short press stays a click
+    if (G.scene && G.scene.davis && !G.busy()) { hold = { id: e.pointerId, x, y, scene: G.scene, time: performance.now(), on: false }; }
   });
+
+  /* ---------- hold the mouse button (or a finger) and Davis walks toward the pointer, turns with it, and stops when it is let go ---------- */
+  let hold = null;
+  const HOLD_MS = 220, DRAG = 12;
+  G.dropHold = () => { hold = null; };
+  G.steer = function () { // where the pointer is, in stage units, while Davis is being led; null otherwise
+    if (!hold || hold.scene !== G.scene || !G.mouse) return null;
+    if (!hold.on && (performance.now() - hold.time > HOLD_MS || Math.hypot(G.mouse[0] - hold.x, G.mouse[1] - hold.y) > DRAG)) hold.on = true;
+    return hold.on ? G.mouse : null;
+  };
+  addEventListener('pointermove', e => { if (hold && e.pointerId === hold.id) { if (e.pointerType !== 'touch' && !(e.buttons & 1)) { hold = null; return; } G.mouse = stagePoint(e); } });
+  function letGo(e) {
+    if (!hold || e.pointerId !== hold.id) return;
+    const h = hold; hold = null;
+    // a slow click that did not move is still a click: go to that person or thing after all
+    if (h.on && e.type === 'pointerup' && h.scene === G.scene && !G.busy() && performance.now() - h.time < 600 && Math.hypot(G.mouse[0] - h.x, G.mouse[1] - h.y) <= DRAG) G.scene.click(h.x, h.y);
+  }
+  addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+  addEventListener('blur', () => { hold = null; });
+  cv.addEventListener('wheel', e => { if (!G.scene || !G.scene.zooms || G.busy()) return; e.preventDefault(); wheelSum += e.deltaY; if (Math.abs(wheelSum) > 60) { G.zoomBy(wheelSum < 0 ? 1 : -1); wheelSum = 0; } }, { passive: false });
+  let wheelSum = 0;
   // Touch: a tap on the scene can open a talk box under the finger, and the browser then sends the end of that same tap to
   // the box. That answered questions and skipped lines by accident, so a press that began on the scene never clicks a button.
   let pressedOn = null;
@@ -246,17 +308,41 @@
     const [x, y] = stagePoint(e); G.mouse = [x, y];
     if (G.scene && G.scene.move && !G.busy()) G.scene.move(x, y); else G.hideTag();
   });
-  cv.addEventListener('mouseleave', () => G.hideTag());
+  cv.addEventListener('mouseleave', () => { G.mouse = null; G.hideTag(); });
   G.showTag = function (text, x, y) {
     const t = $('tag'); t.textContent = G.tr(text); t.classList.remove('hidden');
     const box=G.tooltipBox(x,y,t.offsetWidth,t.offsetHeight,G.W,G.H);
     t.style.left=box.left+'px';t.style.top=box.top+'px';
   };
   G.hideTag = () => $('tag').classList.add('hidden');
+  // "E · talk to Martha": always at the same place, low in the middle, so it never covers a face
+  let pill = null; // the label is a button too
+  G.prompt = function (text) {
+    c.save(); c.font = 'bold 15px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const w = c.measureText(G.tr(text)).width + 28;
+    c.fillStyle = 'rgba(32,24,14,.86)'; G.rr(c, 480 - w / 2, 503, w, 28, 14); c.fill(); c.strokeStyle = '#cfad70'; c.lineWidth = 1.5; c.stroke();
+    if (document.documentElement.lang === 'fa') c.direction = 'rtl'; c.fillStyle = '#fff3d6'; c.fillText(text, 480, 518); c.restore();
+    pill = { w, t: G.t };
+  };
+
+  // the yellow "!" for the next goal: a = where its point looks, over = it hangs above the thing
+  G.drawPin = function (c, x, y, a, label, over) {
+    const beat = G.motionEnabled() ? Math.sin(G.t * 4) * 2 : 0;
+    c.save(); c.translate(x + Math.cos(a) * beat, y + Math.sin(a) * beat);
+    c.fillStyle = '#ffd94a'; c.strokeStyle = '#7a4a10'; c.lineWidth = 2.5;
+    c.save(); c.rotate(a); c.beginPath(); c.moveTo(28, 0); c.lineTo(14, -10); c.lineTo(14, 10); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = '#7a2a10'; c.font = 'bold 20px Georgia'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', 0, 1);
+    c.font = 'bold 14px Georgia'; c.textAlign = x > 800 ? 'right' : x < 160 ? 'left' : 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(32,24,14,.9)'; c.fillStyle = '#fff3d6'; c.lineJoin = 'round';
+    const tx = x > 800 ? 16 : x < 160 ? -16 : 0, ty = over || (a > .8 && a < 2.4) ? -28 : 34; c.strokeText(G.tr(label), tx, ty); c.fillText(G.tr(label), tx, ty); c.restore();
+  };
 
   addEventListener('keydown', e => {
     G.wakeAudio();
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    let k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k.length === 1 && k.charCodeAt(0) > 0x5ff && e.code) k = /^Key[A-Z]$/.test(e.code) ? e.code[3].toLowerCase() : /^(Digit|Numpad)\d$/.test(e.code) ? e.code.slice(-1) : k; // a Dari keyboard works too
+    const reading = G.talking() || !$('flash').classList.contains('hidden');
+    if (e.repeat && reading && (k === 'Enter' || k === ' ' || k === 'e')) { e.preventDefault(); return; } // a key held down reads one line, not the whole story
     if (k === 'Escape' && !$('panel').classList.contains('hidden')) { G.closePanel(); return; }
     if (k === 'Tab') {
       const root = !$('panel').classList.contains('hidden') ? $('panel') : !$('flash').classList.contains('hidden') ? $('flash') : !$('talk').classList.contains('hidden') ? $('talk') : !$('title').classList.contains('hidden') ? $('title') : null;
@@ -267,22 +353,46 @@
       }
     }
     if (e.target.matches('textarea, input, select')) return;
+    // walking on takes the keyboard back from a button in the bar, so Space swings and E talks again
+    if (!G.busy() && (/^Arrow/.test(k) || 'wasd'.includes(k)) && document.activeElement && document.activeElement.closest('#stage button')) document.activeElement.blur();
+    // a button outside the open box must not catch Enter and Space: they belong to the talk or the card
+    const front = G.talking() ? $('talk') : !$('panel').classList.contains('hidden') ? $('panel') : null;
+    if (front && (k === 'Enter' || k === ' ') && !front.contains(e.target)) {
+      e.preventDefault(); if (e.target.closest('button')) e.target.blur();
+      if (front === $('talk')) { G.next(); return; }
+      if (performance.now() - panelAt < 300) return; // the key press that opened the card does not close it
+      const b = front.querySelector('.btns .btn:not(.alt)') || front.querySelector('.btns .btn'); if (b) b.click(); return;
+    }
     if (e.target.closest('button') && e.target.offsetParent !== null && (k === 'Enter' || k === ' ')) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+    if (reading && $('panel').classList.contains('hidden') && (k === 'ArrowDown' || k === 'ArrowUp')) { // arrows move through the answers, Enter picks
+      const box = G.talking() ? $('talkchoices') : $('flash'), list = [...box.querySelectorAll('.choice')].filter(b => !b.disabled && b.offsetParent !== null);
+      if (list.length) { const at = list.indexOf(document.activeElement); list[at < 0 ? (k === 'ArrowDown' ? 0 : list.length - 1) : (at + (k === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus(); return; }
+    }
     if (G.talking()) {
       if (talkChoices && k === 'Escape') return G.cancelChoice();
       if (talkChoices && /^[1-9]$/.test(k)) { const o = talkChoices[+k - 1]; if (o) { talkChoices = null; $('talk').classList.add('hidden'); o.fn(); } return; }
       if (k === 'Enter' || k === ' ' || k === 'e') G.next();
       return;
     }
-    if (!$('panel').classList.contains('hidden')) return;
+    if (!$('panel').classList.contains('hidden')) { // number keys pick a puzzle card, arrows move between the buttons
+      const cards = [...$('panel').querySelectorAll('.cards button')], all = [...$('panel').querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent !== null);
+      if (cards.length && /^[1-9]$/.test(k)) { if (cards[+k - 1]) { cards[+k - 1].click(); const left = $('panel').querySelector('.cards button'); if (left) left.focus(); } }
+      else if (/^Arrow(Up|Down)$/.test(k) && !cards.length && (box => box && box.scrollHeight > box.clientHeight + 40)($('panel').querySelector('.card'))) $('panel').querySelector('.card').scrollBy({ top: k === 'ArrowDown' ? 90 : -90 }); // a long page: up and down read it, left and right move between the buttons
+      else if (/^Arrow/.test(k) && all.length) { const at = all.indexOf(document.activeElement), d = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1; all[(at + d + all.length) % all.length].focus(); }
+      return;
+    }
     if (!$('flash').classList.contains('hidden')) { if (G.fbKey) G.fbKey(k); return; }
     if (!$('title').classList.contains('hidden')) { if (k === 'Enter' || k === ' ') G.startGame(); return; }
     if (k === 'p') { G.showSlots = !G.showSlots; return; }
     if (k === 'c' && e.shiftKey && G.devTools) { G.showWalls = !G.showWalls; return; } // Shift+C: show walls (for lining up new map art)
+    if (/^[1-3]$/.test(k) && $('wordAsk') && !$('wordAsk').classList.contains('hidden')) { const w = $('wordAsk').querySelector('[data-n="' + k + '"]'); if (w && !w.disabled) w.click(); return; }
     if (k === 'h') return G.hint();
     if (k === 'j') return G.journal();
+    if (k === 'm') { const b = $('bMap'); if (b && b.offsetParent !== null) b.click(); return; }
     if (k === 'Escape') return G.menu();
+    if (k === '+' || k === '=') return G.zoomBy(1);
+    if (k === '-') return G.zoomBy(-1);
     if (k === 'l') return G.setMode(G.mode === 'look' ? null : 'look');
     G.keys[k] = true;
     if (G.scene && G.scene.key && !G.busy()) G.scene.key(k);
@@ -293,6 +403,7 @@
   $('artbadge').onclick = () => { G.showSlots = !G.showSlots; };
   $('bLook').onclick = () => G.setMode(G.mode === 'look' ? null : 'look');
   $('bHint').onclick = () => G.hint();
+  ['bHint', 'bShow', 'bNotes', 'bMenu', 'bSwing'].forEach(id => $(id).addEventListener('click', e => { if (e.detail) $(id).blur(); })); // a mouse click leaves the keyboard with the game
   $('bShow').onclick = () => { G.showUntil = G.t + 2.5; };
   $('bNotes').onclick = () => G.journal();
   $('bMenu').onclick = () => G.menu();
@@ -304,7 +415,7 @@
       || '<p class="muted">Items you find carry the words of the era. None yet.</p>';
     const pages = G.S.journal.map(p => `<h3>📄 ${p.title}</h3>${p.html}`).join('') || '<p class="muted">Finish a storyteller’s flashback to add a page.</p>';
     const notes = G.S.notes.map(n => `<li>${n}</li>`).join('') || '<li class="muted">Nothing yet.</li>';
-    G.panel(`<h2>📓 Davis’s journal</h2><h3>Words of the era</h3>${words}${pages}<h3>Notes</h3><ul>${notes}</ul>`, [{text: 'Export my work', fn: () => G.exportWork()}, {text: 'Close'}]);
+    G.panel(`<h2>📓 Davis’s journal</h2><h3>Words of the era</h3>${words}${pages}<h3>Notes</h3><ul>${notes}</ul>`, [{text: 'Close'}, {text: 'Export my work', alt: true, fn: () => G.exportWork()}]);
   };
   G.menu = function () {
     G.panel(`<h2>☰ Menu</h2>
@@ -312,6 +423,7 @@
       <p class="muted">Arrow keys or WASD walk. E or Enter talks. Space swings the satchel. L looks, H gives a hint, J opens the journal.</p>
 `,
       [{ text: G.S.largeText ? 'Standard text' : 'Larger text', fn: () => { G.S.largeText = !G.S.largeText; G.applySettings(); G.save(); } },
+        ...(G.scene && G.scene.zooms ? [{ text: 'Closer picture', keep: true, fn: () => G.zoomBy(1) }, { text: 'Wider picture', keep: true, fn: () => G.zoomBy(-1) }] : []),
         { text: G.S.touch ? 'Hide touch controls' : 'Show touch controls', fn: () => { G.S.touch = !G.S.touch; G.applySettings(); G.save(); } },
         { text: 'Export my work', fn: () => G.exportWork() },
         { text: G.S.music ? 'Sound off' : 'Sound on', fn: () => { WW.music.toggle(); } },
@@ -327,15 +439,20 @@
   };
 
   /* ---------- frame loop ---------- */
-  let last = performance.now();
+  let last = performance.now(), wasBusy = false, tagAt = '';
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; G.t += dt;
     c.setTransform(G.Q, 0, 0, G.Q, 0, 0);
     c.clearRect(0, 0, 960, 540);
     if (G.updateControls) G.updateControls();
     if (G.scene) {
-      if (!G.busy() || G.cut) G.scene.update(dt);
+      const busy = G.busy();
+      if (!busy || G.cut) G.scene.update(dt);
       G.scene.draw(c);
+      // the name tag belongs to what is under the pointer now: look again when the picture has moved, and hide it while someone talks
+      if (busy) { if (!wasBusy) { G.hideTag(); hold = null; } }
+      else if (G.scene.davis && G.mouse) { const at = String(G.scene.cam) + G.Z; if (at !== tagAt || wasBusy) { tagAt = at; G.scene.move(G.mouse[0], G.mouse[1]); } }
+      wasBusy = busy;
     }
     requestAnimationFrame(frame);
   }

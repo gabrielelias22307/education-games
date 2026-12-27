@@ -25,7 +25,7 @@
       Object.assign({ id: 'm_c3', scene: 'manchester', kind: 'coin' }, at(42, 15)),
       Object.assign({ id: 'm_c4', scene: 'manchester', kind: 'coin' }, at(16, 25)),
       Object.assign({ id: 'm_c5', scene: 'manchester', kind: 'coin' }, at(42, 25)),
-      Object.assign({ id: 'm_bread', scene: 'manchester', kind: 'item', item: 'bread' }, at(12, 18)),
+      Object.assign({ id: 'm_bread', scene: 'manchester', kind: 'item', item: 'bread' }, at(12, 16)),
       { id: 'mill_c1', scene: 'mill', kind: 'coin', x: 330, y: 490 },
       { id: 'mill_c2', scene: 'mill', kind: 'coin', x: 1560, y: 490, when: () => f('millIn') },
       { id: 'mill_c3', scene: 'mill', kind: 'coin', x: 2270, y: 490, when: () => f('millIn') }
@@ -67,7 +67,7 @@
     id: 'rally', label: 'Chartist rally', weight: 3, scene: 'manchester',
     title: 'A Chartist rally is marching down the main street! Talk to the leader.',
     start(ev) {
-      ev.x = Math.min(46 * T, (man.cam ? man.cam[0] : 0) + 1000); ev.talked = false;
+      ev.x = Math.min(46 * T, (man.cam ? man.cam[0] : 0) + G.VW + 40); ev.talked = false;
       ev.npc = addNpc({ id: 'rally', name: 'Chartist marcher', x: 46, y: 15, reach: 70, spr: 'spr-chartist.png', look: 'A weaver carrying a banner: THE CHARTER.',
         drawFn: (k, t) => { k.scale(1.3, 1.3); G.chibi(k, PAL.marcher[0], 'left', t, {}); }, mark: () => !ev.talked,
         talk: () => {
@@ -103,35 +103,37 @@
 
   /* ---------- 2 · Downpour ---------- */
   const downpour = {
-    id: 'downpour', label: 'Downpour', weight: 2, scene: 'manchester',
+    weather: true, id: 'downpour', label: 'Downpour', weight: 2, scene: 'manchester',
     title: 'A downpour! Rats are pouring out of the drains.',
-    start(ev) { G.ambBoost.rain = 2.6; ev.spawned = false; },
-    update(ev) {
+    start(ev) { G.ambBoost.rain = 2.6; ev.spawned = false; ev.timer = 25; },
+    update(ev, dt) {
+      ev.timer -= dt; if (ev.timer <= 0) return G.endEvent(ev);
       if (onMap() && !ev.spawned && man.foes) {
         ev.spawned = true;
-        [[10, 18], [22, 25], [35, 25]].forEach(([x, y]) => man.foes.push({ type: 'rat', x: x * T + 20, y: y * T + 30, hx: x * T + 20, hy: y * T + 30, hp: 1, dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
+        [[10, 16], [35, 25]].forEach(([x, y]) => man.foes.push({ type: 'rat', rain: true, x: x * T + 20, y: y * T + 30, hx: x * T + 20, hy: y * T + 30, hp: 1, dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
       }
       if (!onMap()) ev.spawned = false;
     },
     draw(c, t) {
-      const [cx, cy] = man.cam; c.save(); c.fillStyle = 'rgba(30,40,60,.16)'; c.fillRect(cx, cy, 960, 540);
+      const [cx, cy] = man.cam; c.save(); c.fillStyle = 'rgba(30,40,60,.16)'; c.fillRect(cx, cy, G.VW, G.VH);
       c.strokeStyle = 'rgba(200,215,235,.45)'; c.lineWidth = 1.2; c.beginPath();
-      for (let i = 0; i < 110; i++) { const x = cx + ((i * 97 + t * 260) % 1000) - 20, y = cy + ((i * 53 + t * 900) % 580) - 20; c.moveTo(x, y); c.lineTo(x - 5, y + 16); }
+      for (let i = 0; i < 110; i++) { const x = cx + ((i * 97 + t * 260) % (G.VW + 40)) - 20, y = cy + ((i * 53 + t * 900) % (G.VH + 40)) - 20; c.moveTo(x, y); c.lineTo(x - 5, y + 16); }
       c.stroke(); c.restore();
     },
-    end() { G.ambBoost.rain = 1; }
+    end() { G.ambBoost.rain = 1; if (man.foes) man.foes.splice(0, man.foes.length, ...man.foes.filter(e => !e.rain)); }
   };
 
   /* ---------- 3 · Race the mill bell ---------- */
   const bell = {
     id: 'bell', label: 'Mill bell race', weight: 2,
     title: 'The mill bell! Race to the mill gate before it stops ringing.',
-    start(ev) { ev.timer = 35; G.sfx('millbell'); ev.ring = 0; },
+    start(ev) { // enough time to walk there, not enough to look around first
+      const D = onMap() && man.davis; ev.timer = D ? Math.round(Math.hypot(D.x - (24 * T + 40), D.y - (11 * T + 20)) / 100 + 4) : 20; G.sfx('millbell'); ev.ring = 0; },
     update(ev, dt, D) {
-      ev.timer -= dt; ev.ring += dt; if (ev.ring > 9) { ev.ring = 0; G.sfx('millbell'); }
+      ev.timer -= dt; ev.ring += dt; if (ev.ring > 3) { ev.ring = 0; G.sfx('millbell'); }
       const made = G.sceneName === 'mill' || (onMap() && D && Math.hypot(D.x - (24 * T + 40), D.y - (11 * T + 20)) < 60);
       if (made) {
-        ev.timer = null; G.endEvent(ev); G.addCoins(3);
+        const early = ev.timer >= 3; ev.timer = null; G.endEvent(ev); G.addCoins(early ? 5 : 3);
         G.toast('You beat the bell! Workers who came even a few minutes late were locked out and fined.', 6000);
       } else if (ev.timer <= 0) {
         ev.timer = null; G.endEvent(ev);
@@ -160,6 +162,7 @@
         ev.dir = Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? 'right' : 'left') : (sy > 0 ? 'down' : 'up');
       };
       if (ev.mode === 'come') {
+        if (D.swing > 0 && L < 65) { ev.mode = 'caught'; G.endEvent(ev); G.sfx('hit'); G.addCoins(2); G.toast('You guarded your coins!', 3500, true); return; }
         move(dx / L, dy / L, 135);
         if (L < 26) {
           ev.took = Math.min(3, S.coins); G.addCoins(-ev.took); G.sfx('thief'); ev.mode = 'run'; ev.timer = 20; ev.grace = 1.2;
@@ -199,7 +202,7 @@
     { q: 'Why did so many people crowd into Manchester?', opts: ['To find work in the mills', 'To visit the seaside', 'Because farmland in the city was cheap'], why: 'Families left the countryside to find work in the mills. That growth of cities is called urbanization.' }
   ];
   const curious = {
-    id: 'curious', label: 'Street question', weight: 3, scene: 'manchester',
+    id: 'curious', label: 'Street question', weight: 3, scene: 'manchester', when: () => S.f.manDone || S.f.millIn, // not before Martha and the mill have taught it
     title: 'Mrs. Ellis by the pump has a question for you. A right answer earns coins.',
     start(ev) {
       ev.npc = addNpc({ id: 'ellis', name: 'Mrs. Ellis', x: 16, y: 17, reach: 70, spr: 'spr-ellis.png', look: 'A neighbour with a bucket, waiting her turn at the pump.',
@@ -207,11 +210,12 @@
     },
     end() { removeNpc('ellis'); }
   };
-  function ask(ev) {
+  function ask(ev, not) {
     S.streetQ = S.streetQ || 0; const q = STREET_Q[S.streetQ % STREET_Q.length];
-    const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 })));
+    const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 }))).filter(o => o.t !== not);
     G.choose('Mrs. Ellis', 'You look like a clever lad. Tell me this: ' + q.q, opts.map(o => ({ text: o.t, fn: () => {
-      if (o.ok) { S.streetQ++; G.save(); G.sfx('right'); G.addCoins(3); say([['Mrs. Ellis', 'That’s right! ' + q.why + ' Here, three pennies for a sharp mind.']], () => G.endEvent(ev)); }
+      if (o.ok) { S.streetQ++; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); say([['Mrs. Ellis', not ? 'That’s right! ' + q.why : 'That’s right! ' + q.why + ' Here, three pennies for a sharp mind.']], () => G.endEvent(ev)); }
+      else if (!not) { G.sfx('no'); say([['Mrs. Ellis', 'Not that one. Try once more!']], () => ask(ev, o.t)); }
       else { G.sfx('no'); say([['Mrs. Ellis', 'Not quite, love. ' + q.why + ' Ask me again another day.']], () => G.endEvent(ev)); }
     } })));
   }
@@ -232,25 +236,29 @@
     G.choose('Peddler', 'Bread, pies, a lantern! What’ll it be?' + ' (🪙 ' + S.coins + ')', [
       { text: 'Bread roll · 2 🪙 (+1 ♥)', fn: buy(2, () => G.give('bread')) },
       { text: 'Meat pie · 4 🪙 (+2 ♥)', fn: buy(4, () => G.give('pie')) },
-      { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', 6000); }) },
+      G.artsHere().length && { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', 6000); }) },
       { text: 'Just looking', fn: () => say([['Peddler', 'Suit yourself. I’ll be here till the rain sets in.']]) }
-    ]);
+    ].filter(Boolean));
   }
 
   G.FUN.manchester.events.push(rally, downpour, bell, thief, curious, peddler);
 
   /* ---------- the mill: a steam vent while the engine shakes ---------- */
   const VENT = [1150, 1240];
-  let ventTold = false;
+  let ventTold = false, ventSide = 0;
   const ventPhase = () => (G.t % 3.4);
+  function cleanRun() { if (f('ventClean')) return; set('ventClean'); G.sfx('right'); G.addCoins(1); }
   mill.def.onUpdate = (dt, D) => {
     if (!f('millIn') || f('engineFixed')) return;
     const ph = ventPhase();
     if (ph < .05 && !mill._hiss) { mill._hiss = 1; G.sfx('hiss'); } else if (ph > .05) mill._hiss = 0;
     if (ph > 1.1 && ph < 1.15 && !mill._steam) { mill._steam = 1; G.sfx('steam'); } else if (ph > 1.2) mill._steam = 0;
+    // one coin, once, for getting past without a scratch
+    if (D.x < VENT[0]) { if (ventSide === 2) cleanRun(); ventSide = 1; } else if (D.x > VENT[1]) { if (ventSide === 1) cleanRun(); ventSide = 2; }
     if (ph > 1.1 && ph < 2.1 && D.x > VENT[0] && D.x < VENT[1]) {
       // the steam pushes Davis on the way he is already walking, so it never throws him back or cancels his walk
-      G.hurt(1); D.x = D.face < 0 ? VENT[0] - 8 : VENT[1] + 8;
+      if (ventTold) G.hurt(1); ventSide = 0; // the first blast is only a warning
+      D.x = D.face < 0 ? VENT[0] - 8 : VENT[1] + 8;
       if (D.tx != null && (D.tx - D.x) * D.face < 0) D.tx = D.x;
       if (!ventTold) { ventTold = true; G.toast('Steam! Watch the pipe: wait for the blast to stop, then run past.', 5000); }
     }
@@ -258,10 +266,12 @@
   mill.def.hotspots.push({ id: '_vent', name: '', x: -9999, y: -9999, w: 0, h: 0, at: -9999, look: '', draw(c, t) {
     if (!f('millIn')) return;
     const x = (VENT[0] + VENT[1]) / 2;
-    c.fillStyle = '#4a4440'; c.fillRect(x - 8, 380, 16, 120); c.fillStyle = '#6a625a'; c.fillRect(x - 14, 372, 28, 12);
     if (f('engineFixed')) return;
+    const pipe = (px, w, y, h) => { const g = c.createLinearGradient(px, 0, px + w, 0); g.addColorStop(0, '#2c2521'); g.addColorStop(.35, '#8b7763'); g.addColorStop(.6, '#5d4e42'); g.addColorStop(1, '#231d1a'); c.fillStyle = g; c.fillRect(px, y, w, h); };
+    pipe(x - 8, 16, 384, 116); pipe(x - 13, 26, 372, 13); pipe(x - 12, 24, 438, 8); pipe(x - 15, 30, 492, 9);
     const ph = ventPhase();
-    if (ph < 1.1) { for (let i = 0; i < 3; i++) { const p = (ph * 2 + i * .33) % 1; const px = x + Math.sin(i * 2 + t * 3) * 6, py = 368 - p * 30, r = 8 + p * 10, g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(240,240,240,${.55 * (1 - p)})`); g.addColorStop(1, 'rgba(240,240,240,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); } }
+    if (ph < 1.1) { if (ph > .5) { c.strokeStyle = 'rgba(255,217,74,.95)'; c.lineWidth = 4; c.beginPath(); c.ellipse(x, 486, 52, 11, 0, 0, 7); c.stroke(); }
+      for (let i = 0; i < 4; i++) { const p = (ph * 2 + i * .33) % 1; const px = x + Math.sin(i * 2 + t * 3) * 6, py = 368 - p * 48, r = 13 + p * 20, g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(240,240,240,${.55 * (1 - p)})`); g.addColorStop(1, 'rgba(240,240,240,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); } }
     else if (ph < 2.1) {
       const p = (ph - 1.1);
       for (let i = 0; i < 16; i++) {
@@ -284,7 +294,7 @@
   G.powerPuzzle = function () {
     let got = 0, mistakes = 0;
     const cards = shuffle(CHAIN.map((t, i) => ({ t, i })));
-    G.panel(`<div class="puzzle"><h2>⚙️ Get the power flowing</h2>
+    G.panel(`<div class="puzzle ordered"><h2>⚙️ Get the power flowing</h2>
       <p><b>Mr. Hughes:</b> “Tell me how the power gets from the coal to Annie’s machine. Click the steps in order, first to last.”</p>
       <ol class="chain"></ol><div class="cards"></div><p class="pmsg" role="status"></p></div>`, [{ text: 'Not now', alt: true }]);
     const p = G.$('panel'), box = p.querySelector('.cards'), chain = p.querySelector('.chain'), msg = p.querySelector('.pmsg');
@@ -305,11 +315,16 @@
     });
     box.querySelector('button').focus();
     function done() {
-      G.closePanel(); set('beltFixed'); G.addCoins(mistakes ? 1 : 3);
+      set('beltFixed'); G.addCoins(mistakes ? 1 : 3);
       G.note('Coal → boiler (steam) → piston and beam → flywheel and line shaft → belts → spinning mules. One engine powered the whole mill.');
+      // the finished chain runs once, step by step, before the card closes
+      const steps = [...chain.children], still = !G.motionEnabled();
+      steps.forEach((li, i) => setTimeout(() => { li.classList.add('lit'); G.sfx(i === 1 || i === 2 ? 'steam' : 'click'); }, still ? 0 : 200 + i * 340));
+      const btns = p.querySelector('.btns'); if (btns) btns.style.visibility = 'hidden';
+      setTimeout(() => { if (p.contains(chain)) G.closePanel();
       say([['Mr. Hughes', mistakes ? 'That’s it! You got there in the end.' : 'Spot on, first try! You’d make a fine engine man.'],
         ['Mr. Hughes', 'Coal, steam, piston, shaft, belts. Up the ladder I go… There! Hear the mules start up again?'],
-        ['Davis', 'One engine, a thousand spindles.']], () => G.setGoal(G.scene.def.goal()));
+        ['Davis', 'One engine, a thousand spindles.']], () => G.setGoal(G.scene.def.goal())); }, still ? 900 : 2300);
     }
   };
 })();

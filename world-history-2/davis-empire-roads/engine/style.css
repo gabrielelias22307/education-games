@@ -294,7 +294,7 @@ html, body { background: #131914; }
   #turnDevice .turn-icon { font-size: 54px; }
 }
 /* long panels (menu, recap): the button row stays in view at the bottom */
-#panel .card .btns { position: sticky; bottom: -18px; margin: 14px -24px -18px; padding: 10px 24px 14px; background: linear-gradient(180deg, rgba(241,228,200,.85), #f1e4c8 40%); border-top: 1px solid #d9c39b; z-index: 2; }
+#panel .card .btns, #fbcard .recap > .btns { position: sticky; bottom: -18px; margin: 14px -24px -18px; padding: 10px 24px 14px; background: linear-gradient(180deg, rgba(241,228,200,.85), #f1e4c8 40%); border-top: 1px solid #d9c39b; z-index: 2; }
 /* dispatches (content/dispatches.js): Davis's notebook, as in Davis and the Dispatches */
 .dispatch .davisline { font-style: italic; }
 .dispatch .starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
@@ -369,3 +369,74 @@ html, body { background: #131914; }
 .hud-in #topbar, .hud-in #hud, .hud-in #languages { animation: hudIn .6s ease-out 1.3s backwards; }
 @keyframes barIn { from { transform: translateY(100%); } }
 @keyframes hudIn { from { opacity: 0; } }
+
+/* 2026-12-26: the story recap keeps its button in view; the new-item card sits just above the satchel */
+#fbcard .recap > .btns { bottom: -14px; margin: 8px -22px -14px; padding: 8px 22px 12px; }
+#itemCard { top: auto; bottom: 68px; }
+/* Read stays at the top of the story cards, clear of the button row */
+#fbcard .card { position: relative; }
+#fbcard .card > .speaker { position: absolute; top: 12px; right: 16px; }
+.rtl-text #fbcard .card > .speaker { right: auto; left: 16px; }
+.rtl-text #talkmore { direction: rtl; }
+/* puzzle cards carry the number of the key that picks them */
+.puzzle .cards { counter-reset: key; }
+.puzzle .cards button { position: relative; }
+.puzzle .cards button::after { counter-increment: key; content: counter(key); position: absolute; top: 3px; right: 6px; font: bold 12px system-ui; color: #8a6a3a; }
+.rtl-text #toast, .rtl-text #goal { direction: rtl; }
+
+/* 2026-12-27, cycle 1 */
+.flyitem { position:absolute; left:0; top:0; width:48px; height:48px; z-index:9; pointer-events:none; display:grid; place-items:center; filter:drop-shadow(0 3px 5px #0009); }
+.flyitem img { width:44px; height:44px; object-fit:contain; }
+#bar.onmap #inv, #bar.onmap #bSwing, #bar.onmap #bShow, #bar.onmap #bLook { display:none !important; }
+#bar.onmap { justify-content:flex-end; }
+#worldReflection { left:18px; right:262px; top:547px; max-height:48px; z-index:3; }
+#fbdots { position:absolute; right:16px; top:14px; z-index:3; display:flex; gap:6px; }
+#fbdots i { width:9px; height:9px; border-radius:50%; background:#fff4dd55; border:1px solid #fff4ddaa; }
+#fbdots i.was { background:#cfad70; } #fbdots i.now { background:#ffd94a; }
+.rtl-text #fbdots { right:auto; left:16px; }
+#stage:has(#fbcard .recap) #languages { flex-direction:column; }
+
+/* cycle 2 */
+#toast { pointer-events:none; }
+.puzzle.ordered .cards button::after { content:none; }
+#hudArts { pointer-events:auto; cursor:pointer; transform-origin:12px 60%; }
+#hudArts[data-heat="near"] { animation:sense 1.5s ease-in-out infinite; }
+#hudArts[data-heat="warm"] { animation:sense .75s ease-in-out infinite; box-shadow:0 0 0 2px #ffd94a99; }
+#hudArts[data-heat="hot"] { animation:sense .35s ease-in-out infinite; box-shadow:0 0 0 2px #ffd94a, 0 0 14px 3px #ffd94acc; }
+@keyframes sense { 0%,55%,100% { transform:none; } 12%,36% { transform:rotate(-7deg); } 24%,48% { transform:rotate(7deg); } }
+@media (prefers-reduced-motion:reduce) { #hudArts { animation:none !important; } }
+#toast { text-wrap:balance; }
+
+/* cycle 3: stars in words, and the mill chain that lights up */
+.starlines { list-style: none; margin: 8px 0; padding: 0; text-align: left; display: inline-block; }
+.starlines li { margin: 4px 0; opacity: .85; }
+.starlines li.on { opacity: 1; font-weight: 700; color: #7a4a00; }
+.puzzle ol.chain li { transition: background .25s, box-shadow .25s; }
+.puzzle ol.chain li.lit { background: #ffe07a; box-shadow: 0 0 0 2px #d99a2b; }
+.total { font-size: 1.25em; font-weight: 700; }
+
+/* cycle 4: stories and small cards */
+#toast { z-index: 25; }
+#fbdots i.gold { background:#ffd94a; box-shadow:0 0 0 2px #fff4dd, 0 0 8px #ffd94a; }
+#fbtext .said { font-size: 14px; }
+#fbchoices .choice.go { align-self: flex-end; min-width: 46%; text-align: center; }
+.right-boxes { display:flex; gap:6px; margin:4px 0 2px; } .right-boxes i { width:26px; height:9px; border-radius:5px; background:#0002; border:1px solid #94744388; } .right-boxes i.on { background:#6aa84f; border-color:#3f7a2a; }
+.recap .more { position:absolute; right:22px; top:10px; width:34px; height:30px; line-height:30px; text-align:center; border-radius:15px; background:#ffd94a; color:#352414; cursor:pointer; animation:moreDown 1.2s infinite; } .recap .more.off { display:none; }
+@keyframes moreDown { 50% { transform:translateY(4px); } }
+.starlines li.on { animation:starIn .45s both; } .starlines li:nth-child(1) { animation-delay:.3s; } .starlines li:nth-child(2) { animation-delay:.75s; } .starlines li:nth-child(3) { animation-delay:1.2s; } .starlines li:nth-child(4) { animation-delay:1.65s; }
+@keyframes starIn { from { transform:scale(1.5); opacity:0; } }
+#wordAsk { position:absolute; right:16px; bottom:68px; width:370px; display:flex; gap:12px; padding:12px; background:#fff8e6f5; border:2px solid #947443; border-radius:8px; color:#302214; font:15px/1.4 system-ui; z-index:7; box-shadow:0 4px 18px #0005; }
+#wordAsk.hidden { display:none; } #wordAsk .ask { flex:1; } #wordAsk .shut { align-self:flex-start; background:transparent; border:0; font-size:24px; cursor:pointer; }
+#wordAsk .pickup-icon img { width:44px; height:44px; object-fit:contain; } #wordAsk .words { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+#wordAsk .word { border:2px solid #947443; background:#fff; color:#302214; border-radius:999px; padding:4px 12px; font:600 15px system-ui; cursor:pointer; display:inline-block; } #wordAsk .word:hover { background:#ffefc2; } #wordAsk .word:disabled { opacity:.5; cursor:default; } #wordAsk .word.yes { opacity:1; background:#d8efc6; border-color:#3f7a2a; }
+.rtl-text #wordAsk { direction:rtl; text-align:right; font-family:Tahoma,Arial,sans-serif; }
+@media (prefers-reduced-motion: reduce) { .recap .more, .starlines li.on { animation:none; } }
+
+/* cycle 5 */
+#itemCard, #wordAsk { bottom:104px; }
+#wordAsk { pointer-events:none; } #wordAsk button { pointer-events:auto; }
+#talkchoices .choice:focus, #fbchoices .choice:focus, .opts .choice:focus { outline:3px solid #e0a020; outline-offset:1px; }
+.starlines { text-align:start; }
+.rtl-text .recap .more { right:auto; left:22px; }
+.rtl-text .timeline div::before { left:auto; right:4px; }
+.rtl-text .timeline b { direction:ltr; unicode-bidi:isolate; text-align:right; }

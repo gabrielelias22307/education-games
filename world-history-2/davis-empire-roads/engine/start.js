@@ -56,9 +56,11 @@
     e.stopPropagation();
     G.panel(`<h2>How to play</h2><ul>
       <li>Click the floor to walk. Arrow keys work too.</li>
+      <li>Hold the mouse button and Davis follows the pointer.</li>
       <li>Click a person to talk.</li>
       <li>Click a thing to look at it or use it.</li>
-      <li>Press Space to swing your bag at pests.</li>
+      <li>Click a pest and Davis chases it away. The Space key works too.</li>
+      <li>Click the yellow ! to go to your next goal.</li>
       <li>Press H for a hint. Press J for your journal.</li></ul>`);
   };
   if (saved) $('againBtn').onclick = e => {
@@ -121,7 +123,7 @@
   }
 
   /* ---------- the camera, one step per frame ---------- */
-  const home = () => { const k = hub.camera; return { x: k[0] + 480, y: k[1] + 270, z: 1 }; }; // where the normal camera is right now
+  const home = () => { const k = hub.camera; return { x: k[0] + G.VW / 2, y: k[1] + G.VH / 2, z: G.Z }; }; // where the normal camera is right now
   const between = (a, b, k) => { // zoom by ratio, so the speed feels even
     const z = a.z * Math.pow(b.z / a.z, k), s = Math.abs(a.z - b.z) < .01 ? k : (1 / z - 1 / a.z) / (1 / b.z - 1 / a.z);
     return { x: mix(a.x, b.x, s), y: mix(a.y, b.y, s), z };
@@ -154,9 +156,9 @@
     if (!G.view) return drawRoom.call(hub, c);
     const v = G.view, k = hub.camera;
     c.save(); c.fillStyle = '#0d0a18'; c.fillRect(0, 0, 960, 540);
-    c.translate(480, 270); c.scale(v.z, v.z); c.translate(k[0] - v.x, k[1] - v.y);
+    c.translate(480, 270); c.scale(v.z / G.Z, v.z / G.Z); c.translate((k[0] - v.x) * G.Z, (k[1] - v.y) * G.Z);
     drawRoom.call(hub, c);
-    c.translate(-k[0], -k[1]); drawLight(c);
+    c.scale(G.Z, G.Z); c.translate(-k[0], -k[1]); drawLight(c);
     c.restore();
     const shade = c.createLinearGradient(0, 470, 0, 540); // the picture melts into the dark strip where the satchel bar will slide in
     shade.addColorStop(0, 'rgba(20,16,28,0)'); shade.addColorStop(1, 'rgba(20,16,28,1)');
@@ -192,7 +194,7 @@
     const normal = hub[name];
     hub[name] = function (x, y) {
       const v = G.view, k = hub.camera;
-      return v ? normal.call(hub, (x - 480) / v.z + v.x - k[0], (y - 270) / v.z + v.y - k[1]) : normal.call(hub, x, y);
+      return v ? normal.call(hub, ((x - 480) / v.z + v.x - k[0]) * G.Z, ((y - 270) / v.z + v.y - k[1]) * G.Z) : normal.call(hub, x, y);
     };
   }
   const leaveRoom = hub.leave;
@@ -210,6 +212,10 @@
       if (state === 'loading') state = 'title';
       $('loading').textContent = G.missing.size ? `${G.ASSETS.length - G.missing.size} of ${G.ASSETS.length} pictures made · the rest are marked placeholders` : '';
       G.updateBadge(); G.drawInv();
+      // only the language was changed: back into the same place, without the title (tests press Start themselves)
+      try { const stay = sessionStorage.getItem('davisStay'); sessionStorage.removeItem('davisStay'); if (stay && saved && (!navigator.webdriver || window.__stay)) G.startGame();
+        const left = JSON.parse(sessionStorage.getItem('davisTalk') || 'null'); sessionStorage.removeItem('davisTalk'); // the talk goes on in the new language
+        if (stay && left) { let tries = 0; const t = setInterval(() => { if (++tries > 40) return clearInterval(t); if (G.busy() || G.titleLive) return; clearInterval(t); G.say(left); }, 150); } } catch (e) { }
     });
   });
   G.bar(false);

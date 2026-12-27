@@ -1390,10 +1390,11 @@ G.PLAY_ASSETS = {"worldmap-unit4.png":"assets/play/worldmap-unit4.webp","map-hub
       foes.forEach(e => {
         if (e.dead > 0) return;
         if (Math.hypot(e.x - hx, e.y - 14 - hy) < 34) {
-          e.hp--; e.hurt = 0.25; e.vx = f[0] * 260; e.vy = f[1] * 260; G.sfx('hit');
+          if (e.wt > 0 || e.dash > 0) e.brave = true; e.hp--; e.hurt = 0.25; e.vx = f[0] * 260; e.vy = f[1] * 260; G.sfx('hit');
           if (e.hp <= 0) {
             e.dead = 14; G.S.f.foesChased = (G.S.f.foesChased || 0) + 1; G.S.f['chased_' + e.type] = (G.S.f['chased_' + e.type] || 0) + 1;
             if (G.onFoeChased) G.onFoeChased(e, scene);
+            e.brave = false;
             setTimeout(() => G.sfx('poof'), 90);
             for (let i = 0; i < 10; i++) puffs.push({ x: e.x, y: e.y - 16, vx: (Math.random() - .5) * 120, vy: (Math.random() - .8) * 120, t: .6 });
           }
@@ -1492,13 +1493,13 @@ G.PLAY_ASSETS = {"worldmap-unit4.png":"assets/play/worldmap-unit4.webp","map-hub
             e.cd -= dt;
             if (e.dash > 0) { e.dash -= dt; vx += e.dx * 230; vy += e.dy * 230; }
             else if (e.wt > 0) { e.wt = Math.max(0, e.wt - dt); if (!e.wt) e.dash = .55; }
-            else if (L < 170 && e.cd <= 0) { e.wt = .5; e.cd = 2.7; e.dx = dx / L; e.dy = dy / L; }
+            else if (L < 170 && e.cd <= 0) { e.wt = .65; e.cd = 2.7; e.dx = dx / L; e.dy = dy / L; }
             else { e.ang += (Math.random() - .5) * dt * 4; vx += Math.cos(e.ang) * 40 + (e.hx - e.x) * .4; vy += Math.sin(e.ang) * 40 + (e.hy - e.y) * .4; }
             const nx = e.x + vx * dt, ny = e.y + vy * dt;
             if (!SOLID.has(tile(Math.floor(nx / T), Math.floor(e.y / T)))) e.x = nx; else e.ang += 2;
             if (!SOLID.has(tile(Math.floor(e.x / T), Math.floor(ny / T)))) e.y = ny; else e.ang += 2;
           }
-          if (Math.hypot(D.x - e.x, D.y - e.y) < 24 && !e.hurt) ouch(e);
+          if (Math.hypot(D.x - e.x, D.y - e.y) < 24 && !e.hurt && (e.dash > 0 || e.type === 'soot')) ouch(e); // only a jump hurts, and a jump always shows its yellow ring first
         });
         puffs.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.t -= dt; }); puffs = puffs.filter(p => p.t > 0);
         // camera
@@ -2738,10 +2739,10 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     train: 'Walk through the open gate and onto the station platform by the tracks.',
     done: 'Leave Delhi by the road on the left. On the world map, the Tea Hills dot is open.'
   };
-  G.goalText = () => GOALS[step()];
+  G.goalText = () => step() === 'chai' && f('metMerchant') ? 'You need one rupee. Talk to the chai seller.' : GOALS[step()];
   const NUDGES = {
     weaver: 'Someone near a silent loom may have a story to share.',
-    chai: 'A friendly conversation in the market could help you get started.',
+    chai: 'Talk to the chai seller. She knows everyone.',
     monkey: 'A snack might be worth more to a monkey than a shiny object.',
     trader: 'Who needs an accurate scale to sell cotton?',
     merchant: 'You have earned something the cloth merchant wants.',
@@ -2774,7 +2775,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
       'Tap the glowing terrarium. Choose “Touch the glass.”'
     ][level];
     else if (G.sceneName === 'world') text = f('rode')
-      ? ['A new route is open.', 'Look northeast of Delhi.', 'Tap Tea Hills to go there.'][level]
+      ? ['A new route is open.', 'Look northeast of Delhi.', 'Tap the Tea Hills to go there.'][level]
       : ['The terrarium pointed me toward India.', 'Delhi is the open dot in Asia.', 'Tap Delhi to go there.'][level];
     else text = [NUDGES[step()], PLACES[step()], HINTS[step()]][level];
     say([['Davis', '<span class="muted">Hint ' + (level + 1) + ' of 3</span><br>' + text]]);
@@ -2844,7 +2845,9 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     w: 1440, h: 960, rects: hubRects,
     spawns: { start: [17 * T, 20 * T, 'up'], terr: [21 * T, 15 * T, 'up'] },
     zones: [],
-    goal: () => f('fbDone') ? 'Delhi is done. Step back into the terrarium for the world map.' : 'Check the glowing terrarium on your desk.',
+    goal: () => Object.values(G.PLACES).every(P => f(P.done)) ? 'You finished every place! You can visit any place again.'
+      : Object.values(G.PLACES).some(P => P.done !== 'fbDone' && f(P.done)) ? 'Step into the terrarium for the world map.'
+      : f('fbDone') ? 'Delhi is done. Step back into the terrarium for the world map.' : 'Check the glowing terrarium on your desk.',
     npcs: [
       { id: 'teacher', name: 'Ms. Coughlin', x: 11, y: 8, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
         look: 'Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.',
@@ -2887,7 +2890,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     { t: 'r', x: 0, y: 15, w: 48, h: 3 },
     { t: 'r', x: 22, y: 10, w: 4, h: 5 },
     { t: 'r', x: 9, y: 18, w: 3, h: 2 },
-    { t: 'b', x: 15, y: 1, w: 19, h: 10, label: 'Chandni Chowk Bazaar', roof: '#c0703a', wall: '#efd9a8', look: 'The great bazaar. Merchants have traded here since the days of the Mughal emperors.' },
+    { t: 'b', x: 15, y: 1, w: 19, h: 10, label: 'Chandni Chowk Bazaar', roof: '#c0703a', wall: '#efd9a8', goIn: { x: 960, y: 460 }, look: 'The great bazaar. Merchants have traded here since the days of the Mughal emperors.' },
     { t: 'D', x: 23, y: 10, w: 2, h: 1, label: 'Bazaar gate (go in)' },
     { t: 'b', x: 3, y: 2, w: 10, h: 9, label: 'Haveli', roof: '#c0605a', wall: '#f0c8b0', look: 'A grand old house of pink sandstone with carved balconies.' },
     { t: 'b', x: 3, y: 21, w: 7, h: 5, label: 'Sushila’s house', roof: '#8a5a3a', wall: '#e0c49a', look: 'A small mud-brick house. The courtyard is swept clean.' },
@@ -2913,7 +2916,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     id: 'delhi', name: 'Delhi, India · 1886', art: 'map-delhi.png', eveningArt: 'map-delhi-evening.png', song: 'realm6', charH: 78,
     w: 1920, h: 1280, rects: delhiRects,
     spawns: { start: [2 * T + 10, 16 * T + 24, 'right'], west: [2 * T + 10, 16 * T + 24, 'right'], bazaar: [24 * T, 12 * T + 10, 'down'], platform: [40 * T, 16 * T + 24, 'right'] },
-    foes: [{ type: 'soot', x: 33, y: 6 }, { type: 'soot', x: 34, y: 25 }, { type: 'monkey', x: 8, y: 11 }, { type: 'monkey', x: 22, y: 26 }],
+    foes: [{ type: 'soot', x: 34, y: 6 }, { type: 'soot', x: 34, y: 25 }, { type: 'monkey', x: 8, y: 11 }, { type: 'monkey', x: 22, y: 26 }],
     ouchText: 'Ouch! Soot sprites and monkeys slow you down. Tap 👜 Swing to chase them off.',
     goal: G.goalText,
     zones: [
@@ -2954,7 +2957,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
   G.scenes.delhi = delhi;
 
   function talkWeaver() {
-    if (f('fbDone')) return say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]);
+    if (f('fbDone')) return G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
     if (G.has('cloth')) {
       return say([['Sushila', 'So you found it. Feel it: smooth, even, every thread the same. A machine made this, far away in Manchester.'],
         ['Sushila', 'It costs less than the thread I would need to weave it. Sit with me. I will tell you how it came to be, the way my grandmother told me, and the parts I lived myself.']],
@@ -2985,7 +2988,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     G.panel(`<h2>🚂 All aboard</h2>
       <p>India’s first passenger train ran in <b>1853</b>, near Bombay. By the 1880s, thousands of miles of track tied the country together, and tied its farms and mines to British factories and ports.</p>
       <p>The whistle blows. The train pulls out toward the hills in the north-east.</p>`,
-      [{ text: 'Ride to the world map ▶', fn: () => { set('rode'); G.S.node = 'tea'; G.save(); G.go('world'); G.toast('🍃 A new path is open: Delhi to the Tea Hills.', 4000); } }]);
+      [{ text: 'Ride to the Tea Hills ▶', fn: () => { set('rode'); G.S.node = 'tea'; G.save(); G.WORLD.nodes.tea.enter(); G.toast('🍃 A new path is open: Delhi to the Tea Hills.', 4000); } }]);
   }
 
   /* ---------- the bazaar: landmark adventure, side view ---------- */
@@ -2998,7 +3001,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
     lookAround: 'Lanterns, sacks of spice, bolts of cloth, and noise everywhere. The bazaar goes on and on.',
     noUse: () => 'That item does not help with this trade. Try a different person or object.',
     onEnter() {
-      if (!f('seenBazaar')) { set('seenBazaar'); setTimeout(() => G.toast('Tap to walk and to talk. Pick an item in your satchel, then tap someone to use it on them.', 5000), 400); }
+      if (!f('seenBazaar')) { set('seenBazaar'); setTimeout(() => G.toast('Tap people and things to talk, look and give.', 5000), 400); }
     },
     paint: paintBazaar,
     hotspots: [
@@ -3011,7 +3014,7 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
       { id: 'monkey', name: 'Monkey on the awning', x: 560, y: 120, w: 110, h: 120, at: 610,
         draw: (c, t) => G.sprite(c, f('gotWeight') ? 'spr-monkey-fed.png' : 'spr-monkey-side.png', 615, 222, 100, 100, k => G.sideMonkey(k, t, !f('gotWeight'))),
         look: () => f('gotWeight') ? 'The monkey is happily munching chana. It has forgotten all about the weight.' : 'A monkey sits on the awning, hugging a shiny brass weight. It’s way too high to reach.',
-        act: () => say([['Davis', f('gotWeight') ? 'He’s busy with his snack now.' : 'Hey! Give that back! …He just stuck his tongue out at me. Maybe he’d trade for something.']]),
+        act: () => G.has('chana') && !f('gotWeight') ? bazaar.def.hotspots.find(h => h.id === 'monkey').use('chana') : say([['Davis', f('gotWeight') ? 'He’s busy with his snack now.' : 'Hey! Give that back! …He just stuck his tongue out at me. Maybe he’d trade for something.']]),
         use: id => {
           if (id !== 'chana' || f('gotWeight')) return false;
           G.take('chana'); set('gotWeight');
@@ -3062,18 +3065,24 @@ G.ASSET_SPEC.push(...list);G.ASSETS.push(...list.map(a=>a.file));
   }
   function talkTrader() {
     if (f('gotRupee')) return say([['Cotton trader', 'Weighing, weighing! These bales go by train to Bombay, and by ship to England.']]);
-    say([['Cotton trader', 'Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.'],
+    const pay = G.has('weight') ? () => bazaar.def.hotspots.find(h => h.id === 'trader').use('weight') : undefined; // one click: Davis hands it over
+    if (pay && f('metTrader')) return pay();
+    set('metTrader');
+    say([...(pay ? [] : [['Cotton trader', 'Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.']]),
       ['Davis', 'Where does all this cotton go?'],
       ['Cotton trader', 'By train to the port of Bombay. Then by ship to the mills of Britain. India grows the cotton; Britain makes the cloth.'],
-      ['Cotton trader', 'Then they sell the cloth back to us. Funny how that works.']]);
+      ['Cotton trader', 'Then they sell the cloth back to us. Funny how that works.']], pay);
     G.note('India grew raw cotton; British mills turned it into cloth and sold it back to India.');
   }
   function talkMerchant() {
     if (f('gotCloth')) return say([['Cloth merchant', 'Fine cloth, fair price! Tell your friends.']]);
+    const pay = G.has('rupee') ? () => bazaar.def.hotspots.find(h => h.id === 'merchant').use('rupee') : undefined;
+    if (pay && f('metMerchant')) return pay();
+    set('metMerchant'); refreshGoal();
     say([['Cloth merchant', 'Cloth from the mills of Manchester! Cheaper than anything from a Delhi loom!'],
       ['Davis', 'How can it be cheaper? It came all the way from England.'],
       ['Cloth merchant', 'Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.'],
-      ['Cloth merchant', G.has('rupee') ? 'You have a rupee? Then let us do business.' : 'A good length costs one rupee. Come back when you have one.']]);
+      ['Cloth merchant', G.has('rupee') ? 'You have a rupee? Then let us do business.' : 'A good length costs one rupee. Come back when you have one.']], pay);
   }
 
   // placeholder painting for the three bazaar panels
@@ -3286,11 +3295,16 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     bring: { x: 7 * T + 20, y: 25 * T + 36, label: 'Martha' },
     done: { x: 30, y: 15 * T + 20, label: 'World map' }
   };
-  const MILL_SPOTS = { pike: 'pike', engine: 'engine', belts: 'shaft', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
+  const MILL_SPOTS = { pike: 'pike', engine: 'hughes', belts: 'shaft', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
 
+  G.holdEvents = () => G.sceneName === 'manchester' && step() === 'rats'; // one thing at a time: no rally while the rats run
   const prevGuide = G.guideTarget;
   G.guideTarget = function () {
     const k = step();
+    if (G.sceneName === 'manchester' && k === 'rats' && G.scene.davis) { // the nearest rat, wherever it runs
+      const D = G.scene.davis, rat = (G.scene.foes || []).filter(e => e.type === 'rat' && e.dead <= 0).sort((a, b) => Math.hypot(a.x - D.x, a.y - D.y) - Math.hypot(b.x - D.x, b.y - D.y))[0];
+      if (rat) return { x: rat.x, y: rat.y, label: 'Rats', foe: rat };
+    }
     if (G.sceneName === 'manchester') return PLACES[k] || { x: 24 * T + 40, y: 11 * T, label: 'Mill door' };
     if (G.sceneName === 'mill') {
       const h = G.scene.def.hotspots.find(h => h.id === MILL_SPOTS[k]);
@@ -3319,7 +3333,9 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     : f('manDone') && !f('fbDone') ? 'Berlin is open. Delhi in Asia is waiting too.'
     : f('fbDone') && !f('manDone') ? 'Manchester in Europe is waiting. ' + prevWorldGoal()
     : f('berlinFbDone') && f('teaFbDone') ? 'You finished every place! You can visit any place again.'
-    : 'Berlin and the Tea Hills are open.';
+    : G.openPlaces();
+  // every open place whose story is not finished
+  G.openPlaces = () => 'Still waiting for you: ' + Object.values(G.PLACES).filter(P => !f(P.done) && (!W[P.node].open || W[P.node].open())).map(P => P.name).join(' · ');
   function berlin() {
     G.panel(`<h2>🏛️ Berlin, Prussia</h2>
       <p>Will’s drawing shows the kind of engine British works sold all over Europe. In Berlin, the Borsig works built its first locomotive in <b>1841</b>, and the German states were soon laying railways of their own.</p>
@@ -3359,7 +3375,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     id: 'manchester', name: 'Manchester, England · 1842', art: 'map-manchester.png', eveningArt: 'map-manchester-evening.png', eveningWhen: () => f('manDone'), song: 'manchester', charH: 76,
     w: 1920, h: 1280, rects,
     spawns: { start: [1 * T + 20, 15 * T + 20, 'right'], west: [1 * T + 20, 15 * T + 20, 'right'], mill: [24 * T + 40, 12 * T + 10, 'down'] },
-    foes: [{ type: 'rat', x: 22, y: 25 }, { type: 'rat', x: 27, y: 26 }, { type: 'rat', x: 40, y: 26 }, { type: 'soot', x: 13, y: 12 }, { type: 'soot', x: 38, y: 12 }],
+    foes: [{ type: 'rat', x: 22, y: 25 }, { type: 'rat', x: 27, y: 26 }, { type: 'rat', x: 40, y: 26 }, { type: 'soot', x: 13, y: 12 }, { type: 'soot', x: 38, y: 13 }],
     ouchText: 'Ouch! Rats and soot sprites slow you down. Tap 👜 Swing to chase them off.',
     goal: goalText,
     zones: [
@@ -3388,7 +3404,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   G.scenes.manchester = man;
 
   function talkMartha() {
-    if (f('manDone')) return say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]);
+    if (f('manDone')) return G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
     if (G.has('slip')) {
       return say([['Martha', 'You saw our Annie? A fines slip… two pennies for talking. Two pennies is bread for a day.'],
         ['Martha', 'Sit down, lad. I started in a mill younger than Annie. I’ll tell you how it all came to be, from the village to these chimneys.']],
@@ -3445,7 +3461,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     get lookAround() { return f('millIn') ? 'Belts, wheels and spinning machines as far as I can see. The noise is so loud people talk with their hands.' : 'A walled yard, a clock tower and a gate. Nobody gets in without business here.'; },
     noUse: () => 'That doesn’t help here. Think about who needs what in the mill.',
     onEnter() {
-      if (!f('seenMill')) { set('seenMill'); setTimeout(() => G.toast('Tap to walk and to talk. Pick an item in your satchel, then tap someone to use it on them.', 5000), 400); }
+      if (!f('seenMill')) { set('seenMill'); setTimeout(() => G.toast('Tap people and things to talk, look and give.', 5000), 400); }
     },
     paint: paintMill,
     // the mill door stops Davis until Mr. Pike signs for the cotton, and says why (it used to stop him without a word)
@@ -3478,10 +3494,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
           c.save();c.translate(1350+(smooth?0:Math.sin(t*24)*1.5),295);c.scale(1,1.1);c.strokeStyle='rgba(174,139,83,.7)';c.lineWidth=2;
           for(let i=0;i<6;i++){const q=a+i*Math.PI/3;c.beginPath();c.moveTo(Math.cos(q)*18,Math.sin(q)*18);c.lineTo(Math.cos(q)*101,Math.sin(q)*101);c.stroke();}c.restore();
           c.save();c.strokeStyle='rgba(235,187,115,.8)';c.lineWidth=3;
-          for(let i=0;i<4;i++){const q=(t*(smooth ? .8 : .12)+i/4)%1;c.beginPath();c.moveTo(1478+67*q,75+225*q);c.lineTo(1478+67*(q+.035),75+225*(q+.035));c.stroke();}c.restore();
+          for(let i=0;i<4;i++){const q=((f('beltFixed') ? t*.8 : smooth ? 0 : t*.12)+i/4)%1;c.beginPath();c.moveTo(1478+67*q,75+225*q);c.lineTo(1478+67*(q+.035),75+225*(q+.035));c.stroke();}c.restore();
         }, name: 'Steam engine', x: 870, y: 120, w: 610, h: 360, at: 1100,
         look: () => f('engineFixed') ? 'The great beam rocks up and down, smooth and steady. One engine drives every machine on six floors.' : 'A huge beam engine, taller than a house. It shudders and squeals; the whole floor shakes.',
-        act: () => say([['Davis', f('engineFixed') ? 'Running smooth now.' : 'It’s squealing like it needs oil. I shouldn’t touch it without the engine man.']]),
+        act: () => G.has('oilcan') && !f('engineFixed') ? useOil('oilcan') : say([['Davis', f('engineFixed') ? 'Running smooth now.' : 'It’s squealing like it needs oil. I shouldn’t touch it without the engine man.']]),
         use: id => useOil(id) },
       { id: 'hughes', name: 'Mr. Hughes, the engine man', x: 1320, y: 300, w: 80, h: 200, at: 1270, draw: person('hughes', 1360),
         look: 'The engine man, in a leather apron, covered in grease and coal dust.', act: talkHughes, use: id => useOil(id) },
@@ -3509,10 +3525,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
         look: 'RULES: Doors locked at 6 o’clock. Late: fined. Talking, whistling, or opening a window: fined. Leaving without notice: lose a week’s wages.' }
     ]
   };
-  function useOil(id) {
+  function useOil(id, asked) {
     if (id !== 'oilcan' || f('engineFixed')) return false;
     G.take('oilcan'); set('engineFixed');
-    say([['Mr. Hughes', 'The oil! Pass it here, lad.'],
+    say([...(asked === true ? [] : [['Mr. Hughes', 'The oil! Pass it here, lad.']]),
       ['Mr. Hughes', '…There. Hear that? Smooth as a hymn. When this engine shakes, the shaft shakes, and every thread upstairs snaps.'],
       ['Mr. Hughes', 'But she shook so hard the main belt jumped off the line shaft. The spinning room upstairs has stopped dead.'],
       ['Mr. Hughes', 'I’ll climb up and fix it. First, show me you understand the mill. Tell me how the power gets from the coal to Annie’s machine. Tap the line shaft when you’re ready.']],
@@ -3529,14 +3545,16 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   }
   function talkHughes() {
     if (f('engineFixed') && !f('beltFixed')) return G.powerPuzzle();
+    const oil = () => useOil('oilcan', true);
     if (f('engineFixed')) return say([['Mr. Hughes', 'My son’s apprenticed at the locomotive works. Same idea as this engine, but on wheels. That’s the future, lad.']]);
     say([['Mr. Hughes', G.has('oilcan') ? 'Is that oil? Give it here, quick!' : 'She’s squealing for oil and Pike’s got the can.'],
-      ['Mr. Hughes', 'Before engines, mills had to sit beside fast rivers to turn a water wheel. Steam means you can build a mill anywhere there’s coal.']]);
+      ['Mr. Hughes', 'Before engines, mills had to sit beside fast rivers to turn a water wheel. Steam means you can build a mill anywhere there’s coal.']], G.has('oilcan') ? oil : undefined);
   }
   function talkAnnie() {
     if (f('gotSlip')) return say([['Annie', 'Tell Gran I’m all right. Twelve hours, then home. Under the new law I’m only meant to work nine, but who’s counting?']]);
+    const annie = millDef.hotspots.find(h => h.id === 'annie');
     say([['Annie', 'Can’t talk, I’ll be fined! I’m a piecer: when a thread breaks, I tie it while the machine’s still moving.'],
-      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']]);
+      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
   }
   function talkOverseer() {
     say([['Overseer', f('engineFixed') ? 'Machines are running smooth. Good. Back to work, everyone.' : 'Broken threads, broken threads! Every one costs Mr. Hartley money.'],
@@ -3689,6 +3707,8 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   t('E · enter ','E · entrar ','E · وارد شدن ');
   const exit=t('Return to Manchester','Volver a Manchester','بازگشت به منچستر');
   const replay=t('Watch the room story again','Ver otra vez la historia de la sala','داستان اتاق را دوباره ببینید');
+  const first=t('Watch the room story','Ver la historia de la sala','داستان اتاق را ببینید');
+  const sign=id=>S.f[id]||S.f['roomSeen_'+id]?replay:first;
   const goal=t('Explore the room, watch its story, then return through the doorway.','Explora la sala, mira su historia y vuelve por la puerta.','اتاق را بگردید، داستانش را ببینید و از دروازه برگردید.');
   const why=t('Think about the evidence in this room.','Piensa en las pruebas de esta sala.','به شواهد این اتاق فکر کنید.');
   const rows=[
@@ -3778,17 +3798,17 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
       rewardHtml:''},()=>{
         delete S.f.englandRoomPending; S.f[id]=1;
         if(!S.journal.some(p=>p.room===id))S.journal.push({room:id,title:r.name,html:'<p>'+r.fact1+'</p><p>'+r.fact2+'</p>'});
-        G.save();G.setGoal(goal);
+        G.save();G.setGoal(S.f[id]?exit:goal);
       });
   }
   rooms.forEach(r=>{
-    const id=idFor(r), leave=()=>G.go('manchester',id);
-    G.scenes[id]=G.makeSide({id,name:r.name,panels:[r.art],panelW:960,groundY:500,davisH:184,startX:230,minX:65,maxX:890,song:'realm3',goal:()=>goal,lookAround:r.fact1,
+    const id=idFor(r), leave=()=>['gatehouse','engine-house','spinning-room'].includes(r.id)?G.go('mill'):G.go('manchester',id);
+    G.scenes[id]=G.makeSide({id,name:r.name,panels:[r.art],panelW:960,groundY:500,davisH:184,startX:230,minX:65,maxX:890,song:'realm3',goal:()=>S.f[id]?exit:goal,lookAround:r.fact1,
       paint(c){c.fillStyle='#4c3c31';c.fillRect(0,0,960,540);},
-      hotspots:[{id:'resident',name:r.residentName,x:710,y:270,w:125,h:230,at:680,look:r.fact2,act:()=>G.say([{who:r.residentName,text:r.fact1},{who:r.residentName,text:r.fact2}]),draw(c){G.sprite(c,r.resident,770,486,110,196,k=>G.sidePerson(k,{skin:'#c89b7b',hair:'#554337',top:'#706754',bottom:'#443c35'},196,0,{}));}},
+      hotspots:[{id:'resident',name:r.residentName,x:710,y:270,w:125,h:230,at:680,look:r.fact2,act:()=>!S.f[id]&&!G.phone?lesson(r):G.say([{who:r.residentName,text:r.fact1},{who:r.residentName,text:r.fact2}]),draw(c){G.sprite(c,r.resident,770,486,110,196,k=>G.sidePerson(k,{skin:'#c89b7b',hair:'#554337',top:'#706754',bottom:'#443c35'},196,0,{}));}},
         {id:'exit',name:exit,x:0,y:190,w:110,h:340,at:85,look:exit,act:leave,draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(15,452,95,34);const im=G.img('sign-exit.png');if(im)c.drawImage(im,15,430,95,70);c.fillStyle='#ffe6a3';c.font='bold 22px Georgia';c.fillText('←',49,477);c.restore();}},
-        {id:'story',name:replay,x:355,y:110,w:360,h:290,at:480,look:r.fact1,act:()=>lesson(r),draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(355,110,360,42);const im=G.img('sign-room-story.png');if(im)c.drawImage(im,345,95,380,75);c.fillStyle=im?'#3b2412':'#ffe6a3';c.font='bold 17px Georgia';c.textAlign='center';c.fillText(G.tr(replay),535,137,335);c.restore();}}],
-      onEnter(){if(!S.f[id]&&!S.f['roomSeen_'+id]){S.f['roomSeen_'+id]=1;G.save();lesson(r);}} // the story plays on the first visit; after that the story sign replays it, so Davis can always walk out
+        {id:'story',get name(){return sign(id);},x:355,y:110,w:360,h:290,at:480,look:r.fact1,act:()=>lesson(r),draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(355,110,360,42);const im=G.img('sign-room-story.png');if(im)c.drawImage(im,345,95,380,75);c.fillStyle=im?'#3b2412':'#ffe6a3';c.font='bold 17px Georgia';c.textAlign='center';c.fillText(G.tr(sign(id)),535,137,335);c.restore();}}],
+      onEnter(){if(G.phone&&!S.f[id]&&!S.f['roomSeen_'+id]){S.f['roomSeen_'+id]=1;G.save();lesson(r);}} // on a computer Davis walks in first; the person in the room or the story sign starts the story (2026-12-26)
     });
     G.scenes.manchester.def.spawns[id]=[...r.spawn,'down'];
   });
@@ -3799,10 +3819,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   });
   const directory=t('Visit the mill rooms','Visitar las salas de la fábrica','دیدن اتاق‌های فابریکه');
   const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')},{text:'Not now',fn(){}}]));
-  G.scenes.mill.def.hotspots.push({id:'room-directory',name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
+  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
   const prevHint=G.hint,prevGuide=G.guideTarget;
-  G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:goal}]):prevHint();
-  G.guideTarget=()=>G.sceneName.startsWith('england-')?{x:65,y:420,label:exit}:prevGuide();
+  G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:S.f[G.sceneName]?exit:goal}]):prevHint();
+  G.guideTarget=()=>{if(!G.sceneName.startsWith('england-'))return prevGuide();if(S.f[G.sceneName])return {x:65,y:420,label:exit};const h=G.scene.def.hotspots.find(h=>h.id==='resident');return {x:h.x+h.w/2,y:h.y+h.h/2,label:h.name};};
 })();
 
 ;
@@ -3856,8 +3876,9 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     { t: 'r', x: 22, y: 4, w: 3, h: 11 },                               // the path up through the terraces
     { t: 'r', x: 6, y: 18, w: 3, h: 9 },                                // the path to the workers' lines
     // tea terraces: rows of bushes with walkable paths between
-    ...[5, 8, 11].map(y => ({ t: 'z', x: 2, y, w: 19, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes, waist high, cut flat on top so the pickers can reach the newest leaves: “two leaves and a bud.”' })),
-    ...[5, 8, 11].map(y => ({ t: 'z', x: 26, y, w: 10, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes on the steep hillside. Forest was cut down to plant them.' })),
+    // the painted stone steps between the rows are open
+    ...[5, 8, 11].flatMap(y => [[2, y === 5 ? 8 : 7], y === 5 ? [12, 9] : [11, 10]].map(([x, w]) => ({ t: 'z', x, y, w, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes, waist high, cut flat on top so the pickers can reach the newest leaves: “two leaves and a bud.”' }))),
+    ...[[5, 26, 3], [5, 30, 6], [8, 26, 2], [8, 29, 7], [11, 26, 4], [11, 31, 5]].map(([y, x, w]) => ({ t: 'z', x, y, w, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes on the steep hillside. Forest was cut down to plant them.' })),
     { t: 'b', x: 37, y: 4, w: 9, h: 7, label: 'Planter’s bungalow', roof: '#7a3a2a', wall: '#f0e6d0', look: 'The British manager’s bungalow, with a garden and a view of the mountains. The company that owns the garden is in London.' },
     { t: 'b', x: 10, y: 17, w: 15, h: 6, label: 'Tea factory', roof: '#8a8a90', wall: '#c8b490', look: 'The tea factory: fresh leaves are spread out to wither, then rolled, dried and sorted here.' },
     { t: 'b', x: 0, y: 20, w: 8, h: 7, label: 'Workers’ lines', roof: '#6a5a40', wall: '#b8a080', look: 'Rows of small houses for the garden workers and their families, built by the company.' },
@@ -3866,16 +3887,17 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     { t: 'k', x: 46, y: 3, w: 1, h: 29, label: 'Darjeeling Himalayan Railway', look: 'The “toy train” line, only two feet wide, opened in 1881. It zigzags up the mountain from the plains.' },
     { t: 'x', x: 47, y: 3, w: 1, h: 29 },
     { t: 'b', x: 39, y: 19, w: 6, h: 4, label: 'Station and packing shed', roof: '#8a3a2a', wall: '#d8a070', look: 'The little station. Tea chests are stacked in the packing shed beside it, ready for the train.' },
+    { t: 'b', x: 39, y: 16, w: 6, h: 3, label: 'Tea packing shed', roof: '#8a8a90', wall: '#8a6a4a', look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.' },
     { t: 'D', x: 42, y: 22, w: 2, h: 1, label: 'Station door (go in)' },
     { t: 't', x: 27, y: 20, w: 9, h: 7, label: 'Forest', look: 'What is left of the old forest. Leeches wait in the wet leaves for anyone passing.' },
     { t: 'w', x: 14, y: 28, w: 24, h: 4, label: 'Mountain stream', look: 'A cold stream that rushes down to the plains.' },
-    { t: 'x', x: 0, y: 28, w: 14, h: 4 }, { t: 'x', x: 38, y: 28, w: 2, h: 4 }
+    { t: 'x', x: 0, y: 28, w: 14, h: 4 }, { t: 'x', x: 38, y: 28, w: 8, h: 4 }
   ];
   const garden = G.makeTopdown({
     id: 'teahills', name: 'Tea garden · Darjeeling, 1886', art: 'map-teahills.png', eveningArt: 'map-teahills-evening.png', eveningWhen: () => f('teaFbDone'), song: 'realm6', charH: 78,
     w: 1920, h: 1280, rects,
     spawns: { start: [1 * T + 20, 16 * T + 20, 'right'], west: [1 * T + 20, 16 * T + 20, 'right'], station: [43 * T, 26 * T, 'down'] },
-    foes: [{ type: 'leech', x: 22, y: 9 }, { type: 'leech', x: 23, y: 13 }, { type: 'leech', x: 36, y: 17 }, { type: 'leech', x: 7, y: 21 }, { type: 'monkey', x: 36, y: 12 }],
+    foes: [{ type: 'leech', x: 13, y: 13 }, { type: 'leech', x: 28, y: 15 }, { type: 'leech', x: 36, y: 17 }, { type: 'leech', x: 8, y: 21 }, { type: 'monkey', x: 36, y: 12 }],
     ouchText: 'Ouch! Leeches and monkeys slow you down. Tap 👜 Swing to chase them off.',
     goal: goalText,
     zones: [
@@ -3898,7 +3920,7 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
   G.scenes.teahills = garden;
 
   function talkMira() {
-    if (f('teaFbDone')) return say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]);
+    if (f('teaFbDone')) return G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
     if (f('teaDone')) return say([['Mira', 'So the leaves are packed and on their way. Do you know how far they will go?'],
       ['Mira', 'Sit with me while I pick. I will tell you why there is tea on this mountain at all.']], startFlashback);
     if (G.has('tea')) return say([['Mira', 'Take that basket down to the station. Fresh leaves must be processed before they travel.']]);
@@ -3929,16 +3951,15 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     G.say([{ who: 'Raman', text: 'That is the route. The shed will process and pack the leaves. Once packed, the tea can travel to the port.' },
       { who: 'Davis', text: 'The railway connects the garden to the world. But the people doing the work do not all share equally in its wealth.' }],
       () => G.panel('<h2>Tea packed</h2><p>A new journal page connects cash crops, railways and imperial trade. Go back up the garden and tell Mira where her tea is going.</p>',
-        [{ text: 'Export my work', fn: () => G.exportWork() }, { text: 'Back to the garden', fn: () => G.go('teahills', 'station') }]));
+        [{ text: 'Back to the garden', fn: () => G.go('teahills', 'station') }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]));
   }
   function packing(id) {
     if (id !== 'tea') return false;
     if (!f('metRaman')) { G.say([{ who: 'Davis', text: 'I should ask Raman how the finished tea travels before choosing a route.' }]); return true; }
-    G.choose('Davis', 'Which route explains how this tea becomes an export?', [
-      { text: 'Send the fresh leaves straight onto an ocean ship.', fn: () => G.say([{ who: 'Raman', text: 'Fresh leaves must be processed first. Think about the shed, the railway, and the port.' }]) },
-      { text: 'Process and pack it, then send it by train to a port for overseas sale.', fn: finish },
-      { text: 'Keep the entire crop only for the grower’s household.', fn: () => G.say([{ who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' }]) },
-      { text: 'Not now', fn() { } }
+    G.askOnce('Davis', 'Which route explains how this tea becomes an export?', [
+      { text: 'Send the fresh leaves straight onto an ocean ship.', why: { who: 'Raman', text: 'Fresh leaves must be processed first. Think about the shed, the railway, and the port.' } },
+      { text: 'Process and pack it, then send it by train to a port for overseas sale.', ok: true, fn: finish },
+      { text: 'Keep the entire crop only for the grower’s household.', why: { who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' } }
     ]); return true;
   }
   G.scenes.tea = G.makeSide({
@@ -3951,7 +3972,10 @@ G.WORLD.reflection = () => G.S.f.teaFbDone ? 'Tea and opium link India, China an
     hotspots: [
       { id: 'exit', name: 'Back to the garden', x: 0, y: 100, w: 100, h: 420, at: 70, look: 'The path back up to the tea garden.', act: () => { G.sfx('door'); G.go('teahills', 'station'); } },
       { id: 'packing', name: 'Tea packing shed', x: 470, y: 250, w: 150, h: 200, at: 450, look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.',
-        act: () => G.say([{ who: 'Davis', text: f('teaDone') ? 'This shipment’s route is recorded in my journal.' : 'I can bring Mira’s tea leaves here, then choose the route to the buyers.' }]), use: packing },
+        act: () => G.has('tea') && !f('teaDone') ? packing('tea') : G.say([{ who: 'Davis', text: f('teaDone') ? 'This shipment’s route is recorded in my journal.' : 'I can bring Mira’s tea leaves here, then choose the route to the buyers.' }]), use: packing },
+      // the painted shed itself, on the right of the picture, does the same as the crate in front of it
+      { id: 'shed', name: 'Tea packing shed', x: 790, y: 130, w: 170, h: 300, at: 850, look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.',
+        act: () => G.scenes.tea.act(G.scenes.tea.def.hotspots.find(h => h.id === 'packing')), use: packing },
       { id: 'raman', name: 'Raman', x: 700, y: 300, w: 90, h: 200, at: 650, look: 'Raman, Sushila’s grandson and a railway signal worker.', act: railway,
         draw: c => G.sprite(c, 'spr-raman.png', 745, 500, 112, 180, k => { k.scale(-1, 1); G.sidePerson(k, { skin: '#9a6440', hair: '#1c120a', top: '#6a4a2a', bottom: '#f2e6c4' }, 180, 0, {}); }) }
     ]
@@ -4529,14 +4553,14 @@ Object.assign(G.FACES,{'Nana Ama':'face-ama.png',Kofi:'face-kofi.png',Esi:'face-
 if(f('gcStarted')&&!f('gcWeightReturned')&&!G.has('goldweight'))G.give('goldweight',true);
 if(f('gcWeightReturned')&&!f('gcCocoaDelivered')&&!G.has('cocoa'))G.give('cocoa',true);
 if(f('gcCocoaDelivered')&&!G.has('quinine'))G.give('quinine',true);
-if(f('gcTelegram')&&!f('gcDone')&&!G.has('telegram'))G.give('telegram',true);
+if(f('gcTelegram')&&!f('gcDone')&&!f('gcFbPending')&&!G.has('telegram'))G.give('telegram',true);
 if(f('gcDone')&&!G.has('atlas'))G.give('atlas',true);
 function step(){return f('gcDone')?'done':f('gcTelegram')?'back':f('gcCocoaDelivered')?'wire':f('gcWeightReturned')?'castle':f('gcStarted')?'kofi':'ama';}
 const goals={ama:C.startGoal,kofi:C.kofiGoal,castle:C.quaysonGoal,wire:C.hammondGoal,back:C.backGoal,done:C.doneGoal};
 const refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
 function ama(){
- if(f('gcDone'))return say('Nana Ama',[C.amaDone]);
+ if(f('gcDone'))return G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
  if(f('gcTelegram')&&G.has('telegram')){G.take('telegram');return say('Nana Ama',[C.amaBack],startFlashback);}
  if(!f('gcStarted')){set('gcStarted');G.give('goldweight');refresh();return say('Nana Ama',[C.amaIntro1,C.amaIntro2]);}
  say('Nana Ama',[C.amaWait]);
@@ -4557,18 +4581,19 @@ function hammond(){
  set('gcTelegram');G.give('telegram');refresh();say('Mr. Hammond',[C.hammondTrade]);
 }
 const rects=[
- {t:'t',x:0,y:0,w:27,h:3},{t:'b',x:1,y:3,w:9,h:9,label:C.school,look:C.school},
- {t:'b',x:12,y:6,w:7,h:6,label:C.telegraphRoom,look:C.telegraphRoom},
- {t:'b',x:21,y:6,w:11,h:7,label:C.cocoaStore,look:C.cocoaStore},
- {t:'b',x:27,y:0,w:20,h:11,label:C.castle,look:C.castle},
+ {t:'t',x:0,y:0,w:27,h:3},{t:'b',x:1,y:3,w:9,h:9,label:C.school,look:'A mission school. Children learn to read and write in English here.'},
+ {t:'b',x:12,y:6,w:7,h:6,label:C.telegraphRoom,look:'The telegraph room. A message can travel from here to London by wire.'},
+ {t:'b',x:21,y:6,w:11,h:7,label:C.cocoaStore,look:'Sacks of cocoa beans. Farmers here grow them, and ships take them to Europe.'},
+ {t:'b',x:27,y:0,w:20,h:11,label:C.castle,look:'Cape Coast Castle. Long ago, enslaved Africans were held here before ships took them away. Now British officials work here.'},
  {t:'D',x:38,y:10,w:2,h:1,label:C.castleDoor},
  {t:'r',x:37,y:11,w:4,h:4},{t:'r',x:0,y:14,w:48,h:3},
- {t:'b',x:2,y:17,w:18,h:4,label:C.amaCompound,look:C.amaCompound},
+ {t:'b',x:2,y:17,w:18,h:4,label:C.amaCompound,look:'Nana Ama’s home. A big family lives together around one yard.'},
  {t:'b',x:1,y:18,w:6,h:5},{t:'f',x:1,y:23,w:10,h:2},{t:'f',x:14,y:23,w:7,h:2},
  {t:'f',x:20,y:17,w:1,h:6},{t:'D',x:11,y:23,w:3,h:2},
- {t:'s',x:26,y:17,w:19,h:5,label:C.market,look:C.market},
- {t:'w',x:0,y:29,w:48,h:3,label:C.beach,look:C.beach},
- {t:'x',x:0,y:3,w:1,h:11},{t:'x',x:0,y:17,w:1,h:12}
+ {t:'s',x:26,y:17,w:19,h:5,label:C.market,look:'The market: cloth, fish, fruit and pots.'},
+ {t:'w',x:0,y:29,w:48,h:3,label:C.beach,look:'The beach. Each fishing canoe is cut from one big tree.'},
+ {t:'x',x:0,y:3,w:1,h:11},{t:'x',x:0,y:17,w:1,h:12},
+ {t:'x',x:41,y:11,w:7,h:2},{t:'x',x:45,y:13,w:3,h:1},{t:'x',x:44,y:27,w:4,h:2},{t:'x',x:47,y:25,w:1,h:2} // the rocks and the sea
 ];
 G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast.png',eveningArt:'map-goldcoast-evening.png',eveningWhen:()=>f('gcDone'),song:'realm4',charH:78,w:1920,h:1280,rects,
  spawns:{start:[60,620,'right'],west:[60,620,'right'],castle:[1560,490,'down']},
@@ -4598,7 +4623,9 @@ function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gc
 G.teacherFlashbackGoldcoast=()=>{G.go('goldcoast','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.goldcoast,{open:()=>true,done:()=>f('gcDone'),enter:()=>G.go('goldcoast','west')});
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),lockText:'Finish the Gold Coast to open the Congo River.'});
-const oldGoal=G.WORLD.goal;G.WORLD.goal=()=>!f('gcDone')?C.worldGoal:!f('congoDone')?C.worldDone:oldGoal();
+const oldGoal=G.WORLD.goal;G.WORLD.goal=()=>!f('gcDone')?(f('manDone')||f('fbDone')||f('rode')?newest():C.worldGoal):!f('congoDone')?G.openPlaces():oldGoal();
+// after Delhi or Manchester, name the road that just opened instead of the first choice again
+function newest(){return f('manDone')||f('fbDone')||f('teaFbDone')?G.openPlaces():C.worldGoal;}
 const oldReflection=G.WORLD.reflection;G.WORLD.reflection=()=>f('gcDone')?C.reflection:oldReflection?.();
 const hints={ama:[C.hintAma1,C.hintAma2,C.hintAma3],kofi:[C.hintKofi1,C.hintKofi2,C.hintKofi3],castle:[C.hintCastle1,C.hintCastle2,C.hintCastle3],wire:[C.hintWire1,C.hintWire2,C.hintWire3],back:[C.hintBack1,C.hintBack2,C.hintBack3],done:[C.hintDone1,C.hintDone2,C.hintDone3]};
 const oldHint=G.hint;let hintKey='',hintLevel=0;
@@ -5026,31 +5053,32 @@ Object.assign(G.FACES,{'Mama Nsimba':'face-nsimba.png',Lukeni:'face-lukeni.png',
 if(f('congoBall')&&!f('congoAdvert')&&!G.has('ball'))G.give('ball',true);
 if(f('congoAdvert')&&!f('congoChart')&&!G.has('advert'))G.give('advert',true);
 if(f('congoChart')&&!f('congoHoldOpen')&&!G.has('chart'))G.give('chart',true);
-if(f('congoLedger')&&!f('congoDone')&&!G.has('ledger'))G.give('ledger',true);
+if(f('congoLedger')&&!f('congoDone')&&!f('congoFbPending')&&!G.has('ledger'))G.give('ledger',true);
 if(f('congoDone')&&!G.has('notebook'))G.give('notebook',true);
 function step(){return f('congoDone')?'done':f('congoLedger')?'back':f('congoHoldOpen')?'cargo':f('congoChart')?'clerk':f('congoAdvert')?'captain':f('congoBall')?'agent':f('congoStarted')?'lukeni':'mama';}
 const goals={mama:C.startGoal,lukeni:C.lukeniGoal,agent:C.agentGoal,captain:C.captainGoal,clerk:C.clerkGoal,cargo:C.cargoGoal,back:C.backGoal,done:C.doneGoal},refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
-function nsimba(){if(f('congoDone'))return say('Mama Nsimba',[C.nsimbaDone]);if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
+function nsimba(){if(f('congoDone'))return G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
 function lukeni(){if(!f('congoStarted'))return say('Lukeni',[C.lukeniNeed]);if(f('congoBall'))return say('Lukeni',[C.lukeniDone]);set('congoBall');G.give('ball');refresh();say('Lukeni',[C.lukeniTrade]);}
 function agent(){if(f('congoAdvert'))return say('Mr. Van Acker',[C.agentDone]);if(!G.has('ball'))return say('Mr. Van Acker',[C.agentNeed]);G.take('ball');set('congoAdvert');G.give('advert');refresh();say('Mr. Van Acker',[C.agentTrade]);}
 function captain(){if(f('congoChart'))return say('Captain Bangura',[C.captainDone]);if(!G.has('advert'))return say('Captain Bangura',[C.captainNeed]);G.take('advert');set('congoChart');G.give('chart');refresh();say('Captain Bangura',[C.captainTrade]);}
 function clerk(){if(f('congoLedger'))return say('Clerk',[C.clerkDone]);if(f('congoHoldOpen'))return say('Clerk',[C.cargoGoal]);if(!G.has('chart'))return say('Clerk',[C.clerkNeed]);G.take('chart');set('congoHoldOpen');refresh();say('Clerk',[C.clerkTrade1,C.cargoGoal]);}
 function copyLedger(){if(!f('congoHoldOpen'))return say('Clerk',[C.clerkNeed]);if(f('congoLedger'))return say('Clerk',[C.clerkDone]);set('congoLedger');G.give('ledger');refresh();say('Clerk',[C.clerkTrade2]);}
 const rects=[
- {t:'t',x:0,y:0,w:48,h:3},{t:'b',x:2,y:5,w:3,h:3,label:C.village,look:C.village},
+ {t:'t',x:0,y:0,w:48,h:3},{t:'b',x:2,y:5,w:3,h:3,label:C.village,look:'A village near the river. People here fish, farm and trade.'},
  {t:'b',x:4,y:4,w:3,h:3},{t:'b',x:6,y:3,w:3,h:3},{t:'b',x:8,y:6,w:4,h:3},{t:'b',x:11,y:3,w:3,h:3},{t:'b',x:13,y:5,w:3,h:2},
- {t:'z',x:16,y:4,w:6,h:5,label:C.village,look:C.village},
- {t:'b',x:3,y:9,w:10,h:6,label:C.school,look:C.school},{t:'b',x:16,y:8,w:10,h:7,label:C.stateOffice,look:C.stateOffice},
- {t:'b',x:28,y:7,w:18,h:8,label:C.tradingHouse,look:C.tradingHouse},
+ {t:'z',x:16,y:4,w:6,h:5,label:C.village,look:'Gardens behind the village. Families grow cassava, a root that they cook every day.'},
+ {t:'b',x:3,y:9,w:10,h:6,label:C.school,look:'A mission school. Teachers came here from Europe and America.'},{t:'b',x:16,y:8,w:10,h:7,label:C.stateOffice,look:'The office of the Congo Free State. King Leopold of Belgium says this land is his, but he never came here.'},
+ {t:'b',x:28,y:7,w:18,h:8,label:C.tradingHouse,look:'The company keeps rubber and ivory here. Ships take them to Europe.'},
  {t:'r',x:0,y:16,w:48,h:3},{t:'r',x:35,y:18,w:4,h:6},
- {t:'s',x:12,y:20,w:9,h:4,label:C.wharf,look:C.wharf},{t:'p',x:21,y:23,w:26,h:4,label:C.wharf,look:C.wharf},
+ {t:'s',x:12,y:20,w:9,h:4,label:C.wharf,look:'The wharf. Workers load rubber onto the steamboat here.'},{t:'p',x:21,y:23,w:26,h:4,label:C.wharf,look:'The wharf. Workers load rubber onto the steamboat here.'},
  {t:'w',x:0,y:27,w:48,h:5},{t:'D',x:37,y:25,w:2,h:1,label:C.boatDoor},
- {t:'x',x:0,y:3,w:1,h:13},{t:'x',x:0,y:19,w:1,h:8}
+ {t:'x',x:0,y:3,w:1,h:13},{t:'x',x:0,y:19,w:1,h:8},
+ {t:'x',x:24,y:25,w:13,h:2},{t:'x',x:39,y:25,w:8,h:2},{t:'x',x:37,y:26,w:2,h:1} // the posts under the wharf
 ];
-G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm4',charH:78,w:1920,h:1280,rects,goal:()=>goals[step()],
+G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm4',charH:78,w:1920,h:1280,rects,boxes:[{x:262,y:862,w:112,h:98}],goal:()=>goals[step()],
  spawns:{start:[60,700,'right'],west:[60,700,'right'],boat:[1520,980,'up']},
- foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:26,y:26}],
+ foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:17,y:26}],
  zones:[{x:0,y:16,w:1,h:3,fn:()=>{S.node='congo';G.go('world');}},{x:37,y:25,w:2,h:1,fn:()=>G.go('boat','fresh')}],
  npcs:[
  {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaIntro1},
@@ -5064,9 +5092,9 @@ G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png
  hotspots:[
  {id:'exit',name:C.exitBoat,x:0,y:140,w:100,h:380,at:70,act:()=>G.go('congo','boat'),look:C.exitBoat},
  {id:'captain',name:'Captain Bangura',x:1160,y:300,w:90,h:200,at:1110,draw:painted('spr-bangura-side.png',1205),act:captain,use:useOn('advert',captain,C.wrongCaptain),look:C.captainDone},
- {id:'clerk',name:'Clerk',x:1550,y:300,w:90,h:200,at:1500,draw:c=>{if(!f('congoHoldOpen'))painted('spr-clerk-side.png',1595)(c);},act:clerk,use:useOn('chart',clerk,C.wrongClerk),look:C.clerkDone},
+ {id:'clerk',name:'Clerk',hidden:()=>f('congoHoldOpen'),x:1550,y:300,w:90,h:200,at:1500,draw:c=>{if(!f('congoHoldOpen'))painted('spr-clerk-side.png',1595)(c);},act:clerk,use:useOn('chart',clerk,C.wrongClerk),look:C.clerkDone},
  {id:'hold',name:C.holdGate,x:1640,y:180,w:110,h:300,at:1540,act:()=>say('Clerk',[f('congoHoldOpen')?C.cargoGoal:C.clerkNeed]),use:useOn('chart',clerk,C.wrongClerk),look:C.hold},
- {id:'cargo',name:C.hold,x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
+ {id:'cargo',get name(){return f('congoHoldOpen')?'Clerk':C.hold;},x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
  ]});
 G.NSIMBA_FB=C.fb;
 function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}
@@ -5151,7 +5179,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
     id: 'berlin', name: 'Berlin · 1871', art: 'map-berlin.png', eveningArt: 'map-berlin-evening.png', eveningWhen: () => f('berlinFbDone'), song: 'realm4', charH: 78,
     w: 1920, h: 1280, rects, boxes: [480, 960, 1360].map(cx => ({ x: cx - 15, y: 596, w: 30, h: 26 })),
     spawns: { start: [1 * T + 20, 15 * T + 20, 'right'], west: [1 * T + 20, 15 * T + 20, 'right'], works: [37 * T, 13 * T, 'down'] },
-    foes: [{ type: 'rat', x: 8, y: 21 }, { type: 'rat', x: 24, y: 22 }, { type: 'rat', x: 42, y: 17 }],
+    foes: [{ type: 'rat', x: 20, y: 24 }, { type: 'rat', x: 24, y: 22 }, { type: 'rat', x: 42, y: 17 }],
     ouchText: 'Ouch! Rats come up from the river. Tap 👜 Swing to chase them off.',
     goal: goalText,
     zones: [
@@ -5176,7 +5204,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
   G.scenes.berlin = street;
 
   function talkLindner() {
-    if (f('berlinFbDone')) return say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]);
+    if (f('berlinFbDone')) return G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
     if (f('berlinDone')) return say([['Frau Lindner', 'So Paul showed you the map. Railways, a customs union, and three wars. That is how they did it.'],
       ['Frau Lindner', 'Sit with me. I set type for fifty years. I will tell you how the Germans became one nation, and what it cost.']], startFlashback);
     if (G.has('extra')) return say([['Frau Lindner', 'Take the Extra to Paul at the Borsig works. The gate is up the lane on the right.']]);
@@ -5200,10 +5228,11 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
   /* ---------- landmark: the Borsig locomotive works (side view) ---------- */
   function paul() {
     if (f('berlinDone')) return say([['Paul', 'Keep the map. Grandmother will want to tell you the rest.']]);
+    if (f('metPaul') && G.has('extra')) return showExtra('extra');
     set('metPaul'); refreshGoal();
     G.say([{ who: 'Paul', text: 'Grandmother sent you? Welcome to Borsig! We build locomotives here. Thirty years ago Germany bought its engines from England. Now we sell ours.' },
       { who: 'Paul', text: 'Locomotives need coal and iron. The coal comes from the Ruhr, the iron from Silesia. The railways cross a dozen borders to get here.' },
-      { who: 'Paul', text: 'Show me that Extra. Then tell me: what really pulled the German states together?' }]);
+      { who: 'Paul', text: 'Show me that Extra. Then tell me: what really pulled the German states together?' }], G.has('extra') ? () => showExtra('extra') : undefined);
   }
   function finish() {
     set('berlinDone'); G.take('extra'); G.give('zollmap');
@@ -5214,17 +5243,16 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
     G.say([{ who: 'Paul', text: 'Exactly. Take this map from the office: the customs union, with the railways drawn on top. Trade and iron came first; the army came last.' },
       { who: 'Davis', text: 'So the states were tied together by railways and trade before they were one country. Then war finished it.' }],
       () => G.panel('<h2>Germany on the map</h2><p>A new journal page explains how trade, railways and war unified Germany. Go back to Frau Lindner at the print shop.</p>',
-        [{ text: 'Export my work', fn: () => G.exportWork() }, { text: 'Back to the street', fn: () => G.go('berlin', 'works') }]));
+        [{ text: 'Back to the street', fn: () => G.go('berlin', 'works') }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]));
   }
   function showExtra(id) {
     if (id === 'drawing') { G.say([{ who: 'Paul', text: 'An English engine! Borsig copied engines like that in the 1840s. Now we build better ones ourselves. That is how industry spread across Europe.' }]); return true; }
     if (id !== 'extra') return false;
     if (!f('metPaul')) { paul(); return true; }
-    G.choose('Paul', 'What really pulled the German states together?', [
-      { text: 'All the German people voted to unite in a free election.', fn: () => G.say([{ who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' }]) },
-      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', fn: finish },
-      { text: 'Britain and France asked the German states to unite.', fn: () => G.say([{ who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' }]) },
-      { text: 'Not now', fn() { } }
+    G.askOnce('Paul', 'What really pulled the German states together?', [
+      { text: 'All the German people voted to unite in a free election.', why: { who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' } },
+      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', ok: true, fn: finish },
+      { text: 'Britain and France asked the German states to unite.', why: { who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' } }
     ]); return true;
   }
   G.scenes.borsig = G.makeSide({
@@ -5312,7 +5340,7 @@ const hub=G.scenes.hub.def,oldDraw=hub.drawOver;hub.drawOver=(c,t)=>{oldDraw?.(c
       delete S.f.berlinFbPending; set('berlinFbDone');
       if (!S.journal.some(p => p.title === 'Nationalism and the unification of Germany')) S.journal.push({ title: 'Nationalism and the unification of Germany', html: '<ul>' + LINDNER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       refreshGoal();
-      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']], () => G.toast('⚓ A new path is open: Berlin to Port Said.', 4000));
+      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']]);
     });
   }
   G.teacherFlashbackBerlin = () => { G.go('berlin', 'west'); G.closePanel(); startFlashback(); };

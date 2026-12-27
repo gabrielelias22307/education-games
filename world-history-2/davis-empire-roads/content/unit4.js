@@ -72,10 +72,10 @@
     train: 'Walk through the open gate and onto the station platform by the tracks.',
     done: 'Leave Delhi by the road on the left. On the world map, the Tea Hills dot is open.'
   };
-  G.goalText = () => GOALS[step()];
+  G.goalText = () => step() === 'chai' && f('metMerchant') ? 'You need one rupee. Talk to the chai seller.' : GOALS[step()];
   const NUDGES = {
     weaver: 'Someone near a silent loom may have a story to share.',
-    chai: 'A friendly conversation in the market could help you get started.',
+    chai: 'Talk to the chai seller. She knows everyone.',
     monkey: 'A snack might be worth more to a monkey than a shiny object.',
     trader: 'Who needs an accurate scale to sell cotton?',
     merchant: 'You have earned something the cloth merchant wants.',
@@ -108,8 +108,8 @@
       'Click the glowing terrarium, or walk beside it and press E. Choose “Touch the glass.”'
     ][level];
     else if (G.sceneName === 'world') text = f('rode')
-      ? ['A new route is open.', 'Look northeast of Delhi.', 'Click the Tea Hills dot, then click it again to enter.'][level]
-      : ['The terrarium pointed me toward India.', 'Delhi is the open dot in Asia.', 'Click Delhi to hop there, then click it again or press Enter.'][level];
+      ? ['A new route is open.', 'Look northeast of Delhi.', 'Click the Tea Hills to go there.'][level]
+      : ['The terrarium pointed me toward India.', 'Delhi is the open dot in Asia.', 'Click Delhi to go there.'][level];
     else text = [NUDGES[step()], PLACES[step()], HINTS[step()]][level];
     say([['Davis', '<span class="muted">Hint ' + (level + 1) + ' of 3</span><br>' + text]]);
   };
@@ -156,7 +156,7 @@
     },
     links: [['alex', 'manchester'], ['alex', 'goldcoast'], ['alex', 'portsaid'], ['manchester', 'berlin'], ['berlin', 'portsaid'], ['goldcoast', 'congo'],
       ['portsaid', 'delhi'], ['delhi', 'tea'], ['tea', 'tokyo'], ['delhi', 'canton']],
-    onEnter() { if (!f('seenWorld')) { set('seenWorld'); setTimeout(() => G.toast('Use the arrow keys or click a dot. Press Enter to go in.', 4000), 300); } }
+    onEnter() { if (!f('seenWorld')) { set('seenWorld'); setTimeout(() => G.toast('Click a place to go there. With keys: arrows, then Enter.', 4000), 300); } }
   };
   function teaHills() { G.go('tea'); }
 
@@ -178,7 +178,9 @@
     w: 1440, h: 960, rects: hubRects,
     spawns: { start: [17 * T, 20 * T, 'up'], terr: [21 * T, 15 * T, 'up'] },
     zones: [],
-    goal: () => f('fbDone') ? 'Delhi is done. Step back into the terrarium for the world map.' : 'Check the glowing terrarium on your desk.',
+    goal: () => Object.values(G.PLACES).every(P => f(P.done)) ? 'You finished every place! You can visit any place again.'
+      : Object.values(G.PLACES).some(P => P.done !== 'fbDone' && f(P.done)) ? 'Step into the terrarium for the world map.'
+      : f('fbDone') ? 'Delhi is done. Step back into the terrarium for the world map.' : 'Check the glowing terrarium on your desk.',
     npcs: [
       { id: 'teacher', name: 'Ms. Coughlin', x: 11, y: 8, pal: G.PAL.teacher, spr: 'spr-teacher.png', mark: () => !f('metTeacher'),
         look: 'Ms. Coughlin, my Earth Science teacher. She gave me the terrarium.',
@@ -221,7 +223,7 @@
     { t: 'r', x: 0, y: 15, w: 48, h: 3 },
     { t: 'r', x: 22, y: 10, w: 4, h: 5 },
     { t: 'r', x: 9, y: 18, w: 3, h: 2 },
-    { t: 'b', x: 15, y: 1, w: 19, h: 10, label: 'Chandni Chowk Bazaar', roof: '#c0703a', wall: '#efd9a8', look: 'The great bazaar. Merchants have traded here since the days of the Mughal emperors.' },
+    { t: 'b', x: 15, y: 1, w: 19, h: 10, label: 'Chandni Chowk Bazaar', roof: '#c0703a', wall: '#efd9a8', goIn: { x: 960, y: 460 }, look: 'The great bazaar. Merchants have traded here since the days of the Mughal emperors.' },
     { t: 'D', x: 23, y: 10, w: 2, h: 1, label: 'Bazaar gate (go in)' },
     { t: 'b', x: 3, y: 2, w: 10, h: 9, label: 'Haveli', roof: '#c0605a', wall: '#f0c8b0', look: 'A grand old house of pink sandstone with carved balconies.' },
     { t: 'b', x: 3, y: 21, w: 7, h: 5, label: 'Sushila’s house', roof: '#8a5a3a', wall: '#e0c49a', look: 'A small mud-brick house. The courtyard is swept clean.' },
@@ -247,7 +249,7 @@
     id: 'delhi', name: 'Delhi, India · 1886', art: 'map-delhi.png', eveningArt: 'map-delhi-evening.png', song: 'realm6', charH: 78,
     w: 1920, h: 1280, rects: delhiRects,
     spawns: { start: [2 * T + 10, 16 * T + 24, 'right'], west: [2 * T + 10, 16 * T + 24, 'right'], bazaar: [24 * T, 12 * T + 10, 'down'], platform: [40 * T, 16 * T + 24, 'right'] },
-    foes: [{ type: 'soot', x: 33, y: 6 }, { type: 'soot', x: 34, y: 25 }, { type: 'monkey', x: 8, y: 11 }, { type: 'monkey', x: 22, y: 26 }],
+    foes: [{ type: 'soot', x: 34, y: 6 }, { type: 'soot', x: 34, y: 25 }, { type: 'monkey', x: 8, y: 11 }, { type: 'monkey', x: 22, y: 26 }],
     ouchText: 'Ouch! Soot sprites and monkeys slow you down. Press Space (or 👜 Swing) to chase them off.',
     goal: G.goalText,
     zones: [
@@ -288,7 +290,7 @@
   G.scenes.delhi = delhi;
 
   function talkWeaver() {
-    if (f('fbDone')) return say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]);
+    if (f('fbDone')) return G.storyAgain('Sushila', G.WEAVER_FB, () => say([['Sushila', 'Go and see the tea hills, traveler. And remember what you heard by my loom.']]));
     if (G.has('cloth')) {
       return say([['Sushila', 'So you found it. Feel it: smooth, even, every thread the same. A machine made this, far away in Manchester.'],
         ['Sushila', 'It costs less than the thread I would need to weave it. Sit with me. I will tell you how it came to be, the way my grandmother told me, and the parts I lived myself.']],
@@ -319,7 +321,7 @@
     G.panel(`<h2>🚂 All aboard</h2>
       <p>India’s first passenger train ran in <b>1853</b>, near Bombay. By the 1880s, thousands of miles of track tied the country together, and tied its farms and mines to British factories and ports.</p>
       <p>The whistle blows. The train pulls out toward the hills in the north-east.</p>`,
-      [{ text: 'Ride to the world map ▶', fn: () => { set('rode'); G.S.node = 'tea'; G.save(); G.go('world'); G.toast('🍃 A new path is open: Delhi to the Tea Hills.', 4000); } }]);
+      [{ text: 'Ride to the Tea Hills ▶', fn: () => { set('rode'); G.S.node = 'tea'; G.save(); G.WORLD.nodes.tea.enter(); G.toast('🍃 A new path is open: Delhi to the Tea Hills.', 4000); } }]);
   }
 
   /* ---------- the bazaar: landmark adventure, side view ---------- */
@@ -332,7 +334,7 @@
     lookAround: 'Lanterns, sacks of spice, bolts of cloth, and noise everywhere. The bazaar goes on and on.',
     noUse: () => 'That item does not help with this trade. Try a different person or object.',
     onEnter() {
-      if (!f('seenBazaar')) { set('seenBazaar'); setTimeout(() => G.toast('Click to walk and to talk. Pick an item in your satchel, then click someone to use it on them.', 5000), 400); }
+      if (!f('seenBazaar')) { set('seenBazaar'); setTimeout(() => G.toast('Click people and things to talk, look and give. With keys: walk, then press E.', 5000), 400); }
     },
     paint: paintBazaar,
     hotspots: [
@@ -345,7 +347,7 @@
       { id: 'monkey', name: 'Monkey on the awning', x: 560, y: 120, w: 110, h: 120, at: 610,
         draw: (c, t) => G.sprite(c, f('gotWeight') ? 'spr-monkey-fed.png' : 'spr-monkey-side.png', 615, 222, 100, 100, k => G.sideMonkey(k, t, !f('gotWeight'))),
         look: () => f('gotWeight') ? 'The monkey is happily munching chana. It has forgotten all about the weight.' : 'A monkey sits on the awning, hugging a shiny brass weight. It’s way too high to reach.',
-        act: () => say([['Davis', f('gotWeight') ? 'He’s busy with his snack now.' : 'Hey! Give that back! …He just stuck his tongue out at me. Maybe he’d trade for something.']]),
+        act: () => G.has('chana') && !f('gotWeight') ? bazaar.def.hotspots.find(h => h.id === 'monkey').use('chana') : say([['Davis', f('gotWeight') ? 'He’s busy with his snack now.' : 'Hey! Give that back! …He just stuck his tongue out at me. Maybe he’d trade for something.']]),
         use: id => {
           if (id !== 'chana' || f('gotWeight')) return false;
           G.take('chana'); set('gotWeight');
@@ -396,18 +398,24 @@
   }
   function talkTrader() {
     if (f('gotRupee')) return say([['Cotton trader', 'Weighing, weighing! These bales go by train to Bombay, and by ship to England.']]);
-    say([['Cotton trader', 'Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.'],
+    const pay = G.has('weight') ? () => bazaar.def.hotspots.find(h => h.id === 'trader').use('weight') : undefined; // one click: Davis hands it over
+    if (pay && f('metTrader')) return pay();
+    set('metTrader');
+    say([...(pay ? [] : [['Cotton trader', 'Ruined! That monkey took the brass weight from my scale. The railway agent pays by weight, and without it I cannot sell.']]),
       ['Davis', 'Where does all this cotton go?'],
       ['Cotton trader', 'By train to the port of Bombay. Then by ship to the mills of Britain. India grows the cotton; Britain makes the cloth.'],
-      ['Cotton trader', 'Then they sell the cloth back to us. Funny how that works.']]);
+      ['Cotton trader', 'Then they sell the cloth back to us. Funny how that works.']], pay);
     G.note('India grew raw cotton; British mills turned it into cloth and sold it back to India.');
   }
   function talkMerchant() {
     if (f('gotCloth')) return say([['Cloth merchant', 'Fine cloth, fair price! Tell your friends.']]);
+    const pay = G.has('rupee') ? () => bazaar.def.hotspots.find(h => h.id === 'merchant').use('rupee') : undefined;
+    if (pay && f('metMerchant')) return pay();
+    set('metMerchant'); refreshGoal();
     say([['Cloth merchant', 'Cloth from the mills of Manchester! Cheaper than anything from a Delhi loom!'],
       ['Davis', 'How can it be cheaper? It came all the way from England.'],
       ['Cloth merchant', 'Machines, my young friend. One steam mill makes more cloth in a day than a hundred weavers. And the railways bring it to every town.'],
-      ['Cloth merchant', G.has('rupee') ? 'You have a rupee? Then let us do business.' : 'A good length costs one rupee. Come back when you have one.']]);
+      ['Cloth merchant', G.has('rupee') ? 'You have a rupee? Then let us do business.' : 'A good length costs one rupee. Come back when you have one.']], pay);
   }
 
   // placeholder painting for the three bazaar panels

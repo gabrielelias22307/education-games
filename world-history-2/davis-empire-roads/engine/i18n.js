@@ -10,10 +10,11 @@
   // Guard: a line with no Spanish/Dari entry is listed once in G.untranslated and the console (run tools/check-text.js before shipping).
   const EN=/\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b.*\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b/i;
   G.untranslated=new Set();
-  G.tr=text=>{if(lang==='en')return String(text);const out=String(text).replace(pattern,en=>dict[en][lang]);const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
+  const src=/(\bsrc="[^"]*"|url\([^)]*\))/; // file names are never translated (the folder itself is called Davis…)
+  G.tr=text=>{if(lang==='en')return String(text);const out=String(text).split(src).map((part,i)=>i%2?part:part.replace(pattern,en=>(lang==='fa'?dict[en].fa.replace(/▶/g,'◀'):dict[en][lang]))).join('');const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
   // User-initiated switching reloads the saved checkpoint so active conversations use one language throughout.
   const languages=document.createElement('div');languages.id='languages';languages.setAttribute('aria-label','Language');
-  [['en','EN'],['es','ES'],['fa','دری']].forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.lang=id;b.setAttribute('aria-pressed',String(id===lang));b.onclick=()=>{if(id===lang)return;G.S.lang=id;G.save();location.reload();};languages.appendChild(b);});
+  [['en','EN'],['es','ES'],['fa','دری']].forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.lang=id;b.setAttribute('aria-pressed',String(id===lang));b.onclick=()=>{if(id===lang)return;try{const left=!G.titleLive&&G.talkLeft&&G.talkLeft();if(left){sessionStorage.setItem('davisTalk',JSON.stringify(left));G.finishTalk();}}catch(e){}G.S.lang=id;G.save();try{if(!G.titleLive)sessionStorage.setItem('davisStay','1');}catch(e){}location.reload();};languages.appendChild(b);});
   $('stage').appendChild(languages);
   // Static labels and newly created buttons keep their normal event handlers.
   if(lang!=='en'){

@@ -25,7 +25,7 @@
     },
     goldcoast: {
       title: 'Dispatch from the Gold Coast, 1900',
-      open: 'Today I was at Cape Coast, 1900. Asante was fighting to keep the Golden Stool. The thing I can’t stop thinking about is …',
+      open: 'Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …',
       starters: ['The Golden Stool mattered because …', 'Britain wanted the Gold Coast for …', 'Yaa Asantewaa and the Asante resisted by …', 'The castle made me feel …']
     },
     congo: {
@@ -139,7 +139,7 @@
     ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. Lo que no dejo de pensar es …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. Lo que no dejo de pensar es …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. Lo que no dejo de pensar es …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was at Cape Coast, 1900. Asante was fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. Lo que no dejo de pensar es …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Annie works in the mill because …', 'Annie trabaja en la fábrica porque …', 'انی در کارخانه کار می‌کند چون …'],
     ['One steam engine changed …', 'Una sola máquina de vapor cambió …', 'یک ماشین بخار … را تغییر داد'],
@@ -148,7 +148,7 @@
     ['Cloth from Manchester hurt weavers like Sushila because …', 'La tela de Mánchester perjudicó a tejedoras como Sushila porque …', 'تکهٔ منچستر به بافنده‌هایی مثل سوشیلا ضرر زد چون …'],
     ['India was a colony, so …', 'La India era una colonia, así que …', 'هند یک مستعمره بود، پس …'],
     ['The railway carried …', 'El ferrocarril llevaba …', 'ریل … را می‌برد'],
-    ['This is imperialism because …', 'Esto es imperialismo porque …', 'این امپریالیسم است چون …'],
+    ['This is imperialism because …', 'Esto es imperialismo porque …', 'این امپریالیزم است چون …'],
     ['The tea pickers …', 'Las recolectoras de té …', 'چای‌چین‌ها …'],
     ['Britain planted tea in India because …', 'Gran Bretaña sembró té en la India porque …', 'بریتانیا در هند چای کاشت چون …'],
     ['Tea and opium were connected because …', 'El té y el opio estaban conectados porque …', 'چای و تریاک به هم وصل بودند چون …'],

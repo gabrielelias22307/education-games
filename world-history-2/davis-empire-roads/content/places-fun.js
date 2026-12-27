@@ -15,7 +15,7 @@
   const PLACES = [
     { place: 'delhi', scene: 'delhi',
       coinFact: 'A pice: four pice made an anna, and sixteen annas made a rupee. Earnings varied by trade, skill and place.',
-      coins: [[5, 16], [15, 16], [24, 16], [34, 16], [32, 16]], foodAt: [12, 16],
+      coins: [[5, 16], [14, 27], [24, 16], [34, 16], [31, 26]], foodAt: [12, 16],
       food: { id: 'delhi_roti', name: 'Roti', icon: '🫓', food: 2, look: 'A soft flatbread wrapped in a clean cloth.', eat: 'Davis eats the warm roti and rests a moment.' },
       asker: { id: 'kamala', name: 'Kamala', x: 18, y: 16, spr: 'spr-delhi-kamala.png', pal: { skin: '#b07a52', hair: '#1e140c', top: '#2f4f8a', bottom: '#2f4f8a' },
         look: 'Kamala, a schoolteacher, with a slate under her arm.', title: 'Kamala the schoolteacher has a question for you. A right answer earns three coins.',
@@ -46,7 +46,7 @@
 
     { place: 'tea', scene: 'teahills',
       coinFact: 'These are pice. Four pice made an anna, and sixteen annas made a rupee. Plantation pay was low, and money was taken out for food and debts.',
-      coins: [[4, 16], [16, 16], [24, 10], [35, 16], [42, 25]], foodAt: [20, 16],
+      coins: [[4, 16], [9, 7], [24, 10], [32, 10], [42, 25]], foodAt: [20, 16],
       food: { id: 'tea_rice', name: 'Rice parcel', icon: '🍚', food: 2, look: 'Cooked rice wrapped in a leaf.', eat: 'Davis eats the rice and takes a quiet rest.' },
       asker: { id: 'pema', size: 1.22, name: 'Pema', x: 24, y: 16, spr: 'spr-tea-pema.png', pal: { skin: '#c08a5e', hair: '#1e140c', top: '#7a3a3a', bottom: '#3a4a5a' },
         look: 'Pema, a tea plucker, resting with her basket.', title: 'Pema the tea plucker has a question for you. A right answer earns three coins.',
@@ -62,7 +62,7 @@
           fact: 'Tea chests carried Indian tea to Britain. By the 1880s Britain bought more tea from India than from China.' },
         { id: 't_token', scene: 'teahills', at: [8, 18], icon: '🪙', name: 'Plantation work token', clue: 'On the path near the workers’ houses.',
           fact: 'Some plantations paid workers with tokens that only the plantation shop took. This token is made up, but low pay and debts were real.' },
-        { id: 't_ticket', scene: 'teahills', at: [42, 17], icon: '🎫', name: 'Himalayan Railway ticket', clue: 'On the station platform north of the shed.',
+        { id: 't_ticket', scene: 'teahills', at: [42, 14], icon: '🎫', name: 'Himalayan Railway ticket', clue: 'On the station platform north of the shed.',
           fact: 'The Darjeeling Himalayan Railway reached Darjeeling in 1881. It carried tea down to the plains and British visitors up to the hills.' },
         { id: 't_strap', scene: 'teahills', at: [24, 7], icon: '🧺', name: 'Basket strap', clue: 'Between the tea rows, beside the middle path.',
           fact: 'Pluckers carried big baskets with a strap across the forehead. Most pluckers were women.' },
@@ -77,7 +77,7 @@
 
     { place: 'goldcoast', scene: 'goldcoast',
       coinFact: 'British coins were used here next to gold dust and cowrie shells. These game coins are tokens, not a real wage.',
-      coins: [[5, 15], [12, 15], [24, 15], [35, 15], [43, 15]], foodAt: [16, 15],
+      coins: [[5, 15], [16, 22], [24, 15], [21, 27], [40, 24]], foodAt: [16, 15],
       food: { id: 'gc_plantain', name: 'Roasted plantain', icon: '🍌', food: 2, look: 'Slices of plantain roasted over charcoal.', eat: 'Davis eats the sweet roasted plantain and rests.' },
       asker: { id: 'kwame', size: 1, name: 'Kwame', x: 18, y: 15, spr: 'spr-goldcoast-kwame.png', pal: { skin: '#6e4630', hair: '#1a1210', top: '#f2efe6', bottom: '#2f6a6a' },
         look: 'Kwame, a mission-school pupil, holding a slate.', title: 'Kwame from the mission school has a question for you. A right answer earns three coins.',
@@ -108,7 +108,7 @@
 
     { place: 'congo', scene: 'congo',
       coinFact: 'These are game tokens. Under Leopold’s rule many people were forced to work for no pay at all.',
-      coins: [[5, 17], [12, 17], [24, 17], [35, 17], [43, 17]], foodAt: [16, 17],
+      coins: [[5, 17], [14, 13], [24, 17], [44, 24], [10, 25]], foodAt: [16, 17],
       food: { id: 'co_cassava', name: 'Cassava bread', icon: '🥖', food: 2, look: 'Cassava bread wrapped in green leaves.', eat: 'Davis eats the chewy cassava bread and rests.' },
       asker: { id: 'mbemba', name: 'Mr. Mbemba', x: 18, y: 17, spr: 'spr-congo-mbemba.png', pal: { skin: '#5e3c28', hair: '#161010', top: '#f2efe6', bottom: '#3a3a5a' },
         look: 'Mr. Mbemba, a teacher, with a book under his arm.', title: 'Mr. Mbemba the teacher has a question for you. A right answer earns three coins.',
@@ -167,12 +167,14 @@
     const A = P.asker, qKey = 'streetQ_' + P.place;
     const asker = { id: P.place + '-asker', label: 'Street question', weight: 3, scene: P.scene, title: A.title,
       start(ev) { ev.npc = person(A, () => ask(ev)); }, end() { removeNpc(A.id); } };
-    function ask(ev) {
+    function ask(ev, not) {
       const q = P.questions[(S[qKey] || 0) % P.questions.length];
-      const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 })));
-      say(A.name, A.hello, () => G.choose(A.name, q.q, opts.map(o => ({ text: o.t, fn: () => {
-        if (ev.answered) return; ev.answered = true;
-        if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(3); }
+      const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 }))).filter(o => o.t !== not);
+      say(A.name, not ? 'Not that one. Try once more!' : A.hello, () => G.choose(A.name, q.q, opts.map(o => ({ text: o.t, fn: () => {
+        if (ev.answered) return;
+        if (!o.ok && !not) { G.sfx('no'); return ask(ev, o.t); }
+        ev.answered = true;
+        if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); }
         else G.sfx('no');
         G.say([{ who: A.name, text: o.ok ? A.right : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
       } }))));
@@ -185,19 +187,19 @@
       const buy = (cost, fn) => () => { if (S.coins < cost) { G.sfx('no'); return say(B.name, B.short); } G.addCoins(-cost); G.sfx('buy'); fn(); };
       G.choose(B.name, B.shop, [
         { text: B.foodBtn, fn: () => G.has(P.food.id) ? say(B.name, 'You already have some in your bag. Eat that first.') : buy(2, () => G.give(P.food.id))() },
-        { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', 6000); }) },
+        G.artsHere().length && { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Click them!', 6000); }) },
         { text: 'Just looking', fn: () => {} }
-      ]);
+      ].filter(Boolean));
     }
 
     const W = P.weather;
-    const weather = { id: P.place + '-' + W.id, label: W.label, weight: 2, scene: P.scene, title: W.title,
+    const weather = { weather: true, id: P.place + '-' + W.id, label: W.label, weight: 2, scene: P.scene, title: W.title,
       start(ev) { ev.timer = 14; }, update(ev, dt) { ev.timer -= dt; if (ev.timer <= 0) G.endEvent(ev); },
       draw(c, t, ev) {
         const [x, y] = map.cam || [0, 0], fade = Math.min(1, (14 - ev.timer) / 1.5, ev.timer / 1.5);
-        c.save(); c.globalAlpha = Math.max(0, fade); c.fillStyle = W.color; c.fillRect(x, y, 960, 540);
+        c.save(); c.globalAlpha = Math.max(0, fade); c.fillStyle = W.color; c.fillRect(x, y, G.VW, G.VH);
         if (W.streaks) { c.strokeStyle = W.streaks; c.beginPath();
-          for (let i = 0; i < 60; i++) { const a = x + (i * 97 + t * (W.fall > .5 ? 150 : 420)) % 960, b = y + (i * 53 + t * (W.fall > .5 ? 650 : 60)) % 540;
+          for (let i = 0; i < 60; i++) { const a = x + (i * 97 + t * (W.fall > .5 ? 150 : 420)) % G.VW, b = y + (i * 53 + t * (W.fall > .5 ? 650 : 60)) % G.VH;
             c.moveTo(a, b); if (W.fall > .5) c.lineTo(a - 4, b + 13); else c.lineTo(a - 16, b + 2); } c.stroke(); }
         c.restore();
       } };
@@ -209,6 +211,7 @@
         if (!d) return; ev.life += dt; ev.timer -= dt;
         const dx = d.x - ev.x, dy = d.y - ev.y, len = Math.hypot(dx, dy) || 1;
         if (ev.mode === 'come') {
+          if (d.swing > 0 && len < 65) { ev.caught = true; G.endEvent(ev); G.sfx('poof'); G.addCoins(2); G.toast('You guarded your coins!', 3500, true); return; }
           const nx = ev.x + dx / len * 110 * dt, ny = ev.y + dy / len * 110 * dt; ev.x = nx; ev.y = ny;
           if (len < 30) { ev.took = Math.min(2, S.coins); G.addCoins(-ev.took, true); ev.mode = 'run'; ev.grace = .8; G.sfx('no'); G.toast(H.stolen, 4500); }
           if (ev.timer <= 0) G.endEvent(ev);

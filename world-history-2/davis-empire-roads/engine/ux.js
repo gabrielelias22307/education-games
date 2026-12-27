@@ -85,6 +85,13 @@
     if (use) teller.use = function () { if (waiting(name)) { resume(); return true; } return use.apply(this, arguments); };
     teller.mark = function () { return waiting(name) ? true : mark ? mark.apply(this, arguments) : false; };
   });
+  // a hint while a story waits, or on the map after Delhi, says the same as the goal line
+  const hint = G.hint;
+  G.hint = function () {
+    if (waiting(G.sceneName)) return G.say([{ who: 'Davis', text: waitText(PEND[G.sceneName][1]) }]);
+    if (G.sceneName === 'world' && (G.S.f.gcDone || G.S.f.fbDone && !G.S.f.rode && !G.S.f.teaDone)) return G.say([{ who: 'Davis', text: G.WORLD.goal() }]);
+    return hint();
+  };
   const flashback = G.flashback;
   if (flashback) G.flashback = function () { delete G.S.fbPaused; return flashback.apply(this, arguments); };
   setInterval(() => {

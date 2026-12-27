@@ -25,9 +25,65 @@
     // (big objects such as the engine, the bales or the cargo used to swallow floor clicks and pull Davis back to them)
     const FLOOR = 46;
     const hsAt = (wx, wy) => def.hotspots.filter(vis).reverse().find(h=>h.actorBounds && contains(h.actorBounds,wx,wy))
-      || (wy >= def.groundY - FLOOR && !(G.S.sel || G.mode === 'look') ? def.hotspots.filter(vis).find(h => h.id === 'exit' && contains(h,wx,wy)) || null
+      || (wy >= def.groundY - FLOOR && G.mode !== 'look' ? def.hotspots.filter(vis).find(h => h.id === 'exit' && contains(h,wx,wy)) || null
         : def.hotspots.filter(vis).reverse().find(h => contains(h,wx,wy)));
 
+    // a long walk speeds up: after half a second Davis hurries, so an empty stretch of floor is short
+    let run = 0, gait = 1;
+    function pace(dt) { run += dt; const v = 190 + 150 * Math.max(0, Math.min(1, (run - .5) / .5)); gait = v / 190; return v; }
+    // the camera follows softly; without dt it jumps straight to Davis
+    function aim(dt) {
+      const x = Math.max(0, Math.min(totalW - 960, (shown && shown.t < .95 ? shown.x : D.x) - 480));
+      cam = !dt || !G.motionEnabled() || (Math.abs(x - cam) > 700 && !shown) ? x : Math.abs(x - cam) < .3 ? x : cam + (x - cam) * (1 - Math.exp(-(shown ? 5.5 : 9) * dt));
+    }
+    // what E uses: whoever stands next to Davis, people before things. The way out only counts right at the door.
+    function nearest() {
+      let best = null, rank = 1e9;
+      def.hotspots.filter(vis).forEach(h => {
+        if (!h.name || h.w <= 0 || (!h.act && !h.look)) return;
+        const b = h.actorBounds || h;
+        if (h.id === 'exit') { if (D.x > Math.min(h.x + h.w, def.minX + 45)) return; }
+        const d = Math.min(Math.abs(h.at - D.x), Math.max(b.x - D.x, 0, D.x - (b.x + b.w)));
+        if (d > 75) return;
+        const r = (h.actorBounds ? 0 : 1000) + d * 10 + Math.abs(b.x + b.w / 2 - D.x) * .1;
+        if (r < rank) { rank = r; best = h; }
+      });
+      return best;
+    }
+    // "Look what you did": when the goal changes, the picture glides to the next thing and back. Any key or click ends it.
+    let shown = null, lastGoal = null;
+    const gates = (def.barriers || []).map(b => ({ b, open: null, t: 9 }));
+    function reveal(dt) {
+      gates.forEach(g => { const o = !!(g.b.open && g.b.open()); if (g.open === false && o) { g.t = 0; G.sfx('door'); } g.open = o; g.t += dt; });
+      const now = def.goal ? def.goal() : ''; const fresh = lastGoal !== null && now !== lastGoal; lastGoal = now;
+      if (shown) { shown.t += dt; if (shown.t > 1.7 || D.tx != null || D.walk || Object.values(G.keys).some(Boolean)) shown = null; }
+      if (!fresh || !G.motionEnabled() || G.phone || quiet || (navigator.webdriver && !window.__reveal)) return;
+      const p = goalPin(); if (!p || p.h.id === 'exit') return;
+      const gate = gates.find(g => g.t < .5), b = p.h.actorBounds || p.h, x = gate ? gate.b.at : b.x + b.w / 2;
+      shown = { t: 0, x: Math.abs(x - D.x) > 380 ? x : D.x, at: b.x + b.w / 2, y: Math.max(120, b.y + Math.min(60, b.h / 2)) }; G.sfx('glass');
+    }
+    // a rope across the way in; it drops when the way is open
+    function drawGates(c) {
+      gates.forEach(({ b, open, t }) => {
+        if (open && t > .9) return;
+        const y = def.groundY + 2, x0 = b.at + 34, x1 = x0 + 104, k = open ? Math.min(1, t / .8) : 0;
+        c.save(); c.globalAlpha = 1 - k; c.lineCap = 'round';
+        c.strokeStyle = '#4a3018'; c.lineWidth = 8; const sag = 26 + k * 70; c.beginPath(); c.moveTo(x0, y - 78); c.quadraticCurveTo((x0 + x1) / 2, y - 78 + sag * 1.6, x1, y - 78 + k * 60); c.stroke();
+        c.strokeStyle = '#c29a5e'; c.lineWidth = 4; c.stroke();
+        [x0, x1].forEach(x => { c.fillStyle = '#0005'; c.beginPath(); c.ellipse(x, y + 1, 17, 5, 0, 0, 7); c.fill(); const g = c.createLinearGradient(x - 6, 0, x + 6, 0); g.addColorStop(0, '#3a2414'); g.addColorStop(.4, '#8a5f38'); g.addColorStop(1, '#2c1a0e'); c.fillStyle = g; G.rr(c, x - 7, y - 92, 14, 93, 3); c.fill(); });
+        c.restore();
+      });
+    }
+    // the yellow "!" over the next person or thing; at the edge of the picture when it is further along
+    let pin = null;
+    function goalPin() {
+      const g = G.guideTarget && G.guideTarget(); if (!g) return null;
+      const list = def.hotspots.filter(vis), h = list.find(h => h.name === g.label && h.w > 0) || list.slice().reverse().find(h => h.w > 0 && contains(h, g.x, g.y)); if (!h) return null;
+      const b = h.actorBounds || h, x = b.x + b.w / 2 - cam, y = Math.max(74, Math.min(400, b.y - 26));
+      if (x >= 60 && x <= 900) return { h, x, y: x < 330 ? Math.max(y, 190) : y, a: Math.PI / 2, over: true, label: g.label };
+      return { h, x: x < 60 ? 40 : 920, y: 226, a: x < 60 ? Math.PI : 0, label: g.label };
+    }
+    const canLeft = () => cam > 10, canRight = () => cam < totalW - 970;
     const exitHs = () => def.hotspots.find(h => h.id === 'exit' && vis(h));
     // Davis can always walk out: the exit works with an item in hand, and walking into the left end of the floor leaves too.
     function goOut() { const h = exitHs(); if (!h || !h.act) return; G.S.sel = null; G.drawInv(); D.tx = null; pending = null; h.act(); }
@@ -64,7 +120,8 @@
         // coming back in: start a few steps inside, not on the doorstep
         const ex = exitHs(); if (ex && Math.abs(D.x - ex.at) < 60 && D.x < def.startX) D.x = def.startX;
         edge = 0; (def.barriers || []).forEach(b => { b._told = false; });
-        cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
+        shown = null; lastGoal = null; gates.forEach(g => { g.open = null; g.t = 9; }); run = 0;
+        G.setView(1); aim();
         quiet = !!regionAt(D.x)?.quiet;
         motion.reset(D.x,def.groundY);
         G.setPlace(def.name); G.bar(true); G.song(quiet ? null : def.song);
@@ -77,12 +134,15 @@
         const k = Object.assign({}, G.keys, G.touchKeys);
         let dir = 0;
         if (k.ArrowLeft || k.a) dir = -1; else if (k.ArrowRight || k.d) dir = 1;
+        const lead = !dir && G.steer();
+        if (dir) G.dropHold();
+        if (lead) { D.tx = null; pending = null; const off = lead[0] + cam - D.x; if (Math.abs(off) > 22) dir = Math.sign(off); }
         const vertical = k.ArrowUp || k.w ? -1 : k.ArrowDown || k.s ? 1 : 0;
         if(vertical){D.ty=null;D.y=Math.max(def.groundY-48,Math.min(def.groundY+14,D.y+vertical*75*dt));D.walk+=dt;}
-        if (dir) { D.tx = null; D.ty = null; pending = null; clicked = false; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * 190 * dt)); D.face = dir; D.walk += dt; }
+        if (dir) { D.tx = null; D.ty = null; pending = null; clicked = false; D.x = Math.max(def.minX, Math.min(def.maxX, D.x + dir * pace(dt) * dt)); D.face = dir; D.walk += dt * gait; }
         else if (D.tx != null) {
-          const d = D.tx - D.x, s = 190 * dt;
-          D.face = d > 0 ? 1 : -1; D.walk += dt;
+          const d = D.tx - D.x, s = Math.min(pace(dt), Math.max(150, Math.abs(d) * 2.6)) * dt;
+          D.face = d > 0 ? 1 : -1; D.walk += dt * gait;
           if (Math.abs(d) <= s) { D.x = D.tx; D.tx = null; D.walk = 0; const p = pending; pending = null; if (p) p(); }
           else D.x += Math.sign(d) * s;
         } else if(!vertical) D.walk = 0;
@@ -98,26 +158,27 @@
           else if(b._told && D.x < b.at-80) b._told=false;
         }
         const nowQuiet=!!regionAt(D.x)?.quiet;if(nowQuiet!==quiet){quiet=nowQuiet;G.song(quiet?null:def.song);}
-        cam = Math.max(0, Math.min(totalW - 960, D.x - 480));
+        reveal(dt); aim(dt);
         if(D.ty!=null && !vertical){const dy=D.ty-D.y; D.y+=Math.sign(dy)*Math.min(Math.abs(dy),75*dt); if(Math.abs(dy)<1)D.ty=null;else D.walk+=dt;}
         if (Math.hypot(D.x-beforeX,D.y-beforeY) < .01) D.walk = 0;
+        if (Math.abs(D.x-beforeX) < .01) run = 0;
         motion.move(D.x,D.y,D.walk > 0,quiet);
         if (dir) motion.clearTarget();
         if (def.onUpdate) def.onUpdate(dt, D);
       },
       key(k) {
         if (k === 'e' || k === 'Enter') {
-          const nearby = def.hotspots.filter(vis).filter(h => Math.abs(h.at - D.x) < 90)
-            .sort((a,b) => Math.abs(a.at-D.x)-Math.abs(b.at-D.x));
-          if (nearby.length === 1) act(nearby[0]);
-          else if (nearby.length > 1) G.choose('Davis', 'What would you like to interact with?', nearby.map(h => ({text:h.name,fn:()=>act(h)})).concat([{text:'Not now',fn(){}}]));
+          const art = G.artsHere && G.artsHere().find(a => Math.abs(a.x - D.x) < 45); if (art) return G.findArt(art.id); // a treasure right here comes before the people
+          const h = nearest(); if (!h) return;
+          const b = h.actorBounds || h; D.face = b.x + b.w / 2 >= D.x ? 1 : -1; D.tx = null; pending = null; act(h);
         }
       },
       click(x, y) {
-        const wx = x + cam, h = hsAt(wx, y);
+        // the arrows at the sides are buttons: walk on that way, with the chosen item still in hand
+        if (Math.abs(y - 290) < 34 && ((x < 48 && canLeft()) || (x > 912 && canRight()))) { D.ty = null; walkTo(D.x + (x < 480 ? -620 : 620)); return; }
+        const wx = x + cam, h = pin && Math.hypot(pin.x - x, pin.y - y) < 26 ? pin.h : hsAt(wx, y);
         if (h) { D.ty = null; walkTo(standAt(h), () => { D.face = (h.x + h.w / 2) >= D.x ? 1 : -1; act(h); }); return; }
         if (G.mode === 'look') { G.setMode(null); G.say([{ who: 'Davis', text: def.lookAround }]); return; }
-        if (G.S.sel) { G.S.sel = null; G.drawInv(); }
         walkTo(wx); D.ty=Math.max(def.groundY-48,Math.min(def.groundY+14,y));
       },
       move(x, y) {
@@ -140,6 +201,8 @@
         G.sideActorQueue=[];
         def.hotspots.filter(vis).forEach(h=>{if(h.draw){G.sideActorHotspot=h;h.draw(c,G.t);}});
         G.sideActorHotspot=null;
+        if (!G.phone) drawGates(c);
+        if (shown && shown.t > .25) { const q = (shown.t - .25) % .7 / .7; c.save(); c.globalAlpha = 1 - q; c.strokeStyle = '#ffd94a'; c.lineWidth = 5; c.beginPath(); c.arc(shown.at, shown.y, 30 + q * 70, 0, 7); c.stroke(); c.restore(); }
         // people were drawn too small for the painted rooms (Gabriel 2026-12-21); one scale per scene, see G.SIDE_PEOPLE_SCALE
         const playerHeight=def.davisH*G.sidePeopleScale*(1+(D.y-def.groundY)*.0022);
         G.sideActorQueue.push({y:D.y,draw(){
@@ -168,15 +231,20 @@
           c.restore();
         }
         c.restore();
-        if (!quiet && G.drawGuide) G.drawGuide(c, cam, 0);
+        pin = !quiet && !G.busy() ? goalPin() : null; if (pin) G.drawPin(c, pin.x, pin.y, pin.a, pin.label, pin.over);
         // edge arrows
-        c.font = '28px serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,217,74,.9)';
-        if (cam > 10) c.fillText('◀', 22, 300);
-        if (cam < totalW - 970) c.fillText('▶', 938, 300);
+        const arrow = (x, d) => { const over = !G.busy() && G.mouse && Math.abs(G.mouse[1] - 290) < 34 && Math.abs(G.mouse[0] - x) < 26; c.save(); c.translate(x, 290); c.scale(d * (over ? 1.12 : 1), over ? 1.12 : 1);
+          c.fillStyle = 'rgba(32,24,14,.78)'; c.strokeStyle = '#cfad70'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); c.stroke();
+          c.fillStyle = '#ffd94a'; c.beginPath(); c.moveTo(9, 0); c.lineTo(-6, -10); c.lineTo(-6, 10); c.closePath(); c.fill(); c.restore(); };
+        if (canLeft()) arrow(26, -1);
+        if (canRight()) arrow(934, 1);
+        const near = !G.busy() && !quiet && nearest();
+        const art = !G.phone && !G.busy() && !quiet && G.artsHere && G.artsHere().find(a => Math.abs(a.x - D.x) < 45);
+        if (art) G.prompt('E · ' + G.tr('pick up')); else if (near) G.prompt((near.actorBounds ? G.tr('E · talk to ') : 'E · ') + G.tr(near.name));
       },
       respawn() {
         D.x=def.startX; D.y=def.groundY; D.tx=null; D.ty=null; D.walk=0; pending=null;
-        cam=Math.max(0,Math.min(totalW-960,D.x-480));
+        aim();
         quiet=!!regionAt(D.x)?.quiet; motion.reset(D.x,D.y);
         G.S.pos[def.id]=[Math.round(D.x),Math.round(D.y)];
       },

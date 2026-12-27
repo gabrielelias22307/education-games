@@ -3,22 +3,22 @@
   [
     "Boma, Congo River · 1897",
     "Boma, río Congo · 1897",
-    "Boma، دریای Congo · ۱۸۹۷"
+    "Boma، دریای کانگو · ۱۸۹۷"
   ],
   [
     "Congo river steamboat · 1897",
     "Vapor del río Congo · 1897",
-    "کشتی بخار دریای Congo · ۱۸۹۷"
+    "کشتی بخار دریای کانگو · ۱۸۹۷"
   ],
   [
     "Imperialism in Africa: the Congo (Unit 4.3)",
     "Imperialismo en África: el Congo (Unidad 4.3)",
-    "امپریالیزم در افریقا: Congo (واحد ۴.۳)"
+    "امپریالیزم در افریقا: کانگو (واحد ۴.۳)"
   ],
   [
     "Imperialism in Africa: the Congo",
     "Imperialismo en África: el Congo",
-    "امپریالیزم در افریقا: Congo"
+    "امپریالیزم در افریقا: کانگو"
   ],
   [
     "Meet Mama Nsimba by the wharf.",
@@ -53,7 +53,7 @@
   [
     "The Congo story is complete. Go back to the world map.",
     "La historia del Congo está completa. Vuelve al mapa del mundo.",
-    "سرگذشت Congo تمام شد. به نقشهٔ جهان برگرد."
+    "سرگذشت کانگو تمام شد. به نقشهٔ جهان برگرد."
   ],
   [
     "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
@@ -213,7 +213,7 @@
   [
     "Congo Free State offices",
     "Oficinas del Estado Libre del Congo",
-    "اداره‌های دولت آزاد Congo"
+    "اداره‌های دولت آزاد کانگو"
   ],
   [
     "Mission school",
@@ -283,7 +283,7 @@
   [
     "travel to learn about places. Stanley mapped routes on the Congo for Leopold, using existing African knowledge and labor.",
     "viajar para conocer lugares. Stanley trazó rutas del Congo para Leopold, usando conocimientos y trabajo africanos que ya existían.",
-    "سفر برای شناخت جاها. Stanley با استفاده از دانش و کار افریقاییان مسیرهای Congo را برای Leopold نقشه‌برداری کرد."
+    "سفر برای شناخت جاها. استنلی با استفاده از دانش و کار افریقاییان مسیرهای کانگو را برای لئوپولد نقشه‌برداری کرد."
   ],
   [
     "A working river chart showing channels and bends. It belongs with the steamboat’s records.",
@@ -303,7 +303,7 @@
   [
     "using people or land unfairly for profit. Rubber quotas forced villages to work for Leopold’s agents.",
     "usar injustamente a personas o tierras para obtener ganancias. Las cuotas de caucho obligaban a los pueblos a trabajar para los agentes de Leopold.",
-    "استفادهٔ ناعادلانه از مردم یا زمین برای سود. سهمیه‌های لاستیک قریه‌ها را به کار برای ماموران Leopold وادار می‌کرد."
+    "استفادهٔ ناعادلانه از مردم یا زمین برای سود. سهمیه‌های لاستیک قریه‌ها را به کار برای ماموران لئوپولد وادار می‌کرد."
   ],
   [
     "Davis’s copy of a cargo-book page. Its quota columns need to be understood alongside people’s testimony.",
@@ -323,7 +323,7 @@
   [
     "changes intended to correct injustice. Witness reports and protest helped force Belgium to take the Congo from Leopold in 1908.",
     "cambios destinados a corregir injusticias. Los testimonios y las protestas ayudaron a obligar a Bélgica a quitarle el Congo a Leopold en 1908.",
-    "دگرگونی برای رفع بی‌عدالتی. گزارش شاهدان و اعتراض‌ها کمک کرد بلجیم در ۱۹۰۸ Congo را از Leopold بگیرد."
+    "دگرگونی برای رفع بی‌عدالتی. گزارش شاهدان و اعتراض‌ها کمک کرد بلجیم در ۱۹۰۸ کانگو را از لئوپولد بگیرد."
   ],
   [
     "A notebook for careful observations. Remembering witnesses does not make Davis the person who changes the past.",
@@ -368,12 +368,12 @@
   [
     "About 1879–1884 · Stanley’s agreements",
     "Hacia 1879–1884 · Los acuerdos de Stanley",
-    "حدود ۱۸۷۹–۱۸۸۴ · توافق‌های Stanley"
+    "حدود ۱۸۷۹–۱۸۸۴ · توافق‌های استنلی"
   ],
   [
     "Then Stanley came for Leopold. He collected agreements from chiefs, claiming land and labor in words many signers did not understand.",
     "Después llegó Stanley para Leopold. Obtuvo acuerdos de jefes y reclamó tierras y trabajo con palabras que muchos firmantes no entendían.",
-    "سپس Stanley برای Leopold آمد. از سران توافق گرفت و با واژه‌هایی که بسیاری امضاکنندگان نمی‌فهمیدند ادعای زمین و کار کرد."
+    "سپس استنلی برای لئوپولد آمد. از سران توافق گرفت و با واژه‌هایی که بسیاری امضاکنندگان نمی‌فهمیدند ادعای زمین و کار کرد."
   ],
   [
     "Some chiefs were told the papers meant friendship. Really, the papers gave away their land and their work.",
@@ -388,17 +388,17 @@
   [
     "They gave Leopold’s men rights over the land and the people’s work. The chiefs thought they were promising friendship.",
     "Daban a los hombres de Leopold derechos sobre la tierra y el trabajo de la gente. Los jefes creían que prometían amistad.",
-    "به مردان Leopold حق بر زمین و کار مردم می‌داد. بزرگان فکر می‌کردند وعدهٔ دوستی می‌دهند."
+    "به مردان لئوپولد حق بر زمین و کار مردم می‌داد. بزرگان فکر می‌کردند وعدهٔ دوستی می‌دهند."
   ],
   [
     "Who was Leopold?",
     "¿Quién era Leopold?",
-    "Leopold چه کسی بود؟"
+    "لئوپولد چه کسی بود؟"
   ],
   [
     "King Leopold II of Belgium. He wanted a colony controlled personally by him, not by the people living there.",
     "El rey Leopold II de Bélgica. Quería una colonia bajo su control personal, no bajo el de sus habitantes.",
-    "پادشاه Leopold II بلجیم بود. مستعمره‌ای می‌خواست که خودش اداره کند، نه مردمی که در آن زندگی می‌کردند."
+    "پادشاه لئوپولد II بلجیم بود. مستعمره‌ای می‌خواست که خودش اداره کند، نه مردمی که در آن زندگی می‌کردند."
   ],
   [
     "1884–1885 · Recognition in Europe",
@@ -408,12 +408,12 @@
   [
     "In Berlin, European leaders agreed that the Congo belonged to Leopold. No Africans were at the table.",
     "En Berlín, los líderes europeos aceptaron que el Congo era de Leopold. No había africanos en la mesa.",
-    "در برلین، رهبران اروپایی پذیرفتند که Congo از آنِ Leopold است. هیچ افریقایی پشت میز نبود."
+    "در برلین، رهبران اروپایی پذیرفتند که کانگو از آنِ لئوپولد است. هیچ افریقایی پشت میز نبود."
   ],
   [
     "In 1885, the Congo Free State became his personal colony. Its name promised freedom, while its rulers denied people control over their own lives.",
     "En 1885, el Estado Libre del Congo se convirtió en su colonia personal. Su nombre prometía libertad, pero sus gobernantes negaban el control de la propia vida.",
-    "در ۱۸۸۵، دولت آزاد Congo مستعمرهٔ شخصی او شد. نامش آزادی وعده می‌داد، اما فرمانروایان اختیار زندگی مردم را می‌گرفتند."
+    "در ۱۸۸۵، دولت آزاد کانگو مستعمرهٔ شخصی او شد. نامش آزادی وعده می‌داد، اما فرمانروایان اختیار زندگی مردم را می‌گرفتند."
   ],
   [
     "Why did they agree?",
@@ -423,7 +423,7 @@
   [
     "Leopold promised free trade and an end to slave raiding. Other powers accepted his claims as part of their own rivalries and bargains.",
     "Leopold prometió libre comercio y acabar con las capturas de esclavos. Otras potencias aceptaron sus reclamaciones entre sus rivalidades y acuerdos.",
-    "Leopold وعدهٔ تجارت آزاد و پایان برده‌گیری داد. قدرت‌های دیگر در میان رقابت‌ها و معامله‌های خود ادعاهایش را پذیرفتند."
+    "لئوپولد وعدهٔ تجارت آزاد و پایان برده‌گیری داد. قدرت‌های دیگر در میان رقابت‌ها و معامله‌های خود ادعاهایش را پذیرفتند."
   ],
   [
     "Did he keep his promise?",
@@ -463,7 +463,7 @@
   [
     "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
     "Los historiadores calculan que millones de personas murieron por violencia, hambre y enfermedades bajo el gobierno de Leopold.",
-    "تاریخ‌دانان تخمین می‌زنند که در حاکمیت Leopold میلیون‌ها نفر از خشونت، گرسنگی و بیماری جان باختند."
+    "تاریخ‌دانان تخمین می‌زنند که در حاکمیت لئوپولد میلیون‌ها نفر از خشونت، گرسنگی و بیماری جان باختند."
   ],
   [
     "Why rubber?",
@@ -488,7 +488,7 @@
   [
     "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen.",
     "En 1890, George Washington Williams, visitante afroamericano, escribió una carta abierta a Leopold denunciando abusos. Necesitamos que la gente escuche.",
-    "در ۱۸۹۰، George Washington Williams، بازدیدکنندهٔ سیاه‌پوست امریکایی، در نامهٔ سرگشاده به Leopold سوءاستفاده‌ها را افشا کرد. باید مردم گوش بدهند."
+    "در ۱۸۹۰، George Washington Williams، بازدیدکنندهٔ سیاه‌پوست امریکایی، در نامهٔ سرگشاده به لئوپولد سوءاستفاده‌ها را افشا کرد. باید مردم گوش بدهند."
   ],
   [
     "Did anyone listen?",
@@ -513,7 +513,7 @@
   [
     "The Congo Free State was Leopold II’s personal colony from 1885 to 1908, not a government chosen by Congolese people.",
     "El Estado Libre del Congo fue la colonia personal de Leopold II de 1885 a 1908, no un gobierno elegido por los congoleños.",
-    "دولت آزاد Congo از ۱۸۸۵ تا ۱۹۰۸ مستعمرهٔ شخصی Leopold II بود، نه حکومت برگزیدهٔ مردم Congo."
+    "دولت آزاد کانگو از ۱۸۸۵ تا ۱۹۰۸ مستعمرهٔ شخصی لئوپولد II بود، نه حکومت برگزیدهٔ مردم کانگو."
   ],
   [
     "The rubber boom connected overseas demand with forced labor and exploitation. Quotas, hostage-taking, and violence harmed communities.",
@@ -528,17 +528,17 @@
   [
     "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence.",
     "Bélgica tomó la colonia de Leopold en 1908 tras la presión internacional. Cambió el gobierno colonial; no fue la independencia del Congo.",
-    "بلجیم پس از فشار جهانی در ۱۹۰۸ مستعمره را از Leopold گرفت. حکومت استعماری عوض شد؛ این استقلال Congo نبود."
+    "بلجیم پس از فشار جهانی در ۱۹۰۸ مستعمره را از لئوپولد گرفت. حکومت استعماری عوض شد؛ این استقلال کانگو نبود."
   ],
   [
     "Stanley obtains agreements for Leopold.",
     "Stanley obtiene acuerdos para Leopold.",
-    "Stanley برای Leopold توافق‌ها می‌گیرد."
+    "استنلی برای لئوپولد توافق‌ها می‌گیرد."
   ],
   [
     "The Congo Free State becomes Leopold’s personal colony.",
     "El Estado Libre del Congo se convierte en la colonia personal de Leopold.",
-    "دولت آزاد Congo مستعمرهٔ شخصی Leopold می‌شود."
+    "دولت آزاد کانگو مستعمرهٔ شخصی لئوپولد می‌شود."
   ],
   [
     "Pneumatic bicycle tires help increase demand for rubber.",
@@ -553,7 +553,7 @@
   [
     "Belgium takes the colony from Leopold after pressure and protest.",
     "Bélgica toma la colonia de Leopold tras presiones y protestas.",
-    "بلجیم پس از فشار و اعتراض مستعمره را از Leopold می‌گیرد."
+    "بلجیم پس از فشار و اعتراض مستعمره را از لئوپولد می‌گیرد."
   ],
   [
     "Forced labor",
@@ -578,17 +578,17 @@
   [
     "Who controlled the Congo Free State from 1885 to 1908?",
     "¿Quién controló el Estado Libre del Congo entre 1885 y 1908?",
-    "از ۱۸۸۵ تا ۱۹۰۸ چه کسی دولت آزاد Congo را کنترول می‌کرد؟"
+    "از ۱۸۸۵ تا ۱۹۰۸ چه کسی دولت آزاد کانگو را کنترول می‌کرد؟"
   ],
   [
     "The people of the Congo",
     "El pueblo del Congo",
-    "مردم Congo"
+    "مردم کانگو"
   ],
   [
     "King Leopold II of Belgium, as his personal property",
     "El rey Leopold II de Bélgica, como propiedad personal",
-    "پادشاه Leopold II بلجیم، به عنوان ملک شخصی"
+    "پادشاه لئوپولد II بلجیم، به عنوان ملک شخصی"
   ],
   [
     "Britain",
@@ -598,7 +598,7 @@
   [
     "Leopold controlled the Congo Free State personally. Belgium took over the colony in 1908.",
     "Leopold controlaba personalmente el Estado Libre del Congo. Bélgica se hizo cargo de la colonia en 1908.",
-    "Leopold دولت آزاد Congo را شخصاً اداره می‌کرد. بلجیم در ۱۹۰۸ مستعمره را به دست گرفت."
+    "لئوپولد دولت آزاد کانگو را شخصاً اداره می‌کرد. بلجیم در ۱۹۰۸ مستعمره را به دست گرفت."
   ],
   [
     "Why did demand for rubber rise in the 1890s?",
@@ -628,7 +628,7 @@
   [
     "How did Leopold’s agents force people to collect rubber?",
     "¿Cómo obligaban los agentes de Leopold a recoger caucho?",
-    "ماموران Leopold چگونه مردم را به گردآوری لاستیک وادار می‌کردند؟"
+    "ماموران لئوپولد چگونه مردم را به گردآوری لاستیک وادار می‌کردند؟"
   ],
   [
     "They paid everyone high wages.",
@@ -658,7 +658,7 @@
   [
     "He explored the Congo River for Leopold.",
     "Exploró el río Congo para Leopold.",
-    "برای Leopold دریای Congo را کاوش کرد."
+    "برای لئوپولد دریای کانگو را کاوش کرد."
   ],
   [
     "He wrote an open letter exposing abuses.",
@@ -673,7 +673,7 @@
   [
     "Williams’s open letter told the world about Leopold’s abuses. African witnesses also spoke out.",
     "La carta abierta de Williams contó al mundo los abusos de Leopold. Los testigos africanos también hablaron.",
-    "نامهٔ سرگشادهٔ Williams بدرفتاری‌های Leopold را به جهان گفت. شاهدان افریقایی هم سخن گفتند."
+    "نامهٔ سرگشادهٔ Williams بدرفتاری‌های لئوپولد را به جهان گفت. شاهدان افریقایی هم سخن گفتند."
   ],
   [
     "What happened in 1908?",
@@ -683,17 +683,17 @@
   [
     "The Congo became independent.",
     "El Congo se independizó.",
-    "Congo مستقل شد."
+    "کانگو مستقل شد."
   ],
   [
     "After international pressure, Belgium took the colony from Leopold.",
     "Tras la presión internacional, Bélgica tomó la colonia de Leopold.",
-    "پس از فشار جهانی، بلجیم مستعمره را از Leopold گرفت."
+    "پس از فشار جهانی، بلجیم مستعمره را از لئوپولد گرفت."
   ],
   [
     "Leopold gave the colony to Britain.",
     "Leopold entregó la colonia a Gran Bretaña.",
-    "Leopold مستعمره را به بریتانیا داد."
+    "لئوپولد مستعمره را به بریتانیا داد."
   ],
   [
     "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960.",
@@ -708,12 +708,12 @@
   [
     "📓 The Congo story is recorded. Canton is open on the map.",
     "📓 La historia del Congo está registrada. Cantón está abierto en el mapa.",
-    "📓 سرگذشت Congo ثبت شد. کانتون در نقشه باز است."
+    "📓 سرگذشت کانگو ثبت شد. کانتون در نقشه باز است."
   ],
   [
     "Finish the Gold Coast to open the Congo River.",
     "Termina la Costa de Oro para abrir el río Congo.",
-    "بخش ساحل طلا را تمام کن تا دریای Congo باز شود."
+    "بخش ساحل طلا را تمام کن تا دریای کانگو باز شود."
   ],
   [
     "Canton, China",
@@ -723,7 +723,7 @@
   [
     "Finish the Congo to open Canton.",
     "Termina el Congo para abrir Cantón.",
-    "بخش Congo را تمام کن تا کانتون باز شود."
+    "بخش کانگو را تمام کن تا کانتون باز شود."
   ],
   [
     "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
@@ -908,7 +908,7 @@
   [
     "Congo River",
     "Río Congo",
-    "دریای Congo"
+    "دریای کانگو"
   ],
   [
     "Nana Ama flashback",

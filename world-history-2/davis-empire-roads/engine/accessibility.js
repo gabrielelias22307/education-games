@@ -75,12 +75,13 @@
 
   function speaker(host, source) {
     const b = document.createElement('button'); b.className = 'speaker'; b.textContent = '🔊 Read'; b.setAttribute('aria-label', 'Read this text aloud');
-    b.onclick = e => { e.stopPropagation(); G.readAloud(source()); }; host.appendChild(b);
+    b.onclick = e => { e.stopPropagation(); if (e.detail) b.blur(); G.readAloud(source()); }; host.appendChild(b); // after a mouse click, Enter goes on with the talk
   }
-  speaker($('talkbody'), () => $('talkname').textContent + '. ' + $('talktext').innerHTML);
+  const choicesIn = id => [...$(id).querySelectorAll('.choice')].map(b => '. ' + b.textContent).join('');
+  speaker($('talkbody'), () => $('talkname').textContent + '. ' + $('talktext').innerHTML + choicesIn('talkchoices'));
   const speechWatch = new MutationObserver(() => {
     G.stopSpeech();
-    const box = $('fbbox'); if (box && !box.querySelector('.speaker')) speaker(box, () => $('fbname').textContent + '. ' + $('fbtext').innerHTML);
+    const box = $('fbbox'); if (box && !box.querySelector('.speaker')) speaker(box, () => $('fbname').textContent + '. ' + $('fbtext').innerHTML + choicesIn('fbchoices'));
     const card = $('fbcard'); if (card && !card.querySelector('.speaker')) speaker(card.querySelector('.card'), () => card.querySelector('.card').innerText.replace('🔊 Read',''));
   });
   speechWatch.observe($('flash'), {childList:true, subtree:true});
@@ -122,17 +123,55 @@
   const itemCard = document.createElement('div'); itemCard.id = 'itemCard'; itemCard.className = 'hidden'; itemCard.setAttribute('role','status'); $('stage').appendChild(itemCard);
   const give = G.give;
   G.give = function (id, quiet) {
-    const fresh = !G.has(id); give(id, quiet); if (!fresh || quiet) return;
+    const fresh = !G.has(id); give(id, quiet || !G.phone); // the card says it all: no second message on top
+    if (!fresh || quiet) return;
     const it = G.ITEMS[id]; if (!it) return;
     itemCard.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div><b>' + escape(it.name) + '</b><br>' + (it.word ? '<strong>' + escape(it.word) + '</strong> · ' + escape(it.def) : escape(it.look)) + '</div><button aria-label="Dismiss item card">×</button>';
-    itemCard.classList.remove('hidden'); clearTimeout(itemTimer); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), 6500);
-    itemCard.querySelector('button').onclick = () => itemCard.classList.add('hidden');
+    // the card waits until the person has finished talking
+    // and steps aside when the next talk starts; it is dropped if the item has been handed over by then
+    let left = Math.max(6500, 2500 + 330 * itemCard.textContent.split(/\s+/).length);
+    const show = () => {
+      if (G.phone) { itemCard.classList.remove('hidden'); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), left); return; }
+      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id));
+      if (left > 0 && (wait || G.has(id))) { if (!wait) left -= 120; itemTimer = setTimeout(show, 120); }
+    };
+    clearTimeout(itemTimer); if (G.phone) show(); else { itemCard.classList.add('hidden'); itemTimer = setTimeout(show, 30); }
+    itemCard.querySelector('button').onclick = () => { clearTimeout(itemTimer); itemCard.classList.add('hidden'); };
+  };
+
+  // Davis hands something over: which word of the era goes with it? A small card, never in the way, one coin, once for each item.
+  const named = document.createElement('div'); named.id = 'wordAsk'; named.className = 'hidden'; $('stage').appendChild(named);
+  let namedTimer; const take = G.take;
+  G.take = function (id) {
+    const had = G.has(id), it = G.ITEMS[id]; take(id);
+    G.S.named = G.S.named || {};
+    if (!had || !it || !it.word || it.food || G.phone || G.S.named[id] || navigator.webdriver && !window.__word) return;
+    const known = G.S.words.filter(w => w !== id && G.ITEMS[w] && G.ITEMS[w].word !== it.word), all = known.concat(Object.keys(G.ITEMS).filter(w => G.ITEMS[w].word && G.ITEMS[w].word !== it.word && !known.includes(w)));
+    const three = [id, ...all.slice(0, Math.max(2, Math.min(5, known.length))).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
+    named.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div class="ask"><b>' + escape(it.name) + '</b><br><span>Which word goes with it?</span><div class="words"></div></div><button class="shut" aria-label="Dismiss item card">×</button>';
+    const place = G.sceneName; let left = 14000, first = true, free = 0, seen = 0;
+    const close = () => { clearTimeout(namedTimer); named.classList.add('hidden'); };
+    three.forEach((w, i) => { const b = document.createElement('button'); b.className = 'word'; b.dataset.n = i + 1; b.textContent = (i + 1) + '. ' + G.ITEMS[w].word; named.querySelector('.words').appendChild(b);
+      b.onclick = e => { e.stopPropagation(); b.blur(); if (performance.now() - seen < 700) return; /* a walking click that landed here */ const say = named.querySelector('span');
+        if (w !== id) { first = false; G.sfx('no'); b.disabled = true; say.innerHTML = '<b>' + escape(G.ITEMS[w].word) + '</b>: ' + escape(G.ITEMS[w].def); left = Math.max(left, 12000); return; }
+        G.S.named[id] = 1; G.sfx('right'); if (first) G.addCoins(1); G.save(); named.querySelectorAll('.word').forEach(x => { if (x !== b) x.remove(); else { x.disabled = true; x.classList.add('yes'); } }); say.textContent = it.def; left = 6000; }; });
+    named.querySelector('.shut').onclick = e => { e.stopPropagation(); close(); };
+    const show = () => {
+      const wait = G.busy() || !!G.scene?.isQuiet?.() || !itemCard.classList.contains('hidden');
+      const shut = named.classList.contains('hidden'), talk = G.busy();
+      // it belongs to the moment of the hand-over: later it only gets in the way
+      if (G.sceneName !== place || left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
+      if (!talk) free += 150;
+      if (shut && !wait) seen = performance.now();
+      named.classList.toggle('hidden', wait); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
+    };
+    clearTimeout(namedTimer); named.classList.add('hidden'); namedTimer = setTimeout(show, 1200);
   };
 
   G.drawGuide = function (c, cx, cy) {
     if (G.busy() || !G.guideTarget) return;
     const target = G.guideTarget(); if (!target) return;
-    const x = target.x - cx, y = target.y - cy;
+    const z = G.Z || 1, x = (target.x - cx) * z, y = (target.y - cy) * z;
     const onscreen = x > 55 && x < 905 && y > 65 && y < 470;
     const px = Math.max(48, Math.min(912, x)), py = Math.max(70, Math.min(470, y));
     c.save(); c.translate(px, py - (onscreen ? 48 : 0));

@@ -223,9 +223,25 @@
     $('bSwing').style.display = G.scene && G.scene.foes ? '' : 'none'; // nothing to swing at in the side scenes
   };
   // big moments wait their turn so one toast does not hide another
-  const queue = []; let qBusy = false;
-  G.toastQ = function (text, ms) { queue.push([text, ms || 5000]); if (!qBusy) nextToast(); };
-  function nextToast() { const n = queue.shift(); if (!n) { qBusy = false; return; } qBusy = true; G.toast(n[0], n[1]); setTimeout(nextToast, n[1] + 300); }
+  // (2026-12-26: every message goes through here. "A new path is open" used to be covered after 0.2 seconds.)
+  const queue = [], show = G.toast; let current = null, since = 0, qTimer = 0;
+  const readTime = t => Math.max(2800, 1200 + 330 * t.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length); // the least time a message stays when others wait: time to read it
+  G.toast = G.toastQ = function (text, ms, now) {
+    if ((current && current[0] === text) || queue.some(q => q[0] === text)) return;
+    if (now || /^(🔒|Ouch|Steam!)/.test(text)) { current = null; queue.unshift([text, ms || 3200, performance.now()]); return plan(); } // the answer to a click cannot wait
+    queue.push([text, ms || 3200, performance.now()]); plan();
+  };
+  // messages about the last place do not follow Davis into the next one; one said in the last moment does
+  G.dropToasts = function () {
+    const old = performance.now() - 600; for (let i = queue.length; i--;) if (queue[i][2] < old) queue.splice(i, 1);
+    if (current && current[2] < old) { current = null; $('toast').classList.add('hidden'); plan(); }
+  };
+  function plan() {
+    clearTimeout(qTimer); const past = performance.now() - since;
+    if (!current) { if (queue.length) next(); return; }
+    qTimer = setTimeout(() => { current = null; plan(); }, Math.max(0, (queue.length ? Math.min(current[1], readTime(G.tr(current[0]))) : current[1]) - past));
+  }
+  function next() { current = queue.shift(); since = performance.now(); show(current[0], current[1]); plan(); }
   function pop(text, cls) {
     const el = document.createElement('div'); el.className = 'pop ' + (cls || ''); el.textContent = text; hud.appendChild(el);
     setTimeout(() => el.remove(), 1300);
@@ -241,7 +257,7 @@
     hurtCool = .4; S.hp = Math.max(0, S.hp - n); G.save(); G.sfx('heart'); G.drawHud();
     hurtEl.classList.remove('on'); void hurtEl.offsetWidth; hurtEl.classList.add('on');
     pop('-' + (n / 2) + ' ♥', 'bad');
-    if (!S.f.toldHearts) { S.f.toldHearts = 1; G.save(); G.toast('Ouch! You lost half a heart. Swing 👜 (Space) to chase pests off, and eat food from your satchel to heal.', 5500); }
+    if (!S.f.toldHearts) { S.f.toldHearts = 1; G.save(); G.toast('Ouch! You lost some health. Swing 👜 (Space) to chase pests off, and eat food from your satchel to heal.', 5500); }
     if (S.hp <= 0) faint(); else if (S.hp <= 2) setTimeout(() => G.sfx('lowhp'), 250);
   };
   G.onHurt = type => G.hurt(DMG[type] || 1);
@@ -249,6 +265,16 @@
     const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + n); G.save(); G.drawHud();
     if (S.hp > before) { if (!quiet) G.sfx('heal'); pop('+' + ((S.hp - before) / 2) + ' ♥', 'good'); }
     return S.hp - before;
+  };
+  if (!G.storyAgain) G.storyAgain = (who, def, bye) => bye();
+  // a question on the way: answers change places, a tried one turns grey, a right answer pays
+  G.askOnce = function (who, q, opts, tried) {
+    const first = !tried; tried = tried || new Set();
+    const list = G.askOnce.order && !first ? G.askOnce.order : G.askOnce.order = navigator.webdriver && !window.__shuffle ? opts : opts.map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    G.choose(who, q, list.map(o => ({ text: o.text, done: tried.has(o.text), fn: () => {
+      if (o.ok) { G.sfx('right'); G.addCoins(tried.size ? 1 : 3); return o.fn(); }
+      G.sfx('no'); tried.add(o.text); G.say([o.why], () => G.askOnce(who, q, opts, tried));
+    } })).concat({ text: 'Not now', fn() { } }));
   };
   G.onQuizCorrect = () => G.heal(1, true);
   function faint() {
@@ -293,10 +319,18 @@
     if (n > 0) { G.sfx('coin'); pop('+' + n + ' 🪙', 'good'); }
     else if (n < 0) pop(n + ' 🪙', 'bad');
     const p = placeOf(G.sceneName), F = G.FUN[p];
-    if (n > 0 && F && F.coinFact && !S.f['coinFact_' + p] && !quiet) { S.f['coinFact_' + p] = 1; G.save(); setTimeout(() => G.toast('🪙 ' + F.coinFact, 6500), 400); }
+    if (n > 0 && F && F.coinFact && !S.f['coinFact_' + p] && !quiet) { S.f['coinFact_' + p] = 1; G.save(); setTimeout(() => { if (placeOf(G.sceneName) === p) G.toast('🪙 ' + F.coinFact, 6500); }, 400); }
   };
   let drops = [];
-  G.onFoeChased = function (e) { if (Math.random() < .6) drops.push({ scene: G.sceneName, x: e.hx ? e.x : e.x, y: e.y, kind: 'coin', n: 1, life: 25 }); };
+  let braveRow = 0;
+  G.onFoeChased = function (e) {
+    if (!e.brave && Math.random() >= .6) return;
+    drops.push({ scene: G.sceneName, x: e.x, y: e.y, kind: 'coin', n: e.brave ? 2 : 1, life: 25 });
+    if (!e.brave) return;
+    pop(G.tr('Good timing!'), 'good'); setTimeout(() => G.sfx('right'), 120);
+    if (!S.f.toldBrave) { S.f.toldBrave = 1; G.save(); G.toastQ('Good timing! Swing while you see the yellow ring to win 2 coins.', 5000); }
+    if (++braveRow % 3 === 0) G.heal(1, true);
+  };
   G.dropPickup = p => drops.push(Object.assign({ scene: G.sceneName, life: 40 }, p));
   const pickupsHere = () => {
     const p = placeOf(G.sceneName), F = G.FUN[p] || {};
@@ -334,19 +368,42 @@
   // artifacts: found by clicking them (one click, 2026-12-23); they glint now and then
   let lanternUntil = 0;
   G.lantern = secs => { lanternUntil = G.t + secs; };
+  G.artsHere = () => artsHere();
   function artsHere() { const F = fun(); return (F.arts || []).filter(a => a.scene === G.sceneName && !S.arts.includes(a.id)); }
   function drawGlints(c, t) {
     artsHere().forEach((a, i) => {
-      const lit = lanternUntil > t, ph = (t + i * 1.7) % 6;
-      if (!lit && ph > .7) return;
-      const s = lit ? 1 + Math.sin(t * 5) * .25 : Math.sin(ph / .7 * Math.PI);
+      const lit = lanternUntil > t, D = G.scene.davis, close = D && Math.hypot(a.x - D.x, G.scene.def.hotspots ? 0 : a.y - D.y) < 90, ph = (t + i * 1.7) % 3.5;
+      if (!lit && !close && ph > .8) return;
+      const s = lit || close ? 1 + Math.sin(t * 5) * .25 : Math.sin(ph / .8 * Math.PI);
       c.save(); c.translate(a.x, a.y); c.scale(s, s); c.fillStyle = lit ? '#fff3a0' : 'rgba(255,250,210,.9)';
-      c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 2.5 : (lit ? 12 : 9); c.lineTo(Math.cos(k * .785) * r, Math.sin(k * .785) * r); } c.fill(); c.restore();
+      c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 2.5 : (lit || close ? 13 : 11); c.lineTo(Math.cos(k * .785) * r, Math.sin(k * .785) * r); } c.fill(); c.restore();
+    });
+  }
+  // Treasure sense: the jar beside the coins shakes when a hidden treasure is near, faster and faster. Click it for the clue.
+  function nearestArt() {
+    const D = G.scene && G.scene.davis; if (!D || G.scene.isQuiet?.()) return null;
+    const side = !!G.scene.def.hotspots; let best = null, d = 1e9;
+    artsHere().forEach(a => { const r = side ? Math.abs(a.x - D.x) : Math.hypot(a.x - D.x, a.y - D.y); if (r < d) { d = r; best = a; } });
+    return best && { a: best, d };
+  }
+  if (!G.phone) {
+    setInterval(() => {
+      const el = $('hudArts'); if (!el || !G.scene) return;
+      const n = !G.busy() && G.scene.davis && nearestArt(), heat = !n ? '' : n.d < 110 ? 'hot' : n.d < 230 ? 'warm' : n.d < 430 ? 'near' : '';
+      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Click it for a clue.', 5500); } }
+    }, 200);
+    addEventListener('click', e => {
+      if (!e.target.closest || !e.target.closest('#hudArts') || G.busy()) return;
+      const p = placeOf(G.sceneName), n = nearestArt(), left = ((G.FUN[p] || {}).arts || []).filter(a => !S.arts.includes(a.id)), a = n ? n.a : left[0];
+      if (n && S.coins >= 5 && lanternUntil < G.t) return G.choose('🏺', a.clue, [
+        { text: 'I will look for it.', fn() { } },
+        { text: 'Light a lantern · 5 🪙 (treasures here glow for 30 seconds)', fn: () => { G.addCoins(-5); G.sfx('buy'); G.lantern(30); } }]);
+      G.toastQ('🏺 ' + (a ? a.clue : 'You found every treasure here!'), 6000, true);
     });
   }
   function artAt(x, y) {
     const sc = G.scene, cam = sc.cam; if (cam == null) return null;
-    const wx = x + (Array.isArray(cam) ? cam[0] : cam), wy = y + (Array.isArray(cam) ? cam[1] : 0);
+    const z = Array.isArray(cam) ? G.Z || 1 : 1, wx = x / z + (Array.isArray(cam) ? cam[0] : cam), wy = y / z + (Array.isArray(cam) ? cam[1] : 0);
     return artsHere().find(a => Math.hypot(a.x - wx, a.y - wy) < (a.r || 46));
   }
   function findArt(a) {
@@ -385,6 +442,52 @@
       }
     }
   }
+  // Back in a finished place: the goal, the "!" and the hint lead to the star that is still missing.
+  const TELLER = { manchester: ['manchester', 'Martha', 'Talk to Martha to try the quiz again.'], delhi: ['delhi', 'Sushila', 'Talk to Sushila to try the quiz again.'], tea: ['teahills', 'Mira', 'Talk to Mira to try the quiz again.'], goldcoast: ['goldcoast', 'Nana Ama', 'Talk to Nana Ama to try the quiz again.'], congo: ['congo', 'Mama Nsimba', 'Talk to Mama Nsimba to try the quiz again.'], berlin: ['berlin', 'Frau Lindner', 'Talk to Frau Lindner to try the quiz again.'] };
+  let back = ''; // the finished place Davis came back to
+  G.nextStar = function (p) {
+    if (!S.f[PLACES[p].done]) return null;
+    const st = G.stars(p), arts = (G.FUN[p] || {}).arts || [];
+    if (!st[1]) return { quiz: TELLER[p][1], text: TELLER[p][2] };
+    if (arts.length && !st[2]) return { arts: true, text: 'Find the hidden treasures here: ' + arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length };
+    return null;
+  };
+  const again = p => back === p && placeOf(G.sceneName) === p && G.quizAgain ? G.nextStar(p) : null;
+  if (!G.phone) {
+    for (const p in PLACES) {
+      const sc = G.scenes[TELLER[p][0]]; if (!sc) continue; const enter = sc.enter, goal = sc.def.goal;
+      sc.def.goal = function () { const s = again(p); return s ? s.text : goal ? goal.apply(this, arguments) : ''; };
+      sc.enter = function (arg) { if (arg === 'west') back = S.f[PLACES[p].done] ? p : ''; return enter.apply(this, arguments); };
+    }
+    setTimeout(() => { // after every place has added its own guide and hint
+      const guide = G.guideTarget, hint = G.hint;
+      G.guideTarget = function () {
+        const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p); if (!s) return guide.apply(this, arguments);
+        if (s.arts) return null;
+        const n = G.scene.def.npcs.find(n => n.name === s.quiz); return n ? { x: n.px, y: n.py, label: n.name } : null;
+      };
+      G.hint = function () {
+        const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p);
+        if (s) { const a = s.arts && ((G.FUN[p] || {}).arts || []).find(a => !S.arts.includes(a.id)); return G.say([{ who: 'Davis', text: a ? a.clue : s.text }]); }
+        const all = Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
+        if (miss) return G.say([{ who: 'Davis', text: 'A star is still missing here: ' + PLACES[miss].name }]);
+        return hint.apply(this, arguments);
+      };
+    }, 0);
+  }
+  // the whole trip on one card, after the last cut-scene
+  G.journeyPanel = function () {
+    let stars = 0, all = 0, found = 0, arts = 0, rows = '';
+    for (const p in PLACES) {
+      const st = G.stars(p), a = (G.FUN[p] || {}).arts || [], n = a.filter(x => S.arts.includes(x.id)).length, chk = (S.checks || {})[PLACES[p].check];
+      stars += st.filter(Boolean).length; all += st.length; found += n; arts += a.length;
+      rows += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${n}/${a.length}</td></tr>`;
+    }
+    G.panel(`<h2>You traveled the Empire Roads!</h2><p class="total">⭐ ${stars}/${all} · 🏺 ${found}/${arts} · 🪙 ${S.coins}</p>
+      <table class="scores"><tr><th>${G.tr('Place</th>').replace('</th>', '')}</th><th>Stars</th><th>Quiz, first try</th><th>Artifacts</th></tr>${rows}</table>
+      <p>${stars === all ? 'You won every star!' : 'You can go back to any place and win the missing stars.'}</p>`,
+      [{ text: 'Keep exploring' }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]);
+  };
   // stars under each world-map dot
   const world = G.scenes.world, worldDraw = world.draw;
   world.draw = function (c) {
@@ -394,6 +497,13 @@
       const st = G.stars(p), w = st.length * 16;
       st.forEach((on, i) => { star(c, n.x - w / 2 + 8 + i * 16, n.y - (n.big ? 32 : 29), 7.5, on); });
     }
+    if (!G.busy() && Object.values(PLACES).some(P => S.f[P.done])) for (const p in PLACES) { // a story waits here
+      const n = G.WORLD.nodes[PLACES[p].node]; if (!n || S.f[PLACES[p].done] || n.open && !n.open()) continue;
+      const y = n.y - 8 + Math.sin(c.canvas ? G.t * 3 : 0) * 2; c.save(); c.fillStyle = '#ffd94a'; c.strokeStyle = '#352414'; c.lineWidth = 2; c.beginPath(); c.arc(n.x + 25, y, 9, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#352414'; c.font = 'bold 14px system-ui'; c.textAlign = 'center'; c.fillText('!', n.x + 25, y + 5); c.restore();
+    }
+    const ship = G.WORLD.nodes.portsaid; // the ship game has stars of its own
+    if (S.f.psStars && ship && ship.stars) for (let i = 0; i < 3; i++) star(c, ship.x - 16 + i * 16, ship.y - 29, 7.5, i < S.f.psStars);
   };
   function star(c, x, y, r, on) {
     c.save(); c.translate(x, y); c.beginPath();
@@ -408,6 +518,9 @@
       if (over) over(c, t);
       const n = hub.npcs.find(n => n.id === 'terr'); if (!n) return;
       const total = Object.keys(PLACES).reduce((s, p) => s + G.stars(p).filter(Boolean).length, 0);
+      if (total && Object.keys(PLACES).every(p => G.stars(p).every(Boolean))) { // every star won: the jar shines
+        const g = c.createRadialGradient(n.px, n.py - 24, 4, n.px, n.py - 24, 74 + Math.sin(t * 2) * 6); g.addColorStop(0, 'rgba(255,214,80,.6)'); g.addColorStop(1, 'rgba(255,214,80,0)'); c.fillStyle = g; c.fillRect(n.px - 84, n.py - 108, 168, 168);
+      }
       for (let i = 0; i < total; i++) {
         const a = -2.6 + (i % 8) * .32, r = 14 + Math.floor(i / 8) * 5;
         c.fillStyle = i % 2 ? '#5fc35a' : '#8ad86a'; c.beginPath(); c.ellipse(n.px + Math.cos(a) * r, n.py - 22 + Math.sin(a) * r * .5, 5, 2.2, a, 0, 7); c.fill();
@@ -427,14 +540,15 @@
     S.visits[p] = (S.visits[p] || 0) + 1; G.save();
     const day = S.sameEventsForClass ? new Date().toISOString().slice(0, 10) : String(Date.now());
     const r = rng(hash(day + p + (S.sameEventsForClass ? '' : S.visits[p])));
-    const pool = F.events.filter(e => !e.when || e.when());
+    const first = S.visits[p] === 1; // the first visit starts calmly: time to look around, and no weather
+    const pool = F.events.filter(e => (!e.when || e.when()) && !(first && e.weather));
     const count = S.visits[p] === 1 ? 1 : 2, picked = [];
     for (let i = 0; i < count && pool.length; i++) {
       const tot = pool.reduce((s, e) => s + (e.weight || 1), 0); let x = r() * tot;
       const e = pool.find(e => (x -= (e.weight || 1)) < 0) || pool[0];
       picked.push(e); pool.splice(pool.indexOf(e), 1);
     }
-    pendingEvents = { place:p, scene:G.sceneName, list:picked.map((event,i)=>({event,wait:3.5+i*9})) };
+    pendingEvents = { place:p, scene:G.sceneName, list:picked.map((event,i)=>({event,wait:(first ? 25 : 3.5)+i*9})) };
   }
   G.forceEvent = function (id) { // teacher menu and tests
     const p = placeOf(G.sceneName), e = G.FUN[p] && G.FUN[p].events.find(e => e.id === id); if (!e) return;
@@ -453,7 +567,7 @@
     if (p !== eventPlace && active.length) { active.slice().forEach(G.endEvent); }
     if (pendingEvents && pendingEvents.place !== p) pendingEvents = null;
     // Keep both starts in the scene clock: leaving cancels them; indoor visits pause them.
-    if (pendingEvents && pendingEvents.scene === G.sceneName && !G.busy() && !fainting && !G.scene?.isQuiet?.()) {
+    if (pendingEvents && pendingEvents.scene === G.sceneName && !(G.holdEvents && G.holdEvents()) && !G.busy() && !fainting && !G.scene?.isQuiet?.()) {
       const due = pendingEvents.list.filter(entry => (entry.wait -= dt) <= 0);
       pendingEvents.list = pendingEvents.list.filter(entry => entry.wait > 0);
       if (!pendingEvents.list.length) pendingEvents = null;
@@ -465,7 +579,7 @@
       ev.t += dt; if (ev.update) ev.update(ev, dt, G.scene.davis);
     });
     // event timer in the HUD
-    const timed = active.find(e => e.timer != null && e.timer > 0);
+    const timed = active.find(e => !e.weather && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
     $('hudTimer').textContent = timed ? '⏱ ' + Math.ceil(timed.timer) : '';
   }
   // hook every place scene: entering from the world map rolls events; draw pickups, glints, event actors
@@ -553,12 +667,14 @@
       const st = G.stars(p), chk = (S.checks || {})[PLACES[p].check], arts = (G.FUN[p] || {}).arts;
       html += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${arts ? arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length : '–'}</td></tr>`;
     }
+    if (S.f.psStars) html += `<tr><td>Port Said</td><td>${'★'.repeat(S.f.psStars) + '☆'.repeat(3 - S.f.psStars)}</td><td>–</td><td>–</td></tr>`;
     html += `</table><p class="muted">🪙 ${S.coins} · ♥ ${S.maxHp / 2}</p><h3>🏺 Museum shelf</h3>`;
-    const shelf = [];
-    for (const p in G.FUN) (G.FUN[p].arts || []).forEach(a => shelf.push(S.arts.includes(a.id)
-      ? `<div class="word"><div class="ic" style="font-size:26px">${G.artIcon(a, 34)}</div><div><b>${a.name}</b> · ${PLACES[p].name}<br><span class="muted">${a.fact}</span></div></div>`
-      : `<div class="word unfound"><div class="ic">❔</div><div><b>Not found yet</b> · ${PLACES[p].name}<br><span class="muted">${a.clue}</span></div></div>`));
-    box.innerHTML = html + (shelf.join('') || '<p class="muted">Click things that sparkle to find hidden artifacts.</p>');
+    const shelf = []; let hidden = 0;
+    for (const p in G.FUN) (G.FUN[p].arts || []).forEach(a => { if (!S.arts.includes(a.id)) { hidden++; return; } shelf.push(
+      `<div class="word"><div class="ic" style="font-size:26px">${G.artIcon(a, 34)}</div><div><b>${a.name}</b> · ${PLACES[p].name}<br><span class="muted">${a.fact}</span></div></div>`); });
+    const cut = html.indexOf('<h3>🏺'), museum = document.createElement('div');
+    museum.innerHTML = html.slice(cut) + shelf.join('') + (hidden ? `<p class="muted">❔ Not found yet: ${hidden}</p>` : ''); museum.innerHTML = G.tr(museum.innerHTML); box.innerHTML = G.tr(html.slice(0, cut));
+    card.insertBefore(museum, btns); // words, pages and notes come first
     const h2 = card.querySelector('h2'); card.insertBefore(box, h2 ? h2.nextSibling : btns);
   };
   const exportText = G.exportText;
@@ -598,6 +714,7 @@
   const go = G.go;
   G.go = function (name, arg) {
     if (placeOf(name) !== placeOf(G.sceneName)) {
+      G.dropToasts();
       pendingEvents = null; active.slice().forEach(G.endEvent);
     }
     const card = $('itemCard'); if (card) card.classList.add('hidden'); drops = drops.filter(d => d.scene === name); return go(name, arg); };

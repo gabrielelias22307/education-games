@@ -1189,7 +1189,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.": {
     "en": "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.",
     "es": "Materias primas, millones de compradores y soldados. Un país poderoso se enriquece gobernando otras tierras: eso es el <b>imperialismo</b>.",
-    "fa": "مواد خام برای کارخانه‌هایش، میلیون‌ها خریدار و سرباز برای اردویش. کشور نیرومندی که با حکومت بر سرزمین‌های دیگر ثروتمند می‌شود: این <b>امپریالیسم</b> است."
+    "fa": "مواد خام برای کارخانه‌هایش، میلیون‌ها خریدار و سرباز برای اردویش. کشور نیرومندی که با حکومت بر سرزمین‌های دیگر ثروتمند می‌شود: این <b>امپریالیزم</b> است."
   },
   "Delhi, 1886 · Now": {
     "en": "Delhi, 1886 · Now",
@@ -1239,12 +1239,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "Imperialism in India (Unit 4.3)": {
     "en": "Imperialism in India (Unit 4.3)",
     "es": "Imperialismo en India (Unidad 4.3)",
-    "fa": "امپریالیسم در هند (واحد ۴.۳)"
+    "fa": "امپریالیزم در هند (واحد ۴.۳)"
   },
   "<b>Imperialism</b> is when a strong country takes control of another land’s government, trade or people. Britain’s rule of India is a main example.": {
     "en": "<b>Imperialism</b> is when a strong country takes control of another land’s government, trade or people. Britain’s rule of India is a main example.",
     "es": "El <b>imperialismo</b> ocurre cuando un país poderoso controla el gobierno, comercio o población de otra tierra. El dominio británico de India es un ejemplo.",
-    "fa": "<b>امپریالیسم</b> زمانی است که کشور نیرومندی حکومت، تجارت یا مردم سرزمین دیگر را زیر کنترل می‌گیرد. حاکمیت بریتانیا بر هند نمونهٔ مهم آن است."
+    "fa": "<b>امپریالیزم</b> زمانی است که کشور نیرومندی حکومت، تجارت یا مردم سرزمین دیگر را زیر کنترل می‌گیرد. حاکمیت بریتانیا بر هند نمونهٔ مهم آن است."
   },
   "India once sold handwoven cloth around the world. British mills made cheaper cloth with machines, and many Indian weavers lost their buyers.": {
     "en": "India once sold handwoven cloth around the world. British mills made cheaper cloth with machines, and many Indian weavers lost their buyers.",
@@ -1479,12 +1479,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>": {
     "en": "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>",
     "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Billete de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
-    "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیسم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
+    "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیزم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
   },
   "Imperialism in India": {
     "en": "Imperialism in India",
     "es": "Imperialismo en India",
-    "fa": "امپریالیسم در هند"
+    "fa": "امپریالیزم در هند"
   },
   "Go on, then. Mr. Singh at the station gate will let you through with that ticket.": {
     "en": "Go on, then. Mr. Singh at the station gate will let you through with that ticket.",

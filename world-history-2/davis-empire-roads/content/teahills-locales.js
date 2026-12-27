@@ -406,7 +406,7 @@
  [
   "Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.",
   "Los ferrocarriles y las subastas unieron los jardines a los mercados del mundo. Esto es <b>imperialismo</b>: un país fuerte que dobla tierras, trabajo y comercio a su favor.",
-  "خط آهن و لیلام‌ها باغ‌ها را به بازارهای جهان وصل کردند. این <b>امپریالیسم</b> است: کشوری قوی که زمین، کار و تجارت را به نفع خودش می‌کشد."
+  "خط آهن و لیلام‌ها باغ‌ها را به بازارهای جهان وصل کردند. این <b>امپریالیزم</b> است: کشوری قوی که زمین، کار و تجارت را به نفع خودش می‌کشد."
  ],
  [
   "Britain takes the Darjeeling hills",

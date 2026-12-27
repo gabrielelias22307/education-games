@@ -7,6 +7,8 @@
   t('E · enter ','E · entrar ','E · وارد شدن ');
   const exit=t('Return to Manchester','Volver a Manchester','بازگشت به منچستر');
   const replay=t('Watch the room story again','Ver otra vez la historia de la sala','داستان اتاق را دوباره ببینید');
+  const first=t('Watch the room story','Ver la historia de la sala','داستان اتاق را ببینید');
+  const sign=id=>S.f[id]||S.f['roomSeen_'+id]?replay:first;
   const goal=t('Explore the room, watch its story, then return through the doorway.','Explora la sala, mira su historia y vuelve por la puerta.','اتاق را بگردید، داستانش را ببینید و از دروازه برگردید.');
   const why=t('Think about the evidence in this room.','Piensa en las pruebas de esta sala.','به شواهد این اتاق فکر کنید.');
   const rows=[
@@ -96,17 +98,17 @@
       rewardHtml:''},()=>{
         delete S.f.englandRoomPending; S.f[id]=1;
         if(!S.journal.some(p=>p.room===id))S.journal.push({room:id,title:r.name,html:'<p>'+r.fact1+'</p><p>'+r.fact2+'</p>'});
-        G.save();G.setGoal(goal);
+        G.save();G.setGoal(S.f[id]?exit:goal);
       });
   }
   rooms.forEach(r=>{
-    const id=idFor(r), leave=()=>G.go('manchester',id);
-    G.scenes[id]=G.makeSide({id,name:r.name,panels:[r.art],panelW:960,groundY:500,davisH:184,startX:230,minX:65,maxX:890,song:'realm3',goal:()=>goal,lookAround:r.fact1,
+    const id=idFor(r), leave=()=>['gatehouse','engine-house','spinning-room'].includes(r.id)?G.go('mill'):G.go('manchester',id);
+    G.scenes[id]=G.makeSide({id,name:r.name,panels:[r.art],panelW:960,groundY:500,davisH:184,startX:230,minX:65,maxX:890,song:'realm3',goal:()=>S.f[id]?exit:goal,lookAround:r.fact1,
       paint(c){c.fillStyle='#4c3c31';c.fillRect(0,0,960,540);},
-      hotspots:[{id:'resident',name:r.residentName,x:710,y:270,w:125,h:230,at:680,look:r.fact2,act:()=>G.say([{who:r.residentName,text:r.fact1},{who:r.residentName,text:r.fact2}]),draw(c){G.sprite(c,r.resident,770,486,110,196,k=>G.sidePerson(k,{skin:'#c89b7b',hair:'#554337',top:'#706754',bottom:'#443c35'},196,0,{}));}},
+      hotspots:[{id:'resident',name:r.residentName,x:710,y:270,w:125,h:230,at:680,look:r.fact2,act:()=>!S.f[id]&&!G.phone?lesson(r):G.say([{who:r.residentName,text:r.fact1},{who:r.residentName,text:r.fact2}]),draw(c){G.sprite(c,r.resident,770,486,110,196,k=>G.sidePerson(k,{skin:'#c89b7b',hair:'#554337',top:'#706754',bottom:'#443c35'},196,0,{}));}},
         {id:'exit',name:exit,x:0,y:190,w:110,h:340,at:85,look:exit,act:leave,draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(15,452,95,34);const im=G.img('sign-exit.png');if(im)c.drawImage(im,15,430,95,70);c.fillStyle='#ffe6a3';c.font='bold 22px Georgia';c.fillText('←',49,477);c.restore();}},
-        {id:'story',name:replay,x:355,y:110,w:360,h:290,at:480,look:r.fact1,act:()=>lesson(r),draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(355,110,360,42);const im=G.img('sign-room-story.png');if(im)c.drawImage(im,345,95,380,75);c.fillStyle=im?'#3b2412':'#ffe6a3';c.font='bold 17px Georgia';c.textAlign='center';c.fillText(G.tr(replay),535,137,335);c.restore();}}],
-      onEnter(){if(!S.f[id]&&!S.f['roomSeen_'+id]){S.f['roomSeen_'+id]=1;G.save();lesson(r);}} // the story plays on the first visit; after that the story sign replays it, so Davis can always walk out
+        {id:'story',get name(){return sign(id);},x:355,y:110,w:360,h:290,at:480,look:r.fact1,act:()=>lesson(r),draw(c){c.save();c.fillStyle='rgba(25,20,15,.8)';c.fillRect(355,110,360,42);const im=G.img('sign-room-story.png');if(im)c.drawImage(im,345,95,380,75);c.fillStyle=im?'#3b2412':'#ffe6a3';c.font='bold 17px Georgia';c.textAlign='center';c.fillText(G.tr(sign(id)),535,137,335);c.restore();}}],
+      onEnter(){if(G.phone&&!S.f[id]&&!S.f['roomSeen_'+id]){S.f['roomSeen_'+id]=1;G.save();lesson(r);}} // on a computer Davis walks in first; the person in the room or the story sign starts the story (2026-12-26)
     });
     G.scenes.manchester.def.spawns[id]=[...r.spawn,'down'];
   });
@@ -117,8 +119,8 @@
   });
   const directory=t('Visit the mill rooms','Visitar las salas de la fábrica','دیدن اتاق‌های فابریکه');
   const millRooms=()=>G.choose('Davis',directory,rooms.filter(r=>['gatehouse','engine-house','spinning-room'].includes(r.id)).map(r=>({text:r.name,fn:()=>enter(r)})).concat([{text:exit,fn:()=>G.go('manchester','mill')},{text:'Not now',fn(){}}]));
-  G.scenes.mill.def.hotspots.push({id:'room-directory',name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
+  G.scenes.mill.def.hotspots.push({id:'room-directory',hidden:()=>!S.f.millIn,name:directory,x:105,y:245,w:220,h:170,at:230,look:directory,act:millRooms,draw(c){c.save();c.fillStyle='rgba(32,23,15,.85)';c.fillRect(110,310,210,48);c.fillStyle='#ffe2a0';c.font='bold 15px Georgia';c.textAlign='center';c.fillText(G.tr(directory),215,338,194);c.restore();}});
   const prevHint=G.hint,prevGuide=G.guideTarget;
-  G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:goal}]):prevHint();
-  G.guideTarget=()=>G.sceneName.startsWith('england-')?{x:65,y:420,label:exit}:prevGuide();
+  G.hint=()=>G.sceneName.startsWith('england-')?G.say([{who:'Davis',text:S.f[G.sceneName]?exit:goal}]):prevHint();
+  G.guideTarget=()=>{if(!G.sceneName.startsWith('england-'))return prevGuide();if(S.f[G.sceneName])return {x:65,y:420,label:exit};const h=G.scene.def.hotspots.find(h=>h.id==='resident');return {x:h.x+h.w/2,y:h.y+h.h/2,label:h.name};};
 })();

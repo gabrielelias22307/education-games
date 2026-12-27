@@ -412,31 +412,32 @@ Object.assign(G.FACES,{'Mama Nsimba':'face-nsimba.png',Lukeni:'face-lukeni.png',
 if(f('congoBall')&&!f('congoAdvert')&&!G.has('ball'))G.give('ball',true);
 if(f('congoAdvert')&&!f('congoChart')&&!G.has('advert'))G.give('advert',true);
 if(f('congoChart')&&!f('congoHoldOpen')&&!G.has('chart'))G.give('chart',true);
-if(f('congoLedger')&&!f('congoDone')&&!G.has('ledger'))G.give('ledger',true);
+if(f('congoLedger')&&!f('congoDone')&&!f('congoFbPending')&&!G.has('ledger'))G.give('ledger',true);
 if(f('congoDone')&&!G.has('notebook'))G.give('notebook',true);
 function step(){return f('congoDone')?'done':f('congoLedger')?'back':f('congoHoldOpen')?'cargo':f('congoChart')?'clerk':f('congoAdvert')?'captain':f('congoBall')?'agent':f('congoStarted')?'lukeni':'mama';}
 const goals={mama:C.startGoal,lukeni:C.lukeniGoal,agent:C.agentGoal,captain:C.captainGoal,clerk:C.clerkGoal,cargo:C.cargoGoal,back:C.backGoal,done:C.doneGoal},refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
-function nsimba(){if(f('congoDone'))return say('Mama Nsimba',[C.nsimbaDone]);if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
+function nsimba(){if(f('congoDone'))return G.storyAgain('Mama Nsimba',G.NSIMBA_FB,()=>say('Mama Nsimba',[C.nsimbaDone]));if(f('congoLedger')&&G.has('ledger')){G.take('ledger');return say('Mama Nsimba',[C.nsimbaBack],startFlashback);}if(!f('congoStarted')){set('congoStarted');refresh();return say('Mama Nsimba',[C.nsimbaIntro1,C.nsimbaIntro2]);}say('Mama Nsimba',[C.nsimbaWait]);}
 function lukeni(){if(!f('congoStarted'))return say('Lukeni',[C.lukeniNeed]);if(f('congoBall'))return say('Lukeni',[C.lukeniDone]);set('congoBall');G.give('ball');refresh();say('Lukeni',[C.lukeniTrade]);}
 function agent(){if(f('congoAdvert'))return say('Mr. Van Acker',[C.agentDone]);if(!G.has('ball'))return say('Mr. Van Acker',[C.agentNeed]);G.take('ball');set('congoAdvert');G.give('advert');refresh();say('Mr. Van Acker',[C.agentTrade]);}
 function captain(){if(f('congoChart'))return say('Captain Bangura',[C.captainDone]);if(!G.has('advert'))return say('Captain Bangura',[C.captainNeed]);G.take('advert');set('congoChart');G.give('chart');refresh();say('Captain Bangura',[C.captainTrade]);}
 function clerk(){if(f('congoLedger'))return say('Clerk',[C.clerkDone]);if(f('congoHoldOpen'))return say('Clerk',[C.cargoGoal]);if(!G.has('chart'))return say('Clerk',[C.clerkNeed]);G.take('chart');set('congoHoldOpen');refresh();say('Clerk',[C.clerkTrade1,C.cargoGoal]);}
 function copyLedger(){if(!f('congoHoldOpen'))return say('Clerk',[C.clerkNeed]);if(f('congoLedger'))return say('Clerk',[C.clerkDone]);set('congoLedger');G.give('ledger');refresh();say('Clerk',[C.clerkTrade2]);}
 const rects=[
- {t:'t',x:0,y:0,w:48,h:3},{t:'b',x:2,y:5,w:3,h:3,label:C.village,look:C.village},
+ {t:'t',x:0,y:0,w:48,h:3},{t:'b',x:2,y:5,w:3,h:3,label:C.village,look:'A village near the river. People here fish, farm and trade.'},
  {t:'b',x:4,y:4,w:3,h:3},{t:'b',x:6,y:3,w:3,h:3},{t:'b',x:8,y:6,w:4,h:3},{t:'b',x:11,y:3,w:3,h:3},{t:'b',x:13,y:5,w:3,h:2},
- {t:'z',x:16,y:4,w:6,h:5,label:C.village,look:C.village},
- {t:'b',x:3,y:9,w:10,h:6,label:C.school,look:C.school},{t:'b',x:16,y:8,w:10,h:7,label:C.stateOffice,look:C.stateOffice},
- {t:'b',x:28,y:7,w:18,h:8,label:C.tradingHouse,look:C.tradingHouse},
+ {t:'z',x:16,y:4,w:6,h:5,label:C.village,look:'Gardens behind the village. Families grow cassava, a root that they cook every day.'},
+ {t:'b',x:3,y:9,w:10,h:6,label:C.school,look:'A mission school. Teachers came here from Europe and America.'},{t:'b',x:16,y:8,w:10,h:7,label:C.stateOffice,look:'The office of the Congo Free State. King Leopold of Belgium says this land is his, but he never came here.'},
+ {t:'b',x:28,y:7,w:18,h:8,label:C.tradingHouse,look:'The company keeps rubber and ivory here. Ships take them to Europe.'},
  {t:'r',x:0,y:16,w:48,h:3},{t:'r',x:35,y:18,w:4,h:6},
- {t:'s',x:12,y:20,w:9,h:4,label:C.wharf,look:C.wharf},{t:'p',x:21,y:23,w:26,h:4,label:C.wharf,look:C.wharf},
+ {t:'s',x:12,y:20,w:9,h:4,label:C.wharf,look:'The wharf. Workers load rubber onto the steamboat here.'},{t:'p',x:21,y:23,w:26,h:4,label:C.wharf,look:'The wharf. Workers load rubber onto the steamboat here.'},
  {t:'w',x:0,y:27,w:48,h:5},{t:'D',x:37,y:25,w:2,h:1,label:C.boatDoor},
- {t:'x',x:0,y:3,w:1,h:13},{t:'x',x:0,y:19,w:1,h:8}
+ {t:'x',x:0,y:3,w:1,h:13},{t:'x',x:0,y:19,w:1,h:8},
+ {t:'x',x:24,y:25,w:13,h:2},{t:'x',x:39,y:25,w:8,h:2},{t:'x',x:37,y:26,w:2,h:1} // the posts under the wharf
 ];
-G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm4',charH:78,w:1920,h:1280,rects,goal:()=>goals[step()],
+G.scenes.congo=G.makeTopdown({id:'congo',name:C.place,art:'map-congo.png',eveningArt:'map-congo-evening.png',eveningWhen:()=>f('congoDone'),song:'realm4',charH:78,w:1920,h:1280,rects,boxes:[{x:262,y:862,w:112,h:98}],goal:()=>goals[step()],
  spawns:{start:[60,700,'right'],west:[60,700,'right'],boat:[1520,980,'up']},
- foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:26,y:26}],
+ foes:[{type:'mosquito',x:14,y:17},{type:'mosquito',x:31,y:21},{type:'croc',x:8,y:26},{type:'croc',x:17,y:26}],
  zones:[{x:0,y:16,w:1,h:3,fn:()=>{S.node='congo';G.go('world');}},{x:37,y:25,w:2,h:1,fn:()=>G.go('boat','fresh')}],
  npcs:[
  {id:'nsimba',name:'Mama Nsimba',x:21,y:24,reach:76,spr:'spr-nsimba.png',pal:{skin:'#593623',hair:'#262020',top:'#674b83',bottom:'#854836'},mark:()=>!f('congoStarted')||(f('congoLedger')&&!f('congoDone')),talk:nsimba,accepts:['ledger'],use:useOn('ledger',nsimba,C.wrongNsimba),look:C.nsimbaIntro1},
@@ -450,9 +451,9 @@ G.scenes.boat=G.makeSide({id:'boat',name:C.boat,panels:['boat-1.png','boat-2.png
  hotspots:[
  {id:'exit',name:C.exitBoat,x:0,y:140,w:100,h:380,at:70,act:()=>G.go('congo','boat'),look:C.exitBoat},
  {id:'captain',name:'Captain Bangura',x:1160,y:300,w:90,h:200,at:1110,draw:painted('spr-bangura-side.png',1205),act:captain,use:useOn('advert',captain,C.wrongCaptain),look:C.captainDone},
- {id:'clerk',name:'Clerk',x:1550,y:300,w:90,h:200,at:1500,draw:c=>{if(!f('congoHoldOpen'))painted('spr-clerk-side.png',1595)(c);},act:clerk,use:useOn('chart',clerk,C.wrongClerk),look:C.clerkDone},
+ {id:'clerk',name:'Clerk',hidden:()=>f('congoHoldOpen'),x:1550,y:300,w:90,h:200,at:1500,draw:c=>{if(!f('congoHoldOpen'))painted('spr-clerk-side.png',1595)(c);},act:clerk,use:useOn('chart',clerk,C.wrongClerk),look:C.clerkDone},
  {id:'hold',name:C.holdGate,x:1640,y:180,w:110,h:300,at:1540,act:()=>say('Clerk',[f('congoHoldOpen')?C.cargoGoal:C.clerkNeed]),use:useOn('chart',clerk,C.wrongClerk),look:C.hold},
- {id:'cargo',name:C.hold,x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
+ {id:'cargo',get name(){return f('congoHoldOpen')?'Clerk':C.hold;},x:2010,y:180,w:400,h:300,at:1980,act:copyLedger,use:id=>{say('Davis',[C.wrongClerk]);return true;},draw:c=>{if(f('congoHoldOpen'))painted('spr-clerk-side.png',2150)(c);},look:C.clerkTrade1}
  ]});
 G.NSIMBA_FB=C.fb;
 function startFlashback(){set('congoFbPending');G.flashback(C.fb,()=>{delete S.f.congoFbPending;set('congoDone');G.give('notebook');if(!S.journal.some(p=>p.title===C.journalTitle))S.journal.push({title:C.journalTitle,html:'<ul>'+C.fb.recap.ideas.map(x=>'<li>'+x+'</li>').join('')+'</ul>'});G.save();refresh();G.toast(C.toast,4500);});}

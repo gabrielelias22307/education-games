@@ -437,14 +437,14 @@ Object.assign(G.FACES,{'Nana Ama':'face-ama.png',Kofi:'face-kofi.png',Esi:'face-
 if(f('gcStarted')&&!f('gcWeightReturned')&&!G.has('goldweight'))G.give('goldweight',true);
 if(f('gcWeightReturned')&&!f('gcCocoaDelivered')&&!G.has('cocoa'))G.give('cocoa',true);
 if(f('gcCocoaDelivered')&&!G.has('quinine'))G.give('quinine',true);
-if(f('gcTelegram')&&!f('gcDone')&&!G.has('telegram'))G.give('telegram',true);
+if(f('gcTelegram')&&!f('gcDone')&&!f('gcFbPending')&&!G.has('telegram'))G.give('telegram',true);
 if(f('gcDone')&&!G.has('atlas'))G.give('atlas',true);
 function step(){return f('gcDone')?'done':f('gcTelegram')?'back':f('gcCocoaDelivered')?'wire':f('gcWeightReturned')?'castle':f('gcStarted')?'kofi':'ama';}
 const goals={ama:C.startGoal,kofi:C.kofiGoal,castle:C.quaysonGoal,wire:C.hammondGoal,back:C.backGoal,done:C.doneGoal};
 const refresh=()=>G.setGoal(goals[step()]);
 function useOn(accepted,action,wrong){return id=>{if(id===accepted){action();return true;}say('Davis',[wrong]);return true;};}
 function ama(){
- if(f('gcDone'))return say('Nana Ama',[C.amaDone]);
+ if(f('gcDone'))return G.storyAgain('Nana Ama',G.AMA_FB,()=>say('Nana Ama',[C.amaDone]));
  if(f('gcTelegram')&&G.has('telegram')){G.take('telegram');return say('Nana Ama',[C.amaBack],startFlashback);}
  if(!f('gcStarted')){set('gcStarted');G.give('goldweight');refresh();return say('Nana Ama',[C.amaIntro1,C.amaIntro2]);}
  say('Nana Ama',[C.amaWait]);
@@ -465,18 +465,19 @@ function hammond(){
  set('gcTelegram');G.give('telegram');refresh();say('Mr. Hammond',[C.hammondTrade]);
 }
 const rects=[
- {t:'t',x:0,y:0,w:27,h:3},{t:'b',x:1,y:3,w:9,h:9,label:C.school,look:C.school},
- {t:'b',x:12,y:6,w:7,h:6,label:C.telegraphRoom,look:C.telegraphRoom},
- {t:'b',x:21,y:6,w:11,h:7,label:C.cocoaStore,look:C.cocoaStore},
- {t:'b',x:27,y:0,w:20,h:11,label:C.castle,look:C.castle},
+ {t:'t',x:0,y:0,w:27,h:3},{t:'b',x:1,y:3,w:9,h:9,label:C.school,look:'A mission school. Children learn to read and write in English here.'},
+ {t:'b',x:12,y:6,w:7,h:6,label:C.telegraphRoom,look:'The telegraph room. A message can travel from here to London by wire.'},
+ {t:'b',x:21,y:6,w:11,h:7,label:C.cocoaStore,look:'Sacks of cocoa beans. Farmers here grow them, and ships take them to Europe.'},
+ {t:'b',x:27,y:0,w:20,h:11,label:C.castle,look:'Cape Coast Castle. Long ago, enslaved Africans were held here before ships took them away. Now British officials work here.'},
  {t:'D',x:38,y:10,w:2,h:1,label:C.castleDoor},
  {t:'r',x:37,y:11,w:4,h:4},{t:'r',x:0,y:14,w:48,h:3},
- {t:'b',x:2,y:17,w:18,h:4,label:C.amaCompound,look:C.amaCompound},
+ {t:'b',x:2,y:17,w:18,h:4,label:C.amaCompound,look:'Nana Ama’s home. A big family lives together around one yard.'},
  {t:'b',x:1,y:18,w:6,h:5},{t:'f',x:1,y:23,w:10,h:2},{t:'f',x:14,y:23,w:7,h:2},
  {t:'f',x:20,y:17,w:1,h:6},{t:'D',x:11,y:23,w:3,h:2},
- {t:'s',x:26,y:17,w:19,h:5,label:C.market,look:C.market},
- {t:'w',x:0,y:29,w:48,h:3,label:C.beach,look:C.beach},
- {t:'x',x:0,y:3,w:1,h:11},{t:'x',x:0,y:17,w:1,h:12}
+ {t:'s',x:26,y:17,w:19,h:5,label:C.market,look:'The market: cloth, fish, fruit and pots.'},
+ {t:'w',x:0,y:29,w:48,h:3,label:C.beach,look:'The beach. Each fishing canoe is cut from one big tree.'},
+ {t:'x',x:0,y:3,w:1,h:11},{t:'x',x:0,y:17,w:1,h:12},
+ {t:'x',x:41,y:11,w:7,h:2},{t:'x',x:45,y:13,w:3,h:1},{t:'x',x:44,y:27,w:4,h:2},{t:'x',x:47,y:25,w:1,h:2} // the rocks and the sea
 ];
 G.scenes.goldcoast=G.makeTopdown({id:'goldcoast',name:C.place,art:'map-goldcoast.png',eveningArt:'map-goldcoast-evening.png',eveningWhen:()=>f('gcDone'),song:'realm4',charH:78,w:1920,h:1280,rects,
  spawns:{start:[60,620,'right'],west:[60,620,'right'],castle:[1560,490,'down']},
@@ -506,7 +507,9 @@ function startFlashback(){set('gcFbPending');G.flashback(C.fb,()=>{delete S.f.gc
 G.teacherFlashbackGoldcoast=()=>{G.go('goldcoast','west');G.closePanel();startFlashback();};
 Object.assign(G.WORLD.nodes.goldcoast,{open:()=>true,done:()=>f('gcDone'),enter:()=>G.go('goldcoast','west')});
 Object.assign(G.WORLD.nodes.congo,{open:()=>f('gcDone'),lockText:'Finish the Gold Coast to open the Congo River.'});
-const oldGoal=G.WORLD.goal;G.WORLD.goal=()=>!f('gcDone')?C.worldGoal:!f('congoDone')?C.worldDone:oldGoal();
+const oldGoal=G.WORLD.goal;G.WORLD.goal=()=>!f('gcDone')?(f('manDone')||f('fbDone')||f('rode')?newest():C.worldGoal):!f('congoDone')?G.openPlaces():oldGoal();
+// after Delhi or Manchester, name the road that just opened instead of the first choice again
+function newest(){return f('manDone')||f('fbDone')||f('teaFbDone')?G.openPlaces():C.worldGoal;}
 const oldReflection=G.WORLD.reflection;G.WORLD.reflection=()=>f('gcDone')?C.reflection:oldReflection?.();
 const hints={ama:[C.hintAma1,C.hintAma2,C.hintAma3],kofi:[C.hintKofi1,C.hintKofi2,C.hintKofi3],castle:[C.hintCastle1,C.hintCastle2,C.hintCastle3],wire:[C.hintWire1,C.hintWire2,C.hintWire3],back:[C.hintBack1,C.hintBack2,C.hintBack3],done:[C.hintDone1,C.hintDone2,C.hintDone3]};
 const oldHint=G.hint;let hintKey='',hintLevel=0;

@@ -5,6 +5,7 @@
 (function () {
   const G = window.G, sc = G.scenes && G.scenes.hub; if (!sc) return;
   const d = sc.def, T = 40;
+  const DOOR = 'Class is not over yet. Nice try, Davis.';
   const OBJ = 'Objective: I can explain how water moves through the water cycle.';
   const STEPS = ['Evaporation', 'Condensation', 'Precipitation', 'Collection'];
   const cycle = lines => { let i = 0; return () => lines[i++ % lines.length]; };
@@ -81,7 +82,7 @@
     ]) }
   ];
   // spots go before the old wall-wide whiteboard, so the narrow ones are found first
-  d.rects.splice(Math.max(0, wallFirst), 0, ...spots);
+  d.rects.splice(Math.max(0, wallFirst), 0, ...spots, { t: 'c', x: 16, y: 20, w: 3, h: 3, label: 'Classroom door', look: DOOR, say: true });
   if (board) { board.label = ''; board.look = ''; board.act = null; }
 
   // the Teacher's desk and rock shelf get more lines

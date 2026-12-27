@@ -48,7 +48,7 @@
   [
     "The Gold Coast is complete. The Congo River path is open.",
     "La Costa de Oro está completa. El camino al río Congo está abierto.",
-    "بخش ساحل طلا تمام شد. راه دریای Congo باز است."
+    "بخش ساحل طلا تمام شد. راه دریای کانگو باز است."
   ],
   [
     "A busy coast: schools, traders, fishing canoes, and a castle. I should listen to the people who live here.",
@@ -688,7 +688,7 @@
   [
     "King Leopold II",
     "El rey Leopold II",
-    "پادشاه Leopold II"
+    "پادشاه لئوپولد II"
   ],
   [
     "Yaa Asantewaa",
@@ -758,12 +758,12 @@
   [
     "An atlas page and a journal entry are yours. A new sprout grows in the terrarium. The Congo River path is open.",
     "Recibes una página de atlas y una entrada del diario. Crece un brote en el terrario. El camino al río Congo está abierto.",
-    "برگ اطلس و یادداشت روزنامه را گرفتی. در تراریوم جوانهٔ تازه می‌روید. راه دریای Congo باز است."
+    "برگ اطلس و یادداشت روزنامه را گرفتی. در تراریوم جوانهٔ تازه می‌روید. راه دریای کانگو باز است."
   ],
   [
     "🛶 A new path is open: Gold Coast to the Congo River.",
     "🛶 Nuevo camino abierto: de la Costa de Oro al río Congo.",
-    "🛶 راه تازه باز شد: از ساحل طلا به دریای Congo."
+    "🛶 راه تازه باز شد: از ساحل طلا به دریای کانگو."
   ],
   [
     "Pick a place: Delhi in Asia, Manchester in Europe, or the Gold Coast in Africa.",
@@ -868,7 +868,7 @@
   [
     "Leave by the left road, choose the Congo River dot, then enter it.",
     "Sal por el camino izquierdo, elige el punto del río Congo y entra.",
-    "از سرک چپ بیرون شو، نقطهٔ دریای Congo را برگزین و داخل شو."
+    "از سرک چپ بیرون شو، نقطهٔ دریای کانگو را برگزین و داخل شو."
   ],
   [
     "Three routes glow: Delhi, Manchester, and the Gold Coast.",
@@ -948,7 +948,7 @@
   [
     "Congo River",
     "Río Congo",
-    "دریای Congo"
+    "دریای کانگو"
   ],
   [
     "Nana Ama flashback",

@@ -82,11 +82,16 @@
     bring: { x: 7 * T + 20, y: 25 * T + 36, label: 'Martha' },
     done: { x: 30, y: 15 * T + 20, label: 'World map' }
   };
-  const MILL_SPOTS = { pike: 'pike', engine: 'engine', belts: 'shaft', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
+  const MILL_SPOTS = { pike: 'pike', engine: 'hughes', belts: 'shaft', annie: 'annie', bring: 'exit', done: 'exit', martha: 'exit', barge: 'exit', rats: 'exit', bargeBack: 'exit' };
 
+  G.holdEvents = () => G.sceneName === 'manchester' && step() === 'rats'; // one thing at a time: no rally while the rats run
   const prevGuide = G.guideTarget;
   G.guideTarget = function () {
     const k = step();
+    if (G.sceneName === 'manchester' && k === 'rats' && G.scene.davis) { // the nearest rat, wherever it runs
+      const D = G.scene.davis, rat = (G.scene.foes || []).filter(e => e.type === 'rat' && e.dead <= 0).sort((a, b) => Math.hypot(a.x - D.x, a.y - D.y) - Math.hypot(b.x - D.x, b.y - D.y))[0];
+      if (rat) return { x: rat.x, y: rat.y, label: 'Rats', foe: rat };
+    }
     if (G.sceneName === 'manchester') return PLACES[k] || { x: 24 * T + 40, y: 11 * T, label: 'Mill door' };
     if (G.sceneName === 'mill') {
       const h = G.scene.def.hotspots.find(h => h.id === MILL_SPOTS[k]);
@@ -115,7 +120,9 @@
     : f('manDone') && !f('fbDone') ? 'Berlin is open. Delhi in Asia is waiting too.'
     : f('fbDone') && !f('manDone') ? 'Manchester in Europe is waiting. ' + prevWorldGoal()
     : f('berlinFbDone') && f('teaFbDone') ? 'You finished every place! You can visit any place again.'
-    : 'Berlin and the Tea Hills are open.';
+    : G.openPlaces();
+  // every open place whose story is not finished
+  G.openPlaces = () => 'Still waiting for you: ' + Object.values(G.PLACES).filter(P => !f(P.done) && (!W[P.node].open || W[P.node].open())).map(P => P.name).join(' · ');
   function berlin() {
     G.panel(`<h2>🏛️ Berlin, Prussia</h2>
       <p>Will’s drawing shows the kind of engine British works sold all over Europe. In Berlin, the Borsig works built its first locomotive in <b>1841</b>, and the German states were soon laying railways of their own.</p>
@@ -155,7 +162,7 @@
     id: 'manchester', name: 'Manchester, England · 1842', art: 'map-manchester.png', eveningArt: 'map-manchester-evening.png', eveningWhen: () => f('manDone'), song: 'manchester', charH: 76,
     w: 1920, h: 1280, rects,
     spawns: { start: [1 * T + 20, 15 * T + 20, 'right'], west: [1 * T + 20, 15 * T + 20, 'right'], mill: [24 * T + 40, 12 * T + 10, 'down'] },
-    foes: [{ type: 'rat', x: 22, y: 25 }, { type: 'rat', x: 27, y: 26 }, { type: 'rat', x: 40, y: 26 }, { type: 'soot', x: 13, y: 12 }, { type: 'soot', x: 38, y: 12 }],
+    foes: [{ type: 'rat', x: 22, y: 25 }, { type: 'rat', x: 27, y: 26 }, { type: 'rat', x: 40, y: 26 }, { type: 'soot', x: 13, y: 12 }, { type: 'soot', x: 38, y: 13 }],
     ouchText: 'Ouch! Rats and soot sprites slow you down. Press Space (or 👜 Swing) to chase them off.',
     goal: goalText,
     zones: [
@@ -184,7 +191,7 @@
   G.scenes.manchester = man;
 
   function talkMartha() {
-    if (f('manDone')) return say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]);
+    if (f('manDone')) return G.storyAgain('Martha', G.MARTHA_FB, () => say([['Martha', 'Mind how you go, lad. And if you meet Will’s engines on your travels, wave for me.']]));
     if (G.has('slip')) {
       return say([['Martha', 'You saw our Annie? A fines slip… two pennies for talking. Two pennies is bread for a day.'],
         ['Martha', 'Sit down, lad. I started in a mill younger than Annie. I’ll tell you how it all came to be, from the village to these chimneys.']],
@@ -241,7 +248,7 @@
     get lookAround() { return f('millIn') ? 'Belts, wheels and spinning machines as far as I can see. The noise is so loud people talk with their hands.' : 'A walled yard, a clock tower and a gate. Nobody gets in without business here.'; },
     noUse: () => 'That doesn’t help here. Think about who needs what in the mill.',
     onEnter() {
-      if (!f('seenMill')) { set('seenMill'); setTimeout(() => G.toast('Click to walk and to talk. Pick an item in your satchel, then click someone to use it on them.', 5000), 400); }
+      if (!f('seenMill')) { set('seenMill'); setTimeout(() => G.toast('Click people and things to talk, look and give. With keys: walk, then press E.', 5000), 400); }
     },
     paint: paintMill,
     // the mill door stops Davis until Mr. Pike signs for the cotton, and says why (it used to stop him without a word)
@@ -274,10 +281,10 @@
           c.save();c.translate(1350+(smooth?0:Math.sin(t*24)*1.5),295);c.scale(1,1.1);c.strokeStyle='rgba(174,139,83,.7)';c.lineWidth=2;
           for(let i=0;i<6;i++){const q=a+i*Math.PI/3;c.beginPath();c.moveTo(Math.cos(q)*18,Math.sin(q)*18);c.lineTo(Math.cos(q)*101,Math.sin(q)*101);c.stroke();}c.restore();
           c.save();c.strokeStyle='rgba(235,187,115,.8)';c.lineWidth=3;
-          for(let i=0;i<4;i++){const q=(t*(smooth ? .8 : .12)+i/4)%1;c.beginPath();c.moveTo(1478+67*q,75+225*q);c.lineTo(1478+67*(q+.035),75+225*(q+.035));c.stroke();}c.restore();
+          for(let i=0;i<4;i++){const q=((f('beltFixed') ? t*.8 : smooth ? 0 : t*.12)+i/4)%1;c.beginPath();c.moveTo(1478+67*q,75+225*q);c.lineTo(1478+67*(q+.035),75+225*(q+.035));c.stroke();}c.restore();
         }, name: 'Steam engine', x: 870, y: 120, w: 610, h: 360, at: 1100,
         look: () => f('engineFixed') ? 'The great beam rocks up and down, smooth and steady. One engine drives every machine on six floors.' : 'A huge beam engine, taller than a house. It shudders and squeals; the whole floor shakes.',
-        act: () => say([['Davis', f('engineFixed') ? 'Running smooth now.' : 'It’s squealing like it needs oil. I shouldn’t touch it without the engine man.']]),
+        act: () => G.has('oilcan') && !f('engineFixed') ? useOil('oilcan') : say([['Davis', f('engineFixed') ? 'Running smooth now.' : 'It’s squealing like it needs oil. I shouldn’t touch it without the engine man.']]),
         use: id => useOil(id) },
       { id: 'hughes', name: 'Mr. Hughes, the engine man', x: 1320, y: 300, w: 80, h: 200, at: 1270, draw: person('hughes', 1360),
         look: 'The engine man, in a leather apron, covered in grease and coal dust.', act: talkHughes, use: id => useOil(id) },
@@ -305,10 +312,10 @@
         look: 'RULES: Doors locked at 6 o’clock. Late: fined. Talking, whistling, or opening a window: fined. Leaving without notice: lose a week’s wages.' }
     ]
   };
-  function useOil(id) {
+  function useOil(id, asked) {
     if (id !== 'oilcan' || f('engineFixed')) return false;
     G.take('oilcan'); set('engineFixed');
-    say([['Mr. Hughes', 'The oil! Pass it here, lad.'],
+    say([...(asked === true ? [] : [['Mr. Hughes', 'The oil! Pass it here, lad.']]),
       ['Mr. Hughes', '…There. Hear that? Smooth as a hymn. When this engine shakes, the shaft shakes, and every thread upstairs snaps.'],
       ['Mr. Hughes', 'But she shook so hard the main belt jumped off the line shaft. The spinning room upstairs has stopped dead.'],
       ['Mr. Hughes', 'I’ll climb up and fix it. First, show me you understand the mill. Tell me how the power gets from the coal to Annie’s machine. Click the line shaft when you’re ready.']],
@@ -325,14 +332,16 @@
   }
   function talkHughes() {
     if (f('engineFixed') && !f('beltFixed')) return G.powerPuzzle();
+    const oil = () => useOil('oilcan', true);
     if (f('engineFixed')) return say([['Mr. Hughes', 'My son’s apprenticed at the locomotive works. Same idea as this engine, but on wheels. That’s the future, lad.']]);
     say([['Mr. Hughes', G.has('oilcan') ? 'Is that oil? Give it here, quick!' : 'She’s squealing for oil and Pike’s got the can.'],
-      ['Mr. Hughes', 'Before engines, mills had to sit beside fast rivers to turn a water wheel. Steam means you can build a mill anywhere there’s coal.']]);
+      ['Mr. Hughes', 'Before engines, mills had to sit beside fast rivers to turn a water wheel. Steam means you can build a mill anywhere there’s coal.']], G.has('oilcan') ? oil : undefined);
   }
   function talkAnnie() {
     if (f('gotSlip')) return say([['Annie', 'Tell Gran I’m all right. Twelve hours, then home. Under the new law I’m only meant to work nine, but who’s counting?']]);
+    const annie = millDef.hotspots.find(h => h.id === 'annie');
     say([['Annie', 'Can’t talk, I’ll be fined! I’m a piecer: when a thread breaks, I tie it while the machine’s still moving.'],
-      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']]);
+      ['Annie', f('beltFixed') ? 'It’s calmer now. Have you got something for me?' : f('engineFixed') ? 'The mules have stopped! The belt’s off the shaft.' : 'And the whole room is shaking today. The threads won’t stop snapping.']], f('beltFixed') && G.has('pail') ? () => annie.use('pail') : undefined);
   }
   function talkOverseer() {
     say([['Overseer', f('engineFixed') ? 'Machines are running smooth. Good. Back to work, everyone.' : 'Broken threads, broken threads! Every one costs Mr. Hartley money.'],

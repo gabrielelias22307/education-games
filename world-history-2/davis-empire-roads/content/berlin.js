@@ -64,7 +64,7 @@
     id: 'berlin', name: 'Berlin · 1871', art: 'map-berlin.png', eveningArt: 'map-berlin-evening.png', eveningWhen: () => f('berlinFbDone'), song: 'realm4', charH: 78,
     w: 1920, h: 1280, rects, boxes: [480, 960, 1360].map(cx => ({ x: cx - 15, y: 596, w: 30, h: 26 })),
     spawns: { start: [1 * T + 20, 15 * T + 20, 'right'], west: [1 * T + 20, 15 * T + 20, 'right'], works: [37 * T, 13 * T, 'down'] },
-    foes: [{ type: 'rat', x: 8, y: 21 }, { type: 'rat', x: 24, y: 22 }, { type: 'rat', x: 42, y: 17 }],
+    foes: [{ type: 'rat', x: 20, y: 24 }, { type: 'rat', x: 24, y: 22 }, { type: 'rat', x: 42, y: 17 }],
     ouchText: 'Ouch! Rats come up from the river. Press Space (or 👜 Swing) to chase them off.',
     goal: goalText,
     zones: [
@@ -89,7 +89,7 @@
   G.scenes.berlin = street;
 
   function talkLindner() {
-    if (f('berlinFbDone')) return say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]);
+    if (f('berlinFbDone')) return G.storyAgain('Frau Lindner', G.LINDNER_FB, () => say([['Frau Lindner', 'Print the truth, Davis, even when the crowds are cheering for something else.']]));
     if (f('berlinDone')) return say([['Frau Lindner', 'So Paul showed you the map. Railways, a customs union, and three wars. That is how they did it.'],
       ['Frau Lindner', 'Sit with me. I set type for fifty years. I will tell you how the Germans became one nation, and what it cost.']], startFlashback);
     if (G.has('extra')) return say([['Frau Lindner', 'Take the Extra to Paul at the Borsig works. The gate is up the lane on the right.']]);
@@ -113,10 +113,11 @@
   /* ---------- landmark: the Borsig locomotive works (side view) ---------- */
   function paul() {
     if (f('berlinDone')) return say([['Paul', 'Keep the map. Grandmother will want to tell you the rest.']]);
+    if (f('metPaul') && G.has('extra')) return showExtra('extra');
     set('metPaul'); refreshGoal();
     G.say([{ who: 'Paul', text: 'Grandmother sent you? Welcome to Borsig! We build locomotives here. Thirty years ago Germany bought its engines from England. Now we sell ours.' },
       { who: 'Paul', text: 'Locomotives need coal and iron. The coal comes from the Ruhr, the iron from Silesia. The railways cross a dozen borders to get here.' },
-      { who: 'Paul', text: 'Show me that Extra. Then tell me: what really pulled the German states together?' }]);
+      { who: 'Paul', text: 'Show me that Extra. Then tell me: what really pulled the German states together?' }], G.has('extra') ? () => showExtra('extra') : undefined);
   }
   function finish() {
     set('berlinDone'); G.take('extra'); G.give('zollmap');
@@ -127,17 +128,16 @@
     G.say([{ who: 'Paul', text: 'Exactly. Take this map from the office: the customs union, with the railways drawn on top. Trade and iron came first; the army came last.' },
       { who: 'Davis', text: 'So the states were tied together by railways and trade before they were one country. Then war finished it.' }],
       () => G.panel('<h2>Germany on the map</h2><p>A new journal page explains how trade, railways and war unified Germany. Go back to Frau Lindner at the print shop.</p>',
-        [{ text: 'Export my work', fn: () => G.exportWork() }, { text: 'Back to the street', fn: () => G.go('berlin', 'works') }]));
+        [{ text: 'Back to the street', fn: () => G.go('berlin', 'works') }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]));
   }
   function showExtra(id) {
     if (id === 'drawing') { G.say([{ who: 'Paul', text: 'An English engine! Borsig copied engines like that in the 1840s. Now we build better ones ourselves. That is how industry spread across Europe.' }]); return true; }
     if (id !== 'extra') return false;
     if (!f('metPaul')) { paul(); return true; }
-    G.choose('Paul', 'What really pulled the German states together?', [
-      { text: 'All the German people voted to unite in a free election.', fn: () => G.say([{ who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' }]) },
-      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', fn: finish },
-      { text: 'Britain and France asked the German states to unite.', fn: () => G.say([{ who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' }]) },
-      { text: 'Not now', fn() { } }
+    G.askOnce('Paul', 'What really pulled the German states together?', [
+      { text: 'All the German people voted to unite in a free election.', why: { who: 'Paul', text: 'People tried that in 1848, and it failed. Nobody voted in 1871. Think about trade, railways and the army.' } },
+      { text: 'Shared language, a customs union and railways, and then Prussia’s wars.', ok: true, fn: finish },
+      { text: 'Britain and France asked the German states to unite.', why: { who: 'Paul', text: 'France fought hard to stop it! The pull came from inside: trade, railways, a shared language, and Prussia.' } }
     ]); return true;
   }
   G.scenes.borsig = G.makeSide({
@@ -225,7 +225,7 @@
       delete S.f.berlinFbPending; set('berlinFbDone');
       if (!S.journal.some(p => p.title === 'Nationalism and the unification of Germany')) S.journal.push({ title: 'Nationalism and the unification of Germany', html: '<ul>' + LINDNER_FB.recap.ideas.map(t => `<li>${t}</li>`).join('') + '</ul>' });
       refreshGoal();
-      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']], () => G.toast('⚓ A new path is open: Berlin to Port Said.', 4000));
+      say([['Frau Lindner', 'Go well, Davis. Remember who gets left out when a nation is made.']]);
     });
   }
   G.teacherFlashbackBerlin = () => { G.go('berlin', 'west'); G.closePanel(); startFlashback(); };

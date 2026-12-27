@@ -62,11 +62,28 @@
     S.predictions = S.predictions || {};
     const resuming = S.fbProgress && S.fbProgress.id === id;
     if (!P || S.predictions[id] || resuming || !auto()) return flashback(def, cb);
-    G.choose(P.who, P.q, P.a.map((text, i) => ({ text, fn: () => {
+    G.choose('Your guess', P.q, P.a.map((text, i) => ({ text, fn: () => {
       S.predictions[id] = text; G.save();
       G.say([{ who: P.who, text: KIND[i] }], () => flashback(def, cb));
     } })));
   };
+
+  const TELL = { manchester: 'manchester', delhi: 'delhi', tea: 'teahills', goldcoast: 'goldcoast', congo: 'congo', berlin: 'berlin' };
+  if (!G.phone) Object.keys(TELL).forEach(id => {
+    const scene = TELL[id], teller = G.scenes[scene] && G.scenes[scene].def.npcs.find(n => n.name === PREDICT[id].who); if (!teller) return;
+    const talk = teller.talk;
+    teller.talk = function () {
+      const r = talk.apply(this, arguments), P = PREDICT[id], done = () => (S.predictions || {})[id] || S.f[G.PLACES[id].done] || G.sceneName !== scene;
+      if (!auto() || done()) return r;
+      const t = setInterval(() => {
+        if (done() || G.flashbackId && G.flashbackId()) return clearInterval(t);
+        if (G.busy() || G.csOpen && G.csOpen()) return;
+        clearInterval(t);
+        G.choose('Your guess', P.q, P.a.map((text, i) => ({ text, fn: () => { S.predictions = S.predictions || {}; S.predictions[id] = text; G.save(); G.say([{ who: P.who, text: 'Interesting guess. You will hear my story soon.' }]); } })));
+      }, 150);
+      return r;
+    };
+  });
 
   /* ---------- export: predictions go to the teacher too ---------- */
   const segs = G.exportSegments;
@@ -81,11 +98,10 @@
   G.go = function (name, arg) {
     const r = go.apply(this, arguments);
     if (name === 'goldcoast' && !S.f.familyZim && auto()) {
-      S.f.familyZim = 1; G.save();
       const t = setInterval(() => {
-        if (G.sceneName !== 'goldcoast') return clearInterval(t);
-        if (G.busy() || (G.csOpen && G.csOpen())) return;
-        clearInterval(t);
+        if (G.busy() || (G.csOpen && G.csOpen())) return; // the arrival pictures come first
+        clearInterval(t); if (G.sceneName !== 'goldcoast') return;
+        S.f.familyZim = 1; G.save();
         G.say([{ who: 'Davis', text: 'Grandma’s family is from Zimbabwe, far to the south of here. In the 1890s, Cecil Rhodes’s company was taking land there too.' },
                { who: 'Davis', text: 'I never asked her about that. Maybe I should.' }]);
       }, 700);

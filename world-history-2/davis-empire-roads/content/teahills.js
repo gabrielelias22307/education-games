@@ -47,8 +47,9 @@
     { t: 'r', x: 22, y: 4, w: 3, h: 11 },                               // the path up through the terraces
     { t: 'r', x: 6, y: 18, w: 3, h: 9 },                                // the path to the workers' lines
     // tea terraces: rows of bushes with walkable paths between
-    ...[5, 8, 11].map(y => ({ t: 'z', x: 2, y, w: 19, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes, waist high, cut flat on top so the pickers can reach the newest leaves: “two leaves and a bud.”' })),
-    ...[5, 8, 11].map(y => ({ t: 'z', x: 26, y, w: 10, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes on the steep hillside. Forest was cut down to plant them.' })),
+    // the painted stone steps between the rows are open
+    ...[5, 8, 11].flatMap(y => [[2, y === 5 ? 8 : 7], y === 5 ? [12, 9] : [11, 10]].map(([x, w]) => ({ t: 'z', x, y, w, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes, waist high, cut flat on top so the pickers can reach the newest leaves: “two leaves and a bud.”' }))),
+    ...[[5, 26, 3], [5, 30, 6], [8, 26, 2], [8, 29, 7], [11, 26, 4], [11, 31, 5]].map(([y, x, w]) => ({ t: 'z', x, y, w, h: 2, label: 'Tea bushes', col: '#3f7a3a', look: 'Rows of tea bushes on the steep hillside. Forest was cut down to plant them.' })),
     { t: 'b', x: 37, y: 4, w: 9, h: 7, label: 'Planter’s bungalow', roof: '#7a3a2a', wall: '#f0e6d0', look: 'The British manager’s bungalow, with a garden and a view of the mountains. The company that owns the garden is in London.' },
     { t: 'b', x: 10, y: 17, w: 15, h: 6, label: 'Tea factory', roof: '#8a8a90', wall: '#c8b490', look: 'The tea factory: fresh leaves are spread out to wither, then rolled, dried and sorted here.' },
     { t: 'b', x: 0, y: 20, w: 8, h: 7, label: 'Workers’ lines', roof: '#6a5a40', wall: '#b8a080', look: 'Rows of small houses for the garden workers and their families, built by the company.' },
@@ -57,16 +58,17 @@
     { t: 'k', x: 46, y: 3, w: 1, h: 29, label: 'Darjeeling Himalayan Railway', look: 'The “toy train” line, only two feet wide, opened in 1881. It zigzags up the mountain from the plains.' },
     { t: 'x', x: 47, y: 3, w: 1, h: 29 },
     { t: 'b', x: 39, y: 19, w: 6, h: 4, label: 'Station and packing shed', roof: '#8a3a2a', wall: '#d8a070', look: 'The little station. Tea chests are stacked in the packing shed beside it, ready for the train.' },
+    { t: 'b', x: 39, y: 16, w: 6, h: 3, label: 'Tea packing shed', roof: '#8a8a90', wall: '#8a6a4a', look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.' },
     { t: 'D', x: 42, y: 22, w: 2, h: 1, label: 'Station door (go in)' },
     { t: 't', x: 27, y: 20, w: 9, h: 7, label: 'Forest', look: 'What is left of the old forest. Leeches wait in the wet leaves for anyone passing.' },
     { t: 'w', x: 14, y: 28, w: 24, h: 4, label: 'Mountain stream', look: 'A cold stream that rushes down to the plains.' },
-    { t: 'x', x: 0, y: 28, w: 14, h: 4 }, { t: 'x', x: 38, y: 28, w: 2, h: 4 }
+    { t: 'x', x: 0, y: 28, w: 14, h: 4 }, { t: 'x', x: 38, y: 28, w: 8, h: 4 }
   ];
   const garden = G.makeTopdown({
     id: 'teahills', name: 'Tea garden · Darjeeling, 1886', art: 'map-teahills.png', eveningArt: 'map-teahills-evening.png', eveningWhen: () => f('teaFbDone'), song: 'realm6', charH: 78,
     w: 1920, h: 1280, rects,
     spawns: { start: [1 * T + 20, 16 * T + 20, 'right'], west: [1 * T + 20, 16 * T + 20, 'right'], station: [43 * T, 26 * T, 'down'] },
-    foes: [{ type: 'leech', x: 22, y: 9 }, { type: 'leech', x: 23, y: 13 }, { type: 'leech', x: 36, y: 17 }, { type: 'leech', x: 7, y: 21 }, { type: 'monkey', x: 36, y: 12 }],
+    foes: [{ type: 'leech', x: 13, y: 13 }, { type: 'leech', x: 28, y: 15 }, { type: 'leech', x: 36, y: 17 }, { type: 'leech', x: 8, y: 21 }, { type: 'monkey', x: 36, y: 12 }],
     ouchText: 'Ouch! Leeches and monkeys slow you down. Press Space (or 👜 Swing) to chase them off.',
     goal: goalText,
     zones: [
@@ -89,7 +91,7 @@
   G.scenes.teahills = garden;
 
   function talkMira() {
-    if (f('teaFbDone')) return say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]);
+    if (f('teaFbDone')) return G.storyAgain('Mira', G.MIRA_FB, () => say([['Mira', 'Remember the people whose work fills every crate, as well as the people who earn the profit.']]));
     if (f('teaDone')) return say([['Mira', 'So the leaves are packed and on their way. Do you know how far they will go?'],
       ['Mira', 'Sit with me while I pick. I will tell you why there is tea on this mountain at all.']], startFlashback);
     if (G.has('tea')) return say([['Mira', 'Take that basket down to the station. Fresh leaves must be processed before they travel.']]);
@@ -120,16 +122,15 @@
     G.say([{ who: 'Raman', text: 'That is the route. The shed will process and pack the leaves. Once packed, the tea can travel to the port.' },
       { who: 'Davis', text: 'The railway connects the garden to the world. But the people doing the work do not all share equally in its wealth.' }],
       () => G.panel('<h2>Tea packed</h2><p>A new journal page connects cash crops, railways and imperial trade. Go back up the garden and tell Mira where her tea is going.</p>',
-        [{ text: 'Export my work', fn: () => G.exportWork() }, { text: 'Back to the garden', fn: () => G.go('teahills', 'station') }]));
+        [{ text: 'Back to the garden', fn: () => G.go('teahills', 'station') }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]));
   }
   function packing(id) {
     if (id !== 'tea') return false;
     if (!f('metRaman')) { G.say([{ who: 'Davis', text: 'I should ask Raman how the finished tea travels before choosing a route.' }]); return true; }
-    G.choose('Davis', 'Which route explains how this tea becomes an export?', [
-      { text: 'Send the fresh leaves straight onto an ocean ship.', fn: () => G.say([{ who: 'Raman', text: 'Fresh leaves must be processed first. Think about the shed, the railway, and the port.' }]) },
-      { text: 'Process and pack it, then send it by train to a port for overseas sale.', fn: finish },
-      { text: 'Keep the entire crop only for the grower’s household.', fn: () => G.say([{ who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' }]) },
-      { text: 'Not now', fn() { } }
+    G.askOnce('Davis', 'Which route explains how this tea becomes an export?', [
+      { text: 'Send the fresh leaves straight onto an ocean ship.', why: { who: 'Raman', text: 'Fresh leaves must be processed first. Think about the shed, the railway, and the port.' } },
+      { text: 'Process and pack it, then send it by train to a port for overseas sale.', ok: true, fn: finish },
+      { text: 'Keep the entire crop only for the grower’s household.', why: { who: 'Raman', text: 'That would be food for the household. A cash crop is grown mainly to sell. Try the route to a market.' } }
     ]); return true;
   }
   G.scenes.tea = G.makeSide({
@@ -142,7 +143,10 @@
     hotspots: [
       { id: 'exit', name: 'Back to the garden', x: 0, y: 100, w: 100, h: 420, at: 70, look: 'The path back up to the tea garden.', act: () => { G.sfx('door'); G.go('teahills', 'station'); } },
       { id: 'packing', name: 'Tea packing shed', x: 470, y: 250, w: 150, h: 200, at: 450, look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.',
-        act: () => G.say([{ who: 'Davis', text: f('teaDone') ? 'This shipment’s route is recorded in my journal.' : 'I can bring Mira’s tea leaves here, then choose the route to the buyers.' }]), use: packing },
+        act: () => G.has('tea') && !f('teaDone') ? packing('tea') : G.say([{ who: 'Davis', text: f('teaDone') ? 'This shipment’s route is recorded in my journal.' : 'I can bring Mira’s tea leaves here, then choose the route to the buyers.' }]), use: packing },
+      // the painted shed itself, on the right of the picture, does the same as the crate in front of it
+      { id: 'shed', name: 'Tea packing shed', x: 790, y: 130, w: 170, h: 300, at: 850, look: 'A packing shed. Leaves are processed before the finished tea is crated for transport.',
+        act: () => G.scenes.tea.act(G.scenes.tea.def.hotspots.find(h => h.id === 'packing')), use: packing },
       { id: 'raman', name: 'Raman', x: 700, y: 300, w: 90, h: 200, at: 650, look: 'Raman, Sushila’s grandson and a railway signal worker.', act: railway,
         draw: c => G.sprite(c, 'spr-raman.png', 745, 500, 112, 180, k => { k.scale(-1, 1); G.sidePerson(k, { skin: '#9a6440', hair: '#1c120a', top: '#6a4a2a', bottom: '#f2e6c4' }, 180, 0, {}); }) }
     ]

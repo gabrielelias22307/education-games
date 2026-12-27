@@ -7,7 +7,7 @@
   G.addFun('berlin', {
     coinFact: 'A silver groschen. In Prussia thirty groschen made a thaler. In 1873 the new empire replaced all the German states’ coins with one money, the mark.',
     faint: { who: 'Frau Lindner', text: 'You fainted on the cobbles! Come and sit by my press, and eat something.' },
-    pickups: [[5, 15], [18, 15], [30, 15], [42, 15], [23, 21]].map((p, i) => Object.assign({ id: 'berlin_c' + (i + 1), scene: 'berlin', kind: 'coin' }, at(p[0], p[1])))
+    pickups: [[5, 15], [19, 24], [30, 15], [43, 24], [23, 21]].map((p, i) => Object.assign({ id: 'berlin_c' + (i + 1), scene: 'berlin', kind: 'coin' }, at(p[0], p[1])))
       .concat([Object.assign({ id: 'berlin_food', scene: 'berlin', kind: 'item', item: 'berlin_roll' }, at(33, 16))]),
     arts: [
       { id: 'b_flag', scene: 'berlin', icon: '🏴', name: 'Paper flag', clue: 'On the avenue near the Brandenburg Gate.', ...at(7, 16),

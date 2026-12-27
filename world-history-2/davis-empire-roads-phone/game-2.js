@@ -377,8 +377,8 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
     "es": "Busca cómo viajar al noreste desde Delhi.",
     "fa": "راه سفر به شمال‌شرق دهلی را پیدا کن."
   },
-  "Tap a place to go there.": {
-    "en": "Tap a place to go there.",
+  "Use the arrow keys or click a dot. Press Enter to go in.": {
+    "en": "Use the arrow keys or click a dot. Press Enter to go in.",
     "es": "Toca un lugar para ir allí.",
     "fa": "برای رفتن به یک جا، آن را لمس کن."
   },
@@ -1190,7 +1190,7 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.": {
     "en": "Raw materials for its factories. Millions of people to buy its goods. Soldiers for its army. A strong country growing rich by ruling other lands: that is <b>imperialism</b>.",
     "es": "Materias primas, millones de compradores y soldados. Un país poderoso se enriquece gobernando otras tierras: eso es el <b>imperialismo</b>.",
-    "fa": "مواد خام برای کارخانه‌هایش، میلیون‌ها خریدار و سرباز برای اردویش. کشور نیرومندی که با حکومت بر سرزمین‌های دیگر ثروتمند می‌شود: این <b>امپریالیسم</b> است."
+    "fa": "مواد خام برای کارخانه‌هایش، میلیون‌ها خریدار و سرباز برای اردویش. کشور نیرومندی که با حکومت بر سرزمین‌های دیگر ثروتمند می‌شود: این <b>امپریالیزم</b> است."
   },
   "Delhi, 1886 · Now": {
     "en": "Delhi, 1886 · Now",
@@ -1240,12 +1240,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "Imperialism in India (Unit 4.3)": {
     "en": "Imperialism in India (Unit 4.3)",
     "es": "Imperialismo en India (Unidad 4.3)",
-    "fa": "امپریالیسم در هند (واحد ۴.۳)"
+    "fa": "امپریالیزم در هند (واحد ۴.۳)"
   },
   "<b>Imperialism</b> is when a strong country takes control of another land’s government, trade or people. Britain’s rule of India is a main example.": {
     "en": "<b>Imperialism</b> is when a strong country takes control of another land’s government, trade or people. Britain’s rule of India is a main example.",
     "es": "El <b>imperialismo</b> ocurre cuando un país poderoso controla el gobierno, comercio o población de otra tierra. El dominio británico de India es un ejemplo.",
-    "fa": "<b>امپریالیسم</b> زمانی است که کشور نیرومندی حکومت، تجارت یا مردم سرزمین دیگر را زیر کنترل می‌گیرد. حاکمیت بریتانیا بر هند نمونهٔ مهم آن است."
+    "fa": "<b>امپریالیزم</b> زمانی است که کشور نیرومندی حکومت، تجارت یا مردم سرزمین دیگر را زیر کنترل می‌گیرد. حاکمیت بریتانیا بر هند نمونهٔ مهم آن است."
   },
   "India once sold handwoven cloth around the world. British mills made cheaper cloth with machines, and many Indian weavers lost their buyers.": {
     "en": "India once sold handwoven cloth around the world. British mills made cheaper cloth with machines, and many Indian weavers lost their buyers.",
@@ -1480,12 +1480,12 @@ window.DAVIS_TEXT = Object.assign(window.DAVIS_TEXT || {}, {
   "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>": {
     "en": "<h3>Rewards</h3><p>📄 <b>Journal page:</b> Imperialism in India<br>🎫 <b>Item:</b> Railway ticket (word: <b>railroad</b>). Show it at the station gate to open the path to the Tea Hills.<br>🌱 A new sprout grows in the terrarium back home.</p>",
     "es": "<h3>Recompensas</h3><p>📄 <b>Página del diario:</b> Imperialismo en India<br>🎫 <b>Objeto:</b> Billete de tren (palabra: <b>ferrocarril</b>). Muéstralo en la estación para abrir el camino a las colinas del té.<br>🌱 Nace un brote en el terrario de casa.</p>",
-    "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیسم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
+    "fa": "<h3>پاداش‌ها</h3><p>📄 <b>صفحهٔ یادداشت:</b> امپریالیزم در هند<br>🎫 <b>وسیله:</b> تکت قطار (واژه: <b>راه‌آهن</b>). آن را در ایستگاه نشان بده تا راه تپه‌های چای باز شود.<br>🌱 در باغچهٔ شیشه‌ای خانه جوانهٔ تازه‌ای می‌روید.</p>"
   },
   "Imperialism in India": {
     "en": "Imperialism in India",
     "es": "Imperialismo en India",
-    "fa": "امپریالیسم در هند"
+    "fa": "امپریالیزم در هند"
   },
   "Go on, then. Mr. Singh at the station gate will let you through with that ticket.": {
     "en": "Go on, then. Mr. Singh at the station gate will let you through with that ticket.",
@@ -1537,7 +1537,7 @@ const rows = [
 ['Export my work','Exportar mi trabajo','بیرون‌بردن کار من'],['Copy this record into your Canvas submission, or download it as a text file.','Copia este registro en tu entrega de Canvas o descárgalo como archivo de texto.','این گزارش را در تکلیف Canvas کاپی کن یا به شکل فایل متنی بگیر.'],
 ['Copy','Copiar','کاپی'],['Download .txt','Descargar .txt','گرفتن فایل .txt'],['Copied. Paste it into your assignment.','Copiado. Pégalo en tu tarea.','کاپی شد. در تکلیفت بچسپان.'],
 ['Text selected. Tap Copy in the small menu above it.','Texto seleccionado. Toca Copiar en el menú pequeño de arriba.','متن انتخاب شد. در مینوی کوچک بالای آن، کاپی را لمس کن.'],
-['Davis · Unit 4.3: Imperialism in India','Davis · Unidad 4.3: Imperialismo en India','دیویس · واحد ۴.۳: امپریالیسم در هند'],
+['Davis · Unit 4.3: Imperialism in India','Davis · Unidad 4.3: Imperialismo en India','دیویس · واحد ۴.۳: امپریالیزم در هند'],
 ['Quick check:','Comprobación:','بررسی کوتاه:'],['Not completed yet.','Todavía sin completar.','هنوز تمام نشده است.'],
 ['correct on the first try; all questions corrected to complete.','correctas al primer intento; todas corregidas para terminar.','پاسخ درست در بار اول؛ برای پایان همهٔ پاسخ‌ها اصلاح شدند.'],
 ['Best first-try score:','Mejor resultado al primer intento:','بهترین نمرهٔ بار اول:'],['Questions I asked Davis to ask:','Preguntas que elegí para Davis:','پرسش‌هایی که خواستم دیویس بپرسد:'],
@@ -1554,7 +1554,7 @@ const rows = [
 ['Story complete','Historia completada','قصه تمام شد'],['You got','Acertaste','به دست آوردی'],['of','de','از'],['right on the first try.','al primer intento.','پاسخ درست در بار اول.'],['Back to','Volver a','برگشت به'],['the map','el mapa','نقشه'],
 ['Teacher','Profesora','معلم'],['Ms. Coughlin','Profesora Coughlin','خانم کافلین'],['Terrarium','Terrario','باغچهٔ شیشه‌ای'],['Europe','Europa','اروپا'],['Africa','África','افریقا'],['Asia','Asia','آسیا'],
 ['Alexandria','Alexandria','الکساندریا'],['Delhi','Delhi','دهلی'],['Bazaar','Bazar','بازار'],['Platform','Andén','سکو'],['Sushila','Sushila','سوشیلا'],['Davis','Davis','دیویس'],['Arjun','Arjun','ارجون'],['Jaylen','Jaylen','جیلن'],['Berlin','Berlín','برلین'],['Tokyo','Tokio','توکیو'],
-['Export','Exportación','صادرات'],['Raj','Raj','راج'],['Railroad','Ferrocarril','راه‌آهن'],['Imperialism','Imperialismo','امپریالیسم'],['Colony','Colonia','مستعمره'],['Sepoy','Cipayo','سپاهی'],['Nationalism','Nacionalismo','ملی‌گرایی'],
+['Export','Exportación','صادرات'],['Raj','Raj','راج'],['Railroad','Ferrocarril','راه‌آهن'],['Imperialism','Imperialismo','امپریالیزم'],['Colony','Colonia','مستعمره'],['Sepoy','Cipayo','سپاهی'],['Nationalism','Nacionalismo','ملی‌گرایی'],
 ['Whiteboard','Pizarra','تخته'],['Windows','Ventanas','کلکین‌ها'],['Haveli','Haveli','حویلی بزرگ'],['Handloom','Telar manual','دستگاه بافندگی دستی'],['Fruit','Fruta','میوه'],['Spices','Especias','ادویه'],['Well','Pozo','چاه'],
 ['Port Said, Egypt','Port Said, Egipto','پورت سعید، مصر'],['Suez Canal','Canal de Suez','کانال سویز'],
 ['This harbor sits at the north end of the','Este puerto está en el extremo norte del','این بندر در انتهای شمالی'],
@@ -3736,7 +3736,7 @@ Object.assign(window.DAVIS_TEXT, {
  [
   "Railways and auctions tied the gardens to world markets. This is <b>imperialism</b>: a strong country bending land, labor and trade toward itself.",
   "Los ferrocarriles y las subastas unieron los jardines a los mercados del mundo. Esto es <b>imperialismo</b>: un país fuerte que dobla tierras, trabajo y comercio a su favor.",
-  "خط آهن و لیلام‌ها باغ‌ها را به بازارهای جهان وصل کردند. این <b>امپریالیسم</b> است: کشوری قوی که زمین، کار و تجارت را به نفع خودش می‌کشد."
+  "خط آهن و لیلام‌ها باغ‌ها را به بازارهای جهان وصل کردند. این <b>امپریالیزم</b> است: کشوری قوی که زمین، کار و تجارت را به نفع خودش می‌کشد."
  ],
  [
   "Britain takes the Darjeeling hills",
@@ -4129,7 +4129,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "The Gold Coast is complete. The Congo River path is open.",
     "La Costa de Oro está completa. El camino al río Congo está abierto.",
-    "بخش ساحل طلا تمام شد. راه دریای Congo باز است."
+    "بخش ساحل طلا تمام شد. راه دریای کانگو باز است."
   ],
   [
     "A busy coast: schools, traders, fishing canoes, and a castle. I should listen to the people who live here.",
@@ -4769,7 +4769,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "King Leopold II",
     "El rey Leopold II",
-    "پادشاه Leopold II"
+    "پادشاه لئوپولد II"
   ],
   [
     "Yaa Asantewaa",
@@ -4839,12 +4839,12 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "An atlas page and a journal entry are yours. A new sprout grows in the terrarium. The Congo River path is open.",
     "Recibes una página de atlas y una entrada del diario. Crece un brote en el terrario. El camino al río Congo está abierto.",
-    "برگ اطلس و یادداشت روزنامه را گرفتی. در تراریوم جوانهٔ تازه می‌روید. راه دریای Congo باز است."
+    "برگ اطلس و یادداشت روزنامه را گرفتی. در تراریوم جوانهٔ تازه می‌روید. راه دریای کانگو باز است."
   ],
   [
     "🛶 A new path is open: Gold Coast to the Congo River.",
     "🛶 Nuevo camino abierto: de la Costa de Oro al río Congo.",
-    "🛶 راه تازه باز شد: از ساحل طلا به دریای Congo."
+    "🛶 راه تازه باز شد: از ساحل طلا به دریای کانگو."
   ],
   [
     "Pick a place: Delhi in Asia, Manchester in Europe, or the Gold Coast in Africa.",
@@ -4949,7 +4949,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Leave by the left road, choose the Congo River dot, then enter it.",
     "Sal por el camino izquierdo, elige el punto del río Congo y entra.",
-    "از سرک چپ بیرون شو، نقطهٔ دریای Congo را برگزین و داخل شو."
+    "از سرک چپ بیرون شو، نقطهٔ دریای کانگو را برگزین و داخل شو."
   ],
   [
     "Three routes glow: Delhi, Manchester, and the Gold Coast.",
@@ -5029,7 +5029,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Congo River",
     "Río Congo",
-    "دریای Congo"
+    "دریای کانگو"
   ],
   [
     "Nana Ama flashback",
@@ -5050,22 +5050,22 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Boma, Congo River · 1897",
     "Boma, río Congo · 1897",
-    "Boma، دریای Congo · ۱۸۹۷"
+    "Boma، دریای کانگو · ۱۸۹۷"
   ],
   [
     "Congo river steamboat · 1897",
     "Vapor del río Congo · 1897",
-    "کشتی بخار دریای Congo · ۱۸۹۷"
+    "کشتی بخار دریای کانگو · ۱۸۹۷"
   ],
   [
     "Imperialism in Africa: the Congo (Unit 4.3)",
     "Imperialismo en África: el Congo (Unidad 4.3)",
-    "امپریالیزم در افریقا: Congo (واحد ۴.۳)"
+    "امپریالیزم در افریقا: کانگو (واحد ۴.۳)"
   ],
   [
     "Imperialism in Africa: the Congo",
     "Imperialismo en África: el Congo",
-    "امپریالیزم در افریقا: Congo"
+    "امپریالیزم در افریقا: کانگو"
   ],
   [
     "Meet Mama Nsimba by the wharf.",
@@ -5100,7 +5100,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "The Congo story is complete. Go back to the world map.",
     "La historia del Congo está completa. Vuelve al mapa del mundo.",
-    "سرگذشت Congo تمام شد. به نقشهٔ جهان برگرد."
+    "سرگذشت کانگو تمام شد. به نقشهٔ جهان برگرد."
   ],
   [
     "Boma, beside a wide river. Rubber and ivory wait at the wharf. I need to hear whose work brought them here.",
@@ -5260,7 +5260,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Congo Free State offices",
     "Oficinas del Estado Libre del Congo",
-    "اداره‌های دولت آزاد Congo"
+    "اداره‌های دولت آزاد کانگو"
   ],
   [
     "Mission school",
@@ -5330,7 +5330,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "travel to learn about places. Stanley mapped routes on the Congo for Leopold, using existing African knowledge and labor.",
     "viajar para conocer lugares. Stanley trazó rutas del Congo para Leopold, usando conocimientos y trabajo africanos que ya existían.",
-    "سفر برای شناخت جاها. Stanley با استفاده از دانش و کار افریقاییان مسیرهای Congo را برای Leopold نقشه‌برداری کرد."
+    "سفر برای شناخت جاها. استنلی با استفاده از دانش و کار افریقاییان مسیرهای کانگو را برای لئوپولد نقشه‌برداری کرد."
   ],
   [
     "A working river chart showing channels and bends. It belongs with the steamboat’s records.",
@@ -5350,7 +5350,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "using people or land unfairly for profit. Rubber quotas forced villages to work for Leopold’s agents.",
     "usar injustamente a personas o tierras para obtener ganancias. Las cuotas de caucho obligaban a los pueblos a trabajar para los agentes de Leopold.",
-    "استفادهٔ ناعادلانه از مردم یا زمین برای سود. سهمیه‌های لاستیک قریه‌ها را به کار برای ماموران Leopold وادار می‌کرد."
+    "استفادهٔ ناعادلانه از مردم یا زمین برای سود. سهمیه‌های لاستیک قریه‌ها را به کار برای ماموران لئوپولد وادار می‌کرد."
   ],
   [
     "Davis’s copy of a cargo-book page. Its quota columns need to be understood alongside people’s testimony.",
@@ -5370,7 +5370,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "changes intended to correct injustice. Witness reports and protest helped force Belgium to take the Congo from Leopold in 1908.",
     "cambios destinados a corregir injusticias. Los testimonios y las protestas ayudaron a obligar a Bélgica a quitarle el Congo a Leopold en 1908.",
-    "دگرگونی برای رفع بی‌عدالتی. گزارش شاهدان و اعتراض‌ها کمک کرد بلجیم در ۱۹۰۸ Congo را از Leopold بگیرد."
+    "دگرگونی برای رفع بی‌عدالتی. گزارش شاهدان و اعتراض‌ها کمک کرد بلجیم در ۱۹۰۸ کانگو را از لئوپولد بگیرد."
   ],
   [
     "A notebook for careful observations. Remembering witnesses does not make Davis the person who changes the past.",
@@ -5415,12 +5415,12 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "About 1879–1884 · Stanley’s agreements",
     "Hacia 1879–1884 · Los acuerdos de Stanley",
-    "حدود ۱۸۷۹–۱۸۸۴ · توافق‌های Stanley"
+    "حدود ۱۸۷۹–۱۸۸۴ · توافق‌های استنلی"
   ],
   [
     "Then Stanley came for Leopold. He collected agreements from chiefs, claiming land and labor in words many signers did not understand.",
     "Después llegó Stanley para Leopold. Obtuvo acuerdos de jefes y reclamó tierras y trabajo con palabras que muchos firmantes no entendían.",
-    "سپس Stanley برای Leopold آمد. از سران توافق گرفت و با واژه‌هایی که بسیاری امضاکنندگان نمی‌فهمیدند ادعای زمین و کار کرد."
+    "سپس استنلی برای لئوپولد آمد. از سران توافق گرفت و با واژه‌هایی که بسیاری امضاکنندگان نمی‌فهمیدند ادعای زمین و کار کرد."
   ],
   [
     "Some chiefs were told the papers meant friendship. Really, the papers gave away their land and their work.",
@@ -5435,17 +5435,17 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "They gave Leopold’s men rights over the land and the people’s work. The chiefs thought they were promising friendship.",
     "Daban a los hombres de Leopold derechos sobre la tierra y el trabajo de la gente. Los jefes creían que prometían amistad.",
-    "به مردان Leopold حق بر زمین و کار مردم می‌داد. بزرگان فکر می‌کردند وعدهٔ دوستی می‌دهند."
+    "به مردان لئوپولد حق بر زمین و کار مردم می‌داد. بزرگان فکر می‌کردند وعدهٔ دوستی می‌دهند."
   ],
   [
     "Who was Leopold?",
     "¿Quién era Leopold?",
-    "Leopold چه کسی بود؟"
+    "لئوپولد چه کسی بود؟"
   ],
   [
     "King Leopold II of Belgium. He wanted a colony controlled personally by him, not by the people living there.",
     "El rey Leopold II de Bélgica. Quería una colonia bajo su control personal, no bajo el de sus habitantes.",
-    "پادشاه Leopold II بلجیم بود. مستعمره‌ای می‌خواست که خودش اداره کند، نه مردمی که در آن زندگی می‌کردند."
+    "پادشاه لئوپولد II بلجیم بود. مستعمره‌ای می‌خواست که خودش اداره کند، نه مردمی که در آن زندگی می‌کردند."
   ],
   [
     "1884–1885 · Recognition in Europe",
@@ -5455,12 +5455,12 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "In Berlin, European leaders agreed that the Congo belonged to Leopold. No Africans were at the table.",
     "En Berlín, los líderes europeos aceptaron que el Congo era de Leopold. No había africanos en la mesa.",
-    "در برلین، رهبران اروپایی پذیرفتند که Congo از آنِ Leopold است. هیچ افریقایی پشت میز نبود."
+    "در برلین، رهبران اروپایی پذیرفتند که کانگو از آنِ لئوپولد است. هیچ افریقایی پشت میز نبود."
   ],
   [
     "In 1885, the Congo Free State became his personal colony. Its name promised freedom, while its rulers denied people control over their own lives.",
     "En 1885, el Estado Libre del Congo se convirtió en su colonia personal. Su nombre prometía libertad, pero sus gobernantes negaban el control de la propia vida.",
-    "در ۱۸۸۵، دولت آزاد Congo مستعمرهٔ شخصی او شد. نامش آزادی وعده می‌داد، اما فرمانروایان اختیار زندگی مردم را می‌گرفتند."
+    "در ۱۸۸۵، دولت آزاد کانگو مستعمرهٔ شخصی او شد. نامش آزادی وعده می‌داد، اما فرمانروایان اختیار زندگی مردم را می‌گرفتند."
   ],
   [
     "Why did they agree?",
@@ -5470,7 +5470,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Leopold promised free trade and an end to slave raiding. Other powers accepted his claims as part of their own rivalries and bargains.",
     "Leopold prometió libre comercio y acabar con las capturas de esclavos. Otras potencias aceptaron sus reclamaciones entre sus rivalidades y acuerdos.",
-    "Leopold وعدهٔ تجارت آزاد و پایان برده‌گیری داد. قدرت‌های دیگر در میان رقابت‌ها و معامله‌های خود ادعاهایش را پذیرفتند."
+    "لئوپولد وعدهٔ تجارت آزاد و پایان برده‌گیری داد. قدرت‌های دیگر در میان رقابت‌ها و معامله‌های خود ادعاهایش را پذیرفتند."
   ],
   [
     "Did he keep his promise?",
@@ -5510,7 +5510,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Historians estimate that millions of people died from violence, hunger and disease under Leopold’s rule.",
     "Los historiadores calculan que millones de personas murieron por violencia, hambre y enfermedades bajo el gobierno de Leopold.",
-    "تاریخ‌دانان تخمین می‌زنند که در حاکمیت Leopold میلیون‌ها نفر از خشونت، گرسنگی و بیماری جان باختند."
+    "تاریخ‌دانان تخمین می‌زنند که در حاکمیت لئوپولد میلیون‌ها نفر از خشونت، گرسنگی و بیماری جان باختند."
   ],
   [
     "Why rubber?",
@@ -5535,7 +5535,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "In 1890, George Washington Williams, a Black American visitor, wrote an open letter to Leopold exposing abuses. We need people to listen.",
     "En 1890, George Washington Williams, visitante afroamericano, escribió una carta abierta a Leopold denunciando abusos. Necesitamos que la gente escuche.",
-    "در ۱۸۹۰، George Washington Williams، بازدیدکنندهٔ سیاه‌پوست امریکایی، در نامهٔ سرگشاده به Leopold سوءاستفاده‌ها را افشا کرد. باید مردم گوش بدهند."
+    "در ۱۸۹۰، George Washington Williams، بازدیدکنندهٔ سیاه‌پوست امریکایی، در نامهٔ سرگشاده به لئوپولد سوءاستفاده‌ها را افشا کرد. باید مردم گوش بدهند."
   ],
   [
     "Did anyone listen?",
@@ -5560,7 +5560,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "The Congo Free State was Leopold II’s personal colony from 1885 to 1908, not a government chosen by Congolese people.",
     "El Estado Libre del Congo fue la colonia personal de Leopold II de 1885 a 1908, no un gobierno elegido por los congoleños.",
-    "دولت آزاد Congo از ۱۸۸۵ تا ۱۹۰۸ مستعمرهٔ شخصی Leopold II بود، نه حکومت برگزیدهٔ مردم Congo."
+    "دولت آزاد کانگو از ۱۸۸۵ تا ۱۹۰۸ مستعمرهٔ شخصی لئوپولد II بود، نه حکومت برگزیدهٔ مردم کانگو."
   ],
   [
     "The rubber boom connected overseas demand with forced labor and exploitation. Quotas, hostage-taking, and violence harmed communities.",
@@ -5575,17 +5575,17 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Belgium took the colony from Leopold in 1908 after international pressure. That was a change of colonial rule, not Congolese independence.",
     "Bélgica tomó la colonia de Leopold en 1908 tras la presión internacional. Cambió el gobierno colonial; no fue la independencia del Congo.",
-    "بلجیم پس از فشار جهانی در ۱۹۰۸ مستعمره را از Leopold گرفت. حکومت استعماری عوض شد؛ این استقلال Congo نبود."
+    "بلجیم پس از فشار جهانی در ۱۹۰۸ مستعمره را از لئوپولد گرفت. حکومت استعماری عوض شد؛ این استقلال کانگو نبود."
   ],
   [
     "Stanley obtains agreements for Leopold.",
     "Stanley obtiene acuerdos para Leopold.",
-    "Stanley برای Leopold توافق‌ها می‌گیرد."
+    "استنلی برای لئوپولد توافق‌ها می‌گیرد."
   ],
   [
     "The Congo Free State becomes Leopold’s personal colony.",
     "El Estado Libre del Congo se convierte en la colonia personal de Leopold.",
-    "دولت آزاد Congo مستعمرهٔ شخصی Leopold می‌شود."
+    "دولت آزاد کانگو مستعمرهٔ شخصی لئوپولد می‌شود."
   ],
   [
     "Pneumatic bicycle tires help increase demand for rubber.",
@@ -5600,7 +5600,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Belgium takes the colony from Leopold after pressure and protest.",
     "Bélgica toma la colonia de Leopold tras presiones y protestas.",
-    "بلجیم پس از فشار و اعتراض مستعمره را از Leopold می‌گیرد."
+    "بلجیم پس از فشار و اعتراض مستعمره را از لئوپولد می‌گیرد."
   ],
   [
     "Forced labor",
@@ -5625,17 +5625,17 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Who controlled the Congo Free State from 1885 to 1908?",
     "¿Quién controló el Estado Libre del Congo entre 1885 y 1908?",
-    "از ۱۸۸۵ تا ۱۹۰۸ چه کسی دولت آزاد Congo را کنترول می‌کرد؟"
+    "از ۱۸۸۵ تا ۱۹۰۸ چه کسی دولت آزاد کانگو را کنترول می‌کرد؟"
   ],
   [
     "The people of the Congo",
     "El pueblo del Congo",
-    "مردم Congo"
+    "مردم کانگو"
   ],
   [
     "King Leopold II of Belgium, as his personal property",
     "El rey Leopold II de Bélgica, como propiedad personal",
-    "پادشاه Leopold II بلجیم، به عنوان ملک شخصی"
+    "پادشاه لئوپولد II بلجیم، به عنوان ملک شخصی"
   ],
   [
     "Britain",
@@ -5645,7 +5645,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Leopold controlled the Congo Free State personally. Belgium took over the colony in 1908.",
     "Leopold controlaba personalmente el Estado Libre del Congo. Bélgica se hizo cargo de la colonia en 1908.",
-    "Leopold دولت آزاد Congo را شخصاً اداره می‌کرد. بلجیم در ۱۹۰۸ مستعمره را به دست گرفت."
+    "لئوپولد دولت آزاد کانگو را شخصاً اداره می‌کرد. بلجیم در ۱۹۰۸ مستعمره را به دست گرفت."
   ],
   [
     "Why did demand for rubber rise in the 1890s?",
@@ -5675,7 +5675,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "How did Leopold’s agents force people to collect rubber?",
     "¿Cómo obligaban los agentes de Leopold a recoger caucho?",
-    "ماموران Leopold چگونه مردم را به گردآوری لاستیک وادار می‌کردند؟"
+    "ماموران لئوپولد چگونه مردم را به گردآوری لاستیک وادار می‌کردند؟"
   ],
   [
     "They paid everyone high wages.",
@@ -5705,7 +5705,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "He explored the Congo River for Leopold.",
     "Exploró el río Congo para Leopold.",
-    "برای Leopold دریای Congo را کاوش کرد."
+    "برای لئوپولد دریای کانگو را کاوش کرد."
   ],
   [
     "He wrote an open letter exposing abuses.",
@@ -5720,7 +5720,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Williams’s open letter told the world about Leopold’s abuses. African witnesses also spoke out.",
     "La carta abierta de Williams contó al mundo los abusos de Leopold. Los testigos africanos también hablaron.",
-    "نامهٔ سرگشادهٔ Williams بدرفتاری‌های Leopold را به جهان گفت. شاهدان افریقایی هم سخن گفتند."
+    "نامهٔ سرگشادهٔ Williams بدرفتاری‌های لئوپولد را به جهان گفت. شاهدان افریقایی هم سخن گفتند."
   ],
   [
     "What happened in 1908?",
@@ -5730,17 +5730,17 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "The Congo became independent.",
     "El Congo se independizó.",
-    "Congo مستقل شد."
+    "کانگو مستقل شد."
   ],
   [
     "After international pressure, Belgium took the colony from Leopold.",
     "Tras la presión internacional, Bélgica tomó la colonia de Leopold.",
-    "پس از فشار جهانی، بلجیم مستعمره را از Leopold گرفت."
+    "پس از فشار جهانی، بلجیم مستعمره را از لئوپولد گرفت."
   ],
   [
     "Leopold gave the colony to Britain.",
     "Leopold entregó la colonia a Gran Bretaña.",
-    "Leopold مستعمره را به بریتانیا داد."
+    "لئوپولد مستعمره را به بریتانیا داد."
   ],
   [
     "International campaigning helped force a transfer to Belgian rule. Independence came much later, in 1960.",
@@ -5755,12 +5755,12 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "📓 The Congo story is recorded. Canton is open on the map.",
     "📓 La historia del Congo está registrada. Cantón está abierto en el mapa.",
-    "📓 سرگذشت Congo ثبت شد. کانتون در نقشه باز است."
+    "📓 سرگذشت کانگو ثبت شد. کانتون در نقشه باز است."
   ],
   [
     "Finish the Gold Coast to open the Congo River.",
     "Termina la Costa de Oro para abrir el río Congo.",
-    "بخش ساحل طلا را تمام کن تا دریای Congo باز شود."
+    "بخش ساحل طلا را تمام کن تا دریای کانگو باز شود."
   ],
   [
     "Canton, China",
@@ -5770,7 +5770,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Finish the Congo to open Canton.",
     "Termina el Congo para abrir Cantón.",
-    "بخش Congo را تمام کن تا کانتون باز شود."
+    "بخش کانگو را تمام کن تا کانتون باز شود."
   ],
   [
     "Rubber demand links distant factories to forced labor. Witnesses and resistance challenge imperial claims.",
@@ -5955,7 +5955,7 @@ Object.assign(window.DAVIS_TEXT, {
   [
     "Congo River",
     "Río Congo",
-    "دریای Congo"
+    "دریای کانگو"
   ],
   [
     "Nana Ama flashback",
@@ -7144,12 +7144,13 @@ Object.assign(window.DAVIS_TEXT, {
 
   function speaker(host, source) {
     const b = document.createElement('button'); b.className = 'speaker'; b.textContent = '🔊 Read'; b.setAttribute('aria-label', 'Read this text aloud');
-    b.onclick = e => { e.stopPropagation(); G.readAloud(source()); }; host.appendChild(b);
+    b.onclick = e => { e.stopPropagation(); if (e.detail) b.blur(); G.readAloud(source()); }; host.appendChild(b); // after a mouse click, Enter goes on with the talk
   }
-  speaker($('talkbody'), () => $('talkname').textContent + '. ' + $('talktext').innerHTML);
+  const choicesIn = id => [...$(id).querySelectorAll('.choice')].map(b => '. ' + b.textContent).join('');
+  speaker($('talkbody'), () => $('talkname').textContent + '. ' + $('talktext').innerHTML + choicesIn('talkchoices'));
   const speechWatch = new MutationObserver(() => {
     G.stopSpeech();
-    const box = $('fbbox'); if (box && !box.querySelector('.speaker')) speaker(box, () => $('fbname').textContent + '. ' + $('fbtext').innerHTML);
+    const box = $('fbbox'); if (box && !box.querySelector('.speaker')) speaker(box, () => $('fbname').textContent + '. ' + $('fbtext').innerHTML + choicesIn('fbchoices'));
     const card = $('fbcard'); if (card && !card.querySelector('.speaker')) speaker(card.querySelector('.card'), () => card.querySelector('.card').innerText.replace('🔊 Read',''));
   });
   speechWatch.observe($('flash'), {childList:true, subtree:true});
@@ -7191,17 +7192,55 @@ Object.assign(window.DAVIS_TEXT, {
   const itemCard = document.createElement('div'); itemCard.id = 'itemCard'; itemCard.className = 'hidden'; itemCard.setAttribute('role','status'); $('stage').appendChild(itemCard);
   const give = G.give;
   G.give = function (id, quiet) {
-    const fresh = !G.has(id); give(id, quiet); if (!fresh || quiet) return;
+    const fresh = !G.has(id); give(id, quiet || !G.phone); // the card says it all: no second message on top
+    if (!fresh || quiet) return;
     const it = G.ITEMS[id]; if (!it) return;
     itemCard.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div><b>' + escape(it.name) + '</b><br>' + (it.word ? '<strong>' + escape(it.word) + '</strong> · ' + escape(it.def) : escape(it.look)) + '</div><button aria-label="Dismiss item card">×</button>';
-    itemCard.classList.remove('hidden'); clearTimeout(itemTimer); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), 6500);
-    itemCard.querySelector('button').onclick = () => itemCard.classList.add('hidden');
+    // the card waits until the person has finished talking
+    // and steps aside when the next talk starts; it is dropped if the item has been handed over by then
+    let left = Math.max(6500, 2500 + 330 * itemCard.textContent.split(/\s+/).length);
+    const show = () => {
+      if (G.phone) { itemCard.classList.remove('hidden'); itemTimer = setTimeout(() => itemCard.classList.add('hidden'), left); return; }
+      const wait = G.busy() || !!G.scene?.isQuiet?.(); itemCard.classList.toggle('hidden', wait || left <= 0 || !G.has(id));
+      if (left > 0 && (wait || G.has(id))) { if (!wait) left -= 120; itemTimer = setTimeout(show, 120); }
+    };
+    clearTimeout(itemTimer); if (G.phone) show(); else { itemCard.classList.add('hidden'); itemTimer = setTimeout(show, 30); }
+    itemCard.querySelector('button').onclick = () => { clearTimeout(itemTimer); itemCard.classList.add('hidden'); };
+  };
+
+  // Davis hands something over: which word of the era goes with it? A small card, never in the way, one coin, once for each item.
+  const named = document.createElement('div'); named.id = 'wordAsk'; named.className = 'hidden'; $('stage').appendChild(named);
+  let namedTimer; const take = G.take;
+  G.take = function (id) {
+    const had = G.has(id), it = G.ITEMS[id]; take(id);
+    G.S.named = G.S.named || {};
+    if (!had || !it || !it.word || it.food || G.phone || G.S.named[id] || navigator.webdriver && !window.__word) return;
+    const known = G.S.words.filter(w => w !== id && G.ITEMS[w] && G.ITEMS[w].word !== it.word), all = known.concat(Object.keys(G.ITEMS).filter(w => G.ITEMS[w].word && G.ITEMS[w].word !== it.word && !known.includes(w)));
+    const three = [id, ...all.slice(0, Math.max(2, Math.min(5, known.length))).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
+    named.innerHTML = '<div class="pickup-icon">' + G.itemIcon(id, 32) + '</div><div class="ask"><b>' + escape(it.name) + '</b><br><span>Which word goes with it?</span><div class="words"></div></div><button class="shut" aria-label="Dismiss item card">×</button>';
+    const place = G.sceneName; let left = 14000, first = true, free = 0, seen = 0;
+    const close = () => { clearTimeout(namedTimer); named.classList.add('hidden'); };
+    three.forEach((w, i) => { const b = document.createElement('button'); b.className = 'word'; b.dataset.n = i + 1; b.textContent = (i + 1) + '. ' + G.ITEMS[w].word; named.querySelector('.words').appendChild(b);
+      b.onclick = e => { e.stopPropagation(); b.blur(); if (performance.now() - seen < 700) return; /* a walking click that landed here */ const say = named.querySelector('span');
+        if (w !== id) { first = false; G.sfx('no'); b.disabled = true; say.innerHTML = '<b>' + escape(G.ITEMS[w].word) + '</b>: ' + escape(G.ITEMS[w].def); left = Math.max(left, 12000); return; }
+        G.S.named[id] = 1; G.sfx('right'); if (first) G.addCoins(1); G.save(); named.querySelectorAll('.word').forEach(x => { if (x !== b) x.remove(); else { x.disabled = true; x.classList.add('yes'); } }); say.textContent = it.def; left = 6000; }; });
+    named.querySelector('.shut').onclick = e => { e.stopPropagation(); close(); };
+    const show = () => {
+      const wait = G.busy() || !!G.scene?.isQuiet?.() || !itemCard.classList.contains('hidden');
+      const shut = named.classList.contains('hidden'), talk = G.busy();
+      // it belongs to the moment of the hand-over: later it only gets in the way
+      if (G.sceneName !== place || left <= 0 || G.flashbackId && G.flashbackId() || shut && free && talk || shut && free > 14000) return close();
+      if (!talk) free += 150;
+      if (shut && !wait) seen = performance.now();
+      named.classList.toggle('hidden', wait); if (!wait) left -= 150; namedTimer = setTimeout(show, 150);
+    };
+    clearTimeout(namedTimer); named.classList.add('hidden'); namedTimer = setTimeout(show, 1200);
   };
 
   G.drawGuide = function (c, cx, cy) {
     if (G.busy() || !G.guideTarget) return;
     const target = G.guideTarget(); if (!target) return;
-    const x = target.x - cx, y = target.y - cy;
+    const z = G.Z || 1, x = (target.x - cx) * z, y = (target.y - cy) * z;
     const onscreen = x > 55 && x < 905 && y > 65 && y < 470;
     const px = Math.max(48, Math.min(912, x)), py = Math.max(70, Math.min(470, y));
     c.save(); c.translate(px, py - (onscreen ? 48 : 0));
@@ -7546,9 +7585,25 @@ Object.assign(window.DAVIS_TEXT, {
     $('bSwing').style.display = G.scene && G.scene.foes ? '' : 'none'; // nothing to swing at in the side scenes
   };
   // big moments wait their turn so one toast does not hide another
-  const queue = []; let qBusy = false;
-  G.toastQ = function (text, ms) { queue.push([text, ms || 5000]); if (!qBusy) nextToast(); };
-  function nextToast() { const n = queue.shift(); if (!n) { qBusy = false; return; } qBusy = true; G.toast(n[0], n[1]); setTimeout(nextToast, n[1] + 300); }
+  // (2026-12-26: every message goes through here. "A new path is open" used to be covered after 0.2 seconds.)
+  const queue = [], show = G.toast; let current = null, since = 0, qTimer = 0;
+  const readTime = t => Math.max(2800, 1200 + 330 * t.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length); // the least time a message stays when others wait: time to read it
+  G.toast = G.toastQ = function (text, ms, now) {
+    if ((current && current[0] === text) || queue.some(q => q[0] === text)) return;
+    if (now || /^(🔒|Ouch|Steam!)/.test(text)) { current = null; queue.unshift([text, ms || 3200, performance.now()]); return plan(); } // the answer to a click cannot wait
+    queue.push([text, ms || 3200, performance.now()]); plan();
+  };
+  // messages about the last place do not follow Davis into the next one; one said in the last moment does
+  G.dropToasts = function () {
+    const old = performance.now() - 600; for (let i = queue.length; i--;) if (queue[i][2] < old) queue.splice(i, 1);
+    if (current && current[2] < old) { current = null; $('toast').classList.add('hidden'); plan(); }
+  };
+  function plan() {
+    clearTimeout(qTimer); const past = performance.now() - since;
+    if (!current) { if (queue.length) next(); return; }
+    qTimer = setTimeout(() => { current = null; plan(); }, Math.max(0, (queue.length ? Math.min(current[1], readTime(G.tr(current[0]))) : current[1]) - past));
+  }
+  function next() { current = queue.shift(); since = performance.now(); show(current[0], current[1]); plan(); }
   function pop(text, cls) {
     const el = document.createElement('div'); el.className = 'pop ' + (cls || ''); el.textContent = text; hud.appendChild(el);
     setTimeout(() => el.remove(), 1300);
@@ -7564,7 +7619,7 @@ Object.assign(window.DAVIS_TEXT, {
     hurtCool = .4; S.hp = Math.max(0, S.hp - n); G.save(); G.sfx('heart'); G.drawHud();
     hurtEl.classList.remove('on'); void hurtEl.offsetWidth; hurtEl.classList.add('on');
     pop('-' + (n / 2) + ' ♥', 'bad');
-    if (!S.f.toldHearts) { S.f.toldHearts = 1; G.save(); G.toast('Ouch! You lost half a heart. Tap 👜 Swing to chase pests off, and eat food from your satchel to heal.', 5500); }
+    if (!S.f.toldHearts) { S.f.toldHearts = 1; G.save(); G.toast('Ouch! You lost some health. Tap 👜 Swing to chase pests off, and eat food from your satchel to heal.', 5500); }
     if (S.hp <= 0) faint(); else if (S.hp <= 2) setTimeout(() => G.sfx('lowhp'), 250);
   };
   G.onHurt = type => G.hurt(DMG[type] || 1);
@@ -7572,6 +7627,16 @@ Object.assign(window.DAVIS_TEXT, {
     const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + n); G.save(); G.drawHud();
     if (S.hp > before) { if (!quiet) G.sfx('heal'); pop('+' + ((S.hp - before) / 2) + ' ♥', 'good'); }
     return S.hp - before;
+  };
+  if (!G.storyAgain) G.storyAgain = (who, def, bye) => bye();
+  // a question on the way: answers change places, a tried one turns grey, a right answer pays
+  G.askOnce = function (who, q, opts, tried) {
+    const first = !tried; tried = tried || new Set();
+    const list = G.askOnce.order && !first ? G.askOnce.order : G.askOnce.order = navigator.webdriver && !window.__shuffle ? opts : opts.map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    G.choose(who, q, list.map(o => ({ text: o.text, done: tried.has(o.text), fn: () => {
+      if (o.ok) { G.sfx('right'); G.addCoins(tried.size ? 1 : 3); return o.fn(); }
+      G.sfx('no'); tried.add(o.text); G.say([o.why], () => G.askOnce(who, q, opts, tried));
+    } })).concat({ text: 'Not now', fn() { } }));
   };
   G.onQuizCorrect = () => G.heal(1, true);
   function faint() {
@@ -7616,10 +7681,18 @@ Object.assign(window.DAVIS_TEXT, {
     if (n > 0) { G.sfx('coin'); pop('+' + n + ' 🪙', 'good'); }
     else if (n < 0) pop(n + ' 🪙', 'bad');
     const p = placeOf(G.sceneName), F = G.FUN[p];
-    if (n > 0 && F && F.coinFact && !S.f['coinFact_' + p] && !quiet) { S.f['coinFact_' + p] = 1; G.save(); setTimeout(() => G.toast('🪙 ' + F.coinFact, 6500), 400); }
+    if (n > 0 && F && F.coinFact && !S.f['coinFact_' + p] && !quiet) { S.f['coinFact_' + p] = 1; G.save(); setTimeout(() => { if (placeOf(G.sceneName) === p) G.toast('🪙 ' + F.coinFact, 6500); }, 400); }
   };
   let drops = [];
-  G.onFoeChased = function (e) { if (Math.random() < .6) drops.push({ scene: G.sceneName, x: e.hx ? e.x : e.x, y: e.y, kind: 'coin', n: 1, life: 25 }); };
+  let braveRow = 0;
+  G.onFoeChased = function (e) {
+    if (!e.brave && Math.random() >= .6) return;
+    drops.push({ scene: G.sceneName, x: e.x, y: e.y, kind: 'coin', n: e.brave ? 2 : 1, life: 25 });
+    if (!e.brave) return;
+    pop(G.tr('Good timing!'), 'good'); setTimeout(() => G.sfx('right'), 120);
+    if (!S.f.toldBrave) { S.f.toldBrave = 1; G.save(); G.toastQ('Good timing! Swing while you see the yellow ring to win 2 coins.', 5000); }
+    if (++braveRow % 3 === 0) G.heal(1, true);
+  };
   G.dropPickup = p => drops.push(Object.assign({ scene: G.sceneName, life: 40 }, p));
   const pickupsHere = () => {
     const p = placeOf(G.sceneName), F = G.FUN[p] || {};
@@ -7657,19 +7730,42 @@ Object.assign(window.DAVIS_TEXT, {
   // artifacts: found by clicking them (one click, 2026-12-23); they glint now and then
   let lanternUntil = 0;
   G.lantern = secs => { lanternUntil = G.t + secs; };
+  G.artsHere = () => artsHere();
   function artsHere() { const F = fun(); return (F.arts || []).filter(a => a.scene === G.sceneName && !S.arts.includes(a.id)); }
   function drawGlints(c, t) {
     artsHere().forEach((a, i) => {
-      const lit = lanternUntil > t, ph = (t + i * 1.7) % 6;
-      if (!lit && ph > .7) return;
-      const s = lit ? 1 + Math.sin(t * 5) * .25 : Math.sin(ph / .7 * Math.PI);
+      const lit = lanternUntil > t, D = G.scene.davis, close = D && Math.hypot(a.x - D.x, G.scene.def.hotspots ? 0 : a.y - D.y) < 90, ph = (t + i * 1.7) % 3.5;
+      if (!lit && !close && ph > .8) return;
+      const s = lit || close ? 1 + Math.sin(t * 5) * .25 : Math.sin(ph / .8 * Math.PI);
       c.save(); c.translate(a.x, a.y); c.scale(s, s); c.fillStyle = lit ? '#fff3a0' : 'rgba(255,250,210,.9)';
-      c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 2.5 : (lit ? 12 : 9); c.lineTo(Math.cos(k * .785) * r, Math.sin(k * .785) * r); } c.fill(); c.restore();
+      c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 2.5 : (lit || close ? 13 : 11); c.lineTo(Math.cos(k * .785) * r, Math.sin(k * .785) * r); } c.fill(); c.restore();
+    });
+  }
+  // Treasure sense: the jar beside the coins shakes when a hidden treasure is near, faster and faster. Tap it for the clue.
+  function nearestArt() {
+    const D = G.scene && G.scene.davis; if (!D || G.scene.isQuiet?.()) return null;
+    const side = !!G.scene.def.hotspots; let best = null, d = 1e9;
+    artsHere().forEach(a => { const r = side ? Math.abs(a.x - D.x) : Math.hypot(a.x - D.x, a.y - D.y); if (r < d) { d = r; best = a; } });
+    return best && { a: best, d };
+  }
+  if (!G.phone) {
+    setInterval(() => {
+      const el = $('hudArts'); if (!el || !G.scene) return;
+      const n = !G.busy() && G.scene.davis && nearestArt(), heat = !n ? '' : n.d < 110 ? 'hot' : n.d < 230 ? 'warm' : n.d < 430 ? 'near' : '';
+      if (el.dataset.heat !== heat) { el.dataset.heat = heat; if (heat === 'hot') G.sfx('glass'); if (heat && !S.f.toldSense) { S.f.toldSense = 1; G.save(); G.toastQ('🏺 The jar shakes when a hidden treasure is near. Tap it for a clue.', 5500); } }
+    }, 200);
+    addEventListener('click', e => {
+      if (!e.target.closest || !e.target.closest('#hudArts') || G.busy()) return;
+      const p = placeOf(G.sceneName), n = nearestArt(), left = ((G.FUN[p] || {}).arts || []).filter(a => !S.arts.includes(a.id)), a = n ? n.a : left[0];
+      if (n && S.coins >= 5 && lanternUntil < G.t) return G.choose('🏺', a.clue, [
+        { text: 'I will look for it.', fn() { } },
+        { text: 'Light a lantern · 5 🪙 (treasures here glow for 30 seconds)', fn: () => { G.addCoins(-5); G.sfx('buy'); G.lantern(30); } }]);
+      G.toastQ('🏺 ' + (a ? a.clue : 'You found every treasure here!'), 6000, true);
     });
   }
   function artAt(x, y) {
     const sc = G.scene, cam = sc.cam; if (cam == null) return null;
-    const wx = x + (Array.isArray(cam) ? cam[0] : cam), wy = y + (Array.isArray(cam) ? cam[1] : 0);
+    const z = Array.isArray(cam) ? G.Z || 1 : 1, wx = x / z + (Array.isArray(cam) ? cam[0] : cam), wy = y / z + (Array.isArray(cam) ? cam[1] : 0);
     return artsHere().find(a => Math.hypot(a.x - wx, a.y - wy) < (a.r || 46));
   }
   function findArt(a) {
@@ -7708,6 +7804,52 @@ Object.assign(window.DAVIS_TEXT, {
       }
     }
   }
+  // Back in a finished place: the goal, the "!" and the hint lead to the star that is still missing.
+  const TELLER = { manchester: ['manchester', 'Martha', 'Talk to Martha to try the quiz again.'], delhi: ['delhi', 'Sushila', 'Talk to Sushila to try the quiz again.'], tea: ['teahills', 'Mira', 'Talk to Mira to try the quiz again.'], goldcoast: ['goldcoast', 'Nana Ama', 'Talk to Nana Ama to try the quiz again.'], congo: ['congo', 'Mama Nsimba', 'Talk to Mama Nsimba to try the quiz again.'], berlin: ['berlin', 'Frau Lindner', 'Talk to Frau Lindner to try the quiz again.'] };
+  let back = ''; // the finished place Davis came back to
+  G.nextStar = function (p) {
+    if (!S.f[PLACES[p].done]) return null;
+    const st = G.stars(p), arts = (G.FUN[p] || {}).arts || [];
+    if (!st[1]) return { quiz: TELLER[p][1], text: TELLER[p][2] };
+    if (arts.length && !st[2]) return { arts: true, text: 'Find the hidden treasures here: ' + arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length };
+    return null;
+  };
+  const again = p => back === p && placeOf(G.sceneName) === p && G.quizAgain ? G.nextStar(p) : null;
+  if (!G.phone) {
+    for (const p in PLACES) {
+      const sc = G.scenes[TELLER[p][0]]; if (!sc) continue; const enter = sc.enter, goal = sc.def.goal;
+      sc.def.goal = function () { const s = again(p); return s ? s.text : goal ? goal.apply(this, arguments) : ''; };
+      sc.enter = function (arg) { if (arg === 'west') back = S.f[PLACES[p].done] ? p : ''; return enter.apply(this, arguments); };
+    }
+    setTimeout(() => { // after every place has added its own guide and hint
+      const guide = G.guideTarget, hint = G.hint;
+      G.guideTarget = function () {
+        const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p); if (!s) return guide.apply(this, arguments);
+        if (s.arts) return null;
+        const n = G.scene.def.npcs.find(n => n.name === s.quiz); return n ? { x: n.px, y: n.py, label: n.name } : null;
+      };
+      G.hint = function () {
+        const p = placeOf(G.sceneName), s = p && G.sceneName === TELLER[p][0] && again(p);
+        if (s) { const a = s.arts && ((G.FUN[p] || {}).arts || []).find(a => !S.arts.includes(a.id)); return G.say([{ who: 'Davis', text: a ? a.clue : s.text }]); }
+        const all = Object.keys(PLACES).every(p => S.f[PLACES[p].done]), miss = G.sceneName === 'world' && all && Object.keys(PLACES).find(p => G.nextStar(p));
+        if (miss) return G.say([{ who: 'Davis', text: 'A star is still missing here: ' + PLACES[miss].name }]);
+        return hint.apply(this, arguments);
+      };
+    }, 0);
+  }
+  // the whole trip on one card, after the last cut-scene
+  G.journeyPanel = function () {
+    let stars = 0, all = 0, found = 0, arts = 0, rows = '';
+    for (const p in PLACES) {
+      const st = G.stars(p), a = (G.FUN[p] || {}).arts || [], n = a.filter(x => S.arts.includes(x.id)).length, chk = (S.checks || {})[PLACES[p].check];
+      stars += st.filter(Boolean).length; all += st.length; found += n; arts += a.length;
+      rows += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${n}/${a.length}</td></tr>`;
+    }
+    G.panel(`<h2>You traveled the Empire Roads!</h2><p class="total">⭐ ${stars}/${all} · 🏺 ${found}/${arts} · 🪙 ${S.coins}</p>
+      <table class="scores"><tr><th>${G.tr('Place</th>').replace('</th>', '')}</th><th>Stars</th><th>Quiz, first try</th><th>Artifacts</th></tr>${rows}</table>
+      <p>${stars === all ? 'You won every star!' : 'You can go back to any place and win the missing stars.'}</p>`,
+      [{ text: 'Keep exploring' }, { text: 'Export my work', alt: true, fn: () => G.exportWork() }]);
+  };
   // stars under each world-map dot
   const world = G.scenes.world, worldDraw = world.draw;
   world.draw = function (c) {
@@ -7717,6 +7859,13 @@ Object.assign(window.DAVIS_TEXT, {
       const st = G.stars(p), w = st.length * 16;
       st.forEach((on, i) => { star(c, n.x - w / 2 + 8 + i * 16, n.y - (n.big ? 32 : 29), 7.5, on); });
     }
+    if (!G.busy() && Object.values(PLACES).some(P => S.f[P.done])) for (const p in PLACES) { // a story waits here
+      const n = G.WORLD.nodes[PLACES[p].node]; if (!n || S.f[PLACES[p].done] || n.open && !n.open()) continue;
+      const y = n.y - 8 + Math.sin(c.canvas ? G.t * 3 : 0) * 2; c.save(); c.fillStyle = '#ffd94a'; c.strokeStyle = '#352414'; c.lineWidth = 2; c.beginPath(); c.arc(n.x + 25, y, 9, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#352414'; c.font = 'bold 14px system-ui'; c.textAlign = 'center'; c.fillText('!', n.x + 25, y + 5); c.restore();
+    }
+    const ship = G.WORLD.nodes.portsaid; // the ship game has stars of its own
+    if (S.f.psStars && ship && ship.stars) for (let i = 0; i < 3; i++) star(c, ship.x - 16 + i * 16, ship.y - 29, 7.5, i < S.f.psStars);
   };
   function star(c, x, y, r, on) {
     c.save(); c.translate(x, y); c.beginPath();
@@ -7731,6 +7880,9 @@ Object.assign(window.DAVIS_TEXT, {
       if (over) over(c, t);
       const n = hub.npcs.find(n => n.id === 'terr'); if (!n) return;
       const total = Object.keys(PLACES).reduce((s, p) => s + G.stars(p).filter(Boolean).length, 0);
+      if (total && Object.keys(PLACES).every(p => G.stars(p).every(Boolean))) { // every star won: the jar shines
+        const g = c.createRadialGradient(n.px, n.py - 24, 4, n.px, n.py - 24, 74 + Math.sin(t * 2) * 6); g.addColorStop(0, 'rgba(255,214,80,.6)'); g.addColorStop(1, 'rgba(255,214,80,0)'); c.fillStyle = g; c.fillRect(n.px - 84, n.py - 108, 168, 168);
+      }
       for (let i = 0; i < total; i++) {
         const a = -2.6 + (i % 8) * .32, r = 14 + Math.floor(i / 8) * 5;
         c.fillStyle = i % 2 ? '#5fc35a' : '#8ad86a'; c.beginPath(); c.ellipse(n.px + Math.cos(a) * r, n.py - 22 + Math.sin(a) * r * .5, 5, 2.2, a, 0, 7); c.fill();
@@ -7750,14 +7902,15 @@ Object.assign(window.DAVIS_TEXT, {
     S.visits[p] = (S.visits[p] || 0) + 1; G.save();
     const day = S.sameEventsForClass ? new Date().toISOString().slice(0, 10) : String(Date.now());
     const r = rng(hash(day + p + (S.sameEventsForClass ? '' : S.visits[p])));
-    const pool = F.events.filter(e => !e.when || e.when());
+    const first = S.visits[p] === 1; // the first visit starts calmly: time to look around, and no weather
+    const pool = F.events.filter(e => (!e.when || e.when()) && !(first && e.weather));
     const count = S.visits[p] === 1 ? 1 : 2, picked = [];
     for (let i = 0; i < count && pool.length; i++) {
       const tot = pool.reduce((s, e) => s + (e.weight || 1), 0); let x = r() * tot;
       const e = pool.find(e => (x -= (e.weight || 1)) < 0) || pool[0];
       picked.push(e); pool.splice(pool.indexOf(e), 1);
     }
-    pendingEvents = { place:p, scene:G.sceneName, list:picked.map((event,i)=>({event,wait:3.5+i*9})) };
+    pendingEvents = { place:p, scene:G.sceneName, list:picked.map((event,i)=>({event,wait:(first ? 25 : 3.5)+i*9})) };
   }
   G.forceEvent = function (id) { // teacher menu and tests
     const p = placeOf(G.sceneName), e = G.FUN[p] && G.FUN[p].events.find(e => e.id === id); if (!e) return;
@@ -7776,7 +7929,7 @@ Object.assign(window.DAVIS_TEXT, {
     if (p !== eventPlace && active.length) { active.slice().forEach(G.endEvent); }
     if (pendingEvents && pendingEvents.place !== p) pendingEvents = null;
     // Keep both starts in the scene clock: leaving cancels them; indoor visits pause them.
-    if (pendingEvents && pendingEvents.scene === G.sceneName && !G.busy() && !fainting && !G.scene?.isQuiet?.()) {
+    if (pendingEvents && pendingEvents.scene === G.sceneName && !(G.holdEvents && G.holdEvents()) && !G.busy() && !fainting && !G.scene?.isQuiet?.()) {
       const due = pendingEvents.list.filter(entry => (entry.wait -= dt) <= 0);
       pendingEvents.list = pendingEvents.list.filter(entry => entry.wait > 0);
       if (!pendingEvents.list.length) pendingEvents = null;
@@ -7788,7 +7941,7 @@ Object.assign(window.DAVIS_TEXT, {
       ev.t += dt; if (ev.update) ev.update(ev, dt, G.scene.davis);
     });
     // event timer in the HUD
-    const timed = active.find(e => e.timer != null && e.timer > 0);
+    const timed = active.find(e => !e.weather && e.timer != null && e.timer > 0 && (!e.scene || e.scene === G.sceneName));
     $('hudTimer').textContent = timed ? '⏱ ' + Math.ceil(timed.timer) : '';
   }
   // hook every place scene: entering from the world map rolls events; draw pickups, glints, event actors
@@ -7876,12 +8029,14 @@ Object.assign(window.DAVIS_TEXT, {
       const st = G.stars(p), chk = (S.checks || {})[PLACES[p].check], arts = (G.FUN[p] || {}).arts;
       html += `<tr><td>${PLACES[p].name}</td><td>${st.map(s => s ? '★' : '☆').join('')}</td><td>${chk ? chk.firstTry + '/' + chk.total : '–'}</td><td>${arts ? arts.filter(a => S.arts.includes(a.id)).length + '/' + arts.length : '–'}</td></tr>`;
     }
+    if (S.f.psStars) html += `<tr><td>Port Said</td><td>${'★'.repeat(S.f.psStars) + '☆'.repeat(3 - S.f.psStars)}</td><td>–</td><td>–</td></tr>`;
     html += `</table><p class="muted">🪙 ${S.coins} · ♥ ${S.maxHp / 2}</p><h3>🏺 Museum shelf</h3>`;
-    const shelf = [];
-    for (const p in G.FUN) (G.FUN[p].arts || []).forEach(a => shelf.push(S.arts.includes(a.id)
-      ? `<div class="word"><div class="ic" style="font-size:26px">${G.artIcon(a, 34)}</div><div><b>${a.name}</b> · ${PLACES[p].name}<br><span class="muted">${a.fact}</span></div></div>`
-      : `<div class="word unfound"><div class="ic">❔</div><div><b>Not found yet</b> · ${PLACES[p].name}<br><span class="muted">${a.clue}</span></div></div>`));
-    box.innerHTML = html + (shelf.join('') || '<p class="muted">Tap things that sparkle to find hidden artifacts.</p>');
+    const shelf = []; let hidden = 0;
+    for (const p in G.FUN) (G.FUN[p].arts || []).forEach(a => { if (!S.arts.includes(a.id)) { hidden++; return; } shelf.push(
+      `<div class="word"><div class="ic" style="font-size:26px">${G.artIcon(a, 34)}</div><div><b>${a.name}</b> · ${PLACES[p].name}<br><span class="muted">${a.fact}</span></div></div>`); });
+    const cut = html.indexOf('<h3>🏺'), museum = document.createElement('div');
+    museum.innerHTML = html.slice(cut) + shelf.join('') + (hidden ? `<p class="muted">❔ Not found yet: ${hidden}</p>` : ''); museum.innerHTML = G.tr(museum.innerHTML); box.innerHTML = G.tr(html.slice(0, cut));
+    card.insertBefore(museum, btns); // words, pages and notes come first
     const h2 = card.querySelector('h2'); card.insertBefore(box, h2 ? h2.nextSibling : btns);
   };
   const exportText = G.exportText;
@@ -7921,6 +8076,7 @@ Object.assign(window.DAVIS_TEXT, {
   const go = G.go;
   G.go = function (name, arg) {
     if (placeOf(name) !== placeOf(G.sceneName)) {
+      G.dropToasts();
       pendingEvents = null; active.slice().forEach(G.endEvent);
     }
     const card = $('itemCard'); if (card) card.classList.add('hidden'); drops = drops.filter(d => d.scene === name); return go(name, arg); };
@@ -8180,7 +8336,7 @@ Object.assign(window.DAVIS_TEXT, {
       Object.assign({ id: 'm_c3', scene: 'manchester', kind: 'coin' }, at(42, 15)),
       Object.assign({ id: 'm_c4', scene: 'manchester', kind: 'coin' }, at(16, 25)),
       Object.assign({ id: 'm_c5', scene: 'manchester', kind: 'coin' }, at(42, 25)),
-      Object.assign({ id: 'm_bread', scene: 'manchester', kind: 'item', item: 'bread' }, at(12, 18)),
+      Object.assign({ id: 'm_bread', scene: 'manchester', kind: 'item', item: 'bread' }, at(12, 16)),
       { id: 'mill_c1', scene: 'mill', kind: 'coin', x: 330, y: 490 },
       { id: 'mill_c2', scene: 'mill', kind: 'coin', x: 1560, y: 490, when: () => f('millIn') },
       { id: 'mill_c3', scene: 'mill', kind: 'coin', x: 2270, y: 490, when: () => f('millIn') }
@@ -8222,7 +8378,7 @@ Object.assign(window.DAVIS_TEXT, {
     id: 'rally', label: 'Chartist rally', weight: 3, scene: 'manchester',
     title: 'A Chartist rally is marching down the main street! Talk to the leader.',
     start(ev) {
-      ev.x = Math.min(46 * T, (man.cam ? man.cam[0] : 0) + 1000); ev.talked = false;
+      ev.x = Math.min(46 * T, (man.cam ? man.cam[0] : 0) + G.VW + 40); ev.talked = false;
       ev.npc = addNpc({ id: 'rally', name: 'Chartist marcher', x: 46, y: 15, reach: 70, spr: 'spr-chartist.png', look: 'A weaver carrying a banner: THE CHARTER.',
         drawFn: (k, t) => { k.scale(1.3, 1.3); G.chibi(k, PAL.marcher[0], 'left', t, {}); }, mark: () => !ev.talked,
         talk: () => {
@@ -8258,13 +8414,14 @@ Object.assign(window.DAVIS_TEXT, {
 
   /* ---------- 2 · Downpour ---------- */
   const downpour = {
-    id: 'downpour', label: 'Downpour', weight: 2, scene: 'manchester',
+    weather: true, id: 'downpour', label: 'Downpour', weight: 2, scene: 'manchester',
     title: 'A downpour! Rats are pouring out of the drains.',
-    start(ev) { G.ambBoost.rain = 2.6; ev.spawned = false; },
-    update(ev) {
+    start(ev) { G.ambBoost.rain = 2.6; ev.spawned = false; ev.timer = 25; },
+    update(ev, dt) {
+      ev.timer -= dt; if (ev.timer <= 0) return G.endEvent(ev);
       if (onMap() && !ev.spawned && man.foes) {
         ev.spawned = true;
-        [[10, 18], [22, 25], [35, 25]].forEach(([x, y]) => man.foes.push({ type: 'rat', x: x * T + 20, y: y * T + 30, hx: x * T + 20, hy: y * T + 30, hp: 1, dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
+        [[10, 16], [35, 25]].forEach(([x, y]) => man.foes.push({ type: 'rat', rain: true, x: x * T + 20, y: y * T + 30, hx: x * T + 20, hy: y * T + 30, hp: 1, dead: 0, hurt: 0, vx: 0, vy: 0, wt: 0, dash: 0, cd: 1 + Math.random() * 2, ang: Math.random() * 6 }));
       }
       if (!onMap()) ev.spawned = false;
     },
@@ -8274,19 +8431,20 @@ Object.assign(window.DAVIS_TEXT, {
       for (let i = 0; i < 110; i++) { const x = cx + ((i * 97 + t * 260) % (G.VW + 40)) - 20, y = cy + ((i * 53 + t * 900) % (G.VH + 40)) - 20; c.moveTo(x, y); c.lineTo(x - 5, y + 16); }
       c.stroke(); c.restore();
     },
-    end() { G.ambBoost.rain = 1; }
+    end() { G.ambBoost.rain = 1; if (man.foes) man.foes.splice(0, man.foes.length, ...man.foes.filter(e => !e.rain)); }
   };
 
   /* ---------- 3 · Race the mill bell ---------- */
   const bell = {
     id: 'bell', label: 'Mill bell race', weight: 2,
     title: 'The mill bell! Race to the mill gate before it stops ringing.',
-    start(ev) { ev.timer = 35; G.sfx('millbell'); ev.ring = 0; },
+    start(ev) { // enough time to walk there, not enough to look around first
+      const D = onMap() && man.davis; ev.timer = D ? Math.round(Math.hypot(D.x - (24 * T + 40), D.y - (11 * T + 20)) / 100 + 4) : 20; G.sfx('millbell'); ev.ring = 0; },
     update(ev, dt, D) {
-      ev.timer -= dt; ev.ring += dt; if (ev.ring > 9) { ev.ring = 0; G.sfx('millbell'); }
+      ev.timer -= dt; ev.ring += dt; if (ev.ring > 3) { ev.ring = 0; G.sfx('millbell'); }
       const made = G.sceneName === 'mill' || (onMap() && D && Math.hypot(D.x - (24 * T + 40), D.y - (11 * T + 20)) < 60);
       if (made) {
-        ev.timer = null; G.endEvent(ev); G.addCoins(3);
+        const early = ev.timer >= 3; ev.timer = null; G.endEvent(ev); G.addCoins(early ? 5 : 3);
         G.toast('You beat the bell! Workers who came even a few minutes late were locked out and fined.', 6000);
       } else if (ev.timer <= 0) {
         ev.timer = null; G.endEvent(ev);
@@ -8315,6 +8473,7 @@ Object.assign(window.DAVIS_TEXT, {
         ev.dir = Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? 'right' : 'left') : (sy > 0 ? 'down' : 'up');
       };
       if (ev.mode === 'come') {
+        if (D.swing > 0 && L < 65) { ev.mode = 'caught'; G.endEvent(ev); G.sfx('hit'); G.addCoins(2); G.toast('You guarded your coins!', 3500, true); return; }
         move(dx / L, dy / L, 135);
         if (L < 26) {
           ev.took = Math.min(3, S.coins); G.addCoins(-ev.took); G.sfx('thief'); ev.mode = 'run'; ev.timer = 20; ev.grace = 1.2;
@@ -8354,7 +8513,7 @@ Object.assign(window.DAVIS_TEXT, {
     { q: 'Why did so many people crowd into Manchester?', opts: ['To find work in the mills', 'To visit the seaside', 'Because farmland in the city was cheap'], why: 'Families left the countryside to find work in the mills. That growth of cities is called urbanization.' }
   ];
   const curious = {
-    id: 'curious', label: 'Street question', weight: 3, scene: 'manchester',
+    id: 'curious', label: 'Street question', weight: 3, scene: 'manchester', when: () => S.f.manDone || S.f.millIn, // not before Martha and the mill have taught it
     title: 'Mrs. Ellis by the pump has a question for you. A right answer earns coins.',
     start(ev) {
       ev.npc = addNpc({ id: 'ellis', name: 'Mrs. Ellis', x: 16, y: 17, reach: 70, spr: 'spr-ellis.png', look: 'A neighbour with a bucket, waiting her turn at the pump.',
@@ -8362,11 +8521,12 @@ Object.assign(window.DAVIS_TEXT, {
     },
     end() { removeNpc('ellis'); }
   };
-  function ask(ev) {
+  function ask(ev, not) {
     S.streetQ = S.streetQ || 0; const q = STREET_Q[S.streetQ % STREET_Q.length];
-    const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 })));
+    const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 }))).filter(o => o.t !== not);
     G.choose('Mrs. Ellis', 'You look like a clever lad. Tell me this: ' + q.q, opts.map(o => ({ text: o.t, fn: () => {
-      if (o.ok) { S.streetQ++; G.save(); G.sfx('right'); G.addCoins(3); say([['Mrs. Ellis', 'That’s right! ' + q.why + ' Here, three pennies for a sharp mind.']], () => G.endEvent(ev)); }
+      if (o.ok) { S.streetQ++; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); say([['Mrs. Ellis', not ? 'That’s right! ' + q.why : 'That’s right! ' + q.why + ' Here, three pennies for a sharp mind.']], () => G.endEvent(ev)); }
+      else if (!not) { G.sfx('no'); say([['Mrs. Ellis', 'Not that one. Try once more!']], () => ask(ev, o.t)); }
       else { G.sfx('no'); say([['Mrs. Ellis', 'Not quite, love. ' + q.why + ' Ask me again another day.']], () => G.endEvent(ev)); }
     } })));
   }
@@ -8387,25 +8547,29 @@ Object.assign(window.DAVIS_TEXT, {
     G.choose('Peddler', 'Bread, pies, a lantern! What’ll it be?' + ' (🪙 ' + S.coins + ')', [
       { text: 'Bread roll · 2 🪙 (+1 ♥)', fn: buy(2, () => G.give('bread')) },
       { text: 'Meat pie · 4 🪙 (+2 ♥)', fn: buy(4, () => G.give('pie')) },
-      { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Tap them!', 6000); }) },
+      G.artsHere().length && { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Tap them!', 6000); }) },
       { text: 'Just looking', fn: () => say([['Peddler', 'Suit yourself. I’ll be here till the rain sets in.']]) }
-    ]);
+    ].filter(Boolean));
   }
 
   G.FUN.manchester.events.push(rally, downpour, bell, thief, curious, peddler);
 
   /* ---------- the mill: a steam vent while the engine shakes ---------- */
   const VENT = [1150, 1240];
-  let ventTold = false;
+  let ventTold = false, ventSide = 0;
   const ventPhase = () => (G.t % 3.4);
+  function cleanRun() { if (f('ventClean')) return; set('ventClean'); G.sfx('right'); G.addCoins(1); }
   mill.def.onUpdate = (dt, D) => {
     if (!f('millIn') || f('engineFixed')) return;
     const ph = ventPhase();
     if (ph < .05 && !mill._hiss) { mill._hiss = 1; G.sfx('hiss'); } else if (ph > .05) mill._hiss = 0;
     if (ph > 1.1 && ph < 1.15 && !mill._steam) { mill._steam = 1; G.sfx('steam'); } else if (ph > 1.2) mill._steam = 0;
+    // one coin, once, for getting past without a scratch
+    if (D.x < VENT[0]) { if (ventSide === 2) cleanRun(); ventSide = 1; } else if (D.x > VENT[1]) { if (ventSide === 1) cleanRun(); ventSide = 2; }
     if (ph > 1.1 && ph < 2.1 && D.x > VENT[0] && D.x < VENT[1]) {
       // the steam pushes Davis on the way he is already walking, so it never throws him back or cancels his walk
-      G.hurt(1); D.x = D.face < 0 ? VENT[0] - 8 : VENT[1] + 8;
+      if (ventTold) G.hurt(1); ventSide = 0; // the first blast is only a warning
+      D.x = D.face < 0 ? VENT[0] - 8 : VENT[1] + 8;
       if (D.tx != null && (D.tx - D.x) * D.face < 0) D.tx = D.x;
       if (!ventTold) { ventTold = true; G.toast('Steam! Watch the pipe: wait for the blast to stop, then run past.', 5000); }
     }
@@ -8413,10 +8577,12 @@ Object.assign(window.DAVIS_TEXT, {
   mill.def.hotspots.push({ id: '_vent', name: '', x: -9999, y: -9999, w: 0, h: 0, at: -9999, look: '', draw(c, t) {
     if (!f('millIn')) return;
     const x = (VENT[0] + VENT[1]) / 2;
-    c.fillStyle = '#4a4440'; c.fillRect(x - 8, 380, 16, 120); c.fillStyle = '#6a625a'; c.fillRect(x - 14, 372, 28, 12);
     if (f('engineFixed')) return;
+    const pipe = (px, w, y, h) => { const g = c.createLinearGradient(px, 0, px + w, 0); g.addColorStop(0, '#2c2521'); g.addColorStop(.35, '#8b7763'); g.addColorStop(.6, '#5d4e42'); g.addColorStop(1, '#231d1a'); c.fillStyle = g; c.fillRect(px, y, w, h); };
+    pipe(x - 8, 16, 384, 116); pipe(x - 13, 26, 372, 13); pipe(x - 12, 24, 438, 8); pipe(x - 15, 30, 492, 9);
     const ph = ventPhase();
-    if (ph < 1.1) { for (let i = 0; i < 3; i++) { const p = (ph * 2 + i * .33) % 1; const px = x + Math.sin(i * 2 + t * 3) * 6, py = 368 - p * 30, r = 8 + p * 10, g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(240,240,240,${.55 * (1 - p)})`); g.addColorStop(1, 'rgba(240,240,240,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); } }
+    if (ph < 1.1) { if (ph > .5) { c.strokeStyle = 'rgba(255,217,74,.95)'; c.lineWidth = 4; c.beginPath(); c.ellipse(x, 486, 52, 11, 0, 0, 7); c.stroke(); }
+      for (let i = 0; i < 4; i++) { const p = (ph * 2 + i * .33) % 1; const px = x + Math.sin(i * 2 + t * 3) * 6, py = 368 - p * 48, r = 13 + p * 20, g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(240,240,240,${.55 * (1 - p)})`); g.addColorStop(1, 'rgba(240,240,240,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); } }
     else if (ph < 2.1) {
       const p = (ph - 1.1);
       for (let i = 0; i < 16; i++) {
@@ -8439,7 +8605,7 @@ Object.assign(window.DAVIS_TEXT, {
   G.powerPuzzle = function () {
     let got = 0, mistakes = 0;
     const cards = shuffle(CHAIN.map((t, i) => ({ t, i })));
-    G.panel(`<div class="puzzle"><h2>⚙️ Get the power flowing</h2>
+    G.panel(`<div class="puzzle ordered"><h2>⚙️ Get the power flowing</h2>
       <p><b>Mr. Hughes:</b> “Tell me how the power gets from the coal to Annie’s machine. Tap the steps in order, first to last.”</p>
       <ol class="chain"></ol><div class="cards"></div><p class="pmsg" role="status"></p></div>`, [{ text: 'Not now', alt: true }]);
     const p = G.$('panel'), box = p.querySelector('.cards'), chain = p.querySelector('.chain'), msg = p.querySelector('.pmsg');
@@ -8460,11 +8626,16 @@ Object.assign(window.DAVIS_TEXT, {
     });
     box.querySelector('button').focus();
     function done() {
-      G.closePanel(); set('beltFixed'); G.addCoins(mistakes ? 1 : 3);
+      set('beltFixed'); G.addCoins(mistakes ? 1 : 3);
       G.note('Coal → boiler (steam) → piston and beam → flywheel and line shaft → belts → spinning mules. One engine powered the whole mill.');
+      // the finished chain runs once, step by step, before the card closes
+      const steps = [...chain.children], still = !G.motionEnabled();
+      steps.forEach((li, i) => setTimeout(() => { li.classList.add('lit'); G.sfx(i === 1 || i === 2 ? 'steam' : 'click'); }, still ? 0 : 200 + i * 340));
+      const btns = p.querySelector('.btns'); if (btns) btns.style.visibility = 'hidden';
+      setTimeout(() => { if (p.contains(chain)) G.closePanel();
       say([['Mr. Hughes', mistakes ? 'That’s it! You got there in the end.' : 'Spot on, first try! You’d make a fine engine man.'],
         ['Mr. Hughes', 'Coal, steam, piston, shaft, belts. Up the ladder I go… There! Hear the mules start up again?'],
-        ['Davis', 'One engine, a thousand spindles.']], () => G.setGoal(G.scene.def.goal()));
+        ['Davis', 'One engine, a thousand spindles.']], () => G.setGoal(G.scene.def.goal())); }, still ? 900 : 2300);
     }
   };
 })();
@@ -8529,7 +8700,7 @@ Object.assign(window.DAVIS_TEXT, {
   const PLACES = [
     { place: 'delhi', scene: 'delhi',
       coinFact: 'A pice: four pice made an anna, and sixteen annas made a rupee. Earnings varied by trade, skill and place.',
-      coins: [[5, 16], [15, 16], [24, 16], [34, 16], [32, 16]], foodAt: [12, 16],
+      coins: [[5, 16], [14, 27], [24, 16], [34, 16], [31, 26]], foodAt: [12, 16],
       food: { id: 'delhi_roti', name: 'Roti', icon: '🫓', food: 2, look: 'A soft flatbread wrapped in a clean cloth.', eat: 'Davis eats the warm roti and rests a moment.' },
       asker: { id: 'kamala', name: 'Kamala', x: 18, y: 16, spr: 'spr-delhi-kamala.png', pal: { skin: '#b07a52', hair: '#1e140c', top: '#2f4f8a', bottom: '#2f4f8a' },
         look: 'Kamala, a schoolteacher, with a slate under her arm.', title: 'Kamala the schoolteacher has a question for you. A right answer earns three coins.',
@@ -8560,7 +8731,7 @@ Object.assign(window.DAVIS_TEXT, {
 
     { place: 'tea', scene: 'teahills',
       coinFact: 'These are pice. Four pice made an anna, and sixteen annas made a rupee. Plantation pay was low, and money was taken out for food and debts.',
-      coins: [[4, 16], [16, 16], [24, 10], [35, 16], [42, 25]], foodAt: [20, 16],
+      coins: [[4, 16], [9, 7], [24, 10], [32, 10], [42, 25]], foodAt: [20, 16],
       food: { id: 'tea_rice', name: 'Rice parcel', icon: '🍚', food: 2, look: 'Cooked rice wrapped in a leaf.', eat: 'Davis eats the rice and takes a quiet rest.' },
       asker: { id: 'pema', size: 1.22, name: 'Pema', x: 24, y: 16, spr: 'spr-tea-pema.png', pal: { skin: '#c08a5e', hair: '#1e140c', top: '#7a3a3a', bottom: '#3a4a5a' },
         look: 'Pema, a tea plucker, resting with her basket.', title: 'Pema the tea plucker has a question for you. A right answer earns three coins.',
@@ -8576,7 +8747,7 @@ Object.assign(window.DAVIS_TEXT, {
           fact: 'Tea chests carried Indian tea to Britain. By the 1880s Britain bought more tea from India than from China.' },
         { id: 't_token', scene: 'teahills', at: [8, 18], icon: '🪙', name: 'Plantation work token', clue: 'On the path near the workers’ houses.',
           fact: 'Some plantations paid workers with tokens that only the plantation shop took. This token is made up, but low pay and debts were real.' },
-        { id: 't_ticket', scene: 'teahills', at: [42, 17], icon: '🎫', name: 'Himalayan Railway ticket', clue: 'On the station platform north of the shed.',
+        { id: 't_ticket', scene: 'teahills', at: [42, 14], icon: '🎫', name: 'Himalayan Railway ticket', clue: 'On the station platform north of the shed.',
           fact: 'The Darjeeling Himalayan Railway reached Darjeeling in 1881. It carried tea down to the plains and British visitors up to the hills.' },
         { id: 't_strap', scene: 'teahills', at: [24, 7], icon: '🧺', name: 'Basket strap', clue: 'Between the tea rows, beside the middle path.',
           fact: 'Pluckers carried big baskets with a strap across the forehead. Most pluckers were women.' },
@@ -8591,7 +8762,7 @@ Object.assign(window.DAVIS_TEXT, {
 
     { place: 'goldcoast', scene: 'goldcoast',
       coinFact: 'British coins were used here next to gold dust and cowrie shells. These game coins are tokens, not a real wage.',
-      coins: [[5, 15], [12, 15], [24, 15], [35, 15], [43, 15]], foodAt: [16, 15],
+      coins: [[5, 15], [16, 22], [24, 15], [21, 27], [40, 24]], foodAt: [16, 15],
       food: { id: 'gc_plantain', name: 'Roasted plantain', icon: '🍌', food: 2, look: 'Slices of plantain roasted over charcoal.', eat: 'Davis eats the sweet roasted plantain and rests.' },
       asker: { id: 'kwame', size: 1, name: 'Kwame', x: 18, y: 15, spr: 'spr-goldcoast-kwame.png', pal: { skin: '#6e4630', hair: '#1a1210', top: '#f2efe6', bottom: '#2f6a6a' },
         look: 'Kwame, a mission-school pupil, holding a slate.', title: 'Kwame from the mission school has a question for you. A right answer earns three coins.',
@@ -8622,7 +8793,7 @@ Object.assign(window.DAVIS_TEXT, {
 
     { place: 'congo', scene: 'congo',
       coinFact: 'These are game tokens. Under Leopold’s rule many people were forced to work for no pay at all.',
-      coins: [[5, 17], [12, 17], [24, 17], [35, 17], [43, 17]], foodAt: [16, 17],
+      coins: [[5, 17], [14, 13], [24, 17], [44, 24], [10, 25]], foodAt: [16, 17],
       food: { id: 'co_cassava', name: 'Cassava bread', icon: '🥖', food: 2, look: 'Cassava bread wrapped in green leaves.', eat: 'Davis eats the chewy cassava bread and rests.' },
       asker: { id: 'mbemba', name: 'Mr. Mbemba', x: 18, y: 17, spr: 'spr-congo-mbemba.png', pal: { skin: '#5e3c28', hair: '#161010', top: '#f2efe6', bottom: '#3a3a5a' },
         look: 'Mr. Mbemba, a teacher, with a book under his arm.', title: 'Mr. Mbemba the teacher has a question for you. A right answer earns three coins.',
@@ -8681,12 +8852,14 @@ Object.assign(window.DAVIS_TEXT, {
     const A = P.asker, qKey = 'streetQ_' + P.place;
     const asker = { id: P.place + '-asker', label: 'Street question', weight: 3, scene: P.scene, title: A.title,
       start(ev) { ev.npc = person(A, () => ask(ev)); }, end() { removeNpc(A.id); } };
-    function ask(ev) {
+    function ask(ev, not) {
       const q = P.questions[(S[qKey] || 0) % P.questions.length];
-      const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 })));
-      say(A.name, A.hello, () => G.choose(A.name, q.q, opts.map(o => ({ text: o.t, fn: () => {
-        if (ev.answered) return; ev.answered = true;
-        if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(3); }
+      const opts = shuffle(q.opts.map((t, i) => ({ t, ok: i === 0 }))).filter(o => o.t !== not);
+      say(A.name, not ? 'Not that one. Try once more!' : A.hello, () => G.choose(A.name, q.q, opts.map(o => ({ text: o.t, fn: () => {
+        if (ev.answered) return;
+        if (!o.ok && !not) { G.sfx('no'); return ask(ev, o.t); }
+        ev.answered = true;
+        if (o.ok) { S[qKey] = (S[qKey] || 0) + 1; G.save(); G.sfx('right'); G.addCoins(not ? 1 : 3); }
         else G.sfx('no');
         G.say([{ who: A.name, text: o.ok ? A.right : A.wrong }, { who: A.name, text: q.why }], () => G.endEvent(ev));
       } }))));
@@ -8699,13 +8872,13 @@ Object.assign(window.DAVIS_TEXT, {
       const buy = (cost, fn) => () => { if (S.coins < cost) { G.sfx('no'); return say(B.name, B.short); } G.addCoins(-cost); G.sfx('buy'); fn(); };
       G.choose(B.name, B.shop, [
         { text: B.foodBtn, fn: () => G.has(P.food.id) ? say(B.name, 'You already have some in your bag. Eat that first.') : buy(2, () => G.give(P.food.id))() },
-        { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Tap them!', 6000); }) },
+        G.artsHere().length && { text: 'Artifact lantern · 5 🪙 (hidden artifacts glow for 30 seconds)', fn: buy(5, () => { G.lantern(30); G.toast('🏮 The lantern glows. Hidden artifacts sparkle for 30 seconds. Tap them!', 6000); }) },
         { text: 'Just looking', fn: () => {} }
-      ]);
+      ].filter(Boolean));
     }
 
     const W = P.weather;
-    const weather = { id: P.place + '-' + W.id, label: W.label, weight: 2, scene: P.scene, title: W.title,
+    const weather = { weather: true, id: P.place + '-' + W.id, label: W.label, weight: 2, scene: P.scene, title: W.title,
       start(ev) { ev.timer = 14; }, update(ev, dt) { ev.timer -= dt; if (ev.timer <= 0) G.endEvent(ev); },
       draw(c, t, ev) {
         const [x, y] = map.cam || [0, 0], fade = Math.min(1, (14 - ev.timer) / 1.5, ev.timer / 1.5);
@@ -8723,6 +8896,7 @@ Object.assign(window.DAVIS_TEXT, {
         if (!d) return; ev.life += dt; ev.timer -= dt;
         const dx = d.x - ev.x, dy = d.y - ev.y, len = Math.hypot(dx, dy) || 1;
         if (ev.mode === 'come') {
+          if (d.swing > 0 && len < 65) { ev.caught = true; G.endEvent(ev); G.sfx('poof'); G.addCoins(2); G.toast('You guarded your coins!', 3500, true); return; }
           const nx = ev.x + dx / len * 110 * dt, ny = ev.y + dy / len * 110 * dt; ev.x = nx; ev.y = ny;
           if (len < 30) { ev.took = Math.min(2, S.coins); G.addCoins(-ev.took, true); ev.mode = 'run'; ev.grace = .8; G.sfx('no'); G.toast(H.stolen, 4500); }
           if (ev.timer <= 0) G.endEvent(ev);
@@ -8774,7 +8948,7 @@ Object.assign(window.DAVIS_TEXT, {
   G.addFun('berlin', {
     coinFact: 'A silver groschen. In Prussia thirty groschen made a thaler. In 1873 the new empire replaced all the German states’ coins with one money, the mark.',
     faint: { who: 'Frau Lindner', text: 'You fainted on the cobbles! Come and sit by my press, and eat something.' },
-    pickups: [[5, 15], [18, 15], [30, 15], [42, 15], [23, 21]].map((p, i) => Object.assign({ id: 'berlin_c' + (i + 1), scene: 'berlin', kind: 'coin' }, at(p[0], p[1])))
+    pickups: [[5, 15], [19, 24], [30, 15], [43, 24], [23, 21]].map((p, i) => Object.assign({ id: 'berlin_c' + (i + 1), scene: 'berlin', kind: 'coin' }, at(p[0], p[1])))
       .concat([Object.assign({ id: 'berlin_food', scene: 'berlin', kind: 'item', item: 'berlin_roll' }, at(33, 16))]),
     arts: [
       { id: 'b_flag', scene: 'berlin', icon: '🏴', name: 'Paper flag', clue: 'On the avenue near the Brandenburg Gate.', ...at(7, 16),
@@ -8875,14 +9049,15 @@ Object.assign(window.DAVIS_TEXT, {
     // a trip through the terrarium (hub -> map, map -> a place) gets its travel sound when no scene plays
     const trip = (from === 'hub' && name === 'world') || (from === 'world' && pTo);
     if (!queue.length || !G.csEnabled()) { if (trip && G.sfx) G.sfx('travel'); return go(name, arg); }
-    const play = () => { const id = queue.shift(); if (!id) return go(name, arg); G.cutscene(id, play); };
+    const last = queue.includes('end');
+    const play = () => { const id = queue.shift(); if (!id) { go(name, arg); if (last && G.journeyPanel) setTimeout(G.journeyPanel, 700); return; } G.cutscene(id, play); };
     play();
   };
   // T4: the memorial spaces (Cape Coast dungeon passage; the Congo cargo hold once it is open)
   setInterval(() => {
     if (!G.scene || G.busy() || !G.csEnabled()) return;
     const D = G.scene.davis; if (!D) return;
-    if (G.sceneName === 'castle' && D.x >= 1620 && D.x < 2430 && !G.csSeen('quiet-goldcoast')) G.cutscene('quiet-goldcoast');
+    if (G.sceneName === 'castle' && D.x >= 1620 && D.x < 2430 && !G.csSeen('quiet-goldcoast')) G.cutscene('quiet-goldcoast', () => { const m = G.scenes.castle.def.hotspots.find(h => h.id === 'memorial'); if (m) m.act(); });
     if (G.sceneName === 'boat' && f('congoHoldOpen') && D.x > 1760 && !G.csSeen('quiet-congo')) G.cutscene('quiet-congo');
   }, 300);
 
@@ -8926,7 +9101,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['My classroom was gone. Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.', 'Mi salón había desaparecido. Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.', 'صنفم ناپدید شده بود. باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد.'],
     ['My classroom was gone. A hot, dusty street. Delhi, 1886. India was part of the British Empire.', 'Mi salón había desaparecido. Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.', 'صنفم ناپدید شده بود. یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود.'],
     ['My classroom was gone. Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.', 'Mi salón había desaparecido. Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.', 'صنفم ناپدید شده بود. مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند.'],
-    ['My classroom was gone. Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.', 'Mi salón había desaparecido. Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'صنفم ناپدید شده بود. هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
+    ['My classroom was gone. Salt air and drums. Cape Coast, 1900. The Asante were fighting for the Golden Stool.', 'Mi salón había desaparecido. Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'صنفم ناپدید شده بود. هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
     ['My classroom was gone. Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.', 'Mi salón había desaparecido. Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.', 'صنفم ناپدید شده بود. گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت.'],
     ['The terrarium glowed again. I was back in class. My hands were shaking. The clock said only three minutes had passed.', 'El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos. El reloj decía que solo habían pasado tres minutos.', 'تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم می‌لرزید. ساعت نشان می‌داد که فقط سه دقیقه گذشته است.'],
     ['“Did you know this would happen?” I asked. My teacher almost smiled. “Did the plants look nice?”', '—¿Sabía que esto iba a pasar? —le pregunté. Mi maestra casi sonrió. —¿Se veían bonitas las plantas?', 'پرسیدم: «می‌دانستید این اتفاق می‌افتد؟» معلمم تقریباً لبخند زد. «گیاه‌ها قشنگ بودند؟»'],
@@ -8942,7 +9117,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['Manchester, 1842. Every chimney was smoking.', 'Mánchester, 1842. Todas las chimeneas echaban humo.', 'منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد.'],
     ['Delhi, 1886. India was part of the British Empire.', 'Delhi, 1886. La India era parte del Imperio británico.', 'دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود.'],
     ['Darjeeling, 1886. Even the hills had been planted for Britain.', 'Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.', 'دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند.'],
-    ['Cape Coast, 1900. Asante was fighting for the Golden Stool.', 'Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
+    ['Cape Coast, 1900. The Asante were fighting for the Golden Stool.', 'Cape Coast, 1900. Asante luchaba por el Taburete de Oro.', 'کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید.'],
     ['Boma, 1897. The river ran straight into Leopold’s colony.', 'Boma, 1897. El río llevaba directo a la colonia de Leopoldo.', 'بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت.'],
     ['The terrarium glowed again. I was back in class. My hands were shaking.', 'El terrario brilló otra vez. Estaba de vuelta en clase. Me temblaban las manos.', 'تراریوم دوباره روشن شد. دوباره در صنف بودم. دست‌هایم می‌لرزید.'],
     ["A cotton plant grew in the glass. That cotton came from America, picked by enslaved people, and was spun in Manchester's mills.", "Una planta de algodón creció en el vidrio. Ese algodón venía de América, lo cosechaban personas esclavizadas y lo hilaban en las fábricas de Mánchester.", "یک بوتهٔ پنبه در شیشه رویید. آن پنبه از امریکا می‌آمد، مردمان به بردگی گرفته‌شده آن را می‌چیدند و در فابریکه‌های منچستر ریسیده می‌شد."],
@@ -8972,7 +9147,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['Port Said. Tokyo. Canton. The roads kept going.', 'Port Said. Tokio. Cantón. Los caminos seguían.', 'پورت سعید. توکیو. کانتون. راه‌ها ادامه داشتند.'],
     ['Skip ⏭', 'Saltar ⏭', 'رد شدن ⏭'], ['Continue', 'Continuar', 'ادامه']
   ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
-  [["Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.", "Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.", "باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد."], ["A hot, dusty street. Delhi, 1886. India was part of the British Empire.", "Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.", "یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود."], ["Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.", "Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.", "مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند."], ["Salt air and drums. Cape Coast, 1900. Asante was fighting for the Golden Stool.", "Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.", "هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید."], ["Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.", "Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.", "گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت."], ["Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.", "Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.", "صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود."], ["The glass glowed. Then my classroom was gone.", "El cristal brilló. Luego mi salón desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."]].forEach(([en,es,fa])=>{window.DAVIS_TEXT[en]={en,es,fa};});
+  [["Cold rain and coal smoke. Manchester, 1842. Every chimney was smoking.", "Lluvia fría y humo de carbón. Mánchester, 1842. Todas las chimeneas echaban humo.", "باران سرد و دود زغال. منچستر، ۱۸۴۲. از همهٔ دودکش‌ها دود بلند می‌شد."], ["A hot, dusty street. Delhi, 1886. India was part of the British Empire.", "Una calle caliente y polvorienta. Delhi, 1886. La India era parte del Imperio británico.", "یک کوچهٔ گرم و پرخاک. دهلی، ۱۸۸۶. هند بخشی از امپراتوری بریتانیا بود."], ["Cold mist on my face. Darjeeling, 1886. Even the hills had been planted for Britain.", "Niebla fría en la cara. Darjeeling, 1886. Hasta las colinas se habían sembrado para Gran Bretaña.", "مه سرد روی صورتم. دارجیلینگ، ۱۸۸۶. حتی تپه‌ها هم برای بریتانیا کشت شده بودند."], ["Salt air and drums. Cape Coast, 1900. The Asante were fighting for the Golden Stool.", "Aire salado y tambores. Cape Coast, 1900. Asante luchaba por el Taburete de Oro.", "هوای شور و صدای دهل. کیپ کوست، ۱۹۰۰. آسانته برای چوکی طلایی می‌جنگید."], ["Thick, wet heat. Boma, 1897. The river ran straight into Leopold’s colony.", "Un calor espeso y húmedo. Boma, 1897. El río llevaba directo a la colonia de Leopoldo.", "گرمای سنگین و مرطوب. بوما، ۱۸۹۷. دریا مستقیم به مستعمرهٔ لئوپولد می‌رفت."], ["Church bells and newspaper sellers. Berlin, 1871. Germany had just become one country.", "Campanas de iglesia y vendedores de periódicos. Berlín, 1871. Alemania acababa de convertirse en un solo país.", "صدای زنگ کلیسا و روزنامه‌فروش‌ها. برلین، ۱۸۷۱. آلمان تازه یک کشور شده بود."], ["The glass glowed. Then my classroom was gone.", "El cristal brilló. Luego mi salón desapareció.", "شیشه درخشید. بعد صنفم ناپدید شد."]].forEach(([en,es,fa])=>{window.DAVIS_TEXT[en]={en,es,fa};});
 
 })();
 
@@ -9065,6 +9240,13 @@ Object.assign(window.DAVIS_TEXT, {
     if (use) teller.use = function () { if (waiting(name)) { resume(); return true; } return use.apply(this, arguments); };
     teller.mark = function () { return waiting(name) ? true : mark ? mark.apply(this, arguments) : false; };
   });
+  // a hint while a story waits, or on the map after Delhi, says the same as the goal line
+  const hint = G.hint;
+  G.hint = function () {
+    if (waiting(G.sceneName)) return G.say([{ who: 'Davis', text: waitText(PEND[G.sceneName][1]) }]);
+    if (G.sceneName === 'world' && (G.S.f.gcDone || G.S.f.fbDone && !G.S.f.rode && !G.S.f.teaDone)) return G.say([{ who: 'Davis', text: G.WORLD.goal() }]);
+    return hint();
+  };
   const flashback = G.flashback;
   if (flashback) G.flashback = function () { delete G.S.fbPaused; return flashback.apply(this, arguments); };
   setInterval(() => {
@@ -9131,7 +9313,7 @@ Object.assign(window.DAVIS_TEXT, {
     },
     goldcoast: {
       title: 'Dispatch from the Gold Coast, 1900',
-      open: 'Today I was at Cape Coast, 1900. Asante was fighting to keep the Golden Stool. The thing I can’t stop thinking about is …',
+      open: 'Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …',
       starters: ['The Golden Stool mattered because …', 'Britain wanted the Gold Coast for …', 'Yaa Asantewaa and the Asante resisted by …', 'The castle made me feel …']
     },
     congo: {
@@ -9245,7 +9427,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['Today I was in Manchester, 1842. I saw children like Annie working in a cotton mill. The thing I can’t stop thinking about is …', 'Hoy estuve en Mánchester, 1842. Vi a niños como Annie trabajando en una fábrica de algodón. Lo que no dejo de pensar es …', 'امروز در منچستر، ۱۸۴۲ بودم. کودکانی مثل انی را دیدم که در کارخانهٔ پنبه کار می‌کردند. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was in Delhi, 1886. Sushila’s loom has gone quiet. The thing I can’t stop thinking about is …', 'Hoy estuve en Delhi, 1886. El telar de Sushila está en silencio. Lo que no dejo de pensar es …', 'امروز در دهلی، ۱۸۸۶ بودم. دستگاه بافندگی سوشیلا خاموش شده است. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was in the tea hills of Darjeeling, 1886. The thing I can’t stop thinking about is …', 'Hoy estuve en las colinas del té de Darjeeling, 1886. Lo que no dejo de pensar es …', 'امروز در تپه‌های چای دارجیلینگ، ۱۸۸۶ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
-    ['Today I was at Cape Coast, 1900. Asante was fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
+    ['Today I was at Cape Coast, 1900. The Asante were fighting to keep the Golden Stool. The thing I can’t stop thinking about is …', 'Hoy estuve en Cape Coast, 1900. Asante luchaba por conservar el Taburete de Oro. Lo que no dejo de pensar es …', 'امروز در کیپ کوست، ۱۹۰۰ بودم. آسانته برای نگه داشتن چوکی طلایی می‌جنگید. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Today I was on the Congo River, 1897. The thing I can’t stop thinking about is …', 'Hoy estuve en el río Congo, 1897. Lo que no dejo de pensar es …', 'امروز در دریای کانگو، ۱۸۹۷ بودم. چیزی که از فکرم بیرون نمی‌رود این است که …'],
     ['Annie works in the mill because …', 'Annie trabaja en la fábrica porque …', 'انی در کارخانه کار می‌کند چون …'],
     ['One steam engine changed …', 'Una sola máquina de vapor cambió …', 'یک ماشین بخار … را تغییر داد'],
@@ -9254,7 +9436,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['Cloth from Manchester hurt weavers like Sushila because …', 'La tela de Mánchester perjudicó a tejedoras como Sushila porque …', 'تکهٔ منچستر به بافنده‌هایی مثل سوشیلا ضرر زد چون …'],
     ['India was a colony, so …', 'La India era una colonia, así que …', 'هند یک مستعمره بود، پس …'],
     ['The railway carried …', 'El ferrocarril llevaba …', 'ریل … را می‌برد'],
-    ['This is imperialism because …', 'Esto es imperialismo porque …', 'این امپریالیسم است چون …'],
+    ['This is imperialism because …', 'Esto es imperialismo porque …', 'این امپریالیزم است چون …'],
     ['The tea pickers …', 'Las recolectoras de té …', 'چای‌چین‌ها …'],
     ['Britain planted tea in India because …', 'Gran Bretaña sembró té en la India porque …', 'بریتانیا در هند چای کاشت چون …'],
     ['Tea and opium were connected because …', 'El té y el opio estaban conectados porque …', 'چای و تریاک به هم وصل بودند چون …'],
@@ -9334,11 +9516,28 @@ Object.assign(window.DAVIS_TEXT, {
     S.predictions = S.predictions || {};
     const resuming = S.fbProgress && S.fbProgress.id === id;
     if (!P || S.predictions[id] || resuming || !auto()) return flashback(def, cb);
-    G.choose(P.who, P.q, P.a.map((text, i) => ({ text, fn: () => {
+    G.choose('Your guess', P.q, P.a.map((text, i) => ({ text, fn: () => {
       S.predictions[id] = text; G.save();
       G.say([{ who: P.who, text: KIND[i] }], () => flashback(def, cb));
     } })));
   };
+
+  const TELL = { manchester: 'manchester', delhi: 'delhi', tea: 'teahills', goldcoast: 'goldcoast', congo: 'congo', berlin: 'berlin' };
+  if (!G.phone) Object.keys(TELL).forEach(id => {
+    const scene = TELL[id], teller = G.scenes[scene] && G.scenes[scene].def.npcs.find(n => n.name === PREDICT[id].who); if (!teller) return;
+    const talk = teller.talk;
+    teller.talk = function () {
+      const r = talk.apply(this, arguments), P = PREDICT[id], done = () => (S.predictions || {})[id] || S.f[G.PLACES[id].done] || G.sceneName !== scene;
+      if (!auto() || done()) return r;
+      const t = setInterval(() => {
+        if (done() || G.flashbackId && G.flashbackId()) return clearInterval(t);
+        if (G.busy() || G.csOpen && G.csOpen()) return;
+        clearInterval(t);
+        G.choose('Your guess', P.q, P.a.map((text, i) => ({ text, fn: () => { S.predictions = S.predictions || {}; S.predictions[id] = text; G.save(); G.say([{ who: P.who, text: 'Interesting guess. You will hear my story soon.' }]); } })));
+      }, 150);
+      return r;
+    };
+  });
 
   /* ---------- export: predictions go to the teacher too ---------- */
   const segs = G.exportSegments;
@@ -9353,11 +9552,10 @@ Object.assign(window.DAVIS_TEXT, {
   G.go = function (name, arg) {
     const r = go.apply(this, arguments);
     if (name === 'goldcoast' && !S.f.familyZim && auto()) {
-      S.f.familyZim = 1; G.save();
       const t = setInterval(() => {
-        if (G.sceneName !== 'goldcoast') return clearInterval(t);
-        if (G.busy() || (G.csOpen && G.csOpen())) return;
-        clearInterval(t);
+        if (G.busy() || (G.csOpen && G.csOpen())) return; // the arrival pictures come first
+        clearInterval(t); if (G.sceneName !== 'goldcoast') return;
+        S.f.familyZim = 1; G.save();
         G.say([{ who: 'Davis', text: 'Grandma’s family is from Zimbabwe, far to the south of here. In the 1890s, Cecil Rhodes’s company was taking land there too.' },
                { who: 'Davis', text: 'I never asked her about that. Maybe I should.' }]);
       }, 700);
@@ -10080,6 +10278,166 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
+/* ===== content/classroom-fun.js ===== */
+/* Classroom extras (Gabriel 2026-12-23): an Earth Science objective on the whiteboard, a close-up of the board
+   with a student's stick-figure doodle of bald Mr. Elias, and funny lines on the things in the room.
+   Look-only spots are added after the walls are built, so they never change where Davis can walk.
+   A spot's look can be a list: each click shows the next line. */
+(function () {
+  const G = window.G, sc = G.scenes && G.scenes.hub; if (!sc) return;
+  const d = sc.def, T = 40;
+  const DOOR = 'Class is not over yet. Nice try, Davis.';
+  const OBJ = 'Objective: I can explain how water moves through the water cycle.';
+  const STEPS = ['Evaporation', 'Condensation', 'Precipitation', 'Collection'];
+  const cycle = lines => { let i = 0; return () => lines[i++ % lines.length]; };
+
+  function boardCloseup() {
+    const t = G.tr;
+    const shine = [-60, -35, -10, 15, 40, 65].map(a => { const r = a * Math.PI / 180, x1 = 470 + Math.sin(r) * 34, y1 = 112 - Math.cos(r) * 34, x2 = 470 + Math.sin(r) * 54, y2 = 112 - Math.cos(r) * 54; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
+    G.panel(`<div class="board-close" style="background:#fbfbf6;border:10px solid #b9bec4;border-radius:6px;padding:10px 14px;font-family:'Comic Sans MS','Chalkboard SE','Marker Felt',cursive;color:#1d3f9e">
+      <div style="font-size:1.15em;font-weight:bold;color:#1d3f9e">${t('Earth Science')} · ${t('Today')}</div>
+      <div style="font-size:1.05em;margin:4px 0 6px">${t(OBJ)}</div>
+      <svg viewBox="0 0 600 230" style="width:100%;height:auto" role="img" aria-label="${t('A water cycle drawn in marker, and a stick figure of a bald teacher')}">
+        <g fill="none" stroke="#1d3f9e" stroke-width="3" stroke-linecap="round">
+          <circle cx="60" cy="50" r="22" stroke="#e0a100"/><path d="M60 14v-8M60 94v-8M24 50h-8M104 50h-8M35 25l-6-6M91 81l-6-6M35 75l-6 6M91 19l-6 6" stroke="#e0a100"/>
+          <path d="M150 70c-18 0-22-24-4-26 4-16 30-16 34 0 18-2 20 26 2 26z"/><path d="M262 66c-18 0-22-24-4-26 4-16 30-16 34 0 18-2 20 26 2 26z"/>
+          <path d="M20 205c60-22 120-22 180 0s120 22 180 0" stroke="#2a8fd6"/>
+          <path d="M120 185c-6-40 0-70 16-100" marker-end="url(#ah)"/><path d="M200 60h40" marker-end="url(#ah)"/>
+          <path d="M290 90l-8 14M300 92l-8 14M280 90l-8 14" stroke="#2a8fd6"/><path d="M300 120c10 30 10 50 0 70" marker-end="url(#ah)"/>
+        </g>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d3f9e"/></marker></defs>
+        <g font-size="15" fill="#1d3f9e">
+          <text x="70" y="140">${t('Evaporation')}</text><text x="185" y="36">${t('Condensation')}</text><text x="315" y="150">${t('Precipitation')}</text><text x="150" y="226">${t('Collection')}</text>
+        </g>
+        <g fill="none" stroke="#c4262e" stroke-width="3" stroke-linecap="round">
+          <circle cx="470" cy="112" r="24"/>${shine}
+          <circle cx="462" cy="108" r="2" fill="#c4262e"/><circle cx="478" cy="108" r="2" fill="#c4262e"/><path d="M461 121q9 7 18 0"/>
+          <path d="M470 136v50M470 150l-24 18M470 150l26-20M470 186l-18 30M470 186l18 30"/>
+          <path d="M556 62l-46 32" marker-end="url(#ahr)"/>
+        </g>
+        <defs><marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4262e"/></marker></defs>
+        <text x="540" y="50" font-size="16" fill="#c4262e">Mr. Elias</text>
+        <text x="420" y="226" font-size="13" fill="#c4262e">${t('(history is next door)')}</text>
+      </svg>
+      <div style="font-size:.85em;color:#555">${t('Someone drew on the board again. It wasn’t me. Probably.')}</div>
+    </div>`);
+  }
+
+  // narrow the whiteboard to the painted board; the rest of the wall gets its own spots
+  const board = d.rects.find(r => r.label === 'Whiteboard');
+  if (board) { board.label = 'Whiteboard'; board.look = OBJ; board.act = boardCloseup; }
+  const wallFirst = d.rects.indexOf(board);
+  const spots = [
+    { t: 'W', x: 12, y: 2, w: 9, h: 5, label: 'Whiteboard', look: OBJ, act: boardCloseup },
+    { t: 'W', x: 9, y: 2, w: 2, h: 5, label: 'Globe', look: cycle([
+      'A globe. I spun it and put my finger down. Antarctica. Again.',
+      'Seventy-one percent of this globe is blue. That’s a lot of water cycle.',
+      'Somebody put a sticker on Alexandria that says “YOU ARE HERE.” Thanks.'
+    ]) },
+    { t: 'W', x: 21, y: 1, w: 5, h: 5, label: 'World map', look: cycle([
+      'A world map. Half the places on it had different names in 1886. The terrarium knows.',
+      'Someone drew a tiny terrarium on Delhi in pencil. Was that me?'
+    ]) },
+    { t: 'W', x: 4, y: 1, w: 4, h: 5, label: 'Bookshelf', look: cycle([
+      'Earth Science textbooks. Nobody has opened them since 2019. They still smell new.',
+      'There’s a book called “Rocks for Jocks.” I feel personally attacked.'
+    ]) },
+    { t: 'W', x: 2, y: 2, w: 2, h: 2, label: 'Mountain picture', look: 'A painting of mountains. Ms. Coughlin says every mountain is just a really slow rock.' },
+    { t: 'z', x: 13, y: 10, w: 5, h: 4, label: 'Rock sample', look: cycle([
+      'A rock. It’s been sitting here longer than this school. Respect.',
+      'Ms. Coughlin says this rock is 300 million years old. It looks great for its age.',
+      'I named the rock Dwayne.',
+      'I tried to lick the rock to see the crystals. Geologists really do that. Jaylen saw me.'
+    ]) },
+    { t: 'z', x: 6, y: 10, w: 5, h: 4, label: 'Lab table', look: cycle([
+      'Two textbooks and a sink. The sink smells like old experiments.',
+      'Somebody carved “GEOLOGY ROCKS” into the table. Classic.'
+    ]) },
+    { t: 'z', x: 24, y: 10, w: 5, h: 4, label: 'Lab table', look: 'There’s gum under this table. Fossilized gum. Basically a sedimentary layer.' },
+    { t: 'z', x: 6, y: 15, w: 5, h: 4, label: 'Lab table', look: 'This sink only makes hot water. Or no water. Never both.' },
+    { t: 'z', x: 13, y: 15, w: 5, h: 4, label: 'Lab table', look: 'A worksheet on the water cycle. Someone wrote “evaporation = when you leave class early.”' },
+    { t: 'z', x: 24, y: 15, w: 5, h: 4, label: 'Lab table', look: 'A safety goggle with a smiley face drawn on it. Safety first.' },
+    { t: 'z', x: 1, y: 10, w: 3, h: 12, label: 'Plants and books', look: cycle([
+      'A plant that is doing way better than the terrarium. Or way worse. Hard to tell.',
+      'More books. One is called “Volcanoes and You.” Me and volcanoes are not close.'
+    ]) }
+  ];
+  // spots go before the old wall-wide whiteboard, so the narrow ones are found first
+  d.rects.splice(Math.max(0, wallFirst), 0, ...spots, { t: 'c', x: 16, y: 20, w: 3, h: 3, label: 'Classroom door', look: DOOR, say: true });
+  if (board) { board.label = ''; board.look = ''; board.act = null; }
+
+  // the Teacher's desk and rock shelf get more lines
+  const more = { 'Teacher’s desk': [
+      'Stacks of graded lab reports. One has a gold star. Not mine.',
+      'Ms. Coughlin’s coffee mug says “I’m a little bit boulder today.”',
+      'A sticky note: “Ask Mr. Elias to return my stapler.” Drama.'
+    ], 'Rock shelf': [
+      'Rock samples: granite, basalt, a lump of coal. Coal… that’s what ran the steam engines.',
+      'Obsidian. Volcanic glass. It looks like something out of a video game.',
+      'A label says “Do not touch the pumice.” Everyone has touched the pumice.'
+    ], 'Windows': [
+      'Old Town Alexandria outside, and the river beyond it.',
+      'Rain clouds over the Potomac. Condensation, right on schedule.'
+    ] };
+  d.rects.forEach(r => { if (more[r.label] && typeof r.look === 'string') r.look = cycle(more[r.label]); });
+
+  // the objective is written on the board in the room itself, with a tiny doodle in the corner
+  const over = d.drawOver;
+  d.drawOver = function (c, t) {
+    if (over) over.call(this, c, t);
+    c.save();
+    c.fillStyle = '#1d3f9e'; c.textAlign = 'left'; c.textBaseline = 'top';
+    c.font = 'bold 15px "Comic Sans MS", "Chalkboard SE", cursive'; c.fillText(G.tr('Earth Science'), 498, 110);
+    c.font = '13px "Comic Sans MS", "Chalkboard SE", cursive';
+    const words = G.tr(OBJ).split(' '); let line = '', y = 132;
+    words.forEach(w => { if (c.measureText(line + w).width > 230) { c.fillText(line, 498, y); line = ''; y += 17; } line += w + ' '; }); c.fillText(line, 498, y);
+    // Mr. Elias, very small
+    c.strokeStyle = '#c4262e'; c.lineWidth = 2; c.beginPath(); c.arc(775, 140, 9, 0, 7); c.stroke();
+    [-50, -15, 20, 55].forEach(a => { const r = a * Math.PI / 180; c.beginPath(); c.moveTo(775 + Math.sin(r) * 12, 140 - Math.cos(r) * 12); c.lineTo(775 + Math.sin(r) * 19, 140 - Math.cos(r) * 19); c.stroke(); });
+    c.beginPath(); c.moveTo(775, 149); c.lineTo(775, 172); c.moveTo(765, 158); c.lineTo(786, 154); c.moveTo(775, 172); c.lineTo(768, 186); c.moveTo(775, 172); c.lineTo(782, 186); c.stroke();
+    c.restore();
+  };
+
+  /* Spanish and Dari (drafted by Claude; needs a native-speaker check like the rest) */
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  [
+    ['Earth Science', 'Ciencias de la Tierra', 'علوم زمین'], ['Today', 'Hoy', 'امروز'],
+    [OBJ, 'Objetivo: puedo explicar cómo se mueve el agua en el ciclo del agua.', 'هدف: می‌توانم توضیح بدهم که آب در چرخهٔ آب چطور حرکت می‌کند.'],
+    ['Evaporation', 'Evaporación', 'تبخیر'], ['Condensation', 'Condensación', 'میعان'], ['Precipitation', 'Precipitación', 'بارش'], ['Collection', 'Acumulación', 'جمع شدن'],
+    ['A water cycle drawn in marker, and a stick figure of a bald teacher', 'Un ciclo del agua dibujado con marcador y un muñeco de palitos de un profesor calvo', 'چرخهٔ آب که با ماژیک کشیده شده، و یک آدمک چوبی از یک معلم کل'],
+    ['(history is next door)', '(Historia es aquí al lado)', '(تاریخ همین پهلو است)'],
+    ['Someone drew on the board again. It wasn’t me. Probably.', 'Alguien dibujó en la pizarra otra vez. No fui yo. Creo.', 'باز کسی روی تخته نقاشی کرده. من نبودم. شاید.'],
+    ['Globe', 'Globo terráqueo', 'کرهٔ جغرافیه'], ['World map', 'Mapa del mundo', 'نقشهٔ جهان'], ['Bookshelf', 'Estante', 'الماری کتاب'],
+    ['Mountain picture', 'Cuadro de montañas', 'تصویر کوه‌ها'], ['Rock sample', 'Muestra de roca', 'نمونهٔ سنگ'], ['Lab table', 'Mesa de laboratorio', 'میز لابراتوار'], ['Plants and books', 'Plantas y libros', 'گیاه‌ها و کتاب‌ها'],
+    ['A globe. I spun it and put my finger down. Antarctica. Again.', 'Un globo terráqueo. Lo hice girar y puse el dedo. La Antártida. Otra vez.', 'یک کرهٔ جغرافیه. چرخاندمش و انگشتم را گذاشتم. قطب جنوب. باز هم.'],
+    ['Seventy-one percent of this globe is blue. That’s a lot of water cycle.', 'El setenta y uno por ciento de este globo es azul. Eso es mucho ciclo del agua.', 'هفتاد و یک فیصد این کره آبی است. این خیلی چرخهٔ آب است.'],
+    ['Somebody put a sticker on Alexandria that says “YOU ARE HERE.” Thanks.', 'Alguien puso una etiqueta en Alexandria que dice “ESTÁS AQUÍ”. Gracias.', 'کسی روی الکساندریا یک ستیکر چسپانده که می‌گوید «تو این‌جا هستی». تشکر.'],
+    ['A world map. Half the places on it had different names in 1886. The terrarium knows.', 'Un mapa del mundo. La mitad de estos lugares tenían otros nombres en 1886. El terrario lo sabe.', 'یک نقشهٔ جهان. نیمی از جاهای آن در ۱۸۸۶ نام‌های دیگری داشتند. باغچهٔ شیشه‌ای می‌داند.'],
+    ['Someone drew a tiny terrarium on Delhi in pencil. Was that me?', 'Alguien dibujó un terrario diminuto sobre Delhi con lápiz. ¿Fui yo?', 'کسی با پنسل یک باغچهٔ شیشه‌ای کوچک روی دهلی کشیده. من بودم؟'],
+    ['Earth Science textbooks. Nobody has opened them since 2019. They still smell new.', 'Libros de Ciencias de la Tierra. Nadie los abre desde 2019. Todavía huelen a nuevo.', 'کتاب‌های علوم زمین. از ۲۰۱۹ کسی بازشان نکرده. هنوز بوی نو می‌دهند.'],
+    ['There’s a book called “Rocks for Jocks.” I feel personally attacked.', 'Hay un libro que se llama “Rocas para deportistas”. Me siento atacado.', 'یک کتاب به نام «سنگ‌ها برای ورزشکارها» است. احساس می‌کنم به من طعنه می‌زند.'],
+    ['A painting of mountains. Ms. Coughlin says every mountain is just a really slow rock.', 'Un cuadro de montañas. La profesora Coughlin dice que cada montaña es solo una roca muy lenta.', 'نقاشی کوه‌ها. خانم کافلین می‌گوید هر کوه فقط یک سنگ خیلی آهسته است.'],
+    ['A rock. It’s been sitting here longer than this school. Respect.', 'Una roca. Lleva aquí más tiempo que esta escuela. Respeto.', 'یک سنگ. از این مکتب هم بیشتر این‌جا بوده. احترام.'],
+    ['Ms. Coughlin says this rock is 300 million years old. It looks great for its age.', 'La profesora Coughlin dice que esta roca tiene 300 millones de años. Se ve muy bien para su edad.', 'خانم کافلین می‌گوید این سنگ ۳۰۰ میلیون سال عمر دارد. برای سنش خیلی خوب مانده.'],
+    ['I named the rock Dwayne.', 'Le puse Dwayne a la roca.', 'اسم سنگ را دواین گذاشتم.'],
+    ['I tried to lick the rock to see the crystals. Geologists really do that. Jaylen saw me.', 'Intenté lamer la roca para ver los cristales. Los geólogos de verdad hacen eso. Jaylen me vio.', 'خواستم سنگ را لیس بزنم تا کرستال‌ها را ببینم. زمین‌شناس‌ها واقعاً این کار را می‌کنند. جیلن مرا دید.'],
+    ['Two textbooks and a sink. The sink smells like old experiments.', 'Dos libros y un lavabo. El lavabo huele a experimentos viejos.', 'دو کتاب درسی و یک دست‌شویی. دست‌شویی بوی آزمایش‌های کهنه می‌دهد.'],
+    ['Somebody carved “GEOLOGY ROCKS” into the table. Classic.', 'Alguien grabó “LA GEOLOGÍA ES LO MÁXIMO” en la mesa. Un clásico.', 'کسی روی میز کنده: «زمین‌شناسی عالی است». همیشگی.'],
+    ['There’s gum under this table. Fossilized gum. Basically a sedimentary layer.', 'Hay chicle debajo de esta mesa. Chicle fosilizado. Básicamente una capa sedimentaria.', 'زیر این میز ساجق چسپیده. ساجق فسیل‌شده. تقریباً یک لایهٔ رسوبی.'],
+    ['This sink only makes hot water. Or no water. Never both.', 'Este lavabo solo da agua caliente. O nada de agua. Nunca las dos.', 'این دست‌شویی فقط آب گرم می‌دهد. یا هیچ آب. هیچ وقت هر دو.'],
+    ['A worksheet on the water cycle. Someone wrote “evaporation = when you leave class early.”', 'Una hoja sobre el ciclo del agua. Alguien escribió “evaporación = cuando te vas temprano de clase”.', 'یک ورق کار دربارهٔ چرخهٔ آب. کسی نوشته: «تبخیر = وقتی زودتر از صنف می‌روی».'],
+    ['A safety goggle with a smiley face drawn on it. Safety first.', 'Unas gafas de seguridad con una carita feliz dibujada. La seguridad es primero.', 'یک عینک ایمنی که رویش صورت خندان کشیده‌اند. اول ایمنی.'],
+    ['A plant that is doing way better than the terrarium. Or way worse. Hard to tell.', 'Una planta que está mucho mejor que el terrario. O mucho peor. Es difícil saber.', 'یک گیاه که از باغچهٔ شیشه‌ای خیلی بهتر است. یا خیلی بدتر. معلوم نیست.'],
+    ['More books. One is called “Volcanoes and You.” Me and volcanoes are not close.', 'Más libros. Uno se llama “Los volcanes y tú”. Los volcanes y yo no somos amigos.', 'کتاب‌های بیشتر. یکی نامش «آتش‌فشان‌ها و تو» است. من و آتش‌فشان‌ها رفیق نیستیم.'],
+    ['Ms. Coughlin’s coffee mug says “I’m a little bit boulder today.”', 'La taza de café de la profesora Coughlin dice “Hoy me siento un poco más roca”.', 'روی پیالهٔ قهوهٔ خانم کافلین نوشته: «امروز یک کمی سنگ‌تر هستم».'],
+    ['A sticky note: “Ask Mr. Elias to return my stapler.” Drama.', 'Una nota adhesiva: “Pedirle al señor Elias que me devuelva la engrapadora”. Drama.', 'یک یادداشت چسپکی: «از آقای الیاس بخواه منگنه‌ام را پس بدهد.» درامه.'],
+    ['Obsidian. Volcanic glass. It looks like something out of a video game.', 'Obsidiana. Vidrio volcánico. Parece algo sacado de un videojuego.', 'ابسیدین. شیشهٔ آتش‌فشانی. مثل چیزی از یک بازی ویدیویی است.'],
+    ['A label says “Do not touch the pumice.” Everyone has touched the pumice.', 'Una etiqueta dice “No tocar la piedra pómez”. Todos han tocado la piedra pómez.', 'یک برچسپ می‌گوید «به سنگ پا دست نزنید.» همه به سنگ پا دست زده‌اند.'],
+    ['Rain clouds over the Potomac. Condensation, right on schedule.', 'Nubes de lluvia sobre el Potomac. Condensación, justo a tiempo.', 'ابرهای باران بالای دریای پوتومک. میعان، درست سر وقت.']
+  ].forEach(([en, es, fa]) => { window.DAVIS_TEXT[en] = { en, es, fa }; });
+})();
+
+;
 /* ===== content/fun-locales.js ===== */
 /* Spanish and Dari for the fun layer (engine/fun.js, content/manchester-fun.js) and the reworded Manchester goals.
    Machine-drafted by Claude on 2026-12-19: needs a native-speaker check before classroom use, like the rest of the ES/Dari text.
@@ -10091,7 +10449,7 @@ Object.assign(window.DAVIS_TEXT, {
     ['A kind stranger', 'Una persona amable', 'یک غریبهٔ مهربان'],
     ['You fainted! Sit and catch your breath. Eat something when you can.', '¡Te desmayaste! Siéntate y recupera el aliento. Come algo cuando puedas.', 'بیهوش شدی! بنشین و نفس تازه کن. هر وقت توانستی چیزی بخور.'],
     ['Okay… I need to be more careful. Swing at pests before they reach me, and keep some food.', 'Vale… tengo que tener más cuidado. Golpear a las plagas antes de que lleguen y guardar algo de comida.', 'خوب… باید بیشتر احتیاط کنم. پیش از این‌که حشرات و موش‌ها به من برسند، ضربه بزنم و کمی غذا نگه دارم.'],
-    ['Ouch! You lost half a heart. Tap 👜 Swing to chase pests off, and eat food from your satchel to heal.', '¡Ay! Perdiste medio corazón. Toca 👜 para ahuyentar a las plagas y come algo de tu bolsa para curarte.', 'آخ! نیم قلب از دست دادی. 👜 را لمس کن تا آفت‌ها را دور کنی، و از کیفت غذا بخور تا خوب شوی.'],
+    ['Ouch! You lost some health. Tap 👜 Swing to chase pests off, and eat food from your satchel to heal.', '¡Ay! Perdiste algo de salud. Toca 👜 para ahuyentar a las plagas y come algo de tu bolsa para curarte.', 'آخ! کمی از سلامتی‌ات را از دست دادی. 👜 را لمس کن تا آفت‌ها را دور کنی، و از کیفت غذا بخور تا خوب شوی.'],
     ['Davis isn’t hungry yet. Keep the food for later.', 'Davis todavía no tiene hambre. Guarda la comida para después.', 'دیویس هنوز گرسنه نیست. غذا را برای بعد نگه دار.'],
     ['Hidden artifact: ', 'Objeto escondido: ', 'شیء پنهان: '],
     ['Added to the Museum shelf in your journal', 'Añadido al estante del museo en tu diario', 'به قفسهٔ موزه در دفترچه‌ات اضافه شد'],
@@ -10710,6 +11068,89 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
+/* ===== content/feel-locales.js ===== */
+/* Spanish and Dari for the closer camera and one-click changes of 2026-12-26. */
+(function () {
+  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
+  [
+    ['Closer picture', 'Imagen más cerca', 'تصویر نزدیک‌تر'],
+    ['Wider picture', 'Imagen más amplia', 'تصویر وسیع‌تر'],
+    ['Hold the mouse button and Davis follows the pointer.', 'Mantén pulsado el botón del ratón y Davis sigue el puntero.', 'دکمهٔ موس را نگه دار؛ دیویس به دنبال نشانگر می‌رود.'],
+    ['Ride to the Tea Hills ▶', 'Viajar a las colinas del té ▶', 'رفتن به تپه‌های چای ▶'],
+    ['Tap the Tea Hills to go there.', 'Toca las colinas del té para ir allí.', 'برای رفتن به تپه‌های چای، روی آن لمس کن.'],
+    ['Tap Delhi to go there.', 'Toca Delhi para ir allí.', 'برای رفتن به دهلی، روی آن لمس کن.'],
+    ['Berlin and the Gold Coast are open.', 'Berlín y la Costa de Oro están abiertos.', 'برلین و ساحل طلا باز هستند.'],
+    ['E · talk to ', 'E · hablar con ', 'E · گپ زدن با '],
+    ['pick up', 'recoger', 'برداشتن'],
+    ['go in', 'entrar', 'داخل شدن'],
+    ['Delhi and the Gold Coast are open.', 'Delhi y la Costa de Oro están abiertos.', 'دهلی و ساحل طلا باز هستند.'],
+    ['Manchester and the Gold Coast are open.', 'Mánchester y la Costa de Oro están abiertos.', 'منچستر و ساحل طلا باز هستند.'],
+    ['The Gold Coast in Africa is open.', 'La Costa de Oro, en África, está abierta.', 'ساحل طلا در آفریقا باز است.'],
+    ['Tap a place to go there.', 'Toca un lugar para ir allí.', 'برای رفتن به یک جا، آن را لمس کن.'],
+    ['Tap people and things to talk, look and give.', 'Toca personas y cosas para hablar, mirar y dar.', 'آدم‌ها و چیزها را لمس کن تا گپ بزنی، ببینی و بدهی.'],
+    ['Tap a pest and Davis chases it away. The Space key works too.', 'Toca una plaga y Davis la ahuyenta. La tecla Espacio también funciona.', 'روی یک آفت لمس کن تا دیویس آن را دور کند. کلید فاصله هم کار می‌کند.'],
+    ['Tap the yellow ! to go to your next goal.', 'Toca el ! amarillo para ir a tu próxima meta.', 'روی ! زرد لمس کن تا به هدف بعدی‌ات بروی.'],
+    ['Class is not over yet. Nice try, Davis.', 'La clase todavía no ha terminado. Buen intento, Davis.', 'صنف هنوز تمام نشده. تلاش خوبی بود، دیویس.'],
+    ['Classroom door', 'Puerta del salón', 'دروازهٔ صنف'],
+    ['You need one rupee. Talk to the chai seller.', 'Necesitas una rupia. Habla con la vendedora de chai.', 'یک روپیه لازم داری. با چای‌فروش گپ بزن.'],
+    ['Talk to the chai seller. She knows everyone.', 'Habla con la vendedora de chai. Conoce a todos.', 'با چای‌فروش گپ بزن. او همه را می‌شناسد.'],
+    ['A mission school. Children learn to read and write in English here.', 'Una escuela de misioneros. Aquí los niños aprenden a leer y escribir en inglés.', 'یک مکتب مبلغان مسیحی. این‌جا کودکان خواندن و نوشتن به انگلیسی را یاد می‌گیرند.'],
+    ['The telegraph room. A message can travel from here to London by wire.', 'La sala del telégrafo. Un mensaje puede viajar por cable de aquí a Londres.', 'اتاق تلگراف. یک پیام می‌تواند از این‌جا با سیم تا لندن برود.'],
+    ['Sacks of cocoa beans. Farmers here grow them, and ships take them to Europe.', 'Sacos de granos de cacao. Los agricultores los cultivan aquí y los barcos los llevan a Europa.', 'بوری‌های دانهٔ کاکائو. دهقان‌ها این‌جا آن را می‌کارند و کشتی‌ها به اروپا می‌برند.'],
+    ['Cape Coast Castle. Long ago, enslaved Africans were held here before ships took them away. Now British officials work here.', 'El castillo de Cape Coast. Hace mucho tiempo, aquí encerraban a africanos esclavizados antes de que los barcos se los llevaran. Ahora trabajan aquí funcionarios británicos.', 'قلعهٔ کیپ کوست. سال‌ها پیش آفریقایی‌های به‌بردگی‌گرفته‌شده را این‌جا نگه می‌داشتند، پیش از آن‌که کشتی‌ها آن‌ها را ببرند. حالا مأموران بریتانیایی این‌جا کار می‌کنند.'],
+    ['Nana Ama’s home. A big family lives together around one yard.', 'La casa de Nana Ama. Una familia grande vive junta alrededor de un patio.', 'خانهٔ نانا آما. یک خانوادهٔ بزرگ دور یک حویلی با هم زندگی می‌کنند.'],
+    ['The market: cloth, fish, fruit and pots.', 'El mercado: telas, pescado, fruta y ollas.', 'بازار: تکه، ماهی، میوه و دیگ.'],
+    ['The beach. Each fishing canoe is cut from one big tree.', 'La playa. Cada canoa de pesca se hace de un solo árbol grande.', 'ساحل. هر قایق ماهی‌گیری از یک درخت بزرگ تراشیده شده است.'],
+    ['A village near the river. People here fish, farm and trade.', 'Una aldea cerca del río. La gente pesca, cultiva y comercia.', 'یک ده نزدیک دریا. مردم این‌جا ماهی می‌گیرند، کشت می‌کنند و تجارت می‌کنند.'],
+    ['Gardens behind the village. Families grow cassava, a root that they cook every day.', 'Huertos detrás de la aldea. Las familias cultivan yuca, una raíz que cocinan todos los días.', 'باغچه‌های پشت ده. خانواده‌ها کاساوا می‌کارند، ریشه‌ای که هر روز می‌پزند.'],
+    ['A mission school. Teachers came here from Europe and America.', 'Una escuela de misioneros. Los maestros vinieron de Europa y de Estados Unidos.', 'یک مکتب مبلغان مسیحی. معلم‌ها از اروپا و امریکا آمده‌اند.'],
+    ['The office of the Congo Free State. King Leopold of Belgium says this land is his, but he never came here.', 'La oficina del Estado Libre del Congo. El rey Leopoldo de Bélgica dice que esta tierra es suya, pero nunca vino aquí.', 'دفتر دولت آزاد کانگو. لئوپولد، پادشاه بلژیک، می‌گوید این سرزمین از اوست، اما هیچ وقت این‌جا نیامد.'],
+    ['The company keeps rubber and ivory here. Ships take them to Europe.', 'La compañía guarda aquí caucho y marfil. Los barcos los llevan a Europa.', 'شرکت رابر و عاج را این‌جا نگه می‌دارد. کشتی‌ها آن‌ها را به اروپا می‌برند.'],
+    ['The wharf. Workers load rubber onto the steamboat here.', 'El muelle. Aquí los trabajadores cargan caucho en el barco de vapor.', 'بندرگاه. کارگرها این‌جا رابر را در کشتی بخار بار می‌کنند.'],
+    ['🏺 The jar shakes when a hidden treasure is near. Tap it for a clue.', '🏺 La vasija tiembla cuando hay un tesoro escondido cerca. Haz clic en ella para ver una pista.', '🏺 وقتی یک گنج پنهان نزدیک باشد، کوزه می‌لرزد. برای راهنمایی روی آن لمس کن.'],
+    ['You found every treasure here!', '¡Encontraste todos los tesoros de aquí!', 'همهٔ گنج‌های این‌جا را پیدا کردی!'],
+    ['Good timing!', '¡Buen momento!', 'به‌موقع زدی!'],
+    ['Good timing! Swing while you see the yellow ring to win 2 coins.', '¡Buen momento! Golpea cuando veas el anillo amarillo para ganar 2 monedas.', 'به‌موقع زدی! وقتی حلقهٔ زرد را می‌بینی بزن تا ۲ سکه ببری.'],
+    ['I will look for it.', 'Lo voy a buscar.', 'آن را پیدا می‌کنم.'],
+    ['Light a lantern · 5 🪙 (treasures here glow for 30 seconds)', 'Encender un farol · 5 🪙 (los tesoros de aquí brillan 30 segundos)', 'روشن کردن فانوس · ۵ 🪙 (گنج‌های این‌جا ۳۰ ثانیه می‌درخشند)'],
+    ['You guarded your coins!', '¡Cuidaste tus monedas!', 'از سکه‌هایت مراقبت کردی!'],
+    ['Not that one. Try once more!', 'Esa no es. ¡Inténtalo una vez más!', 'آن نیست. یک بار دیگر کوشش کن!'],
+    ['Quiz: ', 'Prueba: ', 'آزمون: '],
+    [' · You need 4. Talk again to try the quiz again.', ' · Necesitas 4. Habla otra vez para repetir la prueba.', ' · به ۴ نیاز داری. دوباره گپ بزن تا آزمون را باز امتحان کنی.'],
+    ['Hidden treasures: ', 'Tesoros escondidos: ', 'گنج‌های پنهان: '],
+    ['Do you want to try the quiz again? Your best score is ', '¿Quieres intentar la prueba otra vez? Tu mejor resultado es ', 'می‌خواهی آزمون را دوباره امتحان کنی؟ بهترین نمره‌ات این است: '],
+    ['Try the quiz again.', 'Intentar la prueba otra vez.', 'آزمون را دوباره امتحان می‌کنم.'],
+    ['Hear the story again.', 'Escuchar la historia otra vez.', 'داستان را دوباره می‌شنوم.'],
+    ['Goodbye.', 'Adiós.', 'خداحافظ.'],
+    ['Still waiting for you: ', 'Todavía te esperan: ', 'هنوز منتظر تو هستند: '],
+    ['Step into the terrarium for the world map.', 'Entra en el terrario para ver el mapa del mundo.', 'برای دیدن نقشهٔ جهان، به داخل تراریوم برو.'],
+    ['You traveled the Empire Roads!', '¡Recorriste los caminos del imperio!', 'تو راه‌های امپراتوری را پیمودی!'],
+    ['You won every star!', '¡Ganaste todas las estrellas!', 'همهٔ ستاره‌ها را بردی!'],
+    ['You can go back to any place and win the missing stars.', 'Puedes volver a cualquier lugar y ganar las estrellas que faltan.', 'می‌توانی به هر جا برگردی و ستاره‌های باقی‌مانده را ببری.'],
+    ['🎧 You listened well! +1 🪙', '🎧 ¡Escuchaste bien! +1 🪙', '🎧 خوب گوش دادی! +1 🪙'],
+    ['You listened well: ', 'Escuchaste bien: ', 'خوب گوش دادی: '],
+    ['Which word goes with it?', '¿Qué palabra va con esto?', 'کدام کلمه با این می‌آید؟'],
+    ['❔ Not found yet: ', '❔ Aún sin encontrar: ', '❔ هنوز پیدا نشده: '],
+    ['Interesting guess. You will hear my story soon.', 'Interesante idea. Pronto oirás mi historia.', 'حدس جالبی است. به‌زودی داستان مرا می‌شنوی.'],
+    ['Your guess', 'Tu predicción', 'حدس تو'],
+    ['🎧 Read every line and ask every question. The dot turns gold and you win a coin.', '🎧 Lee cada línea y haz todas las preguntas. El punto se vuelve dorado y ganas una moneda.', '🎧 هر خط را بخوان و همهٔ سؤال‌ها را بپرس. نقطه طلایی می‌شود و یک سکه می‌بری.'],
+    ['Find the hidden treasures here: ', 'Encuentra los tesoros escondidos de aquí: ', 'گنج‌های پنهان این‌جا را پیدا کن: '],
+    ['A star is still missing here: ', 'Todavía falta una estrella aquí: ', 'هنوز یک ستاره این‌جا کم است: '],
+    ['Talk to Martha to try the quiz again.', 'Habla con Martha para repetir la prueba.', 'با مارتا گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Talk to Sushila to try the quiz again.', 'Habla con Sushila para repetir la prueba.', 'با سوشیلا گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Talk to Mira to try the quiz again.', 'Habla con Mira para repetir la prueba.', 'با میرا گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Talk to Nana Ama to try the quiz again.', 'Habla con Nana Ama para repetir la prueba.', 'با Nana Ama گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Talk to Mama Nsimba to try the quiz again.', 'Habla con Mama Nsimba para repetir la prueba.', 'با Mama Nsimba گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Talk to Frau Lindner to try the quiz again.', 'Habla con Frau Lindner para repetir la prueba.', 'با Frau Lindner گپ بزن تا آزمون را دوباره امتحان کنی.'],
+    ['Plantation', 'Plantación', 'مزرعهٔ بزرگ'],
+    ['Planter’s bungalow', 'La casa del dueño', 'خانهٔ صاحب مزرعه'],
+    ['Workers’ lines', 'Casas de los trabajadores', 'خانه‌های کارگران'],
+    ['Forest', 'Bosque', 'جنگل'],
+    ['Place</th>', 'Lugar</th>', 'جا</th>']
+  ].forEach(([en, es, fa]) => { if (!window.DAVIS_TEXT[en]) window.DAVIS_TEXT[en] = { en, es, fa }; });
+})();
+
+;
 /* ===== engine/i18n.js ===== */
 /* Rendering translations; dictionaries belong to content/. Geometry and scene ids stay unchanged. */
 (function () {
@@ -10723,10 +11164,11 @@ Object.assign(window.DAVIS_TEXT, {
   // Guard: a line with no Spanish/Dari entry is listed once in G.untranslated and the console (run tools/check-text.js before shipping).
   const EN=/\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b.*\b(the|and|is|are|to|of|you|your|with|then|will|this|that|from|what|who)\b/i;
   G.untranslated=new Set();
-  G.tr=text=>{if(lang==='en')return String(text);const out=String(text).replace(pattern,en=>dict[en][lang]);const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
+  const src=/(\bsrc="[^"]*"|url\([^)]*\))/; // file names are never translated (the folder itself is called Davis…)
+  G.tr=text=>{if(lang==='en')return String(text);const out=String(text).split(src).map((part,i)=>i%2?part:part.replace(pattern,en=>(lang==='fa'?dict[en].fa.replace(/▶/g,'◀'):dict[en][lang]))).join('');const plain=out.replace(/<[^>]*>/g,' ');if(EN.test(plain)&&!G.untranslated.has(text)){G.untranslated.add(text);console.warn('Davis: no '+lang+' text for:',String(text).slice(0,120));}return out;};
   // User-initiated switching reloads the saved checkpoint so active conversations use one language throughout.
   const languages=document.createElement('div');languages.id='languages';languages.setAttribute('aria-label','Language');
-  [['en','EN'],['es','ES'],['fa','دری']].forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.lang=id;b.setAttribute('aria-pressed',String(id===lang));b.onclick=()=>{if(id===lang)return;G.S.lang=id;G.save();location.reload();};languages.appendChild(b);});
+  [['en','EN'],['es','ES'],['fa','دری']].forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.lang=id;b.setAttribute('aria-pressed',String(id===lang));b.onclick=()=>{if(id===lang)return;try{const left=!G.titleLive&&G.talkLeft&&G.talkLeft();if(left){sessionStorage.setItem('davisTalk',JSON.stringify(left));G.finishTalk();}}catch(e){}G.S.lang=id;G.save();try{if(!G.titleLive)sessionStorage.setItem('davisStay','1');}catch(e){}location.reload();};languages.appendChild(b);});
   $('stage').appendChild(languages);
   // Static labels and newly created buttons keep their normal event handlers.
   if(lang!=='en'){
@@ -10914,165 +11356,6 @@ Object.assign(window.DAVIS_TEXT, {
 })();
 
 ;
-/* ===== content/classroom-fun.js ===== */
-/* Classroom extras (Gabriel 2026-12-23): an Earth Science objective on the whiteboard, a close-up of the board
-   with a student's stick-figure doodle of bald Mr. Elias, and funny lines on the things in the room.
-   Look-only spots are added after the walls are built, so they never change where Davis can walk.
-   A spot's look can be a list: each click shows the next line. */
-(function () {
-  const G = window.G, sc = G.scenes && G.scenes.hub; if (!sc) return;
-  const d = sc.def, T = 40;
-  const OBJ = 'Objective: I can explain how water moves through the water cycle.';
-  const STEPS = ['Evaporation', 'Condensation', 'Precipitation', 'Collection'];
-  const cycle = lines => { let i = 0; return () => lines[i++ % lines.length]; };
-
-  function boardCloseup() {
-    const t = G.tr;
-    const shine = [-60, -35, -10, 15, 40, 65].map(a => { const r = a * Math.PI / 180, x1 = 470 + Math.sin(r) * 34, y1 = 112 - Math.cos(r) * 34, x2 = 470 + Math.sin(r) * 54, y2 = 112 - Math.cos(r) * 54; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
-    G.panel(`<div class="board-close" style="background:#fbfbf6;border:10px solid #b9bec4;border-radius:6px;padding:10px 14px;font-family:'Comic Sans MS','Chalkboard SE','Marker Felt',cursive;color:#1d3f9e">
-      <div style="font-size:1.15em;font-weight:bold;color:#1d3f9e">${t('Earth Science')} · ${t('Today')}</div>
-      <div style="font-size:1.05em;margin:4px 0 6px">${t(OBJ)}</div>
-      <svg viewBox="0 0 600 230" style="width:100%;height:auto" role="img" aria-label="${t('A water cycle drawn in marker, and a stick figure of a bald teacher')}">
-        <g fill="none" stroke="#1d3f9e" stroke-width="3" stroke-linecap="round">
-          <circle cx="60" cy="50" r="22" stroke="#e0a100"/><path d="M60 14v-8M60 94v-8M24 50h-8M104 50h-8M35 25l-6-6M91 81l-6-6M35 75l-6 6M91 19l-6 6" stroke="#e0a100"/>
-          <path d="M150 70c-18 0-22-24-4-26 4-16 30-16 34 0 18-2 20 26 2 26z"/><path d="M262 66c-18 0-22-24-4-26 4-16 30-16 34 0 18-2 20 26 2 26z"/>
-          <path d="M20 205c60-22 120-22 180 0s120 22 180 0" stroke="#2a8fd6"/>
-          <path d="M120 185c-6-40 0-70 16-100" marker-end="url(#ah)"/><path d="M200 60h40" marker-end="url(#ah)"/>
-          <path d="M290 90l-8 14M300 92l-8 14M280 90l-8 14" stroke="#2a8fd6"/><path d="M300 120c10 30 10 50 0 70" marker-end="url(#ah)"/>
-        </g>
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d3f9e"/></marker></defs>
-        <g font-size="15" fill="#1d3f9e">
-          <text x="70" y="140">${t('Evaporation')}</text><text x="185" y="36">${t('Condensation')}</text><text x="315" y="150">${t('Precipitation')}</text><text x="150" y="226">${t('Collection')}</text>
-        </g>
-        <g fill="none" stroke="#c4262e" stroke-width="3" stroke-linecap="round">
-          <circle cx="470" cy="112" r="24"/>${shine}
-          <circle cx="462" cy="108" r="2" fill="#c4262e"/><circle cx="478" cy="108" r="2" fill="#c4262e"/><path d="M461 121q9 7 18 0"/>
-          <path d="M470 136v50M470 150l-24 18M470 150l26-20M470 186l-18 30M470 186l18 30"/>
-          <path d="M556 62l-46 32" marker-end="url(#ahr)"/>
-        </g>
-        <defs><marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4262e"/></marker></defs>
-        <text x="540" y="50" font-size="16" fill="#c4262e">Mr. Elias</text>
-        <text x="420" y="226" font-size="13" fill="#c4262e">${t('(history is next door)')}</text>
-      </svg>
-      <div style="font-size:.85em;color:#555">${t('Someone drew on the board again. It wasn’t me. Probably.')}</div>
-    </div>`);
-  }
-
-  // narrow the whiteboard to the painted board; the rest of the wall gets its own spots
-  const board = d.rects.find(r => r.label === 'Whiteboard');
-  if (board) { board.label = 'Whiteboard'; board.look = OBJ; board.act = boardCloseup; }
-  const wallFirst = d.rects.indexOf(board);
-  const spots = [
-    { t: 'W', x: 12, y: 2, w: 9, h: 5, label: 'Whiteboard', look: OBJ, act: boardCloseup },
-    { t: 'W', x: 9, y: 2, w: 2, h: 5, label: 'Globe', look: cycle([
-      'A globe. I spun it and put my finger down. Antarctica. Again.',
-      'Seventy-one percent of this globe is blue. That’s a lot of water cycle.',
-      'Somebody put a sticker on Alexandria that says “YOU ARE HERE.” Thanks.'
-    ]) },
-    { t: 'W', x: 21, y: 1, w: 5, h: 5, label: 'World map', look: cycle([
-      'A world map. Half the places on it had different names in 1886. The terrarium knows.',
-      'Someone drew a tiny terrarium on Delhi in pencil. Was that me?'
-    ]) },
-    { t: 'W', x: 4, y: 1, w: 4, h: 5, label: 'Bookshelf', look: cycle([
-      'Earth Science textbooks. Nobody has opened them since 2019. They still smell new.',
-      'There’s a book called “Rocks for Jocks.” I feel personally attacked.'
-    ]) },
-    { t: 'W', x: 2, y: 2, w: 2, h: 2, label: 'Mountain picture', look: 'A painting of mountains. Ms. Coughlin says every mountain is just a really slow rock.' },
-    { t: 'z', x: 13, y: 10, w: 5, h: 4, label: 'Rock sample', look: cycle([
-      'A rock. It’s been sitting here longer than this school. Respect.',
-      'Ms. Coughlin says this rock is 300 million years old. It looks great for its age.',
-      'I named the rock Dwayne.',
-      'I tried to lick the rock to see the crystals. Geologists really do that. Jaylen saw me.'
-    ]) },
-    { t: 'z', x: 6, y: 10, w: 5, h: 4, label: 'Lab table', look: cycle([
-      'Two textbooks and a sink. The sink smells like old experiments.',
-      'Somebody carved “GEOLOGY ROCKS” into the table. Classic.'
-    ]) },
-    { t: 'z', x: 24, y: 10, w: 5, h: 4, label: 'Lab table', look: 'There’s gum under this table. Fossilized gum. Basically a sedimentary layer.' },
-    { t: 'z', x: 6, y: 15, w: 5, h: 4, label: 'Lab table', look: 'This sink only makes hot water. Or no water. Never both.' },
-    { t: 'z', x: 13, y: 15, w: 5, h: 4, label: 'Lab table', look: 'A worksheet on the water cycle. Someone wrote “evaporation = when you leave class early.”' },
-    { t: 'z', x: 24, y: 15, w: 5, h: 4, label: 'Lab table', look: 'A safety goggle with a smiley face drawn on it. Safety first.' },
-    { t: 'z', x: 1, y: 10, w: 3, h: 12, label: 'Plants and books', look: cycle([
-      'A plant that is doing way better than the terrarium. Or way worse. Hard to tell.',
-      'More books. One is called “Volcanoes and You.” Me and volcanoes are not close.'
-    ]) }
-  ];
-  // spots go before the old wall-wide whiteboard, so the narrow ones are found first
-  d.rects.splice(Math.max(0, wallFirst), 0, ...spots);
-  if (board) { board.label = ''; board.look = ''; board.act = null; }
-
-  // the Teacher's desk and rock shelf get more lines
-  const more = { 'Teacher’s desk': [
-      'Stacks of graded lab reports. One has a gold star. Not mine.',
-      'Ms. Coughlin’s coffee mug says “I’m a little bit boulder today.”',
-      'A sticky note: “Ask Mr. Elias to return my stapler.” Drama.'
-    ], 'Rock shelf': [
-      'Rock samples: granite, basalt, a lump of coal. Coal… that’s what ran the steam engines.',
-      'Obsidian. Volcanic glass. It looks like something out of a video game.',
-      'A label says “Do not touch the pumice.” Everyone has touched the pumice.'
-    ], 'Windows': [
-      'Old Town Alexandria outside, and the river beyond it.',
-      'Rain clouds over the Potomac. Condensation, right on schedule.'
-    ] };
-  d.rects.forEach(r => { if (more[r.label] && typeof r.look === 'string') r.look = cycle(more[r.label]); });
-
-  // the objective is written on the board in the room itself, with a tiny doodle in the corner
-  const over = d.drawOver;
-  d.drawOver = function (c, t) {
-    if (over) over.call(this, c, t);
-    c.save();
-    c.fillStyle = '#1d3f9e'; c.textAlign = 'left'; c.textBaseline = 'top';
-    c.font = 'bold 15px "Comic Sans MS", "Chalkboard SE", cursive'; c.fillText(G.tr('Earth Science'), 498, 110);
-    c.font = '13px "Comic Sans MS", "Chalkboard SE", cursive';
-    const words = G.tr(OBJ).split(' '); let line = '', y = 132;
-    words.forEach(w => { if (c.measureText(line + w).width > 230) { c.fillText(line, 498, y); line = ''; y += 17; } line += w + ' '; }); c.fillText(line, 498, y);
-    // Mr. Elias, very small
-    c.strokeStyle = '#c4262e'; c.lineWidth = 2; c.beginPath(); c.arc(775, 140, 9, 0, 7); c.stroke();
-    [-50, -15, 20, 55].forEach(a => { const r = a * Math.PI / 180; c.beginPath(); c.moveTo(775 + Math.sin(r) * 12, 140 - Math.cos(r) * 12); c.lineTo(775 + Math.sin(r) * 19, 140 - Math.cos(r) * 19); c.stroke(); });
-    c.beginPath(); c.moveTo(775, 149); c.lineTo(775, 172); c.moveTo(765, 158); c.lineTo(786, 154); c.moveTo(775, 172); c.lineTo(768, 186); c.moveTo(775, 172); c.lineTo(782, 186); c.stroke();
-    c.restore();
-  };
-
-  /* Spanish and Dari (drafted by Claude; needs a native-speaker check like the rest) */
-  window.DAVIS_TEXT = window.DAVIS_TEXT || {};
-  [
-    ['Earth Science', 'Ciencias de la Tierra', 'علوم زمین'], ['Today', 'Hoy', 'امروز'],
-    [OBJ, 'Objetivo: puedo explicar cómo se mueve el agua en el ciclo del agua.', 'هدف: می‌توانم توضیح بدهم که آب در چرخهٔ آب چطور حرکت می‌کند.'],
-    ['Evaporation', 'Evaporación', 'تبخیر'], ['Condensation', 'Condensación', 'میعان'], ['Precipitation', 'Precipitación', 'بارش'], ['Collection', 'Acumulación', 'جمع شدن'],
-    ['A water cycle drawn in marker, and a stick figure of a bald teacher', 'Un ciclo del agua dibujado con marcador y un muñeco de palitos de un profesor calvo', 'چرخهٔ آب که با ماژیک کشیده شده، و یک آدمک چوبی از یک معلم کل'],
-    ['(history is next door)', '(Historia es aquí al lado)', '(تاریخ همین پهلو است)'],
-    ['Someone drew on the board again. It wasn’t me. Probably.', 'Alguien dibujó en la pizarra otra vez. No fui yo. Creo.', 'باز کسی روی تخته نقاشی کرده. من نبودم. شاید.'],
-    ['Globe', 'Globo terráqueo', 'کرهٔ جغرافیه'], ['World map', 'Mapa del mundo', 'نقشهٔ جهان'], ['Bookshelf', 'Estante', 'الماری کتاب'],
-    ['Mountain picture', 'Cuadro de montañas', 'تصویر کوه‌ها'], ['Rock sample', 'Muestra de roca', 'نمونهٔ سنگ'], ['Lab table', 'Mesa de laboratorio', 'میز لابراتوار'], ['Plants and books', 'Plantas y libros', 'گیاه‌ها و کتاب‌ها'],
-    ['A globe. I spun it and put my finger down. Antarctica. Again.', 'Un globo terráqueo. Lo hice girar y puse el dedo. La Antártida. Otra vez.', 'یک کرهٔ جغرافیه. چرخاندمش و انگشتم را گذاشتم. قطب جنوب. باز هم.'],
-    ['Seventy-one percent of this globe is blue. That’s a lot of water cycle.', 'El setenta y uno por ciento de este globo es azul. Eso es mucho ciclo del agua.', 'هفتاد و یک فیصد این کره آبی است. این خیلی چرخهٔ آب است.'],
-    ['Somebody put a sticker on Alexandria that says “YOU ARE HERE.” Thanks.', 'Alguien puso una etiqueta en Alexandria que dice “ESTÁS AQUÍ”. Gracias.', 'کسی روی الکساندریا یک ستیکر چسپانده که می‌گوید «تو این‌جا هستی». تشکر.'],
-    ['A world map. Half the places on it had different names in 1886. The terrarium knows.', 'Un mapa del mundo. La mitad de estos lugares tenían otros nombres en 1886. El terrario lo sabe.', 'یک نقشهٔ جهان. نیمی از جاهای آن در ۱۸۸۶ نام‌های دیگری داشتند. باغچهٔ شیشه‌ای می‌داند.'],
-    ['Someone drew a tiny terrarium on Delhi in pencil. Was that me?', 'Alguien dibujó un terrario diminuto sobre Delhi con lápiz. ¿Fui yo?', 'کسی با پنسل یک باغچهٔ شیشه‌ای کوچک روی دهلی کشیده. من بودم؟'],
-    ['Earth Science textbooks. Nobody has opened them since 2019. They still smell new.', 'Libros de Ciencias de la Tierra. Nadie los abre desde 2019. Todavía huelen a nuevo.', 'کتاب‌های علوم زمین. از ۲۰۱۹ کسی بازشان نکرده. هنوز بوی نو می‌دهند.'],
-    ['There’s a book called “Rocks for Jocks.” I feel personally attacked.', 'Hay un libro que se llama “Rocas para deportistas”. Me siento atacado.', 'یک کتاب به نام «سنگ‌ها برای ورزشکارها» است. احساس می‌کنم به من طعنه می‌زند.'],
-    ['A painting of mountains. Ms. Coughlin says every mountain is just a really slow rock.', 'Un cuadro de montañas. La profesora Coughlin dice que cada montaña es solo una roca muy lenta.', 'نقاشی کوه‌ها. خانم کافلین می‌گوید هر کوه فقط یک سنگ خیلی آهسته است.'],
-    ['A rock. It’s been sitting here longer than this school. Respect.', 'Una roca. Lleva aquí más tiempo que esta escuela. Respeto.', 'یک سنگ. از این مکتب هم بیشتر این‌جا بوده. احترام.'],
-    ['Ms. Coughlin says this rock is 300 million years old. It looks great for its age.', 'La profesora Coughlin dice que esta roca tiene 300 millones de años. Se ve muy bien para su edad.', 'خانم کافلین می‌گوید این سنگ ۳۰۰ میلیون سال عمر دارد. برای سنش خیلی خوب مانده.'],
-    ['I named the rock Dwayne.', 'Le puse Dwayne a la roca.', 'اسم سنگ را دواین گذاشتم.'],
-    ['I tried to lick the rock to see the crystals. Geologists really do that. Jaylen saw me.', 'Intenté lamer la roca para ver los cristales. Los geólogos de verdad hacen eso. Jaylen me vio.', 'خواستم سنگ را لیس بزنم تا کرستال‌ها را ببینم. زمین‌شناس‌ها واقعاً این کار را می‌کنند. جیلن مرا دید.'],
-    ['Two textbooks and a sink. The sink smells like old experiments.', 'Dos libros y un lavabo. El lavabo huele a experimentos viejos.', 'دو کتاب درسی و یک دست‌شویی. دست‌شویی بوی آزمایش‌های کهنه می‌دهد.'],
-    ['Somebody carved “GEOLOGY ROCKS” into the table. Classic.', 'Alguien grabó “LA GEOLOGÍA ES LO MÁXIMO” en la mesa. Un clásico.', 'کسی روی میز کنده: «زمین‌شناسی عالی است». همیشگی.'],
-    ['There’s gum under this table. Fossilized gum. Basically a sedimentary layer.', 'Hay chicle debajo de esta mesa. Chicle fosilizado. Básicamente una capa sedimentaria.', 'زیر این میز ساجق چسپیده. ساجق فسیل‌شده. تقریباً یک لایهٔ رسوبی.'],
-    ['This sink only makes hot water. Or no water. Never both.', 'Este lavabo solo da agua caliente. O nada de agua. Nunca las dos.', 'این دست‌شویی فقط آب گرم می‌دهد. یا هیچ آب. هیچ وقت هر دو.'],
-    ['A worksheet on the water cycle. Someone wrote “evaporation = when you leave class early.”', 'Una hoja sobre el ciclo del agua. Alguien escribió “evaporación = cuando te vas temprano de clase”.', 'یک ورق کار دربارهٔ چرخهٔ آب. کسی نوشته: «تبخیر = وقتی زودتر از صنف می‌روی».'],
-    ['A safety goggle with a smiley face drawn on it. Safety first.', 'Unas gafas de seguridad con una carita feliz dibujada. La seguridad es primero.', 'یک عینک ایمنی که رویش صورت خندان کشیده‌اند. اول ایمنی.'],
-    ['A plant that is doing way better than the terrarium. Or way worse. Hard to tell.', 'Una planta que está mucho mejor que el terrario. O mucho peor. Es difícil saber.', 'یک گیاه که از باغچهٔ شیشه‌ای خیلی بهتر است. یا خیلی بدتر. معلوم نیست.'],
-    ['More books. One is called “Volcanoes and You.” Me and volcanoes are not close.', 'Más libros. Uno se llama “Los volcanes y tú”. Los volcanes y yo no somos amigos.', 'کتاب‌های بیشتر. یکی نامش «آتش‌فشان‌ها و تو» است. من و آتش‌فشان‌ها رفیق نیستیم.'],
-    ['Ms. Coughlin’s coffee mug says “I’m a little bit boulder today.”', 'La taza de café de la profesora Coughlin dice “Hoy me siento un poco más roca”.', 'روی پیالهٔ قهوهٔ خانم کافلین نوشته: «امروز یک کمی سنگ‌تر هستم».'],
-    ['A sticky note: “Ask Mr. Elias to return my stapler.” Drama.', 'Una nota adhesiva: “Pedirle al señor Elias que me devuelva la engrapadora”. Drama.', 'یک یادداشت چسپکی: «از آقای الیاس بخواه منگنه‌ام را پس بدهد.» درامه.'],
-    ['Obsidian. Volcanic glass. It looks like something out of a video game.', 'Obsidiana. Vidrio volcánico. Parece algo sacado de un videojuego.', 'ابسیدین. شیشهٔ آتش‌فشانی. مثل چیزی از یک بازی ویدیویی است.'],
-    ['A label says “Do not touch the pumice.” Everyone has touched the pumice.', 'Una etiqueta dice “No tocar la piedra pómez”. Todos han tocado la piedra pómez.', 'یک برچسپ می‌گوید «به سنگ پا دست نزنید.» همه به سنگ پا دست زده‌اند.'],
-    ['Rain clouds over the Potomac. Condensation, right on schedule.', 'Nubes de lluvia sobre el Potomac. Condensación, justo a tiempo.', 'ابرهای باران بالای دریای پوتومک. میعان، درست سر وقت.']
-  ].forEach(([en, es, fa]) => { window.DAVIS_TEXT[en] = { en, es, fa }; });
-})();
-
-;
 /* ===== engine/oneclick.js ===== */
 /* Davis Unit 4 · one-click play (Claude, 2026-12-23, Gabriel: "click only format where talk, look, use is all just with one click
    and places where active clicks can happen and events can happen have an indicator appear when you first get close to them").
@@ -11115,8 +11398,8 @@ Object.assign(window.DAVIS_TEXT, {
       out.push({ id: 'npc:' + n.id, kind: n.door ? 'door' : 'talk', x: n.px + (n.door ? 0 : 24), y: n.py - (n.door ? 30 : h) - 12, cx: n.px, cy: n.py - h / 2, r: n.door ? 34 : 30 });
     });
     (d.rects || []).forEach((r, i) => {
-      if (!r.look) return;
-      out.push({ id: 'rect:' + i, kind: 'look', x: (r.x + r.w / 2) * T, y: r.y * T + 6, rect: { x: r.x * T, y: r.y * T, w: r.w * T, h: r.h * T } });
+      if (!r.look || r.look === r.label) return; // nothing to say
+      out.push({ id: 'rect:' + i, kind: 'look', x: (r.x + r.w / 2) * T, y: G.phone || !sc.cam ? r.y * T + 6 : Math.min((r.y + r.h) * T - 8, Math.max(r.y * T + 6, sc.cam[1] + 96)), rect: { x: r.x * T, y: r.y * T, w: r.w * T, h: r.h * T } });
     });
     return out;
   }
@@ -11156,11 +11439,12 @@ Object.assign(window.DAVIS_TEXT, {
   function updateMarkers() {
     const sc = G.scene; if (!sc || !sc.def || !on() || G.busy() || (sc.isQuiet && sc.isQuiet())) return;
     const near = sc.def.hotspots ? NEAR.side : NEAR.top, s = seen();
-    spotsFor(sc).forEach(sp => {
+    const list = spotsFor(sc); let busy = list.filter(sp => sp.kind !== 'art' && sp.kind !== 'event' && showing.has(key(sp.id))).length; // two bubbles at a time are enough
+    list.sort((a, b) => distTo(sc, a) - distTo(sc, b)).forEach(sp => {
       const k = key(sp.id); if (s[k]) return;
       const d = distTo(sc, sp);
-      if (!showing.has(k)) { if (d < near) { showing.set(k, G.t); if (G.sfx) G.sfx('glass'); } }
-      else if (d > near * 1.5) { showing.delete(k); s[k] = 1; G.save(); } // walked on: it was seen
+      if (!showing.has(k)) { const small = sp.kind !== 'art' && sp.kind !== 'event'; if (d < near && !(small && busy >= 2)) { if (small) busy++; showing.set(k, G.t); if (G.sfx) G.sfx('glass'); } }
+      else if (d > near * 1.5) { showing.delete(k); if (sp.kind !== 'art') { s[k] = 1; G.save(); } } // walked on: it was seen (a treasure keeps calling)
     });
   }
   const ICON = { talk: '💬', door: '🚪', look: '👀', art: '✨', event: '❗' };
@@ -11189,6 +11473,18 @@ Object.assign(window.DAVIS_TEXT, {
       if (hit) { const k = key(sp.id); if (!s[k]) { s[k] = 1; G.save(); } showing.delete(k); }
     });
   }
+  // a click on the bubble itself counts as a click on its person or thing
+  function bubbleAt(sc, wx, wy) {
+    const s = !sc.isQuiet?.() && spotsFor(sc).find(sp => showing.has(key(sp.id)) && Math.hypot(sp.x - wx, sp.y - 26 - wy) < 19); if (!s) return null;
+    return s.rect ? [s.rect.x + s.rect.w / 2, s.rect.y + s.rect.h / 2, s] : [s.cx, s.cy, s];
+  }
+  // talking or looking with E uses up the bubble too
+  function usedWithKey(sc) {
+    const D = sc.davis; if (!D || !G.busy()) return;
+    let best = null, bd = sc.def.hotspots ? 90 : 75;
+    spotsFor(sc).forEach(sp => { if (!showing.has(key(sp.id))) return; const d = distTo(sc, sp); if (d < bd) { bd = d; best = sp; } });
+    if (best) { seen()[key(best.id)] = 1; showing.delete(key(best.id)); G.save(); }
+  }
   G.markerSpots = () => spotsFor(G.scene).map(sp => ({ ...sp, showing: showing.has(key(sp.id)), seen: !!seen()[key(sp.id)] }));
 
   /* ---------- 3. hook every scene ---------- */
@@ -11197,46 +11493,54 @@ Object.assign(window.DAVIS_TEXT, {
     const d = sc.def;
     const click = sc.click, update = sc.update;
     let pendingLook = null, chase = null, still = 0, lastPos = null;
+    const useKey = sc.key; if (useKey) sc.key = function (k) { const r = useKey.call(this, k); if (k === 'e' || k === 'Enter') usedWithKey(sc); return r; };
 
     if (d.hotspots) {
       d.hotspots.push({ id: '_mark', name: '', x: -9999, y: -9999, w: 0, h: 0, at: -9999, look: '', draw: c => drawMarkers(c) });
-      sc.click = function (x, y) { if (on()) clicked(sc, x + sc.cam, y); return click.call(this, x, y); };
+      sc.click = function (x, y) { if (on()) { const b = bubbleAt(sc, x + sc.cam, y); if (b) { x = b[0] - sc.cam; y = b[1]; } clicked(sc, x + sc.cam, y); } return click.call(this, x, y); };
     } else if (d.npcs) {
       const over = d.drawOver; d.drawOver = (c, t) => { if (over) over(c, t); drawMarkers(c); };
       sc.click = function (x, y) {
         if (!on()) return click.call(this, x, y);
-        const cam = sc.cam, wx = x + cam[0], wy = y + cam[1], D = sc.davis;
+        if (sc.pointerAt && sc.pointerAt(x, y)) { pendingLook = null; chase = null; const g = G.guideTarget && G.guideTarget(); if (g && g.foe) { chase = { foe: g.foe, t: 0, next: 0 }; return; } return click.call(this, x, y); } // the "!" always wins
+        const cam = sc.cam, z = G.Z || 1, D = sc.davis; let wx = x / z + cam[0], wy = y / z + cam[1];
+        const bub = bubbleAt(sc, wx, wy); if (bub) { [wx, wy] = bub; x = (wx - cam[0]) * z; y = (wy - cam[1]) * z; }
         clicked(sc, wx, wy); pendingLook = null; chase = null;
         // a pest anywhere on screen: run over and swing at it
         const foe = (sc.foes || []).find(e => e.dead <= 0 && Math.hypot(e.x - wx, e.y - 20 - wy) < 30);
-        if (foe && D && Math.hypot(foe.x - D.x, foe.y - D.y) >= 70) { chase = { foe, t: 0, next: 0 }; return click.call(this, foe.x - cam[0], foe.y - cam[1]); }
+        const thief = !foe && G.liveEvents && G.liveEvents().find(e => (e.mode === 'run' || e.mode === 'come') && Math.hypot(e.x - wx, e.y - 22 - wy) < 40);
+        if ((foe || thief) && D) { chase = { foe: foe || thief, thief: !!thief, t: 0, next: 0 }; return; } // never the building behind it
         // a building, tree or sign with something to say: walk there, then Davis says it
         const onNpc = d.npcs.some(n => !n.hidden && n.px != null && Math.abs(n.px - wx) < 30 && wy > n.py - 90 && wy < n.py + 8);
         // a click on open ground or at a doorway just walks: no line in the way (Congo wharf, map doors; 2026-12-23)
         const atDoor = (d.zones || []).some(z => wx >= (z.x - 1) * T && wx < (z.x + z.w + 1) * T && wy >= (z.y - 2) * T && wy < (z.y + z.h + 2) * T);
-        const justWalk = atDoor || (sc.walkable && sc.walkable(wx, wy));
-        const r = !onNpc && !justWalk && !G.S.sel && (d.rects || []).find(r => r.look && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+        const justWalk = bub ? bub[2].kind !== 'look' : atDoor || (sc.walkable && sc.walkable(wx, wy));
+        const said = !onNpc && !bub && !G.S.sel && (d.rects || []).find(r => r.say && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+        const r = said || !onNpc && !justWalk && !G.S.sel && (d.rects || []).find(r => r.look && !(r.goIn && !G.phone) && r.look !== r.label && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
         const res = click.call(this, x, y);
         if (r) { pendingLook = { r, t: 0 }; still = 0; }
         return res;
       };
       sc.update = function (dt) {
         const res = update.call(this, dt), D = sc.davis;
+        if (sc.steering || Object.values(G.keys || {}).some(Boolean)) { pendingLook = null; chase = null; } // the player leads now
         if (D && !G.busy()) {
           const moved = lastPos ? Math.hypot(D.x - lastPos[0], D.y - lastPos[1]) : 1; lastPos = [D.x, D.y];
           still = moved < .5 ? still + dt : 0;
           if (pendingLook) {
             const r = pendingLook.r; pendingLook.t += dt;
             const dx = Math.max(r.x * T - D.x, 0, D.x - (r.x + r.w) * T), dy = Math.max(r.y * T - D.y, 0, D.y - (r.y + r.h) * T);
-            if (Math.hypot(dx, dy) < 70 || still > .25 || pendingLook.t > 6) { pendingLook = null; if (r.act) r.act(); else G.say([{ who: 'Davis', text: typeof r.look === 'function' ? r.look() : r.look }]); }
+            const far = Math.hypot(dx, dy);
+            if (far >= 70 && (still > .25 || pendingLook.t > 14) && far >= 130) pendingLook = null; // could not get there: say nothing
+            else if (far < 70 || still > .25) { pendingLook = null; if (r.act) r.act(); else G.say([{ who: 'Davis', text: typeof r.look === 'function' ? r.look() : r.look }]); }
           }
           if (chase) {
             const e = chase.foe; chase.t += dt; chase.next -= dt;
-            if (e.dead > 0 || chase.t > 12) chase = null;
-            else if (Math.hypot(e.x - D.x, e.y - D.y) < 62) {
+            if (e.dead > 0 || chase.t > (chase.thief ? 20 : 8) || chase.thief && !G.liveEvents().includes(e)) { chase = null; if (sc.go) sc.go(D.x, D.y); }
+            else if (Math.hypot(e.x - D.x, e.y - D.y) < (G.phone ? 46 : 62)) {
               const dx = e.x - D.x, dy = e.y - D.y; D.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-              sc.key(' '); chase = null;
-            } else if (chase.next <= 0) { chase.next = .35; const cam = sc.cam; click.call(sc, e.x - cam[0], e.y - cam[1]); }
+              if (!(e.hurt > 0)) sc.key(' '); // again and again until the pest is gone
+            } else if (chase.next <= 0) { chase.next = .25; sc.go(e.x, e.y); }
           }
         } else lastPos = null;
         return res;

@@ -20,7 +20,7 @@
     return p.slice(1);
   }
 
-  function hopTo(list) { if (list && list.length) { moving = { list, t: 0, from: at }; G.sfx('step'); } }
+  function hopTo(list, enter) { if (list && list.length) { moving = { list, t: 0, from: at, enter }; G.sfx('step'); } }
   function enterHere() {
     const n = W.nodes[at];
     if (n.enter) n.enter(); else G.toast(n.lockText || n.name);
@@ -28,7 +28,7 @@
 
   G.scenes.world = {
     enter() {
-      W = G.WORLD; at = G.S.node in W.nodes ? G.S.node : 'alex'; moving = null;
+      G.setView(1); W = G.WORLD; at = G.S.node in W.nodes ? G.S.node : 'alex'; moving = null;
       document.getElementById('worldNodes')?.remove();
       const nodes = document.createElement('div'); nodes.id = 'worldNodes'; nodes.setAttribute('aria-label', G.tr('World map'));
       Object.entries(W.nodes).forEach(([id,n]) => {
@@ -43,16 +43,17 @@
       G.$('stage').appendChild(nodes);
       G.setPlace('World map · Unit 4: Industry, Nations and Empires');
       G.setGoal(W.goal());
-      G.bar(false); G.song(W.song);
+      G.bar(true); G.$('bar').classList.add('onmap'); G.song(W.song);
       if (W.onEnter) W.onEnter();
     },
-    leave() { document.getElementById('worldNodes')?.remove(); G.bar(true); },
+    leave() { document.getElementById('worldNodes')?.remove(); G.$('bar').classList.remove('onmap'); },
     update(dt) {
       if (moving) {
         moving.t += dt * 3.2;
         if (moving.t >= 1) {
           at = moving.list.shift(); G.S.node = at; G.save(); moving.from = at; moving.t = 0;
-          if (!moving.list.length) { moving = null; G.showTag(W.nodes[at].name, W.nodes[at].x, W.nodes[at].y - 30); setTimeout(G.hideTag, 1200); }
+          if (!moving.list.length) { const go = moving.enter; moving = null; if (go) return enterHere(); // one click goes there and in
+            G.showTag(W.nodes[at].name, W.nodes[at].x, W.nodes[at].y - 30); setTimeout(G.hideTag, 1200); }
           else G.sfx('step');
         }
       }
@@ -62,7 +63,7 @@
       if (k === 'Enter' || k === 'e' || k === ' ') return enterHere();
       const d = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[k];
       if (!d) return;
-      const me = W.nodes[at]; let best = null, bs = 0.45;
+      const me = W.nodes[at]; let best = null, bs = 0.25;
       for (const m of neighbours(at)) {
         const n = W.nodes[m], dx = n.x - me.x, dy = n.y - me.y, L = Math.hypot(dx, dy), s = (dx * d[0] + dy * d[1]) / L;
         if (s > bs) { bs = s; best = m; }
@@ -73,15 +74,12 @@
     },
     click(x, y) {
       if (moving) return;
-      for (const id in W.nodes) {
-        const n = W.nodes[id];
-        if (Math.hypot(n.x - x, n.y - y) < 22) {
-          if (id === at) return enterHere();
-          if (!open(id)) { G.sfx('no'); G.toast('🔒 ' + n.name + ': ' + n.lockText); return; }
-          const p = path(at, id); if (p) hopTo(p); else G.toast('No open path there yet.');
-          return;
-        }
-      }
+      const ids = Object.keys(W.nodes), on = id => Math.hypot(W.nodes[id].x - x, W.nodes[id].y - y);
+      const id = ids.find(id => on(id) < 24) || ids.find(id => { const n = W.nodes[id]; return open(id) && Math.abs(n.x - x) < 62 && Math.abs(n.y + (n.big ? 38 : 35) - y) < 11; }); // the badge, or the name under it
+      if (!id) return;
+      if (id === at) return enterHere();
+      if (!open(id)) { G.sfx('no'); G.toast('🔒 ' + W.nodes[id].name + ': ' + W.nodes[id].lockText); return; }
+      const p = path(at, id); if (p) hopTo(p, true); else G.toast('No open path there yet.');
     },
     move(x, y) {
       hover = null;
@@ -140,7 +138,7 @@
         c.fillText(on ? n.icon : '🔒', n.x, n.y + 1);
         }
         c.textAlign = 'center'; c.textBaseline = 'middle';
-        if (here || hover === id || n.big) {
+        if (here || hover === id || on) {
           c.font = 'bold 13px Georgia'; c.lineWidth = 4; c.strokeStyle = 'rgba(30,20,10,.85)'; c.fillStyle = '#fff8e6';
           c.strokeText(n.name, n.x, n.y + r + 20); c.fillText(n.name, n.x, n.y + r + 20);
         }

@@ -39,8 +39,8 @@
       out.push({ id: 'npc:' + n.id, kind: n.door ? 'door' : 'talk', x: n.px + (n.door ? 0 : 24), y: n.py - (n.door ? 30 : h) - 12, cx: n.px, cy: n.py - h / 2, r: n.door ? 34 : 30 });
     });
     (d.rects || []).forEach((r, i) => {
-      if (!r.look) return;
-      out.push({ id: 'rect:' + i, kind: 'look', x: (r.x + r.w / 2) * T, y: r.y * T + 6, rect: { x: r.x * T, y: r.y * T, w: r.w * T, h: r.h * T } });
+      if (!r.look || r.look === r.label) return; // nothing to say
+      out.push({ id: 'rect:' + i, kind: 'look', x: (r.x + r.w / 2) * T, y: G.phone || !sc.cam ? r.y * T + 6 : Math.min((r.y + r.h) * T - 8, Math.max(r.y * T + 6, sc.cam[1] + 96)), rect: { x: r.x * T, y: r.y * T, w: r.w * T, h: r.h * T } });
     });
     return out;
   }
@@ -80,11 +80,12 @@
   function updateMarkers() {
     const sc = G.scene; if (!sc || !sc.def || !on() || G.busy() || (sc.isQuiet && sc.isQuiet())) return;
     const near = sc.def.hotspots ? NEAR.side : NEAR.top, s = seen();
-    spotsFor(sc).forEach(sp => {
+    const list = spotsFor(sc); let busy = list.filter(sp => sp.kind !== 'art' && sp.kind !== 'event' && showing.has(key(sp.id))).length; // two bubbles at a time are enough
+    list.sort((a, b) => distTo(sc, a) - distTo(sc, b)).forEach(sp => {
       const k = key(sp.id); if (s[k]) return;
       const d = distTo(sc, sp);
-      if (!showing.has(k)) { if (d < near) { showing.set(k, G.t); if (G.sfx) G.sfx('glass'); } }
-      else if (d > near * 1.5) { showing.delete(k); s[k] = 1; G.save(); } // walked on: it was seen
+      if (!showing.has(k)) { const small = sp.kind !== 'art' && sp.kind !== 'event'; if (d < near && !(small && busy >= 2)) { if (small) busy++; showing.set(k, G.t); if (G.sfx) G.sfx('glass'); } }
+      else if (d > near * 1.5) { showing.delete(k); if (sp.kind !== 'art') { s[k] = 1; G.save(); } } // walked on: it was seen (a treasure keeps calling)
     });
   }
   const ICON = { talk: '💬', door: '🚪', look: '👀', art: '✨', event: '❗' };
@@ -113,6 +114,18 @@
       if (hit) { const k = key(sp.id); if (!s[k]) { s[k] = 1; G.save(); } showing.delete(k); }
     });
   }
+  // a click on the bubble itself counts as a click on its person or thing
+  function bubbleAt(sc, wx, wy) {
+    const s = !sc.isQuiet?.() && spotsFor(sc).find(sp => showing.has(key(sp.id)) && Math.hypot(sp.x - wx, sp.y - 26 - wy) < 19); if (!s) return null;
+    return s.rect ? [s.rect.x + s.rect.w / 2, s.rect.y + s.rect.h / 2, s] : [s.cx, s.cy, s];
+  }
+  // talking or looking with E uses up the bubble too
+  function usedWithKey(sc) {
+    const D = sc.davis; if (!D || !G.busy()) return;
+    let best = null, bd = sc.def.hotspots ? 90 : 75;
+    spotsFor(sc).forEach(sp => { if (!showing.has(key(sp.id))) return; const d = distTo(sc, sp); if (d < bd) { bd = d; best = sp; } });
+    if (best) { seen()[key(best.id)] = 1; showing.delete(key(best.id)); G.save(); }
+  }
   G.markerSpots = () => spotsFor(G.scene).map(sp => ({ ...sp, showing: showing.has(key(sp.id)), seen: !!seen()[key(sp.id)] }));
 
   /* ---------- 3. hook every scene ---------- */
@@ -121,46 +134,54 @@
     const d = sc.def;
     const click = sc.click, update = sc.update;
     let pendingLook = null, chase = null, still = 0, lastPos = null;
+    const useKey = sc.key; if (useKey) sc.key = function (k) { const r = useKey.call(this, k); if (k === 'e' || k === 'Enter') usedWithKey(sc); return r; };
 
     if (d.hotspots) {
       d.hotspots.push({ id: '_mark', name: '', x: -9999, y: -9999, w: 0, h: 0, at: -9999, look: '', draw: c => drawMarkers(c) });
-      sc.click = function (x, y) { if (on()) clicked(sc, x + sc.cam, y); return click.call(this, x, y); };
+      sc.click = function (x, y) { if (on()) { const b = bubbleAt(sc, x + sc.cam, y); if (b) { x = b[0] - sc.cam; y = b[1]; } clicked(sc, x + sc.cam, y); } return click.call(this, x, y); };
     } else if (d.npcs) {
       const over = d.drawOver; d.drawOver = (c, t) => { if (over) over(c, t); drawMarkers(c); };
       sc.click = function (x, y) {
         if (!on()) return click.call(this, x, y);
-        const cam = sc.cam, wx = x + cam[0], wy = y + cam[1], D = sc.davis;
+        if (sc.pointerAt && sc.pointerAt(x, y)) { pendingLook = null; chase = null; const g = G.guideTarget && G.guideTarget(); if (g && g.foe) { chase = { foe: g.foe, t: 0, next: 0 }; return; } return click.call(this, x, y); } // the "!" always wins
+        const cam = sc.cam, z = G.Z || 1, D = sc.davis; let wx = x / z + cam[0], wy = y / z + cam[1];
+        const bub = bubbleAt(sc, wx, wy); if (bub) { [wx, wy] = bub; x = (wx - cam[0]) * z; y = (wy - cam[1]) * z; }
         clicked(sc, wx, wy); pendingLook = null; chase = null;
         // a pest anywhere on screen: run over and swing at it
         const foe = (sc.foes || []).find(e => e.dead <= 0 && Math.hypot(e.x - wx, e.y - 20 - wy) < 30);
-        if (foe && D && Math.hypot(foe.x - D.x, foe.y - D.y) >= 70) { chase = { foe, t: 0, next: 0 }; return click.call(this, foe.x - cam[0], foe.y - cam[1]); }
+        const thief = !foe && G.liveEvents && G.liveEvents().find(e => (e.mode === 'run' || e.mode === 'come') && Math.hypot(e.x - wx, e.y - 22 - wy) < 40);
+        if ((foe || thief) && D) { chase = { foe: foe || thief, thief: !!thief, t: 0, next: 0 }; return; } // never the building behind it
         // a building, tree or sign with something to say: walk there, then Davis says it
         const onNpc = d.npcs.some(n => !n.hidden && n.px != null && Math.abs(n.px - wx) < 30 && wy > n.py - 90 && wy < n.py + 8);
         // a click on open ground or at a doorway just walks: no line in the way (Congo wharf, map doors; 2026-12-23)
         const atDoor = (d.zones || []).some(z => wx >= (z.x - 1) * T && wx < (z.x + z.w + 1) * T && wy >= (z.y - 2) * T && wy < (z.y + z.h + 2) * T);
-        const justWalk = atDoor || (sc.walkable && sc.walkable(wx, wy));
-        const r = !onNpc && !justWalk && !G.S.sel && (d.rects || []).find(r => r.look && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+        const justWalk = bub ? bub[2].kind !== 'look' : atDoor || (sc.walkable && sc.walkable(wx, wy));
+        const said = !onNpc && !bub && !G.S.sel && (d.rects || []).find(r => r.say && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
+        const r = said || !onNpc && !justWalk && !G.S.sel && (d.rects || []).find(r => r.look && !(r.goIn && !G.phone) && r.look !== r.label && wx >= r.x * T && wx < (r.x + r.w) * T && wy >= r.y * T && wy < (r.y + r.h) * T);
         const res = click.call(this, x, y);
         if (r) { pendingLook = { r, t: 0 }; still = 0; }
         return res;
       };
       sc.update = function (dt) {
         const res = update.call(this, dt), D = sc.davis;
+        if (sc.steering || Object.values(G.keys || {}).some(Boolean)) { pendingLook = null; chase = null; } // the player leads now
         if (D && !G.busy()) {
           const moved = lastPos ? Math.hypot(D.x - lastPos[0], D.y - lastPos[1]) : 1; lastPos = [D.x, D.y];
           still = moved < .5 ? still + dt : 0;
           if (pendingLook) {
             const r = pendingLook.r; pendingLook.t += dt;
             const dx = Math.max(r.x * T - D.x, 0, D.x - (r.x + r.w) * T), dy = Math.max(r.y * T - D.y, 0, D.y - (r.y + r.h) * T);
-            if (Math.hypot(dx, dy) < 70 || still > .25 || pendingLook.t > 6) { pendingLook = null; if (r.act) r.act(); else G.say([{ who: 'Davis', text: typeof r.look === 'function' ? r.look() : r.look }]); }
+            const far = Math.hypot(dx, dy);
+            if (far >= 70 && (still > .25 || pendingLook.t > 14) && far >= 130) pendingLook = null; // could not get there: say nothing
+            else if (far < 70 || still > .25) { pendingLook = null; if (r.act) r.act(); else G.say([{ who: 'Davis', text: typeof r.look === 'function' ? r.look() : r.look }]); }
           }
           if (chase) {
             const e = chase.foe; chase.t += dt; chase.next -= dt;
-            if (e.dead > 0 || chase.t > 12) chase = null;
-            else if (Math.hypot(e.x - D.x, e.y - D.y) < 62) {
+            if (e.dead > 0 || chase.t > (chase.thief ? 20 : 8) || chase.thief && !G.liveEvents().includes(e)) { chase = null; if (sc.go) sc.go(D.x, D.y); }
+            else if (Math.hypot(e.x - D.x, e.y - D.y) < (G.phone ? 46 : 62)) {
               const dx = e.x - D.x, dy = e.y - D.y; D.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-              sc.key(' '); chase = null;
-            } else if (chase.next <= 0) { chase.next = .35; const cam = sc.cam; click.call(sc, e.x - cam[0], e.y - cam[1]); }
+              if (!(e.hurt > 0)) sc.key(' '); // again and again until the pest is gone
+            } else if (chase.next <= 0) { chase.next = .25; sc.go(e.x, e.y); }
           }
         } else lastPos = null;
         return res;

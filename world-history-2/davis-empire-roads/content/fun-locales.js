@@ -8,7 +8,7 @@
     ['A kind stranger', 'Una persona amable', 'یک غریبهٔ مهربان'],
     ['You fainted! Sit and catch your breath. Eat something when you can.', '¡Te desmayaste! Siéntate y recupera el aliento. Come algo cuando puedas.', 'بیهوش شدی! بنشین و نفس تازه کن. هر وقت توانستی چیزی بخور.'],
     ['Okay… I need to be more careful. Swing at pests before they reach me, and keep some food.', 'Vale… tengo que tener más cuidado. Golpear a las plagas antes de que lleguen y guardar algo de comida.', 'خوب… باید بیشتر احتیاط کنم. پیش از این‌که حشرات و موش‌ها به من برسند، ضربه بزنم و کمی غذا نگه دارم.'],
-    ['Ouch! You lost half a heart. Swing 👜 (Space) to chase pests off, and eat food from your satchel to heal.', '¡Ay! Perdiste medio corazón. Golpea con 👜 (Espacio) para ahuyentar a las plagas y come algo de tu bolsa para curarte.', 'آخ! نیم قلب از دست دادی. با 👜 (فاصله) ضربه بزن تا آفت‌ها را دور کنی، و از کیفت غذا بخور تا خوب شوی.'],
+    ['Ouch! You lost some health. Swing 👜 (Space) to chase pests off, and eat food from your satchel to heal.', '¡Ay! Perdiste algo de salud. Golpea con 👜 (Espacio) para ahuyentar a las plagas y come algo de tu bolsa para curarte.', 'آخ! کمی از سلامتی‌ات را از دست دادی. با 👜 (فاصله) ضربه بزن تا آفت‌ها را دور کنی، و از کیفت غذا بخور تا خوب شوی.'],
     ['Davis isn’t hungry yet. Keep the food for later.', 'Davis todavía no tiene hambre. Guarda la comida para después.', 'دیویس هنوز گرسنه نیست. غذا را برای بعد نگه دار.'],
     ['Hidden artifact: ', 'Objeto escondido: ', 'شیء پنهان: '],
     ['Added to the Museum shelf in your journal', 'Añadido al estante del museo en tu diario', 'به قفسهٔ موزه در دفترچه‌ات اضافه شد'],
